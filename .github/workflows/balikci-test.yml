@@ -6,6 +6,9 @@ on:
     branches: [claude/hamsi-v2.26.3]
     paths: ['balikci-tycoon/**', '.github/workflows/balikci-test.yml']
   workflow_dispatch:
+concurrency:
+  group: hk-test-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

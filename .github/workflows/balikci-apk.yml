@@ -6,6 +6,9 @@ on:
   push:
     branches: [claude/hamsi-apk, claude/hamsi-v2.26.3]
   workflow_dispatch:
+concurrency:
+  group: hk-apk-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
