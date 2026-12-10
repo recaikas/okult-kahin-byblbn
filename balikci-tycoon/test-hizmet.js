@@ -38,7 +38,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   await p.evaluate(() => document.querySelector('.dtab[data-t="staff"]').click()); await sleep(300);
   await p.evaluate(() => { const g = document.getElementById('helpGo'); if (g && g.offsetParent) g.click(); }); await sleep(200);
   R.staff = await p.evaluate(() => ({ title: document.getElementById('dpTitle').textContent, cards: [...document.querySelectorAll('#dpCards .dcard')].map(d => d.innerText.replace(/\s+/g, ' ')) }));
-  ok(/PERSONEL/.test(R.staff.title) && R.staff.cards.some(t => /personeli/.test(t)) && R.staff.cards.some(t => /Müdür|Devret|OTOMAT/i.test(t)), 'PERSONEL kartları ' + JSON.stringify(R.staff));
+  ok(/PERSONEL/.test(R.staff.title) && R.staff.cards.some(t => /personeli|Hamal/.test(t)) && R.staff.cards.some(t => /Müdür|Devret|OTOMAT/i.test(t)), 'PERSONEL kartları ' + JSON.stringify(R.staff));
   await p.evaluate(() => document.querySelector('.dtab[data-t="level"]').click()); await sleep(300);
   R.level = await p.evaluate(() => [...document.querySelectorAll('#dpCards .dcard')].map(d => d.innerText.replace(/\s+/g, ' ')));
   ok(!R.level.some(t => /personeli|Müdür gerekli|Devret/i.test(t)), 'YÜKSELT\'te personel kartı kalmış ' + JSON.stringify(R.level));

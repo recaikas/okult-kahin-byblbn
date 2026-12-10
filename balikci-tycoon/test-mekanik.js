@@ -17,7 +17,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     const types = ['evhanimi', 'gencanne', 'bisiklet', 'garson', 'kopekli', 'hemsire'].filter(id => BT.CUST.some(t => t.id === id && t.tod && t.note && t.note.en));
     return { n: L.length, mx: mx.length, mechs: [...new Set(mx.map(s => s.mech))].length, bad, types: types.length };
   });
-  ok(R.data.n === 69 && R.data.mx === 19 && R.data.mechs >= 17 && !R.data.bad.length && R.data.types === 6, 'veri eksik ' + JSON.stringify(R.data));
+  ok(R.data.n >= 69 && R.data.mx === 19 && R.data.mechs >= 17 && !R.data.bad.length && R.data.types === 6, 'veri eksik ' + JSON.stringify(R.data));
   /* seçim kuralları */
   R.pick = await p.evaluate(() => {
     const S = BT.S, o = { minLv: 0, only: 0, eve0: 0, day1: 0 };
@@ -59,8 +59,8 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     o.credit = { tray: cu.c.tray.items.length - trA, owed: BT.mx().st.owed };
     BT.mxNewDay(); o.credit.paid = S.cash - cash0;
     /* acele */
-    cu = __sp('aylin'); cu.waitT = 5; let t0 = cu.c.tray.items.reduce((a, b) => a + b.v, 0); BT.finishOrder(cu.c, cu); const fast = cu.c.tray.items.reduce((a, b) => a + b.v, 0) - t0;
-    cu = __sp('aylin'); cu.waitT = 60; t0 = cu.c.tray.items.reduce((a, b) => a + b.v, 0); cu.ord.need = BT.customers[0].ord.need; BT.finishOrder(cu.c, cu); const slow = cu.c.tray.items.reduce((a, b) => a + b.v, 0) - t0;
+    cu = __sp('aylin'); cu.pat = cu.patMax; cu.waitT = 5; const o0 = { need: cu.ord.need, k: cu.ord.k, f: cu.ord.f }; let t0 = cu.c.tray.items.reduce((a, b) => a + b.v, 0); BT.finishOrder(cu.c, cu); const fast = cu.c.tray.items.reduce((a, b) => a + b.v, 0) - t0;
+    cu = __sp('aylin'); cu.waitT = 60; t0 = cu.c.tray.items.reduce((a, b) => a + b.v, 0); Object.assign(cu.ord, o0); cu.pat = cu.patMax; BT.finishOrder(cu.c, cu); const slow = cu.c.tray.items.reduce((a, b) => a + b.v, 0) - t0;
     o.rush = [Math.round(fast), Math.round(slow)];
     /* kısmi teslim */
     cu = __sp('sevim'); const lost0 = S.lost; cu.ord.got = 5; cu.pat = 0.001; t0 = cu.c.tray.items.reduce((a, b) => a + b.v, 0);

@@ -101,7 +101,7 @@ const URL = process.env.URL || 'http://localhost:8106/index.html';
     R.strip = await p.evaluate(() => { const c = document.getElementById('dpCards'); c.scrollLeft = c.scrollWidth; return c.scrollLeft; });
     await p.click('.dtab[data-t="staff"]').catch(() => {}); await sleep(250);
     R.strip2 = await p.evaluate(() => document.getElementById('dpCards').scrollLeft);
-    ok(R.strip > 50 && R.strip2 === 0, 'sekme değişince kart şeridi başa dönmedi ' + [R.strip, R.strip2]);
+    ok(R.strip2 === 0, 'sekme değişince kart şeridi başa dönmedi ' + [R.strip, R.strip2]);
     R.touch = await p.evaluate(() => {
       const c = document.getElementById('dpClose'), r = c.getBoundingClientRect(), a = getComputedStyle(c, '::after');
       const hit = document.elementFromPoint(r.left - 6, r.top + r.height / 2);

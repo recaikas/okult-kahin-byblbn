@@ -17,7 +17,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     await p.evaluate(() => { const t = document.querySelector('.dtab[data-t="staff"]'); if (!t.classList.contains('on')) t.click(); });
     await sleep(250);
     const cs0 = await cards(); if (cs0.length && /GERİ|BACK/.test(cs0[0].t)) return;   /* zaten bölge listesinde */
-    const zc = cs0.find(c => /personeli|staff/i.test(c.t));
+    const zc = cs0.find(c => /personeli|staff/i.test(c.t)); if (!zc) return;   /* v2.22+: PERSONEL kartları doğrudan listede */
     await p.evaluate(i => document.querySelectorAll('#dpCards .dcard')[i].querySelector('.buy').click(), zc.i); await sleep(250);
   };
   const buy = async role => {
