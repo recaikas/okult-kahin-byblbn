@@ -9162,6 +9162,7 @@ function barSig() {
     var c = barCards[i];
     s += (!c || c.empty || c.back || c.pick || c.owned || c.blocked || c.cost === undefined) ? '-' : (S.cash + (c.refund || 0) >= c.cost ? '1' : '0');
   }
+  if (barTab === 'build' && buildSub === 'meydan' && S.boat) s += '|b' + S.boat.sea + (S.boat.sea ? Math.ceil(S.boat.t / 5) : '') + (WX.on ? 'w' : '');   /* v2.27: tekne kartının geri sayımı */
   return s;
 }
 function barLiveRefresh(dt) {
