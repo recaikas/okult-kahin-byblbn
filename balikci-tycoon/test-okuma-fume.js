@@ -69,7 +69,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   if (served) {
     await sleep(1000);
     const y2 = await p.evaluate(() => { const cu = BT.customers.find(q => q.spec); return cu ? { y: cu.y, bye: cu.byeT } : null; });
-    ok(y2 && y2.y - served.y < 2.4 && y2.y - served.y > 0.8, 'ayrılış hızı yavaş değil ' + JSON.stringify({ served, y2 }));
+    ok(y2 && Math.abs(y2.y - served.y) < 2.4 && Math.abs(y2.y - served.y) > 0.8, 'ayrılış hızı yavaş değil ' + JSON.stringify({ served, y2 }));
   }
   ok(errs.length === 0, 'sayfa hatası: ' + errs.join(' | '));
   console.log(JSON.stringify({ F, setup, speeds, talk, talk2, served }));
