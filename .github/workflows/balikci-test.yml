@@ -1,0 +1,79 @@
+# Hamsi Koyu — tam test paketi + Instagram dikey tanıtım videosu (yayın YAPMAZ; yalnız Artifacts'e yükler).
+# Bu dala her push'ta ya da Actions › "Hamsi Koyu — Test + Video" › Run workflow ile çalışır.
+name: Hamsi Koyu — Test + Video
+on:
+  push:
+    branches: [claude/hamsi-v2.26.3]
+    paths: ['balikci-tycoon/**', '.github/workflows/balikci-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright + Chromium
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.63.0 --no-audit --no-fund
+          sudo mkdir -p /opt/node22/lib/node_modules && sudo ln -sfn /tmp/pw/node_modules/playwright /opt/node22/lib/node_modules/playwright
+          npx playwright install --with-deps chromium
+      - name: Testler (her dosya ayrı, biri kalsa da devam eder)
+        working-directory: balikci-tycoon
+        run: |
+          python3 -m http.server 8099 >/dev/null 2>&1 &
+          sleep 2
+          mkdir -p /tmp/out/logs /tmp/out/shots
+          pass=0; fail=0
+          for f in test-*.js; do
+            [ "$f" = test-offline.js ] && continue
+            s=$(date +%s)
+            if SC=/tmp/out/shots/${f%.js} timeout 2400 node "$f" > /tmp/out/logs/${f%.js}.log 2>&1; then r="GECTI"; pass=$((pass+1)); else r="KALDI($?)"; fail=$((fail+1)); fi
+            echo "$r $f $(( $(date +%s)-s ))sn" | tee -a /tmp/out/ozet.txt
+          done
+          echo "Toplam: $pass gecti, $fail kaldi" | tee -a /tmp/out/ozet.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-sonuclari
+          path: /tmp/out
+          retention-days: 14
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright + Chromium + ffmpeg
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.63.0 --no-audit --no-fund
+          sudo mkdir -p /opt/node22/lib/node_modules && sudo ln -sfn /tmp/pw/node_modules/playwright /opt/node22/lib/node_modules/playwright
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg python3-numpy >/dev/null
+      - name: Dikey video (TR + EN)
+        working-directory: balikci-tycoon
+        run: |
+          python3 -m http.server 8099 >/dev/null 2>&1 &
+          sleep 2
+          python3 store/tools/music.py /tmp/reel-music.wav
+          mkdir -p /tmp/reel
+          for L in tr en; do
+            node store/tools/capture-reel.js $L
+            ffmpeg -y -framerate 30 -i store/video/reel-frames-$L/%05d.jpg -i /tmp/reel-music.wav \
+              -af "apad,afade=t=out:st=28:d=2" -t 30 -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 18 -r 30 \
+              -c:a aac -b:a 192k -ar 48000 -movflags +faststart /tmp/reel/hamsi-koyu-reel-1080x1920-$L.mp4
+            for k in 00045 00150 00330 00480 00630 00750 00840; do cp store/video/reel-frames-$L/$k.jpg /tmp/reel/kare-$L-$k.jpg || true; done
+          done
+          ls -la /tmp/reel
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instagram-video
+          path: /tmp/reel
+          retention-days: 14

@@ -4,7 +4,7 @@
 name: Hamsi Koyu — APK
 on:
   push:
-    branches: [claude/hamsi-apk]
+    branches: [claude/hamsi-apk, claude/hamsi-v2.26.3]
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,3 +39,4 @@ jobs:
         with:
           name: hamsi-koyu-apk
           path: HamsiKoyu-2.26.2.apk
+          retention-days: 2
