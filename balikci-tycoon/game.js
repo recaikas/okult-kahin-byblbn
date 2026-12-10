@@ -200,7 +200,7 @@ var STR = {
     buy: 'SATIN AL', confirm: 'ONAYLA?', choose: 'SEÇ', back: '← GERİ',
     emptyArea: 'Açılacak yeni alan yok', emptyLevel: 'Şimdilik yükseltme yok',
     emptyBuild: 'Yapı noktası yok', emptyProj: 'Yeni büyük projeler 2. bölümde',
-    slotEmpty: 'Boş yapı yeri', slotOf: '{n} bölgesi', slotPickD: 'Bir yapı seç', zGen: 'Genel',
+    slotEmpty: 'Boş yapı yeri', slotOf: '{n} bölgesi', slotPickD: 'Bir yapı seç',
     areaGives: 'Yeni ağ, kesim ve tezgâh', decorGroup: 'Süs', roadShow: 'Yol vitrini', whutSub: 'Köprü başı · Alp Er Tunga burada nöbet tutar', mZoneRow: 'Kadro {a}/{b} • açık tezgâh', mgrRush: '⏰ Yoğun saat! Müdürler tezgâhlara yardıma indi', mgrHelp: 'yardımda',
     rdFl: 'Yol Çiçekliği', rdFlD: 'Yol kenarına çiçeklik • müşteri akışı +%{p}', rdFlDone: 'Yola çiçeklik kondu 🌷',
     rdBb: 'Yol Reklam Panosu', rdBbD: 'İşletmenin adı ve amblemi yolda • müşteri akışı +%{p}', rdBbDone: 'Reklam panosu yolda yerini aldı 📣',
@@ -408,7 +408,7 @@ var STR = {
     buy: 'BUY', confirm: 'CONFIRM?', choose: 'PICK', back: '← BACK',
     emptyArea: 'No new area to unlock', emptyLevel: 'No upgrade available yet',
     emptyBuild: 'No build spot yet', emptyProj: 'New big projects come in Chapter 2',
-    slotEmpty: 'Empty build spot', slotOf: '{n} area', slotPickD: 'Pick a building', zGen: 'General',
+    slotEmpty: 'Empty build spot', slotOf: '{n} area', slotPickD: 'Pick a building',
     areaGives: 'New net, cutting table and stall', decorGroup: 'Decor', roadShow: 'Road showcase', whutSub: 'Bridge head · Alp Er Tunga keeps watch here', mZoneRow: 'Crew {a}/{b} • open stalls', mgrRush: '⏰ Rush hour! Managers are helping at the stalls', mgrHelp: 'helping',
     rdFl: 'Roadside Flowerbed', rdFlD: 'Flowerbed by the road • customer flow +{p}%', rdFlDone: 'A flowerbed on the road 🌷',
     rdBb: 'Road Billboard', rdBbD: 'Your company name and emblem by the road • customer flow +{p}%', rdBbDone: 'Billboard up by the road 📣',
@@ -5292,6 +5292,13 @@ function clampCam() {
   if (x1 - x0 < W) camTX = (x0 + x1) / 2; else camTX = clamp(camTX, x0 + hw, x1 - hw);
   if (y1 - y0 < H) camTY = (y0 + y1) / 2; else camTY = clamp(camTY, y0 + ht, y1 - hb);
 }
+/* v2.28 — başlık ekranı kamerası: iskele ekranın üst üçte birinde, deniz ve kasaba görünür; çok yavaş yatay süzülme */
+function titleCam(dt) {
+  if (!projOK()) return;
+  var tx = pX(player.x, player.y) + Math.sin(gameT * 0.12) * W * 0.07, ty = pY(player.x, player.y, 0) + H * 0.07;
+  var k = 1 - Math.pow(0.25, dt || 0.016);
+  camX = isFinite(camX) ? lerp(camX, tx, k) : tx; camY = isFinite(camY) ? lerp(camY, ty, k) : ty; camTX = camX; camTY = camY;
+}
 function projOK() { return isFinite(pX(1, 1)) && isFinite(pY(1, 1, 0)); }
 function updateCamera(dt) {
   if (!projOK()) { console.error('BT: projeksiyon bozuk (TW/TH gölgelenmiş olabilir)'); return; }
@@ -8365,6 +8372,14 @@ function playerOccluded() {
   for (i = 0; i < SLOTS.length; i++) if (SLOTS[i].b && slotActive(SLOTS[i])) occ.push({ x: SLOTS[i].x, y: SLOTS[i].y, w: 26, h: 28 });
   if (!AREAS[smoker.z].locked) occ.push({ x: smoker.x, y: smoker.y, w: 26, h: 26 });
   if (!AREAS[kitchen.z].locked) occ.push({ x: kitchen.x, y: kitchen.y, w: 26, h: 26 });
+  /* v2.28: kuyruktaki müşteriler de oyuncuyu örtebilir (tezgâh önünde kayboluyordu) — 2+ kişi önündeyse yarı saydam görünür */
+  var nc = 0;
+  for (i = 0; i < customers.length; i++) {
+    var cu = customers[i]; if (cu.x + cu.y <= d - 0.1) continue;
+    var cx = pX(cu.x, cu.y), cy = pY(cu.x, cu.y, 0);
+    if (Math.abs(cx - pxp) < 9 && cy > pyp && cy - pyp < 22) nc++;
+  }
+  if (nc >= 2 || (nc === 1 && customers.length > 3)) return true;
   for (i = 0; i < occ.length; i++) {
     var o = occ[i];
     if (o.x + o.y <= d) continue;
@@ -8562,7 +8577,7 @@ var el = {};
  'dayChip', 'dayIcon', 'dayNum', 'dayfill', 'hDay', 'dayBanner', 'dayBannerT', 'dayBannerS',
  'dayScr', 'dayTitle', 'dayRows', 'dayNext', 'dayGo', 'dayStalls',
  'stallScr', 'stallTitle', 'stallSub', 'stallRows', 'stallGo', 'helpScr', 'helpT', 'helpB', 'helpGo', 'consentScr', 'cnsTitle', 'cnsBody', 'cnsState', 'cnsYes', 'cnsNo', 'cnsPriv', 'cnsTerms', 'repScr', 'repTitle', 'repSub', 'repName', 'repGo', 'repHide', 'repNo', 'termsBtn', 'custScr', 'custTitle', 'custSub', 'custTabs', 'custGrid', 'custDet', 'custGo', 'prepScr', 'prepTitle', 'prepSub',
- 'prepDepot', 'prepRows', 'prepGo', 'introScr', 'introCv', 'introSub', 'introNext', 'introSkip', 'introGate',
+ 'prepDepot', 'prepRows', 'prepGo', 'logoCv', 'introScr', 'introCv', 'introSub', 'introNext', 'introSkip', 'introGate',
  'introDots', 'introTap', 'introTag', 'nameScr', 'nameCard', 'nameTitle', 'nameSub', 'nameSign', 'nameIn', 'nameDice', 'nameHint',
  'nameIdeasLbl', 'nameChips', 'nameGo', 'boardScr', 'boardTitle', 'boardSub', 'boardRows', 'boardNote',
  'boardClose', 'boardBtn', 'storyBtn', 'menuBoard', 'dpSub', 'dpZone', 'lvlUp', 'lvlNum', 'lvlTitle', 'lvlList', 'lvlConf', 'coach', 'loadBtn', 'slotScr', 'slotTitle', 'slotSub',
@@ -9849,7 +9864,14 @@ function frame(ts) {
   seaBedSet(!!(S.started && !intro.on && !paused && !document.hidden && volLvl >= 2 && soundOn && audioReady));   /* v2.1: deniz yatağı */
   rainBedSet(!!(S.started && !intro.on && !paused && !document.hidden && volLvl >= 1 && soundOn && audioReady && WX.vis > 0.05));   /* v2.26: yağmur sesi */
   if (intro.on) { updateIntro(dt); return; }
-  if (!S.started) { gameT += dt; updateFx(dt); render(); drawHeroPreview(gameT); return; }
+  if (!S.started) {
+    gameT += dt; updateFx(dt);
+    var ttl = el.startScreen && !el.startScreen.classList.contains('hidden');
+    if (ttl) titleCam(dt);                           /* v2.28: başlık ekranında kamera limanı üst yarıda gösterir, yavaşça süzülür */
+    render(); drawHeroPreview(gameT);
+    if (ttl && el.logoCv) drawLogo(el.logoCv, gameT);
+    return;
+  }
   if (paused) { if (!document.hidden) render(); return; }   /* duraklatıldı: dünya tamamen donar */
   var spd = gameSpeed();            /* v2.27: ×2/×3 oyun hızı — aynı adım birkaç kez (dt sınırı korunur) */
   for (var si = 0; si < spd; si++) gameStep(dt);
@@ -9914,6 +9936,11 @@ function autoLeft() { return S.autoMin ? Math.max(0, S.autoMin * 60 - saveT) : 0
 /* oyun başlamadan önce sorar (yeni oyunda her zaman; eski kayıtta ayar yoksa bir kez) */
 function askAutosave(cb) {
   if (S.autoMin) { cb(); return; }
+  if (!window.HK_QUICK_OFF) {   /* v2.28 — hızlı açılış: soru ekranı yok, tercih (yoksa 10 dk) sessizce kullanılır; Ayarlar'dan değişir */
+    var pm = 10;
+    try { var dq = JSON.parse(Store.get(PREF_KEY) || 'null'); if (dq && AUTO_OPTS.indexOf(dq.autoMin) >= 0) pm = dq.autoMin; } catch (e) { }
+    S.autoMin = pm; saveT = 0; cb(); return;
+  }
   autoCb = cb;
   var pref = 10;
   try { var d = JSON.parse(Store.get(PREF_KEY) || 'null'); if (d && AUTO_OPTS.indexOf(d.autoMin) >= 0) pref = d.autoMin; } catch (e) { }
@@ -9953,6 +9980,7 @@ function start() {
 el.playBtn.onclick = function () { needConsent(playGo); };
 function playGo() {
   var ls = lastSlot();
+  if (!ls && !window.HK_QUICK_OFF && !slotCount()) { el.startScreen.classList.add('hidden'); beginNewInSlot(1); return; }   /* v2.28 — hiç kayıt yok: yuva seçimi atlanır */
   if (!ls) { openSlots('new'); return; }
   if (curSlot !== ls && useSlot(ls) === false) { openSlots('load'); return; }
   if (!S.company) { openNameScreen('legacy'); sfx.tap(); return; }
@@ -11447,6 +11475,84 @@ function pxText(g, str, x, y, sx, sy, bold, color, align) {
     cx += ((gl ? gl.w : 3) + (bold ? 1 : 0) + 1) * sx;
   }
   return w;
+}
+/* v2.28 — BAŞLIK LOGOSU: iplerle sarkan tahta tabela, üstünde kalın altın "HAMSİ", altında "KOYU" ve iki hamsi.
+   Tarayıcı fontu yerine el çizimi 5×7 harfler (pxText) → her telefonda aynı, keskin piksel. Işık sol üstten, koyu kontur. */
+var LOGO_W = 176, LOGO_H = 92;
+function pxTextOutlined(g, str, x, y, sx, sy, bold, fill, line, shade) {
+  var d = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1], [1, 2], [0, 2], [2, 2], [2, 1]], i;
+  for (i = 0; i < d.length; i++) pxText(g, str, x + d[i][0], y + d[i][1], sx, sy, bold, line, 'center');
+  pxText(g, str, x, y, sx, sy, bold, fill, 'center');
+  if (shade) {   /* alt iki sıra bir ton koyu: harflere hacim */
+    g.save(); g.beginPath(); g.rect(0, y + 5 * sy, LOGO_W, 2 * sy + 3); g.clip();
+    pxText(g, str, x, y, sx, sy, bold, shade, 'center'); g.restore();
+    g.save(); g.beginPath(); g.rect(0, y, LOGO_W, sy); g.clip();
+    pxText(g, str, x, y, sx, sy, bold, '#fff1b8', 'center'); g.restore();
+  }
+}
+var LOGO_FISH = [   /* sola bakan hamsi: k kontur, b sırt, m yan çizgi, s gümüş karın, w parıltı, e göz, f yüzgeç */
+  '......kkkkkkkkkk.......',
+  '....kkbbbbbbbbbbkk...kk',
+  '..kkbbbbbbbbbbbbbbk.kbk',
+  '.kebbmmmmmmmmmmmmmbkbbk',
+  'kssssssswwwwwssssssbbk.',
+  '.kssssssssssssssssskbbk',
+  '..kkssssssssssssskk.kbk',
+  '....kkkkksfkkkkkk....kk',
+  '.........kk............'];
+var LOGO_FC = { k: '#16232e', b: '#5f7f96', m: '#9db7c6', s: '#cddde6', w: '#f4fbfd', e: '#0b1218', f: '#9db7c6' };
+function drawLogoFish(g, x, y, dir, t) {
+  var w = Math.round(Math.sin(t * 4 + x) * 1), r, c, row, ch;
+  for (r = 0; r < LOGO_FISH.length; r++) {
+    row = LOGO_FISH[r];
+    for (c = 0; c < row.length; c++) {
+      ch = row[c]; if (ch === '.') continue;
+      g.fillStyle = LOGO_FC[ch];
+      g.fillRect(dir > 0 ? x - 11 + c : x + 11 - c, y - 4 + r + (c > 17 ? w : 0), 1, 1);   /* kuyruk hafif çırpar */
+    }
+  }
+}
+function drawLogo(cv, t) {
+  if (!cv || !cv.getContext) return;
+  var k = FK || 2, g = cv.getContext('2d'), W = LOGO_W, H = LOGO_H, i, x;
+  if (cv.width !== W * k) { cv.width = W * k; cv.height = H * k; }
+  g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = false; g.clearRect(0, 0, W, H);
+  var sw = Math.round(Math.sin((t || 0) * 0.9) * 1);          /* tabela hafif sallanır */
+  /* ipler */
+  g.fillStyle = '#2a1608'; g.fillRect(30, 0, 3, 18); g.fillRect(W - 33, 0, 3, 18);
+  g.fillStyle = '#c9a86a'; for (i = 0; i < 18; i += 3) { g.fillRect(31, i, 1, 2); g.fillRect(W - 32, i + 1, 1, 2); }
+  g.save(); g.translate(sw, 0);
+  /* tahta tabela: kontur, 3 ton, tahta derzleri */
+  var bx = 6, by = 14, bw = W - 12, bh = 58;
+  g.fillStyle = '#2a1608'; g.fillRect(bx - 2, by - 2, bw + 4, bh + 4);
+  g.fillStyle = '#8a5a2e'; g.fillRect(bx, by, bw, bh);
+  g.fillStyle = '#a8713c'; for (i = 0; i < 3; i++) g.fillRect(bx, by + i * 19, bw, 9);
+  g.fillStyle = '#c48b4e'; g.fillRect(bx, by, bw, 2); g.fillRect(bx, by, 2, bh);                  /* sol üst ışık */
+  g.fillStyle = '#5e3a1b'; g.fillRect(bx, by + bh - 3, bw, 3); g.fillRect(bx + bw - 2, by, 2, bh);  /* sağ alt gölge */
+  g.fillStyle = '#5e3a1b'; for (i = 1; i < 3; i++) g.fillRect(bx + 2, by + i * 19 - 1, bw - 4, 1);
+  var rr = seedRnd(7); g.fillStyle = '#7a4c25';
+  for (i = 0; i < 26; i++) g.fillRect(bx + 4 + Math.floor(rr() * (bw - 14)), by + 3 + Math.floor(rr() * (bh - 8)), 4 + Math.floor(rr() * 6), 1);   /* damar */
+  /* pirinç çiviler */
+  var nails = [[bx + 4, by + 4], [bx + bw - 6, by + 4], [bx + 4, by + bh - 6], [bx + bw - 6, by + bh - 6]];
+  for (i = 0; i < 4; i++) { g.fillStyle = '#3a2410'; g.fillRect(nails[i][0], nails[i][1], 3, 3); g.fillStyle = '#ffd77a'; g.fillRect(nails[i][0], nails[i][1], 2, 2); }
+  /* yazılar */
+  pxTextOutlined(g, 'HAMSİ', W / 2, by + 9, 4, 4, true, '#ffc94a', '#2a1608', '#d68a1c');
+  /* kilim şeridi */
+  var ky = by + bh - 15, cols = ['#b23a2a', '#f1e3c0', '#2f5d7c', '#f1e3c0'];
+  g.fillStyle = '#2a1608'; g.fillRect(bx + 14, ky - 1, bw - 28, 7);
+  for (x = 0; x < bw - 30; x += 4) { g.fillStyle = cols[(x / 4) % 4]; g.fillRect(bx + 15 + x, ky, 4, 5); }
+  g.fillStyle = '#2a1608'; for (x = 2; x < bw - 30; x += 8) g.fillRect(bx + 15 + x, ky + 2, 1, 1);
+  /* KOYU levhası kilimin ortasında */
+  var kw = pxMeasure('KOYU', 2, true) + 12, kx = Math.round(W / 2 - kw / 2), kyy = ky - 4;
+  g.fillStyle = '#2a1608'; g.fillRect(kx - 1, kyy - 1, kw + 2, 16);
+  g.fillStyle = '#1e3a52'; g.fillRect(kx, kyy, kw, 14); g.fillStyle = '#2f5d7c'; g.fillRect(kx, kyy, kw, 2);
+  pxText(g, 'KOYU', W / 2 + 1, kyy + 4, 2, 1, true, '#0f1d29', 'center');
+  pxText(g, 'KOYU', W / 2, kyy + 3, 2, 1, true, '#f1e3c0', 'center');
+  g.restore();
+  /* iki yanda hamsi */
+  drawLogoFish(g, 22 + sw, by + bh + 9, -1, t || 0);
+  drawLogoFish(g, W - 22 + sw, by + bh + 9, 1, (t || 0) + 1.3);
+  g.setTransform(1, 0, 0, 1, 0, 0);
 }
 function pxWrap(str, sx, bold, maxW) {
   var words = UP(str).split(' '), lines = [], cur = '';
@@ -21592,6 +21698,7 @@ if (netOn()) fbFlush();                                  /* açılışta bekleye
 window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /* bağlantı gelince bekleyen görüşler */
 
 window.BT = {
+  logo: function (cv, t) { drawLogo(cv, t || 0); },   /* v2.28 (test) */
   st: { lv: stLv, steps: stSteps, spd: stSpd, cnt: stCnt, profit: stProfit, cost: stCost, price: stPrice, buy: stBuy, cards: stCards, trayCap: trayCap, areaStock: areaStock, pileCap: pileCap, areaNetMul: areaNetMul, smokerMax: smokerMax, crateCap: crateCap, smokeBoost: smokeBoost, KINDS: ST_KINDS, deco: drawStationLvDeco },   /* v2.22-ist (test) */
   depo: { rawCount: rawCount, coldCount: coldCount, rawCap: rawCap, coldCap: coldCap, rawFree: rawFree, depotFree: depotFree, depotCap: depotCap, depotHasKiler: depotHasKiler, wings: DEPOT_WINGS,
     toptanSell: toptanSell, toptanUnit: toptanUnit, toptanKur: toptanKur, toptanLeft: toptanLeft, toptanMax: toptanMax, toptanKeys: toptanKeys, toptanDay: toptanDay, toptanHtml: toptanHtml,
