@@ -32,6 +32,7 @@ jobs:
           python3 -m http.server 8099 >/dev/null 2>&1 &
           sleep 2
           mkdir -p /tmp/out/logs /tmp/out/shots
+          export URL=http://localhost:8099/index.html BASE=http://localhost:8099/   # testlerin kendi varsayılan portları (8106, 8107, 8152...) yerine
           pass=0; fail=0
           # 6 paralel parça: test-playthrough.js (≈20 dk) tek başına 0. parçada, kalanlar sırayla dağılır
           if [ "${{ matrix.shard }}" = 0 ]; then list="test-playthrough.js"; else list=$(ls test-*.js | grep -v -e '^test-offline.js$' -e '^test-playthrough.js$' | awk -v s=${{ matrix.shard }} '(NR-1)%5==s-1'); fi
