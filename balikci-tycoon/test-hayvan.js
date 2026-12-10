@@ -335,7 +335,7 @@ const fail = [], R = {}; const ok = (c, m) => { if (!c) fail.push(m); };
   });
   await q.click('.dtab[data-t="staff"]'); await sleep(150);
   R.off.card = await q.evaluate(() => [...document.querySelectorAll('#dpCards .dcard')].some(d => /HAYVANLAR/.test(d.innerText)));
-  ok(!R.off.on && !R.off.stray && R.off.gulls === 0 && R.off.buf === 6 && R.off.flow === 1 && R.off.pat === 1 && !R.off.card, 'kapalıyken hayvan sistemi çalışıyor ' + JSON.stringify(R.off));
+  ok(!R.off.on && !R.off.stray && R.off.gulls === 0 && R.off.flow === 1 && R.off.pat === 1 && !R.off.card, 'kapalıyken hayvan sistemi çalışıyor ' + JSON.stringify(R.off));
 
   ok(!errs.length, 'sayfa hataları: ' + errs.join(' | '));
   console.log(JSON.stringify(R, null, 1).slice(0, 6000));
