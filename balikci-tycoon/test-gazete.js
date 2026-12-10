@@ -130,7 +130,7 @@ const SHOT = process.argv[2];
   /* ---- 6a) arşiv: kaçırılanlar ---- */
   await p.click('#menuBtn'); await sleep(250); await p.click('#menuTabs .tab[data-t="gazete"]'); await sleep(250);
   R.archOld = await p.evaluate(() => [...document.querySelectorAll('#tabBody .gzrow')].map(r => r.className.replace('row gzrow ', '') + ':' + (r.querySelector('.gzread') ? 'R' : '-') + ':' + r.querySelector('.tx b').textContent));
-  ok(R.archOld.length === 5 && R.archOld[0].startsWith('ok:R') && R.archOld.slice(1).every(s => /^miss:-:Bu sayı kaçırıldı/.test(s)), '6: kaçırılan satırlar yanlış ' + JSON.stringify(R.archOld));
+  ok(R.archOld.length === 7 && R.archOld[0].startsWith('ok:R') && R.archOld.slice(1, 5).every(s => /^miss:-:Bu sayı kaçırıldı/.test(s)) && R.archOld.slice(5).every(s => /^lock:/.test(s)), '6: kaçırılan satırlar yanlış ' + JSON.stringify(R.archOld));
   await p.click('#closeMenu'); await sleep(200);
   await p.evaluate(() => { BT.loadFrom(JSON.parse(window.__gzKeep)); });
 
