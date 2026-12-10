@@ -12485,6 +12485,7 @@ function boatLand() {
   if (cash > 0) { S.cash += cash; noteDayIncome(cash); addFloat(d.x, d.y - 0.6, '+' + money(cash), '#ffe27a'); }
   q.sea = 0; q.n = (q.n | 0) + 1; q.st = 0; q.t = 0;
   day.st.boat = (day.st.boat | 0) + 1;                  /* v2.28: Günün İşleri */
+  if (q.n === 1) { var fn = 0; Object.keys(got).forEach(function (f) { fn += got[f] | 0; }); gzMark('tekne', { n: fn }); }   /* v2.28: ilk sefer özel sayısı */
   toast(T(cash > 0 ? 'boatBackHal' : 'boatBack', { c: parts.join(', '), v: money(cash) }));
   sfx.coin(); BOAT.catchN = 2.5;
   save();
@@ -15450,7 +15451,7 @@ el.endGo.onclick = function () { el.endScr.classList.add('hidden'); if (overOn) 
    Kayıt: S.gz = { got: {id: gün}, miss: {id: 1}, q: [id], st: {id: {n, d, v, m, c, debt}}, last: son okunan özel sayının günü }.
    Fotoğraflar kayıttan ayrı anahtarda (balikci_gz_<yuva>_<id>, küçük JPEG). Yalnız görüntü: para ve dengeye dokunmaz.
    ========================================================= */
-var GZ_IDS = ['ilkgun', 'pazar', 'hasmet', 'mudur'], GZ_ALL = GZ_IDS.concat(['bolum1']);
+var GZ_IDS = ['ilkgun', 'pazar', 'hasmet', 'mudur', 'tekne', 'lokanta'], GZ_ALL = GZ_IDS.concat(['bolum1']);
 var GZ_URL = 'https://recaikas.github.io/okult-kahin-byblbn/';
 var GZ_RUN = 3.6, GZ_SAY = 3.4, GZ_GIVEUP = 22;               /* koşu hızı (karo/sn), bağırma süresi, kovalamayı bırakma */
 var GZ_PAPERS = {
@@ -15470,7 +15471,16 @@ var GZ_PAPERS = {
   mudur: { hl: { tr: '{c} İLK MÜDÜRÜNÜ ATADI: {m}', en: '{c} APPOINTS ITS FIRST MANAGER: {m}' },
     sub: { tr: 'Bundan sonra tezgâhın başında bir müdür var. Temel Dede: "İş büyüyünce omuz da büyür." Haşmet Bey\'in köşesi: "Müdür mü? Pazarlığa hazırım."',
       en: 'From now on a manager runs the stall. Grandpa Temel: "When the work grows, so do the shoulders." Mr. Haşmet\'s corner: "A manager? Ready to haggle."' },
-    cap: { tr: '▲ Yeni müdür iş başında', en: '▲ The new manager at work' } }
+    cap: { tr: '▲ Yeni müdür iş başında', en: '▲ The new manager at work' } },
+  /* v2.28: iki yeni özel sayı — dedenin teknesi denize döner · Sahil Lokantası açılır */
+  tekne: { hl: { tr: 'DEDENİN TEKNESİ YENİDEN DENİZDE: İLK SEFERDE {n} BALIK', en: "GRANDPA'S BOAT IS BACK AT SEA: {n} FISH ON THE FIRST TRIP" },
+    sub: { tr: 'Kırk yıllık tekne boyandı, motoru yeniden öksürdü. Temel Dede: "Pruvası hâlâ poyrazı bilir." Haşmet Bey\'in köşesi: "Tekne de mal sayılır, deftere yazdım."',
+      en: 'The forty-year-old boat got fresh paint and its engine coughed back to life. Grandpa Temel: "Her bow still knows the north wind." Mr. Haşmet\'s corner: "A boat counts as property. It\'s in my ledger."' },
+    cap: { tr: '▲ Teknenin ilk dönüşü', en: "▲ The boat's first return" } },
+  lokanta: { hl: { tr: '{c} SAHİL LOKANTASI\'NI AÇTI: KOYDA İLK SOFRA', en: '{c} OPENS THE SEASIDE RESTAURANT: FIRST TABLE IN THE COVE' },
+    sub: { tr: 'Hamsi tavası, mısır ekmeği, deniz kenarında masalar. Hacer Teyze: "Mutfağın kokusu yokuşa kadar çıktı." Haşmet Bey\'in köşesi: "Masa başına vergi düşünüyorum."',
+      en: 'Fried anchovies, cornbread and tables by the water. Aunt Hacer: "You can smell the kitchen up the hill." Mr. Haşmet\'s corner: "I\'m thinking of a tax per table."' },
+    cap: { tr: '▲ Lokantanın ilk akşamı', en: "▲ The restaurant's first evening" } }
 };
 var GZB = { on: false }, GZD = null, gzWait = -1;            /* gazeteci çocuk · yerdeki gazete · gelişe kalan süre (-1: kurulmadı) */
 var FAME = { x: 24.75, y: 12.0 };                            /* Şeref Panosu: Hizmet Sahası'nın kuzeydoğu köşesinin doğusu, kumsal. Eski yer (16.3, 11.2) ekranda yol panosu, Buzhane + etiketi, Ofis ve lambalarla iç içeydi; burada ekranda hiçbir bina/pano/etiket/süsle (en üst seviye, hepsi kurulu) örtüşmez (v2.18-deneme) */
@@ -15522,6 +15532,7 @@ function gzMark(id, st) {
   g.got[id] = day.n; g.st[id] = st;
   if (g.q.indexOf(id) < 0) g.q.push(id);
   var f = id === 'ilkgun' ? [5.5, 3.2] : id === 'pazar' ? [5.5, 9.2]
+    : id === 'tekne' ? [boatDock().x + 3, boatDock().y + 1] : id === 'lokanta' ? [22, 17]   /* v2.28 */
     : [clamp(player.x, 3, 8), clamp(player.y, 3, maxOpenY() - 3)];   /* fotoğraf olayın olduğu yeri çeker */
   takeHarborSnap(f[0], f[1]); gzKeep(id);
 }
@@ -15711,24 +15722,24 @@ function drawGzPaper(o) {
   uiLabel(o.x, o.y, 14 + hop, '📰 ' + T('gzOnGround'), '#ffe27a', 0.95);
 }
 /* Şeref Panosu: tahta pano, beş çerçeve; alınan her sayı için küçük sepya manşet, boşlar soluk çerçeve */
-function drawFamePano(o, fr) {
-  var sx = R(pX(o.x, o.y)), sy = R(pY(o.x, o.y, 0)), i, n = 0;
-  shadow(o.x, o.y, 1.0);
-  px(sx - 17, sy - 16, 2, 16, PAL.woodDark); px(sx + 15, sy - 16, 2, 16, PAL.woodDark);   /* direkler */
-  px(sx - 16, sy - 16, 1, 16, PAL.wood); px(sx + 16, sy - 16, 1, 16, PAL.wood);
-  px(sx - 20, sy - 35, 40, 20, PAL.woodDark);                                               /* pano */
-  px(sx - 19, sy - 34, 38, 18, PAL.wood);
-  for (i = 0; i < 3; i++) px(sx - 19, sy - 29 + i * 6, 38, 1, shade(PAL.wood, -14));       /* tahta araları */
-  px(sx - 22, sy - 38, 44, 3, PAL.tileDark); px(sx - 21, sy - 39, 42, 1, PAL.tile);       /* kiremit saçak */
-  px(sx - 22, sy - 35, 44, 1, 'rgba(0,0,0,.25)');
-  for (i = 0; i < 5; i++) {
-    var fx = sx - 17 + i * 7, fy = sy - 32, on = fr && fr[i];
+function drawFamePano(o, fr) {                               /* v2.28: 7 çerçeve (tekne + lokanta sayıları eklendi), pano genişledi */
+  var sx = R(pX(o.x, o.y)), sy = R(pY(o.x, o.y, 0)), i, n = 0, N = (fr && fr.length) || 7, last = N - 1, hw = Math.ceil((N * 7 + 3) / 2);
+  shadow(o.x, o.y, 1.2);
+  px(sx - hw + 3, sy - 16, 2, 16, PAL.woodDark); px(sx + hw - 5, sy - 16, 2, 16, PAL.woodDark);   /* direkler */
+  px(sx - hw + 4, sy - 16, 1, 16, PAL.wood); px(sx + hw - 4, sy - 16, 1, 16, PAL.wood);
+  px(sx - hw, sy - 35, hw * 2, 20, PAL.woodDark);                                                 /* pano */
+  px(sx - hw + 1, sy - 34, hw * 2 - 2, 18, PAL.wood);
+  for (i = 0; i < 3; i++) px(sx - hw + 1, sy - 29 + i * 6, hw * 2 - 2, 1, shade(PAL.wood, -14));  /* tahta araları */
+  px(sx - hw - 2, sy - 38, hw * 2 + 4, 3, PAL.tileDark); px(sx - hw - 1, sy - 39, hw * 2 + 2, 1, PAL.tile);   /* kiremit saçak */
+  px(sx - hw - 2, sy - 35, hw * 2 + 4, 1, 'rgba(0,0,0,.25)');
+  for (i = 0; i < N; i++) {
+    var fx = sx - hw + 2 + i * 7, fy = sy - 32, on = fr && fr[i];
     if (on) {
       n++;
-      px(fx, fy, 6, 8, i === 4 ? PAL.brass : PAL.tar);                                     /* çerçeve (Bölüm 1: pirinç) */
+      px(fx, fy, 6, 8, i === last ? PAL.brass : PAL.tar);                                  /* çerçeve (Bölüm 1: pirinç) */
       px(fx + 1, fy + 1, 4, 6, '#e8dcc0');                                                  /* sepya manşet minyatürü */
       px(fx + 1, fy + 1, 4, 1, '#2c231a'); px(fx + 1, fy + 3, 4, 2, '#8f7a57'); px(fx + 1, fy + 6, 3, 1, '#9a8a6c');
-      if (i === 4) px(fx + 3, fy + 5, 1, 1, '#a8281e');
+      if (i === last) px(fx + 3, fy + 5, 1, 1, '#a8281e');
     } else {
       ctx.save(); ctx.globalAlpha = 0.55;
       px(fx, fy, 6, 8, '#5a3e26'); px(fx + 1, fy + 1, 4, 6, shade(PAL.wood, -6));          /* soluk boş çerçeve */
@@ -15737,7 +15748,7 @@ function drawFamePano(o, fr) {
   }
   px(sx - 7, sy - 23, 14, 3, PAL.brass); px(sx - 7, sy - 23, 14, 1, PAL.brassLite);        /* pirinç levha */
   signScrawl(sx - 6, sy - 24, 12, '#6b4a1a', 31);
-  if (dist2(player.x, player.y, o.x, o.y) < 7) uiLabel(o.x, o.y, 46, T('gzFame', { n: n, m: 5 }), '#e4b94a', 0.95);
+  if (dist2(player.x, player.y, o.x, o.y) < 7) uiLabel(o.x, o.y, 46, T('gzFame', { n: n, m: N }), '#e4b94a', 0.95);
 }
 /* ---------- arşiv: menü › GAZETELER ---------- */
 function gzRows() {
@@ -21017,7 +21028,7 @@ function lokOnOpen() {                                      /* ALAN'dan alındı
 }
 function lokFinish() {                                      /* inşaat bitti: dünya yeni yere taşınır, 4 adımlı rehber kartı */
   lokQ(); lokFixWorld();
-  setTimeout(function () { if (lokOpen()) { toast(T('lkOpened')); helpOnce('lokanta'); if (S.help) S.help.lokanta2 = 1; } }, 900);
+  setTimeout(function () { if (lokOpen()) { toast(T('lkOpened')); helpOnce('lokanta'); if (S.help) S.help.lokanta2 = 1; gzMark('lokanta', {}); } }, 900);   /* v2.28: açılış özel sayısı */
 }
 var lokTap0 = null;
 function lokTapStart(e) { lokTap0 = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() }; }

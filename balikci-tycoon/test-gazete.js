@@ -139,7 +139,7 @@ const SHOT = process.argv[2];
   R.arch = await p.evaluate(() => ({ rows: [...document.querySelectorAll('#tabBody .gzrow')].map(r => r.dataset.g + ':' + r.className.replace('row gzrow ', '') + ':' + (r.querySelector('.gzread') ? 'R' : '-') + (r.querySelector('.gzshare') ? 'S' : '-')),
     head: document.querySelector('#tabBody .gzHead').textContent, lbl: document.querySelector('#menuTabs .tab[data-t="gazete"]').textContent,
     clipped: [...document.querySelectorAll('#menuTabs .tab')].some(t => t.scrollWidth > t.clientWidth + 1) }));
-  ok(R.arch.rows.join() === 'acilis:ok:RS,ilkgun:ok:RS,pazar:ok:RS,hasmet:lock:--,mudur:ok:RS' && R.arch.lbl === 'GAZETELER' && /3\/5/.test(R.arch.head) && !R.arch.clipped, '6: arşiv satırları yanlış ' + JSON.stringify(R.arch));
+  ok(R.arch.rows.join() === 'acilis:ok:RS,ilkgun:ok:RS,pazar:ok:RS,hasmet:lock:--,mudur:ok:RS,tekne:lock:--,lokanta:lock:--' && R.arch.lbl === 'GAZETELER' && /3\/7/.test(R.arch.head) && !R.arch.clipped, '6: arşiv satırları yanlış ' + JSON.stringify(R.arch));
   await shot('arsiv.png');
   await p.click('#tabBody .gzread[data-g="ilkgun"]'); await sleep(400);
   R.reread = await p.evaluate(() => ({ on: BT.gz.intro().on, id: BT.gz.intro().id, menu: !document.getElementById('menuScreen').classList.contains('hidden'), hl: BT.gz.intro().list[0].hl.tr, share: !document.getElementById('introShare').classList.contains('hidden') }));
