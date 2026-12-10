@@ -1,7 +1,7 @@
 """Tanıtım videosu müziği: 29 sn özgün chiptune (horon havası, La minör). Telifsiz, bu dosyadan üretilir.
    python3 tools/music.py video/promo-music.wav"""
 import sys, wave, numpy as np
-SR = 44100; BPM = 138; DUR = 29.0
+SR = 44100; BPM = 138; DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 29.0   # v2.27: süre verilebilir (45 sn tanıtım, gelişim videosu)
 beat = 60 / BPM; e8 = beat / 2
 t_all = np.zeros(int(SR * DUR) + SR)
 def note(freq): return 440.0 * 2 ** ((freq - 69) / 12)
