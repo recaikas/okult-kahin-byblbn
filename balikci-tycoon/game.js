@@ -8741,6 +8741,10 @@ function syncHUD(dt) {
     el.objective.classList.remove('hidden');
     el.objLbl.textContent = T('newStallLbl');
     el.objText.textContent = T('newStallHint');
+  } else if (dolph && storyVis === dolph && dolph.st === 'wait' && !storyOpenNow()) {   /* v2.28: yunus kıyıda bekliyor (toast kaçarsa hikâye 8. bölümde takılı kalıyordu) */
+    el.objective.classList.remove('hidden'); el.objective.classList.remove('dj');
+    el.objLbl.textContent = T('dolphLbl');
+    el.objText.textContent = T(dolph.oy < 0 ? 'dolphGoN' : 'dolphGo');
   } else {
     var o = urgentOrder();
     /* §7: görev bandı yalnız gerektiğinde */
@@ -12715,6 +12719,8 @@ function djLoad(a) {
   S.dj = { d: Math.max(1, parseInt(a[0], 10) || 1), j: j, all: a[2] ? 1 : 0, v: numIn(a[3], 0, 1e12) };
   S.djStreak = numIn(a[4], 0, 1e5, true);
 }
+Object.assign(STR.tr, { dolphLbl: '🐬 HİKÂYE', dolphGo: 'Yunus iskelenin batı kıyısında bekliyor, yanına git', dolphGoN: 'Yunus iskelenin kuzey ucunda bekliyor, yanına git' });
+Object.assign(STR.en, { dolphLbl: '🐬 STORY', dolphGo: 'A dolphin waits by the west edge of the pier, go to it', dolphGoN: 'A dolphin waits by the north end of the pier, go to it' });
 Object.assign(STR.tr, { djLbl: 'GÜNÜN İŞLERİ {a}/{b}', djDay: 'Günün işleri', djLost: 'kaçan {n}', djOK: '📋 İş tamam: {t} • +{v}', djAll: '🏅 Tam gün! Üç iş de bitti • ikramiye +{v}',
   dj_serve: '{n} müşteriye hizmet et', dj_fish: 'Tezgâhtan {n} balık sat', dj_inc: 'Bugün {n} ciro yap', dj_fume: '{n} füme sat', dj_boat: 'Tekneyle {n} sefer tamamla',
   dj_spec: '{n} özel müşteri ağırla', dj_calm: 'Kimseyi kızgın gönderme' });
