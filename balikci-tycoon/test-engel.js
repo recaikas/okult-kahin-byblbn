@@ -44,7 +44,7 @@ const URL = process.env.URL || 'http://localhost:8106/index.html';
   /* 1) taşkın doldurma: başlangıçtan ulaşılabilen hücreler; her etkileşim çemberinde en az bir hücre */
   const reach = await p.evaluate(() => {
     const free = HKG.v('canStandFree'), blk = BT.inPlayerBlock, G = 0.1, D = BT.dbg();
-    const X0 = -0.3, Y0 = -0.3, NX = Math.ceil((D.landX + 0.3) / G), NY = Math.ceil((D.landY + 0.3) / G);
+    const X0 = -2.6, Y0 = -0.3, NX = Math.ceil((D.landX - X0) / G)   /* v2.27+: ağlar iskelenin dışında (x≈-2), oyuncu x≈-1,5'e kadar iner */, NY = Math.ceil((D.landY + 0.3) / G);
     const open = (i, j) => { const x = X0 + i * G, y = Y0 + j * G; return free(x, y) && !blk(x, y); };
     const seen = new Uint8Array(NX * NY), st = [];
     const si = Math.round((4.5 - X0) / G), sj = Math.round((3.2 - Y0) / G);
