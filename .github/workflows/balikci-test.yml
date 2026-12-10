@@ -97,4 +97,4 @@ jobs:
         with:
           name: tanitim-ve-gelisim-videolari
           path: /tmp/reel
-          retention-days: 3
+          retention-days: 14
