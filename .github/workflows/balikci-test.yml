@@ -11,7 +11,11 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,19 +33,23 @@ jobs:
           sleep 2
           mkdir -p /tmp/out/logs /tmp/out/shots
           pass=0; fail=0
-          for f in test-*.js; do
-            [ "$f" = test-offline.js ] && continue
+          # 6 paralel parça: test-playthrough.js (≈20 dk) tek başına 0. parçada, kalanlar sırayla dağılır
+          if [ "${{ matrix.shard }}" = 0 ]; then list="test-playthrough.js"; else list=$(ls test-*.js | grep -v -e '^test-offline.js$' -e '^test-playthrough.js$' | awk -v s=${{ matrix.shard }} '(NR-1)%5==s-1'); fi
+          for f in $list; do
             s=$(date +%s)
             if SC=/tmp/out/shots/${f%.js} timeout 2400 node "$f" > /tmp/out/logs/${f%.js}.log 2>&1; then r="GECTI"; pass=$((pass+1)); else r="KALDI($?)"; fail=$((fail+1)); fi
             echo "$r $f $(( $(date +%s)-s ))sn" | tee -a /tmp/out/ozet.txt
           done
           echo "Toplam: $pass gecti, $fail kaldi" | tee -a /tmp/out/ozet.txt
+          # kalan testlerin son satırları + oyun-sonu kontrolü günlüğe (artifact indirilemeyen yerden okunabilsin)
+          for f in $list; do l=/tmp/out/logs/${f%.js}.log; if ! grep -q "GECTI $f" /tmp/out/ozet.txt; then echo "===== $f ====="; tail -25 "$l"; fi; done
+          if [ -f /tmp/out/logs/test-playthrough.log ]; then echo "===== playthrough özeti ====="; grep -n -e "gazete" -e "HATALAR" -e "BÖLÜM" -e "TAMAM" -e "gün " /tmp/out/logs/test-playthrough.log | tail -60; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: test-sonuclari
+          name: test-sonuclari-${{ matrix.shard }}
           path: /tmp/out
-          retention-days: 14
+          retention-days: 3
   reel:
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -76,4 +84,4 @@ jobs:
         with:
           name: instagram-video
           path: /tmp/reel
-          retention-days: 14
+          retention-days: 3

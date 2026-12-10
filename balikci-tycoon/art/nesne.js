@@ -1095,6 +1095,43 @@ HKA.drawBoat = function (bt) {
   L.fr(sx, sy, 17, -12, 2, 3, gf('phase2')(t, 1) ? '#5fd37a' : '#2a6a3c');          /* sancak feneri */
   L.fr(sx, sy, 17, -12, 1, 1, '#c8ffd0');
 };
+/* v2.27 — Sefer Teknesi donanımı: Sv2 motor bacası (seferde duman), Sv3 gırgır ağ makarası + bumba, dönüşte dolu balık sandıkları.
+   Tekne sprite'ıyla aynı çapa ve sallantı; ince piksel, koyu dış hat, sol-üstten ışık. */
+function boatGearSpr(lv, full) {
+  return L.sprite('bgear|' + lv + '|' + (full ? 1 : 0) + '|' + G().K, function (b) {
+    var i;
+    if (lv >= 2) {                                                                   /* baca: dümen evinin arkası */
+      b.rect(-6, -36, 4, 9, '#3f454b'); b.rect(-6, -36, 1, 9, '#5d656c'); b.rect(-3, -36, 1, 9, '#2a2f34');
+      b.rect(-7, -37, 6, 2, '#2a2f34'); b.rect(-6, -33, 4, 2, '#c2492f'); b.rect(-6, -33, 1, 2, '#e0664a');
+    }
+    if (lv >= 3) {                                                                   /* ağ makarası + bumba */
+      b.rect(6, -20, 12, 6, '#4f6040');
+      for (i = 0; i < 12; i++) b.set(6 + i, -20 + (i % 3), '#6f8452');
+      b.rect(6, -20, 12, 1, '#8aa064'); b.rect(6, -15, 12, 1, '#36422c');
+      b.rect(5, -21, 1, 8, '#6a4424'); b.rect(18, -21, 1, 8, '#4a2e16');
+      for (i = 0; i < 14; i++) b.set(3 + i, -38 + Math.round(i * 1.2), '#8a5a32');   /* bumba direkten kıça */
+      b.rect(17, -22, 1, 3, '#d9c8a0');
+    }
+    if (full) {                                                                      /* dolu sandıklar: hamsi gümüşü */
+      for (i = 0; i < 3; i++) {
+        var x = 4 + i * 6, y = lv >= 3 ? -24 : -18;                                    /* gırgırda makaranın üstüne istif */
+        b.rect(x, y, 6, 4, '#a8552c'); b.rect(x, y, 6, 1, '#c8703c'); b.rect(x + 5, y + 1, 1, 3, '#7a3a1c');
+        b.rect(x + 1, y - 2, 4, 2, '#cfe0ea'); b.set(x + 1, y - 2, '#ffffff'); b.set(x + 4, y - 1, '#7f9cb0');
+      }
+    }
+    b.outline(0.5);
+  });
+}
+HKA.drawBoatGear = function (bt, lv, full, sea) {
+  if (!(lv >= 2) && !full) return;
+  var t = T(), rock = Math.sin(t * 1.1 + bt.x) * 1.3;
+  var sx = R(pX(bt.x, bt.y)), sy = R(pY(bt.x, bt.y, 0)) + R(rock);
+  L.blit(boatGearSpr(Math.min(3, lv | 0), !!full), sx, sy);
+  if (lv >= 2 && sea) for (var i = 0; i < 3; i++) {                                 /* motor dumanı: yukarı süzülür, solar */
+    var ph = (t * 0.9 + i / 3) % 1, a = 0.55 * (1 - ph);
+    L.fr(sx, sy, -5 + Math.round(ph * 8), -40 - Math.round(ph * 14), 3 + Math.round(ph * 3), 2 + Math.round(ph * 2), 'rgba(190,196,200,' + a.toFixed(2) + ')');
+  }
+};
 /* martı: 4 kanat karesi */
 function gullSpr(ph) {
   return L.sprite('gull|' + ph + '|' + G().K, function (b) {

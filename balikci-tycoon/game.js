@@ -1469,7 +1469,7 @@ var MGR_BUFFS = {
 };
 var MGR_NAMES = ['Sadık Bey', 'Nevin Hanım', 'Ertuğrul Bey', 'Filiz Hanım', 'Cengiz Bey', 'Gülten Hanım', 'Levent Bey', 'Sibel Hanım', 'Orhan Bey', 'Meral Hanım', 'Kadir Bey', 'Aysel Hanım'];
 var MGR_DESK = [{ cost: 4500, wage: 25 },   /* v2.21: İskele müdürü getirisi maaşına yakındı */ { cost: 9000, wage: 45 }, { cost: 12000, wage: 55 }, { cost: 16000, wage: 65 }];
-MGR_DESK[4] = { cost: 20000, wage: 75 };   /* v2.25: Sahil Lokantası müdürü (slot = LOK_Z = 4; AREAS 'sahil') */
+MGR_DESK[4] = { cost: 20000, wage: 35 };   /* v2.26.3: 75 → 35, müdürlü lokanta günde net eksiye düşüyordu (B9) */   /* v2.25: Sahil Lokantası müdürü (slot = LOK_Z = 4; AREAS 'sahil') */
 function mgrLZ(z) { return z === LOK_Z; }  /* v2.25: müdür yuvası lokanta mı (lokanta otomasyonu S.auto değil S.lok.auto) */
 function mgrName(z) { return mgrLZ(z) ? T('lkName') : NM(AREAS[z].n); }
 /* v2.25: işçinin müdür yuvası: lokanta kadrosu (zone −1) lokanta müdüründen etkilenir */
@@ -1748,7 +1748,7 @@ var CUST = [
   { id: 'esnaf',  n: { tr: 'Esnaf', en: 'Merchant' }, coat: '#7b5ea7', coat2: '#674d8e', qty: [3, 5],  pat: 50,  mult: 1.35, rep: 2, lvl: 2, tag: 'rich' },
   { id: 'sef',    n: { tr: 'Şef', en: 'Chef' },       coat: '#f2efe6', coat2: '#dcd8cb', qty: [3, 4],  pat: 32,  mult: 1.80, rep: 2, lvl: 3, tag: 'premium', pen: 1 },
   { id: 'kaptan', n: { tr: 'Kaptan', en: 'Captain' }, coat: '#1f4e6b', coat2: '#173d55', qty: [8, 14], pat: 120, mult: 1.25, rep: 3, lvl: 3, tag: 'any' },
-  { id: 'vip',    n: { tr: 'VIP', en: 'VIP' },        coat: '#d4a029', coat2: '#b8881c', qty: [2, 3],  pat: 28,  mult: 3.00, rep: 3, lvl: 5, tag: 'fume', pen: 2 },
+  { id: 'vip',    n: { tr: 'VIP', en: 'VIP' },        coat: '#d4a029', coat2: '#b8881c', qty: [3, 5],  pat: 40,  mult: 3.00, rep: 3, lvl: 5, tag: 'fume', pen: 2 }   /* v2.26.3: VIP kişi başı 7,5'ti (B7) */,
   /* v0.4 — hizmet binalarıyla açılan tipler (§35.3, §35.4) */
   { id: 'toptanci', n: { tr: 'Toptancı', en: 'Wholesaler' }, coat: '#4a7a3a', coat2: '#3a6230', qty: [10, 18], pat: 115, mult: 1.45, rep: 3, lvl: SERV_LV4, tag: 'any', serv: 'toptanci' },
   { id: 'turist',   n: { tr: 'Turist', en: 'Tourist' },      coat: '#e0679e', coat2: '#c4507f', qty: [2, 4],   pat: 62,  mult: 1.60, rep: 2, lvl: SERV_LV4, tag: 'any', serv: 'turist' },
@@ -3426,16 +3426,27 @@ var BINS = [
 ];
 var binT = 0, trashN = 0, stuckT = 0, stuckHintAt = -99;
 var isTrash = function (it) { return it.k !== 'money' && it.k !== 'plate' && it.k !== 'dirty'; };   /* v2.19-deneme: lokanta tabakları çöpe atılmaz */
+/* v2.26.3 — açık bir tezgâhın hâlâ alabileceği mal çöpe gitmez: ilk gün tezgâha giderken iskele kovasının
+   önünden geçen oyuncunun filetosu atılıyordu (bot testi değil, elle oynanışta görüldü). */
+function stallCouldTake(it) {
+  if (!isGoods(it)) return false;
+  for (var i = 0; i < counters.length; i++) {
+    var c = counters[i]; if (AREAS[c.z].locked || !acceptsAt(c, it) || !ctrCan(c, it)) continue;
+    var m = counterWants(c); if (m[itemKey(it)] > 0 || binN(c, it) < 7) return true;
+  }
+  return false;
+}
+var isBinTrash = function (it) { return isTrash(it) && !stallCouldTake(it); };
 function iTrash(a, bn, dt) {
-  if (!hasCarry(a, isTrash)) return false;
+  if (!hasCarry(a, isBinTrash)) return false;
   a.act -= dt; if (a.act > 0) return true;
   a.act = 0.07;
-  var it = popCarry(a, isTrash);
+  var it = popCarry(a, isBinTrash);
   fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), bn.x, bn.y, 9, it, 0.22);
   bn.pop = 1; trashN++;
   achTrash(a);
   sfx.drop(); noise(0.06, 0.06, { f: 900, to: 300 });
-  if (!hasCarry(a, isTrash)) { toast(T('trashed', { n: trashN })); trashN = 0; }
+  if (!hasCarry(a, isBinTrash)) { toast(T('trashed', { n: trashN })); trashN = 0; }
   return true;
 }
 var office = { z: 2, x: 6.9, y: 16.2, w: 1.8, h: 1.4 };
@@ -3458,7 +3469,7 @@ var PADS = [
 var S = {
   cash: 0, rep: 0, capLvl: 0, spdLvl: 0, priceLvl: 0,
   served: 0, lost: 0, caught: 0, tut: 0, started: false, play: 0, savedAt: 0,
-  earned: 0, company: '', runId: '', ctrl: 0, auto: [], hero: null, autoMin: 0, met: [], env: 0, fumeM: [0, 0, 0], smkLv: 0, specLast: {}, mgr: [], mgrCand: [], chSeen: false, chSeenPct: 0, ch1: false, roadFl: 0, roadBb: 0, adLv: 0, ads: [], capHint: 0, lvFloor: 0, names: [], story: null, custSeen: {}, specN: {}, custNewF: false, stallSt: {}, help: {}, jobs: [], mx: null, specForce: null, emek: 1, emekGift: 1, rentD: 0, rentN: 0, stLv: {}     /* v2.18-deneme: emek = Emekçi Mod (bu dalda varsayılan açık), emekGift = eski kayıt hediyesi verildi; skor: kasaya giren toplam gelir + işletme adı */
+  earned: 0, company: '', runId: '', ctrl: 0, auto: [], hero: null, autoMin: 0, met: [], env: 0, fumeM: [0, 0, 0], smkLv: 0, specLast: {}, mgr: [], mgrCand: [], chSeen: false, chSeenPct: 0, ch1: false, roadFl: 0, roadBb: 0, adLv: 0, ads: [], capHint: 0, lvFloor: 0, names: [], story: null, custSeen: {}, specN: {}, custNewF: false, stallSt: {}, help: {}, jobs: [], mx: null, specForce: null, emek: 1, emekGift: 1, rentD: 0, rentN: 0, opexD: 0, opexN: 0, stLv: {}, boat: null     /* v2.18-deneme: emek = Emekçi Mod (bu dalda varsayılan açık), emekGift = eski kayıt hediyesi verildi; skor: kasaya giren toplam gelir + işletme adı */
 };
 /* skor: kasaya giren her gerçek gelir (satış, mezat, bina, kontrat, temettü, işletme).
    İade ve hisse satışı sayılmaz — skor "kazanılan para"dır, çevrilen para değil. */
@@ -3641,7 +3652,9 @@ function buildSave() {
     ret: retSave(), retP: Math.round(S.retPlay || 0), fbG: S.fbG || '', /* uzakta kazanç + başarımlar; v2.21: son kart alındığında oynama süresi */
     ev: Object.keys(S.evs || {}),                     /* v1.9: gönderilmiş ilerleme olayları (tekrar gitmesin) */
     road: [S.roadFl | 0, S.roadBb | 0],               /* v1.9.3: yol çiçeklikleri + reklam panoları */
-    rent: [S.rentD | 0, S.rentN ? 1 : 0],             /* v2.24-deneme: kira başlangıç günü + ilk bilgi verildi */
+    rent: [S.rentD | 0, S.rentN ? 1 : 0],
+    opx: [S.opexD | 0, S.opexN ? 1 : 0],
+    boat: boatSave(),                                 /* v2.27: Sefer Teknesi */               /* v2.26.3: işletme gideri geçişi + ilk bilgi verildi */             /* v2.24-deneme: kira başlangıç günü + ilk bilgi verildi */
     q: queueSave(),                                   /* v1.9.1: tezgâh stoğu, kasadaki para ve kuyruktaki müşteriler */
     loose: looseSave(),                               /* v2.21: masa/hasır/ağ stoğu ve eldeki mallar */
     mk: M
@@ -3826,6 +3839,9 @@ function loadFrom(d) {
     loadDay(d);         /* v1.2 §9 — gün, depo ve hedef stoklar korunur */
     var rnt = Array.isArray(d.rent) ? d.rent : null;   /* v2.24-deneme: kira; eski kayıtta yeni gün başından itibaren */
     S.rentD = rnt ? numIn(rnt[0], 0, 1e6, true) : day.n + 1; S.rentN = rnt && rnt[1] ? 1 : 0;
+    var opx = Array.isArray(d.opx) ? d.opx : null;    /* v2.26.3: eski kayıt → gider yüklemeden sonraki günden kademeli */
+    S.opexD = opx ? numIn(opx[0], 0, 1e6, true) : day.n + 1; S.opexN = opx && opx[1] ? 1 : 0;
+    boatLoad(d.boat);                                 /* v2.27: Sefer Teknesi */
     emekLoading = d.emek !== undefined;               /* v2.18-deneme: bu daldaki kayıt mod kapalıyken açılsa da emek kadrosu düşmesin */
     if (d.workers) d.workers.forEach(function (r) {
       /* v2.1: [rol, bölge]; eski kayıtlarda düz rol dizisi vardı. Kaldırılmış roller atlanır,
@@ -3995,7 +4011,7 @@ function saveAndQuit() {
   document.getElementById('hud').classList.add('hidden');
   document.getElementById('objective').classList.add('hidden');
   el.devbar.classList.add('hidden');
-  el.coach.classList.add('hidden'); el.lvlUp.classList.add('hidden'); lvlUpT = 0;
+  el.coach.classList.add('hidden'); document.body.classList.remove('coachOn'); el.lvlUp.classList.add('hidden'); lvlUpT = 0;
   if (el.tradeBtn) el.tradeBtn.classList.add('hidden');
   el.startScreen.classList.remove('hidden');
   refreshSaveInfo(); syncPause(); musicPlay('menu');
@@ -4406,7 +4422,7 @@ function updatePlayer(dt) {
   /* çöp kovası: yanlışlıkla atmamak için önce kısa bir bekleme */
   var nearBin = null;
   for (i = 0; i < BINS.length; i++) if (!AREAS[BINS[i].z].locked && dist2(player.x, player.y, BINS[i].x, BINS[i].y) < 0.85) nearBin = BINS[i];
-  if (nearBin && !acted && hasCarry(player, isTrash)) { binT += dt; if (binT > 0.45) acted = iTrash(player, nearBin, dt) || acted; }
+  if (nearBin && !acted && hasCarry(player, isBinTrash)) { binT += dt; if (binT > 0.45) acted = iTrash(player, nearBin, dt) || acted; }
   else binT = 0;
   /* tezgâhın önünde elindeki malı bırakamıyorsan çöp kovasını hatırlat */
   var atStall = false;
@@ -4899,7 +4915,7 @@ function updateCounter(c, dt) {
     /* v0.1 adalet: stoksuz tezgâha müşteri seyrek gelir, kuyrukta uzadıkça daha da seyrek.
        Umutsuz müşteri doğup boşuna kızmasın. */
     var bekleyen = 0;
-    for (var bq = 0; bq < c.slots.length; bq++) if (c.slots[bq]) bekleyen++;
+    for (var bq = 0; bq < c.slots.length; bq++) if (c.slots[bq] && !c.slots[bq].ferry) bekleyen++;   /* v2.26.3: vapur yolcusu normal akışı yavaşlatmaz (gece notu A3) */
     if (!c.buffer.length) c.spawnT *= 3.2;                  /* stoksuz tezgâh: müşteri seyrekleşir */
     if (bekleyen >= 2) c.spawnT *= 1 + (bekleyen - 1) * 0.7; /* kuyruk uzadıkça daha da seyrek */
     /* liman geneli: servis edilemeyen talep birikmişse akış genel olarak yavaşlar */
@@ -4961,7 +4977,7 @@ function custTypeFor(c) {
   }
   var type = pickCust(pool);
   if (adLive('panayir') && Math.random() < 0.3) { var tou = pool.filter(function (t) { return t.id === 'turist'; }); if (tou.length) type = tou[0]; }   /* v2.18-deneme: Panayır → turist gelir */
-  if (day.feat && Math.random() < 0.45) {           /* günün müşterisi daha sık gelir */
+  if (day.feat && Math.random() < 0.25) {           /* günün müşterisi daha sık gelir; v2.26.3: %45 → %25 (bir tezgâhın günü tek tipe kalıyordu, B7) */
     var ft = pool.filter(function (t) { return t.id === day.feat; });
     if (ft.length) type = ft[0];
   }
@@ -4985,11 +5001,14 @@ function updateFumeMachines(dt) {
     }
   }
 }
+var FERRY_PAY = 1.3, RAIN_HOT = 1.2;   /* v2.27: yağmurda sıcak yemek / füme +%20 (gece notu C5) */
 function finishOrder(c, cu) {
   var happy = cu.pat / cu.patMax;
   var unit = prodValue(cu.ord.k, cu.ord.f) * tarifOrdMul(cu.ord);   /* v2.18-deneme: yemekli siparişte fileto × çarpan */
   var pay = Math.round(cu.ord.need * unit * cu.type.mult * (happy > 0.5 ? 1.2 : 1) *
     (1 + perkSum('custval') + servEff('custval') + repBonus() + (cu.type.id === 'toptanci' ? servEff('wholesale') : 0)) * (1 + mgrEff(c.z, 'value')) * (1 + 0.04 * storyBuff('adil')) * (1 + stProfit(c)));
+  if (cu.ferry) pay = Math.round(pay * FERRY_PAY);
+  if ((WX.on || WX.after > 0) && (cu.ord.k === 'fume' || cu.ord.dm)) { pay = Math.round(pay * RAIN_HOT); if (!WX.hot) { WX.hot = 1; toast(T('rainHot')); } }   /* v2.26.3: vapur yolcusu acelecidir, üstünü bırakır (gece notu A3: vapur gelire hiç katmıyordu) */
   pay = specPay(cu, c, pay, happy);                 /* v2.9: özel müşteri mekaniği (selfie, acele, cimri, gece, plak, veresiye) */
   if (pay > 0) payout(c, pay, cu.slot);
   noteFishIncome(pay); noteDayIncome(pay); noteDaySale(cu);
@@ -5223,9 +5242,10 @@ function tutN() { return tutList().length; }
 function updateCoach(dt) {
   var show = S.started && S.ctrl < 2 && !paused;
   el.coach.classList.toggle('hidden', !show);
+  document.body.classList.toggle('coachOn', show);   /* v2.26.3: koç kutusu açıkken bildirim onun üstüne çıkar (hoş geldin bildirimi kutuyu örtüyordu, A11) */
   if (!show) return;
   if (S.ctrl === 0 && ctrlWalk > 3) { S.ctrl = 1; ctrlT = 6; sfx.star(); el.coach.dataset.k = ''; }
-  if (S.ctrl === 1) { ctrlT -= dt; if (ctrlT <= 0) { S.ctrl = 2; el.coach.classList.add('hidden'); save(); return; } }
+  if (S.ctrl === 1) { ctrlT -= dt; if (ctrlT <= 0) { S.ctrl = 2; el.coach.classList.add('hidden'); document.body.classList.remove('coachOn'); save(); return; } }
   var key = S.ctrl + inputMode + lang + (emek() ? 'E' : '');
   if (el.coach.dataset.k === key) return;
   el.coach.dataset.k = key;
@@ -7380,9 +7400,10 @@ function drawBin(bn) {
   px(sx - 5, sy + 4, 10, 1, '#5a646b');
   px(sx - 6, sy - 3 - pop, 12, 2, '#6f7a81');           /* kapak */
   px(sx - 1, sy - 5 - pop, 2, 2, '#4d575e');            /* kulp */
-  if (hasCarry(player, isTrash) && dist2(player.x, player.y, bn.x, bn.y) < 9)
+  if (hasCarry(player, isBinTrash) && dist2(player.x, player.y, bn.x, bn.y) < 9)
     labelAt(bn.x, bn.y, 22, T('stBin'), binT > 0 ? '#ffc94a' : '#e8e2d2', '🗑');
 }
+
 function drawSafe() {
   var pop = safe.pop * 2;
   isoBox(safe.x - 0.5, safe.y - 0.5, 1.0, 1.0, 0, 10 + pop, '#3f8f56', '#22603a', '#2d7546');
@@ -8365,7 +8386,8 @@ function render() {
   camT(camOX, camOY);
 
   drawShoal(); drawWaves();
-  for (var b = 0; b < boats.length; b++) drawBoat(boats[b]);
+  for (var b = 0; b < boats.length; b++) if (b || !boatOwned()) drawBoat(boats[b]);
+  drawMyBoat(); boatLabel();                        /* v2.27: oyuncunun teknesi ilk süs teknesinin yerinde */
   drawLand();
   drawMainBridgeScene();   /* v2.24: anakara köprüsü */
   drawRoad();
@@ -8601,7 +8623,7 @@ function applyLang() {
   el.saveBtn.innerHTML = PX(T('saveNow')); el.saveQuitBtn.innerHTML = PX(T('saveQuit'));
   el.menuSave.innerHTML = PX(T('saveNow')); el.newBtn.textContent = T('newGame');
   el.setSaveLbl.textContent = T('setSave'); el.pauseTxt.textContent = T('paused');
-  el.hDay.textContent = T('dayLbl');
+  updateSpeedChip();                                /* v2.27: GÜN ⏩×N */
   el.prepTitle.textContent = T('mktDayTitle'); el.prepSub.textContent = T('prepSub');
   el.stallTitle.textContent = T('stallTitle'); el.stallSub.textContent = T('stallSub');
   el.stallGo.textContent = T('ok'); el.dayStalls.textContent = T('dayStalls');
@@ -8783,7 +8805,7 @@ function lokAutoCards(out) {
     return;
   }
   out.push({ id: 'lau', ic: lon ? '⚙️' : '🤝', t: T(lon ? 'lkAutoOn' : 'lkAutoCard') + (lm ? ' • 👔 ' + lm.n : ''),
-    s: cnt + ' • ' + (lon ? T('lkAutoOnD') : T('lkAutoD') + ' • ' + lst) + (lm ? ' • ' + mgrText(lm) : '') + (lch.ok ? '' : ' • ' + T('missShort', { m: lch.miss.join(', ') })),
+    s: cnt + ' • ' + (lon ? T('lkAutoOnD') : T('lkAutoD') + ' • ' + lst) + (lm ? ' • ' + mgrText(lm) : '') + (lch.ok ? '' : ' • ' + (lch.prog || '') + (lch.miss.length ? ' • ' + T('missShort', { m: lch.miss.join(', ') }) : '')),
     pick: lch.ok ? T(lon ? 'autoBack' : 'autoGive') : null, blocked: !lch.ok, why: T('autoMissing', { m: lch.miss.join(', ') }),
     go: function () { lokSetAuto(!lon); } });
 }
@@ -8842,7 +8864,7 @@ function areaLevelEffect(a) { var z = AREAS.indexOf(a); return T('lvEffect') + (
    upCost indirimi kiraya yansımaz). Bölge Sv1 ×1, Sv2 ×1,5, Sv3 ×2; lokanta Sv1–5 ×1 / 1,25 / 1,5 / 1,75 / 2. Gün sonunda kasadan düşer
    (kasa yetmezse 0'a iner, maaş gibi); gün kartında "Kira" satırı. S.rentD: kiranın başladığı gün (eski kayıt: yüklemeden sonraki gün),
    S.rentN: ilk kesintide bir kez bilgi verildi. Seviye karşılığı: bölge personeli +%10 hız, tezgâha gelen müşteri +%12 (Sv başına). */
-var RENT_P = 0.03, RENT_LV = [1, 1.5, 2], RENT_LOK = [0.5, 0.65, 0.8, 0.95, 1.1]   /* v2.21: lokanta kirası yarıya yakın (erken lokanta zarar makinesiydi) */, AREA_WSPD = 0.10, AREA_CUST = 0.12;
+var RENT_P = 0.03, RENT_LV = [1, 1.5, 2], RENT_LOK = [0.5, 0.55, 0.6, 0.65, 0.7]   /* v2.26.3: Sv5 lokanta kirası geliri yiyordu (gece notu B6) */   /* v2.21: lokanta kirası yarıya yakın (erken lokanta zarar makinesiydi) */, AREA_WSPD = 0.10, AREA_CUST = 0.12;
 function rentOf(z, lv) {
   var a = AREAS[z]; if (!a || !a.cost) return 0;
   if (lv === undefined) lv = a.lok ? (S.lok ? S.lok.lv | 0 : 1) : a.lvl;
@@ -8864,12 +8886,13 @@ function rentDayEnd() {
    Geç oyunda gelir giderleri çok aşıyordu (Sv10: gelir 115 bin, gider 7 bin); kira gibi kasadan kesilir, kasa 0'ın altına inmez. */
 var OPEX_FREE_LV = 3, OPEX_STEP = 0.04, OPEX_MAX = 0.30;
 function opexRate() { return window.HK_OPEX_OFF ? 0 : Math.min(OPEX_MAX, Math.max(0, repLevel() - OPEX_FREE_LV) * OPEX_STEP); }
+/* v2.26.3: eski kayıtta (gideri hiç görmemiş) gider 4 günde kademeli gelir: %25 → %50 → %75 → %100 (gece notu A9) */
+function opexRamp() { if (!(S.opexD > 0)) return 1; return clamp(((day.n | 0) - S.opexD + 1) / 4, 0.25, 1); }
 function opexDayEnd(inc) {
-  var r = opexRate(), v = Math.round((inc || 0) * r);
+  var r = opexRate() * opexRamp(), v = Math.round((inc || 0) * r);
   if (v <= 0) return null;
   var paid = Math.min(S.cash, v); S.cash = Math.max(0, S.cash - v);
-  S.help = S.help || {};
-  if (!S.help.opex) { S.help.opex = 1; setTimeout(function () { toast(T('opexFirst', { p: Math.round(r * 100) })); }, 4200); }
+  if (!S.opexN) { S.opexN = 1; setTimeout(function () { toast(T('opexFirst', { p: Math.round(r * 100) })); }, 4200); }   /* v2.26.3: bayrak kayda yazılır (eskiden S.help.opex yüklemede siliniyordu, gece notu A8) */
   return { v: v, paid: Math.round(paid), p: Math.round(r * 100) };
 }
 function areaWorkMul(z) { var a = z >= 0 && AREAS[z]; return a && !a.lok ? 1 + AREA_WSPD * (a.lvl - 1) : 1; }
@@ -8897,7 +8920,7 @@ function barList() {
       if (p.kind === 'decor' || p.kind === 'area' || p.kind === 'arealv') continue;
       if (AREAS[p.z].locked || p.lvl >= p.max || (p.emek && !emek())) continue;
       var info = padInfo(p), bl = padBlocked(p);
-      out.push({ id: p.id, ic: p.icon, t: info.t + (p.max > 1 ? '  ' + T('level') + p.lvl + '→' + (p.lvl + 1) : ''),
+      out.push({ id: p.id, ic: p.icon, t: info.t + (p.max > 1 ? '  ' + T('level') + (p.lvl + 1) + '→' + (p.lvl + 2) : ''),   /* v2.26.3: oyuncu gelişimi de Sv1'den sayılır (Sv.0→1 tutarsızdı) */
         s: info.e, cost: upCost(padPrice(p)), blocked: bl, why: T('staffFull', { n: staffCap() }),
         go: function (pp) { return function () { applyPad(pp); }; }(p) });
     }
@@ -9827,7 +9850,8 @@ function frame(ts) {
   if (intro.on) { updateIntro(dt); return; }
   if (!S.started) { gameT += dt; updateFx(dt); render(); drawHeroPreview(gameT); return; }
   if (paused) { if (!document.hidden) render(); return; }   /* duraklatıldı: dünya tamamen donar */
-  gameStep(dt);
+  var spd = gameSpeed();            /* v2.27: ×2/×3 oyun hızı — aynı adım birkaç kez (dt sınırı korunur) */
+  for (var si = 0; si < spd; si++) gameStep(dt);
   fpsWatch(rawDt);                  /* v2.20 — YÜKSEK grafikte takılıyorsa bir kez DÜŞÜK öner */
   /* v0.8 — otomatik kayıt: oyuncunun seçtiği aralıkta (oynanan süre). Sekme kapanınca/arka plana
      geçince ve gün sonunda ayrıca güvenlik kaydı yapılır (beforeunload / visibilitychange / endDay). */
@@ -9849,6 +9873,8 @@ function gameStep(dt, sim) {
   updateGz(dt);                     /* v2.16 — gazeteci çocuk + yerdeki özel sayı */
   adTick(dt);                       /* v2.18-deneme — İlan Bürosu: tellal, gazeteci çocuk, dolmuş, radyo */
   ferryTick(dt);                    /* v2.26 — yolcu vapuru */
+  boatTick(dt);                     /* v2.27 — Sefer Teknesi */
+  spdHintTick();
   wxTick(dt);                       /* v2.26 — lodos + yağmur */
   petTick(dt);                      /* v2.18-deneme — hayvanlar */
   tarifTick(dt);                    /* v2.18-deneme — Güveç Ocakları */
@@ -12269,6 +12295,193 @@ function renderHal() {
 
 /* ---------- meydan binaları: kurma / yükseltme ---------- */
 /* YAPI › Meydan kartları */
+/* =========================================================
+   v2.27 — SEFER TEKNESİ: limanın kendi teknesi denize açılır, ağların vermediği kadar balıkla döner.
+   YAPI › Meydan'dan alınır (Sv2). Rıhtımdaki ilk süs teknesinin yerine bağlanır (r:0, Hamsi Koyu bayraklı).
+   Üç sefer: Yakın (hamsi/uskumru), Açık Deniz (palamut/levrek; lodosta erken döner, yarı av), Uzak Sefer (orkinos/somon, Sv5).
+   Av, o balığın ağına (kendi ağı ya da bölgenin ana ağı) yığılır; ağ dolunca ya da hattı açık değilse kalanı Hal'e %70 fiyatla satılır.
+   Tekne Sv: Kayık → Motorlu Tekne (+%40 av, −%20 süre) → Gırgır (+%80 av, −%30 süre). Yakıt sefer başına peşin ödenir.
+   Kayıt: boat = [lv, deniz mi, sefer, kalan sn, toplam sn, lodos]. Test: window.HK_BOAT_OFF = 1 → hiç görünmez (eski testler).
+   ========================================================= */
+var BOAT_LV = [{ c: 1500, l: 2, cap: 1, spd: 1 }, { c: 7000, l: 4, cap: 1.4, spd: 0.8 }, { c: 20000, l: 6, cap: 1.8, spd: 0.7 }];
+var BOAT_TRIPS = [
+  { k: 'yakin', ic: '🎣', dur: 70, fuel: 150, l: 2, fish: ['hamsi', 'uskumru'], n: [40, 60], storm: 0 },
+  { k: 'acik', ic: '🌊', dur: 150, fuel: 400, l: 3, fish: ['palamut', 'levrek', 'uskumru'], n: [45, 60], storm: 1 },
+  { k: 'uzak', ic: '🧭', dur: 240, fuel: 700, l: 5, fish: ['ton', 'somon', 'levrek'], n: [40, 55], storm: 1 }
+];
+var BOAT_GO_T = 7, BOAT_HAL = 0.7;                       /* rıhtımdan ufka / ufuktan rıhtıma süzülme (sn) */
+var BOAT = { x: 0, y: 0, f: 0, catchN: 0 };
+function boatOn() { return !window.HK_BOAT_OFF && S.started; }
+function boatQ() { return S.boat; }
+function boatOwned() { return boatOn() && !!S.boat && S.boat.lv > 0; }
+function boatDock() { return boats[0] || { x: -6.2, y: 2.6 }; }
+function boatTrip(k) { for (var i = 0; i < BOAT_TRIPS.length; i++) if (BOAT_TRIPS[i].k === k) return BOAT_TRIPS[i]; return null; }
+function boatDur(tr) { return Math.round(tr.dur * BOAT_LV[clamp(S.boat.lv, 1, 3) - 1].spd); }
+function boatNetFor(f) {
+  var x = xnetFor(f); if (x) return x;
+  for (var i = 0; i < spots.length; i++) {
+    if (AREAS[spots[i].z].locked) continue;
+    var ls = spotLines(i); for (var j = 0; j < ls.length; j++) if (ls[j].f === f) return spots[i];
+  }
+  return null;
+}
+function boatWhy(tr) {                    /* sefer düğmesi neden kapalı: '' = çıkabilir */
+  if (!boatOwned()) return T('boatNeed');
+  if (S.boat.sea) return T('boatAway');
+  if (repLevel() < tr.l) return T('needLv', { l: tr.l });
+  if (WX.on) return T('boatStormNo');
+  if (day.phase !== 'play') return T('boatDayNo');
+  return '';
+}
+function boatBuy() {
+  var q = S.boat || (S.boat = { lv: 0, sea: 0, k: '', t: 0, tot: 0, st: 0, n: 0 });
+  q.lv = Math.min(3, (q.lv | 0) + 1);
+  var d = boatDock(); addPuff(d.x, d.y, '#ffc94a'); sfx.star();
+  toast(T(q.lv === 1 ? 'boatGot' : 'boatUp', { n: T('boatN' + q.lv) }));
+  BOAT.x = d.x; BOAT.y = d.y;
+}
+function boatGo(k) {
+  var tr = boatTrip(k); if (!tr || boatWhy(tr)) { sfx.bad(); return false; }
+  var q = S.boat; q.sea = 1; q.k = k; q.tot = boatDur(tr); q.t = q.tot; q.st = 0;
+  var d = boatDock(); BOAT.x = d.x; BOAT.y = d.y;
+  sfx.sw(true); toast(T('boatOut', { s: T('boatT_' + k), d: q.tot }));
+  return true;
+}
+/* av: seferin balıklarından açık hatlı olanlar (yoksa hepsi Hal'e) */
+function boatCatch(q) {
+  var tr = boatTrip(q.k), lv = BOAT_LV[clamp(q.lv, 1, 3) - 1], n = Math.round(irnd(tr.n[0], tr.n[1]) * lv.cap * (q.st ? 0.5 : 1)), out = {}, i;
+  var live = tr.fish.filter(function (f) { return FISH[f] && lineLive(f) && boatNetFor(f); }), pool = live.length ? live : tr.fish;
+  for (i = 0; i < n; i++) { var f = pool[irnd(0, pool.length - 1)]; out[f] = (out[f] || 0) + 1; }
+  return out;
+}
+function boatLand() {
+  var q = S.boat, got = boatCatch(q), cash = 0, parts = [], d = boatDock();
+  Object.keys(got).forEach(function (f) {
+    var nn = got[f], net = lineLive(f) ? boatNetFor(f) : null, put = 0;
+    while (net && put < nn && net.stock.length < areaStock(net.z)) { net.stock.push({ k: 'fish', f: f }); put++; S.caught++; }   /* ağın boş yerine */
+    if (put) { addFloat(net.x, net.y - 0.4, '+' + put + ' ' + NM(FISH[f].n), '#d7f0ff'); fly(d.x, d.y, 8, net.x, net.y + 0.9, 8, { k: 'fish', f: f }, 0.9); }
+    var rest = nn - put; if (rest > 0) cash += Math.round(rest * prodValue('fileto', f) * BOAT_HAL);
+    parts.push(nn + ' ' + NM(FISH[f].n));
+  });
+  if (cash > 0) { S.cash += cash; noteDayIncome(cash); addFloat(d.x, d.y - 0.6, '+' + money(cash), '#ffe27a'); }
+  q.sea = 0; q.n = (q.n | 0) + 1; q.st = 0; q.t = 0;
+  toast(T(cash > 0 ? 'boatBackHal' : 'boatBack', { c: parts.join(', '), v: money(cash) }));
+  sfx.coin(); BOAT.catchN = 2.5;
+  save();
+}
+function boatTick(dt) {
+  if (!boatOwned()) return;
+  var q = S.boat, d = boatDock();
+  BOAT.f += dt * 9; if (BOAT.catchN > 0) BOAT.catchN -= dt;
+  if (!q.sea) { BOAT.x = d.x; BOAT.y = d.y; return; }
+  if (day.phase === 'play') q.t = Math.max(0, q.t - dt);
+  var tr = boatTrip(q.k);
+  if (tr && tr.storm && WX.on && !q.st && q.t > BOAT_GO_T) { q.st = 1; q.t = Math.min(q.t, BOAT_GO_T); toast(T('boatStorm')); }   /* lodos: hemen döner, yarım av */
+  /* görünüş: ilk BOAT_GO_T sn rıhtımdan batıya açılır, son BOAT_GO_T sn geri gelir; arada ufukta görünmez */
+  var out = q.tot - q.t, k = out < BOAT_GO_T ? out / BOAT_GO_T : q.t < BOAT_GO_T ? q.t / BOAT_GO_T : 1;
+  BOAT.x = d.x - 9 * k * k; BOAT.y = d.y - 3.5 * k * k;
+  if (q.t <= 0) boatLand();
+}
+function boatVisible() { return boatOwned() && (!S.boat.sea || BOAT.x > boatDock().x - 8.5); }
+function drawMyBoat() {
+  if (!boatVisible()) return;
+  var q = S.boat, b = { x: BOAT.x, y: BOAT.y, r: 0 }, full = q.sea && q.t < BOAT_GO_T || BOAT.catchN > 0;
+  drawBoat(b);
+  drawBoatGear(b, q.lv, full, !!q.sea);
+  if (q.sea && q.t < BOAT_GO_T)                            /* dönüş: martılar avın peşinde */
+    for (var g = 0; g < 2; g++) drawGull({ x: BOAT.x + 0.6 - g * 1.2, y: BOAT.y - 0.4 + g * 0.5, f: BOAT.f + g * 2 });
+}
+/* tekne donanımı (klasik çizim; ince çizim art/nesne.js HKA.drawBoatGear): Sv2 baca, Sv3 ağ makarası, dolu sandıklar */
+function drawBoatGear(b, lv, full, sea) {
+  var sx = R(pX(b.x, b.y)), sy = R(pY(b.x, b.y, 0)) + R(Math.sin(gameT * 1.1 + b.x) * 1.3);
+  if (lv >= 2) { px(sx - 3, sy - 12, 2, 4, '#3a3f44'); px(sx - 3, sy - 11, 2, 1, '#c2492f'); }
+  if (lv >= 3) { px(sx + 4, sy - 9, 5, 3, '#4a5a3a'); px(sx + 4, sy - 9, 5, 1, '#7a8a5a'); }
+  if (full) for (var i = 0; i < 3; i++) { px(sx - 1 + i * 3, sy - 8, 3, 2, '#a8552c'); px(sx - 1 + i * 3, sy - 9, 3, 1, '#cfdde8'); }
+}
+function boatLabel() {
+  if (!boatOwned()) return;
+  var q = S.boat, d = boatDock();
+  if (dist2(player.x, player.y, d.x + 3.4, d.y + 0.6) > 30) return;
+  if (!q.sea) uiLabel(d.x, d.y, 34, '⛵ ' + T('boatReady'), '#ffe9a8');
+  else if (boatVisible()) uiLabel(BOAT.x, BOAT.y, 34, '⛵ ' + (q.t < BOAT_GO_T ? T('boatComing') : T('boatT_' + q.k)), '#d7f0ff');
+}
+function boatSave() { var q = S.boat; return q && q.lv ? [q.lv, q.sea ? 1 : 0, q.k || '', Math.round(q.t || 0), Math.round(q.tot || 0), q.st ? 1 : 0, q.n | 0] : null; }
+function boatLoad(a) {
+  S.boat = null;
+  if (!Array.isArray(a) || !(a[0] > 0)) return;
+  var tr = boatTrip(a[2]);
+  S.boat = { lv: clamp(parseInt(a[0], 10) || 1, 1, 3), sea: a[1] && tr ? 1 : 0, k: tr ? a[2] : '', t: numIn(a[3], 0, 3600, false), tot: numIn(a[4], 0, 3600, false), st: a[5] ? 1 : 0, n: numIn(a[6], 0, 1e6, true) };
+  if (S.boat.sea && S.boat.tot < S.boat.t) S.boat.tot = S.boat.t;
+}
+/* YAPI › Meydan kartları */
+function boatCards(out) {
+  if (window.HK_BOAT_OFF) return;
+  var q = S.boat, lv = q ? q.lv | 0 : 0, nx = BOAT_LV[lv], lvNow = repLevel();
+  if (nx) out.push({ id: 'mboat', ic: '⛵', t: lv ? T('boatN' + lv) + '  ' + T('level') + lv + '→' + (lv + 1) : T('boatName'),
+    s: lv ? T('boatUpD', { n: T('boatN' + (lv + 1)), p: Math.round((BOAT_LV[lv].cap - 1) * 100) }) : T('boatD'),
+    cost: upCost(nx.c), blocked: lvNow < nx.l || (q && q.sea), why: q && q.sea ? T('boatAway') : T('needLv', { l: nx.l }),
+    buyTxt: lv ? T('upgrade') : T('build'), go: boatBuy });
+  if (!lv) return;
+  if (q.sea) {
+    out.push({ id: 'mbsea', ic: '⛵', t: T('boatT_' + q.k) + ' • ' + T('boatLeft', { s: Math.ceil(q.t) }), s: q.st ? T('boatStormS') : T('boatSeaD'), cost: 0, owned: true });
+    return;
+  }
+  BOAT_TRIPS.forEach(function (tr) {
+    var why = boatWhy(tr), fs = tr.fish.map(function (f) { return NM(FISH[f].n); }).join(' / ');
+    var c = BOAT_LV[lv - 1].cap, a = Math.round(tr.n[0] * c), b = Math.round(tr.n[1] * c);
+    out.push({ id: 'mb' + tr.k, ic: tr.ic, t: T('boatT_' + tr.k) + ' • ' + boatDur(tr) + ' sn',
+      s: T('boatTripD', { a: a, b: b, f: fs }) + (tr.storm ? ' • ' + T('boatRisk') : ''),
+      cost: tr.fuel, blocked: !!why, why: why, buyTxt: T('boatGoBtn'), go: function () { boatGo(tr.k); } });
+  });
+}
+Object.assign(STR.tr, {
+  boatName: 'Sefer Teknesi', boatN1: 'Kayık', boatN2: 'Motorlu Tekne', boatN3: 'Gırgır Teknesi',
+  boatD: 'Limanın kendi teknesi: denize açılır, ağların vermediği kadar balıkla döner. Av ağlara yığılır; sığmayanı Hal toptan alır.',
+  boatUpD: '{n}: av +%{p}, seferler daha kısa', boatGot: '⛵ {n} rıhtıma bağlandı! YAPI › Meydan\'dan sefere çıkar.', boatUp: '⛵ Teknen artık {n}!',
+  boatT_yakin: 'Yakın Sefer', boatT_acik: 'Açık Deniz', boatT_uzak: 'Uzak Sefer',
+  boatTripD: '{a}–{b} balık: {f}', boatRisk: 'lodosta erken döner, yarım av', boatGoBtn: 'SEFERE ÇIK',
+  boatOut: '⛵ Tekne {s} için açıldı ({d} sn)', boatBack: '⛵ Tekne döndü: {c} ağlara yığıldı', boatBackHal: '⛵ Tekne döndü: {c} • sığmayan Hal\'e: {v}',
+  boatStorm: '🌧️ Lodos! Tekne erken dönüyor, av yarım', boatStormS: 'Lodos yüzünden geri dönüyor', boatSeaD: 'Av dönünce ağlara yığılır',
+  boatLeft: '{s} sn', boatAway: 'Tekne denizde', boatNeed: 'Önce tekne al', boatStormNo: 'Lodos var, tekne çıkamaz', boatDayNo: 'Gün kapanırken sefere çıkılmaz',
+  boatReady: 'SEFERE HAZIR', boatComing: 'dönüyor'
+});
+Object.assign(STR.en, {
+  boatName: 'Fishing Boat', boatN1: 'Rowboat', boatN2: 'Motor Boat', boatN3: 'Purse Seiner',
+  boatD: 'The harbor\'s own boat: it heads out to sea and comes back with more fish than the nets give. The catch goes to the nets; whatever doesn\'t fit sells at the Market for half.',
+  boatUpD: '{n}: catch +{p}%, shorter trips', boatGot: '⛵ Your {n} is moored! Send it out from BUILD › Square.', boatUp: '⛵ Your boat is now a {n}!',
+  boatT_yakin: 'Short Trip', boatT_acik: 'Open Sea', boatT_uzak: 'Long Voyage',
+  boatTripD: '{a}–{b} fish: {f}', boatRisk: 'turns back in a gale, half catch', boatGoBtn: 'SET SAIL',
+  boatOut: '⛵ The boat left for a {s} ({d} s)', boatBack: '⛵ The boat is back: {c} added to the nets', boatBackHal: '⛵ The boat is back: {c} • overflow sold at the Market: {v}',
+  boatStorm: '🌧️ Gale! The boat is turning back with half a catch', boatStormS: 'Turning back because of the gale', boatSeaD: 'The catch goes to the nets when it returns',
+  boatLeft: '{s} s', boatAway: 'The boat is at sea', boatNeed: 'Buy a boat first', boatStormNo: 'Gale outside, the boat can\'t leave', boatDayNo: 'No trips while the day is closing',
+  boatReady: 'READY TO SAIL', boatComing: 'returning'
+});
+
+/* v2.27 — OYUN HIZI: GÜN kutusuna dokununca ×1 → ×2 → ×3 (ilk 21 günün bekleme süresi için; gece notu C1).
+   Vergi memuru, Bölüm sonu sahnesi, lodos ve gün kapanışı sırasında ×1'e döner; kaydedilmez. */
+var SPD = 1;
+function gameSpeed() { return SPD > 1 && S.started && S.ctrl === 2 && day.phase === 'play' && !TAX.on && !CHS.on && !paused ? SPD : 1; }
+function cycleSpeed() {
+  if (!S.started || S.ctrl !== 2) { toast(T('spdLater')); sfx.bad(); return; }
+  SPD = SPD >= 3 ? 1 : SPD + 1; sfx.tap(); toast(T('spdSet', { n: SPD }));
+  updateSpeedChip();
+}
+function updateSpeedChip() { el.hDay.textContent = T('dayLbl') + (SPD > 1 ? ' ⏩×' + SPD : ''); el.dayChip.classList.toggle('spd', SPD > 1); }
+function spdHintTick() {
+  if (spdHintDone || day.n < 3 || S.ctrl !== 2 || day.phase !== 'play' || day.t < 25 || anyOverlay()) return;
+  spdHintDone = true; try { if (localStorage.getItem('hk_spdHint')) return; localStorage.setItem('hk_spdHint', '1'); } catch (e) { }
+  toast(T('spdHint'));
+}
+var spdHintDone = !!window.HK_HELP_OFF;
+(function () {
+  var c = document.getElementById('dayChip'); if (!c) return;
+  c.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); cycleSpeed(); });
+})();
+Object.assign(STR.tr, { rainHot: '🌧️ Yağmur: sıcak yemek ve füme %20 fazla kazandırıyor, lokanta doluyor' });
+Object.assign(STR.en, { rainHot: '🌧️ Rain: hot dishes and smoked fish earn 20% more, the restaurant fills up' });
+Object.assign(STR.tr, { spdSet: '⏩ Oyun hızı ×{n}', spdLater: 'Önce limanı tanı: öğretici bitince hızlandırabilirsin', spdHint: '💡 GÜN kutusuna dokunarak oyunu ×2, ×3 hızlandırabilirsin' });
+Object.assign(STR.en, { spdSet: '⏩ Game speed ×{n}', spdLater: 'Learn the harbor first: speed-up unlocks after the tutorial', spdHint: '💡 Tap the DAY box to run the game at ×2 or ×3' });
+
 function meydanCards(out) {
   var lvNow = repLevel(), nx;
   nx = hutNext();
@@ -12280,6 +12493,7 @@ function meydanCards(out) {
     s: DEPOT.lvl ? depotCardText(nx) : T('depotD'),
     cost: nx ? upCost(nx.c) : 0, owned: !nx, blocked: nx && lvNow < nx.l, why: nx ? T('needLv', { l: nx.l }) : '',
     buyTxt: DEPOT.lvl ? T('upgrade') : T('build'), go: function () { insMeydanBuy('depot'); } });
+  boatCards(out);                                   /* v2.27: Sefer Teknesi */
   if (DEPOT.lvl) {
     DEPOT_ROLES.forEach(function (r) {
       var full = depotRoleStaff(r) >= depotRoleCap(r);
@@ -13619,6 +13833,7 @@ function wxMul() { return WX.on ? WX_RAIN_MUL : (WX.after > 0 ? WX_AFTER_MUL : 1
 function wxReset() { for (var i = 0; i < customers.length; i++) customers[i].umb = 0; WX.on = false; WX.t = 0; WX.after = 0; WX.vis = 0; WX.dn = -1; WX.at = 0; WX.close = 0; WX.yell.length = 0; }
 function wxStart() {
   if (WX.on) return false;
+  WX.hot = 0;
   WX.on = true; WX.t = 0; WX.dur = rnd(40, 90); WX.after = 0; WX.at = 0; WX.k++; WX.close = 0;
   day.st.wx = 1;
   var fl = [], st = [], i, cu;
@@ -14059,6 +14274,7 @@ function specStall(sp) {
     for (var j = 0; j < c.slots.length; j++) if (!c.slots[j]) { free = true; break; }   /* özel müşteri yedek sırayı da kullanabilir */
     if (!free) continue;
     if (c.fish === sp.fav) return c;
+    if (c.fish === 'guvec' && !canSell(sp.fav)) return c;   /* v2.26.3: palamut/somon tezgâhta satılmaz → bu müşteri güvecin (palamut + somon) tezgâhına gider */
     if (!best) best = c;
   }
   return best;
@@ -14986,7 +15202,7 @@ function quitAfterOver() {
   document.getElementById('hud').classList.add('hidden');
   document.getElementById('objective').classList.add('hidden');
   el.devbar.classList.add('hidden');
-  el.coach.classList.add('hidden'); el.lvlUp.classList.add('hidden'); lvlUpT = 0;
+  el.coach.classList.add('hidden'); document.body.classList.remove('coachOn'); el.lvlUp.classList.add('hidden'); lvlUpT = 0;
   if (el.tradeBtn) el.tradeBtn.classList.add('hidden');
   el.startScreen.classList.remove('hidden');
   refreshSaveInfo(); syncPause(); musicPlay('menu');
@@ -18753,10 +18969,15 @@ function lokChain() {
   var o = { ok: true, miss: [], have: {} }, built = lokBuiltN();
   LOK_ROLES.forEach(function (r) { o.have[r] = lokCrew(r).length; });
   /* v2.21: aşçı şartı = alınabilen aşçı sayısı (seviye sınırı ocak sayısından azsa fazla ocak devri kilitlemesin); menü boşsa devredilmez */
-  var cooks = Math.min(built, lokRoleMax('lk_asci'));
+  /* v2.26.3: aşçı şartı kadro tavanında kalan yerle de sınırlı (önce Komi/Şef alınınca 3. aşçı alınamıyor, devir kilitleniyordu; gece notu A5) */
+  var others = 0; ['lk_garson', 'lk_bulasik', 'lk_sef', 'lk_komi'].forEach(function (r) { others += Math.max(1, o.have[r] | 0); });
+  var cooks = Math.max(built ? 1 : 0, Math.min(built, lokRoleMax('lk_asci'), lokCrewCap() - others));
   if (!built) { o.ok = false; o.miss.push(T('lkAutoNoSt')); }
   else if (o.have.lk_asci < cooks) { o.ok = false; o.miss.push(T('lkAutoCook', { n: cooks - o.have.lk_asci })); }
   ['lk_garson', 'lk_bulasik', 'lk_sef', 'lk_komi'].forEach(function (r) { if (!o.have[r]) { o.ok = false; o.miss.push(NM(ROLES[r].n)); } });
+  /* v2.26.3: devir ilerlemesi "Aşçı 2/3 • Garson 0/1 …" (kartta eksik listesi yerine) */
+  o.need = { lk_asci: cooks, lk_garson: 1, lk_bulasik: 1, lk_sef: 1, lk_komi: 1 };
+  o.prog = ['lk_asci', 'lk_garson', 'lk_bulasik', 'lk_sef', 'lk_komi'].map(function (r) { return NM(ROLES[r].n) + ' ' + Math.min(o.have[r] | 0, o.need[r]) + '/' + o.need[r]; }).join(' • ');
   if (built && tarifOn() && !lokMenu().length) { o.ok = false; o.miss.push(T('lkAutoMenu')); }
   return o;
 }
@@ -19236,7 +19457,9 @@ function lokFlow() {
   f *= clamp(1 + 0.03 * (repLevel() - 5), 0.9, 1.4);                         /* popülerlik */
   f *= adCust() * (1 + roadFlow());                                          /* İlan Bürosu + yol */
   if (q.star > 0) f *= 1 + (q.star - 3) * 0.05;                              /* eleştirmen yıldızı ±%10 (Aşama 2) */
-  if (lokResToday()) f *= LOK_RES_FLOW;                                      /* rezervasyon günü: misafir kalabalığı */
+  if (lokResToday()) f *= LOK_RES_FLOW;
+  if (WX.on || WX.after > 0) f *= 1.25;                                      /* v2.27: yağmurda millet lokantaya sığınır (C5) */                                      /* rezervasyon günü: misafir kalabalığı */
+  f *= 1 + 0.05 * Math.max(0, lokTblN() - 2);                               /* v2.26.3: masa arttıkça daha çok grup gelir (12 masa 16 grupla dolmuyordu, B6) */
   return f * (1 + lokEff('flow')) * (1 + mgrEff(LOK_Z, 'flow'));   /* v2.25: lokanta müdürü: misafir grubu akışı */                                           /* v2.22: süsler + kapı / tabela kademesi */
 }
 function lokInterval() { return clamp(24 / lokFlow(), 8, 45); }
@@ -20698,7 +20921,7 @@ function lokHalBuy(f) {
 function lokDolapHTML() {                                   /* MENÜ sekmesinin üstü: dolap doluluğu + Hal'den fileto al düğmeleri */
   var fs = Object.keys(lokWantF()).filter(function (f) { return FISH[f] && FISH[f].val; }), n = Math.min(6, lokDolapCap() - lokDolapN());
   var h = '<div class="tfMenuRow inm" style="display:block;padding:6px 8px;margin:0 0 8px;border:2px solid rgba(90,50,20,.35)"><b>🧊 ' + escH(T('lkDolapT', { d: lokDolapN(), c: lokDolapCap() })) + '</b><small style="display:block;margin:2px 0 5px">' + escH(T(fs.length ? 'lkDolapD' : 'lkDolapNone')) + '</small>';
-  fs.forEach(function (f) { h += '<button class="tfBtn on" style="margin:0 4px 4px 0;min-height:44px" data-a="hal" data-id="' + f + '"' + (n < 1 || S.cash < lokHalPrice(f, n) ? ' disabled' : '') + '>' + escH(T('lkHal', { f: NM(FISH[f].n), n: Math.max(1, n), p: money(lokHalPrice(f, Math.max(1, n))) })) + '</button>'; });
+  fs.forEach(function (f) { h += '<button class="tfBtn" style="margin:0 4px 4px 0;min-height:44px;background:#e9dcc0" data-a="hal" data-id="' + f + '"' + (n < 1 || S.cash < lokHalPrice(f, n) ? ' disabled' : '') + '>' + escH(T('lkHal', { f: NM(FISH[f].n), n: Math.max(1, n), p: money(lokHalPrice(f, Math.max(1, n))) })) + '</button>'; });
   return h + '</div>';
 }
 function lokNeedLv(id) {                                  /* hedef kademe / süs için gereken lokanta seviyesi */
@@ -21007,6 +21230,7 @@ function hookLok(name, f0) {
   drawSea = hook('drawSea', drawSea);
   drawWaves = hook('drawWaves', drawWaves);
   drawBoat = hook('drawBoat', drawBoat);
+  drawBoatGear = hook('drawBoatGear', drawBoatGear);   /* v2.27: Sefer Teknesi donanımı */
   drawShoal = hook('drawShoal', drawShoal);
   drawLand = hook('drawLand', drawLand);
   drawArea = hook('drawArea', drawArea);
@@ -21183,7 +21407,7 @@ Object.assign(STR.en, {
   forgetDone: 'Online data deleted; a new anonymous ID was created'
 });
 var FB_OUTBOX = 'balikci_feedback_outbox', FB_MAX = 20, FB_LEN = 500, FB_GAP = 61000, FB_CATS = ['bug', 'idea', 'love'];
-var FB_VER = '2.26';                                    /* görüşle birlikte giden oyun sürümü */
+var FB_VER = '2.27';                                    /* görüşle birlikte giden oyun sürümü */
 var fbScr = document.getElementById('fbScr'), fbCard = document.getElementById('fbCard'), fbText = document.getElementById('fbText'),
   fbCount = document.getElementById('fbCount'), fbErrEl = document.getElementById('fbErr'), fbSendBtn = document.getElementById('fbSend');
 var fb = { stars: 0, cat: '', busy: false, lastSent: 0, flushBusy: false, stop: false, timer: 0, toastTm: 0 };
@@ -21517,6 +21741,11 @@ Object.assign(window.BT, { tarif: tarifBT() });
 Object.assign(window.BT, {
   wx: { start: function () { return wxStart(); }, dur: function (s) { WX.dur = WX.t + s; }, stop: function (rush) { return wxStop(rush !== false); }, mul: function () { return wxMul(); }, flee: WX_FLEE_LINES, umbLines: WX_UMB_LINES,
     st: function () { return { on: WX.on, t: WX.t, dur: WX.dur, after: WX.after, vis: WX.vis, at: WX.at, dn: WX.dn, fled: WX.fled, stay: WX.stay, mul: wxMul(), umb: customers.filter(function (c) { return c.umb; }).length, yell: WX.yell.length }; } },
+  boat: { buy: boatBuy, go: boatGo, land: boatLand, tick: boatTick, cards: function () { var o = []; boatCards(o); return o; }, why: function (k) { return boatWhy(boatTrip(k)); },   /* v2.27: Sefer Teknesi (test) */
+    st: function () { return S.boat ? JSON.parse(JSON.stringify(S.boat)) : null; }, set: function (o) { Object.assign(S.boat, o); }, pos: function () { return { x: BOAT.x, y: BOAT.y, vis: boatVisible() }; },
+    save: boatSave, load: boatLoad, net: function (f) { var n = boatNetFor(f); return n ? { f: n.f || null, z: n.z, n: n.stock.length } : null; }, LV: BOAT_LV, TRIPS: BOAT_TRIPS, GO: BOAT_GO_T },
+  spd: { get: function () { return SPD; }, eff: gameSpeed, cycle: cycleSpeed, set: function (n) { SPD = n; updateSpeedChip(); } },   /* v2.27: oyun hızı (test) */
+  rainHot: RAIN_HOT,
   ferry: { call: function (n) { return ferryCall(n); }, pop: ferryPop, stalls: function () { return ferryStalls().map(function (c) { return c.key; }); }, obj: ferryObj, S: FERRY_S, E: FERRY_E, dy: FERRY_Y, pier: FPIER, wp: FERRY_WP, pos: { x: FERRY_X, y: FERRY_Y, hb: FERRY_HB, hl: FERRY_HL },
     st: function () { var F = FERRY; return { ph: F.ph, t: F.t, off: F.off, gw: F.gw, n: F.n, left: F.left, got: F.got, gone: F.gone, walk: F.walk.length, nextT: F.nextT, calls: F.calls, pax: customers.filter(function (c) { return c.ferry; }).length }; } },
   custTypeFor: custTypeFor
