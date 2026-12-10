@@ -26,6 +26,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
       const S = BT.S; S.tut = 99; S.ctrl = 2; BT.day.n = n + 10; BT.day.phase = 'play'; BT.day.t = 30;
       for (let i = 0; i < 60 && !BT.story().vis; i++) await new Promise(r => setTimeout(r, 100));
       const v = BT.story().vis; if (!v) return null;
+      if (v.dolphin) { for (let w = 0; w < 120 && v.st !== 'wait'; w++) await new Promise(r => setTimeout(r, 100)); BT.player.x = v.c.x; BT.player.y = v.c.y; return { id: 'yunus', name: 'yunus', story: v.story }; }   /* v2.15: 8. gün yunus denizden gelir, oyuncu kıyıya yürür */
       return { id: v.spec, name: BT.story().name(v.spec), story: v.story };
     }, n);
     if (!arr) return { err: 'gelmedi' };
