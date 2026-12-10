@@ -2677,7 +2677,7 @@ function noteDaySale(cu) {
   var key = cu.ord.f;
   day.st.by[key] = (day.st.by[key] || 0) + cu.ord.need;
 }
-function noteDayLost() { day.st.lost++; }
+function noteDayLost() { day.st.lost++; if (COMBO.n >= 3) toast(T('comboLost', { n: COMBO.n })); COMBO.n = 0; COMBO.t = 0; }   /* v2.28: kızgın giden müşteri seriyi bozar */
 /* stok-dışı süre: bekleyen müşteri var ama tezgâhta o ürün yok (§6.1) */
 function noteStockOut(dt) {
   for (var i = 0; i < counters.length; i++) {
@@ -2784,7 +2784,7 @@ function endDay() {
     n: day.n, market: day.market, inc: day.st.inc, served: day.st.served,
     lost: day.st.lost, fish: day.st.fish, top: topSeller(), out: worstOut(), spec: (day.st.spec || []).slice(),
     wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0), wait: counters.reduce(function (a, c) { return a + trayValue(c); }, 0),
-    next: isMarketDay(day.n + 1), auc: auc, wx: day.st.wx ? 1 : 0   /* v2.26: lodos/yağmur günü */
+    next: isMarketDay(day.n + 1), auc: auc, wx: day.st.wx ? 1 : 0, combo: day.st.combo | 0   /* v2.26: lodos/yağmur günü · v2.28: en uzun seri */
   };
   day.last.dj = djDayEnd();                        /* v2.28: Günün İşleri (sakin gün işi gün sonunda biter) */
   day.last.pet = petDayEnd();                      /* v2.18-deneme: hayvanların mama ücreti */
@@ -2814,6 +2814,7 @@ function beginNextDay(skipPrep) {
   insDue();                                        /* v2.18-deneme: gün başında biten inşaatlar tamamlanır */
   day.st = newDayStats();
   djNew();                                         /* v2.28: Günün İşleri */
+  COMBO.n = 0; COMBO.t = 0;
   day.t = 0;
   TAX.on = false;
   if (day.n % TAX_EVERY === TAX_EVERY - 1 && (taxQ().items > 0 || taxDebtNext() > 0)) setTimeout(function () {   /* v2.14: bir gün önceden haber */
@@ -5014,7 +5015,8 @@ function finishOrder(c, cu) {
     (1 + perkSum('custval') + servEff('custval') + repBonus() + (cu.type.id === 'toptanci' ? servEff('wholesale') : 0)) * (1 + mgrEff(c.z, 'value')) * (1 + 0.04 * storyBuff('adil')) * (1 + stProfit(c)));
   if (cu.ferry) pay = Math.round(pay * FERRY_PAY);
   if ((WX.on || WX.after > 0) && (cu.ord.k === 'fume' || cu.ord.dm)) { pay = Math.round(pay * RAIN_HOT); if (!WX.hot) { WX.hot = 1; toast(T('rainHot')); } }   /* v2.26.3: vapur yolcusu acelecidir, üstünü bırakır (gece notu A3: vapur gelire hiç katmıyordu) */
-  pay = specPay(cu, c, pay, happy);                 /* v2.9: özel müşteri mekaniği (selfie, acele, cimri, gece, plak, veresiye) */
+  pay = specPay(cu, c, pay, happy);
+  var cmb = comboServe(happy); if (cmb > 1 && pay > 0) pay = Math.round(pay * cmb);   /* v2.28: Bereket Serisi */                 /* v2.9: özel müşteri mekaniği (selfie, acele, cimri, gece, plak, veresiye) */
   if (pay > 0) payout(c, pay, cu.slot);
   noteFishIncome(pay); noteDayIncome(pay); noteDaySale(cu);
   taxNote(cu.ord.need, unit, c.key);                /* v2.14: haftalık vergi (ürün başı, tezgâh tezgâh) */
@@ -5036,6 +5038,7 @@ function finishOrder(c, cu) {
   var fp = queueSlotPos(c, cu.slot);
   addFloat(fp.x, fp.y - 0.5, pay > 0 ? '+' + money(pay) : T('mxCreditF'), '#ffe27a');
   addFloat(fp.x + 0.6, fp.y - 1.1, '+' + cu.type.rep + '*', '#ffd76a');
+  if (COMBO.n >= 3) { addFloat(fp.x - 0.5, fp.y - 1.7, T('comboF', { n: COMBO.n }), COMBO.n >= 8 ? '#ff9a3c' : '#ffc94a'); if (COMBO.n === 5 || COMBO.n === 10 || COMBO.n === 20) { sfx.star(); toast(T('comboT', { n: COMBO.n, p: Math.round((comboMul() - 1) * 100) })); } }
   tarifPaidFx(fp.x, fp.y - 0.5, cu.ord);           /* v2.18-deneme: satılan yemekte para uçuşunun yanında güveç */
   sfxFrom({ x: c.x, y: c.y }, function () { sfx.coin(); }); checkRepLevel();
 }
@@ -9381,6 +9384,7 @@ function showDayCard() {
   if (outT > 0) { var net = Math.round(L.inc - outT); h += dayRow(net >= 0 ? '📈' : '📉', T('dayNet'), '<b style="color:' + (net >= 0 ? 'var(--green)' : '#ff6b5a') + '">' + (net < 0 ? '−' : '+') + money(Math.abs(net)) + '</b>'); }
   if (L.wait >= 1) h += dayRow('🪙', T('dayWait'), money(L.wait));
   if (L.wx) h += dayRow('🌧️', T('wxDayL'), T('wxDayV'));   /* v2.26 */
+  if ((L.combo | 0) >= 3) h += dayRow('🔥', T('comboDay'), '×' + L.combo);   /* v2.28 */
   if (L.dj && L.dj.n) h += dayRow('📋', T('djDay'), L.dj.a + '/' + L.dj.n + (L.dj.v > 0 ? '  +' + money(L.dj.v) : ''), L.dj.a ? 'g' : '');   /* v2.28 */
   if (L.insp) h += dayRow('🕵️', T('dayInsp'), T(L.insp.good ? 'inspGood' : 'inspBad', { v: money(L.insp.v), r: L.insp.r }), L.insp.good ? 'g' : 'r');
   if (S.company) {
@@ -9906,6 +9910,7 @@ function gameStep(dt, sim) {
   updateTax(dt);                    /* v2.14 — vergi memuru */
   updateGz(dt);                     /* v2.16 — gazeteci çocuk + yerdeki özel sayı */
   djTick(dt);                       /* v2.28 — Günün İşleri */
+  if (COMBO.t > 0) { COMBO.t -= dt; if (COMBO.t <= 0) COMBO.n = 0; }   /* v2.28 — Bereket Serisi zamanı */
   adTick(dt);                       /* v2.18-deneme — İlan Bürosu: tellal, gazeteci çocuk, dolmuş, radyo */
   ferryTick(dt);                    /* v2.26 — yolcu vapuru */
   boatTick(dt);                     /* v2.27 — Sefer Teknesi */
@@ -12602,6 +12607,23 @@ Object.assign(STR.tr, { rainHot: '🌧️ Yağmur: sıcak yemek ve füme %20 faz
 Object.assign(STR.en, { rainHot: '🌧️ Rain: hot dishes and smoked fish earn 20% more, the restaurant fills up' });
 Object.assign(STR.tr, { spdSet: '⏩ Oyun hızı ×{n}', spdLater: 'Önce limanı tanı: öğretici bitince hızlandırabilirsin', spdHint: '💡 GÜN kutusuna dokunarak oyunu ×2, ×3 hızlandırabilirsin' });
 Object.assign(STR.en, { spdSet: '⏩ Game speed ×{n}', spdLater: 'Learn the harbor first: speed-up unlocks after the tutorial', spdHint: '💡 Tap the DAY box to run the game at ×2 or ×3' });
+
+/* =========================================================
+   v2.28 — BEREKET SERİSİ: memnun müşteriyi (sabrının yarısı dolmadan) bir öncekinden en geç 14 sn sonra
+   uğurlarsan seri büyür; 3. müşteriden sonra her halka +%5 (en çok +%25). Kızgın giden müşteri ya da 14 sn
+   boşluk seriyi bitirir. Günün en uzun serisi gün kartında. (HK_COMBO_OFF: eski testler kuruşu kuruşuna ödeme bekler.)
+   ========================================================= */
+var COMBO = { n: 0, t: 0 }, COMBO_GAP = 14;
+function comboOn() { return !window.HK_COMBO_OFF && S.tut >= tutN(); }
+function comboMul() { return 1 + Math.min(0.25, Math.max(0, COMBO.n - 2) * 0.05); }
+function comboServe(happy) {
+  if (!comboOn()) { COMBO.n = 0; return 1; }
+  if (happy > 0.5) { COMBO.n++; COMBO.t = COMBO_GAP; } else { COMBO.n = 0; COMBO.t = 0; return 1; }
+  if (COMBO.n > (day.st.combo | 0)) day.st.combo = COMBO.n;
+  return comboMul();
+}
+Object.assign(STR.tr, { comboF: 'SERİ ×{n}', comboT: '🔥 Bereket serisi {n}! Kazanç +%{p}', comboLost: 'Seri bozuldu ({n}): kızgın müşteri gitti', comboDay: 'En uzun seri' });
+Object.assign(STR.en, { comboF: 'STREAK ×{n}', comboT: '🔥 Lucky streak {n}! Earnings +{p}%', comboLost: 'Streak broken ({n}): an angry customer left', comboDay: 'Longest streak' });
 
 /* =========================================================
    v2.28 — GÜNÜN İŞLERİ: öğretici bitince her gün 3 küçük iş (hizmet, ciro, füme, sefer, özel müşteri, sakin gün).
@@ -21628,7 +21650,7 @@ Object.assign(STR.en, {
   forgetDone: 'Online data deleted; a new anonymous ID was created'
 });
 var FB_OUTBOX = 'balikci_feedback_outbox', FB_MAX = 20, FB_LEN = 500, FB_GAP = 61000, FB_CATS = ['bug', 'idea', 'love'];
-var FB_VER = '2.27';                                    /* görüşle birlikte giden oyun sürümü */
+var FB_VER = '2.28';                                    /* görüşle birlikte giden oyun sürümü */
 var fbScr = document.getElementById('fbScr'), fbCard = document.getElementById('fbCard'), fbText = document.getElementById('fbText'),
   fbCount = document.getElementById('fbCount'), fbErrEl = document.getElementById('fbErr'), fbSendBtn = document.getElementById('fbSend');
 var fb = { stars: 0, cat: '', busy: false, lastSent: 0, flushBusy: false, stop: false, timer: 0, toastTm: 0 };
@@ -21812,6 +21834,7 @@ if (netOn()) fbFlush();                                  /* açılışta bekleye
 window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /* bağlantı gelince bekleyen görüşler */
 
 window.BT = {
+  combo: { st: function () { return COMBO; }, serve: comboServe, mul: comboMul, lost: noteDayLost },   /* v2.28 (test) */
   dj: { st: function () { return S.dj; }, new: djNew, tick: function (dt) { DJ.t = 1; djTick(dt || 0); }, end: djDayEnd, hud: djHud, save: djSave, load: djLoad, POOL: DJ_POOL },   /* v2.28 (test) */
   logo: function (cv, t) { drawLogo(cv, t || 0); },   /* v2.28 (test) */
   st: { lv: stLv, steps: stSteps, spd: stSpd, cnt: stCnt, profit: stProfit, cost: stCost, price: stPrice, buy: stBuy, cards: stCards, trayCap: trayCap, areaStock: areaStock, pileCap: pileCap, areaNetMul: areaNetMul, smokerMax: smokerMax, crateCap: crateCap, smokeBoost: smokeBoost, KINDS: ST_KINDS, deco: drawStationLvDeco },   /* v2.22-ist (test) */

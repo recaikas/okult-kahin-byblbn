@@ -57,13 +57,13 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   ok(A.sp2[0] === 2 && A.sp2[1] === 2 && A.sp3[0] === 3 && A.sp1 === 1, 'hız döngüsü yanlış ' + JSON.stringify(A));
   ok(A.spSum === 1 && A.spTut === 1, 'gün kapanışında / öğreticide hız ×1 olmalı ' + A.spSum + '/' + A.spTut);
   ok(A.hot === 1.2, 'yağmur bonusu yok');
-  /* GÜN kutusuna dokunmak hızı değiştirir; dokunma alanı en az 44 px */
+  /* GÜN kutusuna dokunmak hızı değiştirir; dokunma alanı en az 44 px (kutu + ::before ile 10 px yukarı/aşağı) */
   const box = await p.locator('#dayChip').boundingBox();
   await p.tap('#dayChip'); await sleep(300);
   const T = await p.evaluate(() => ({ s: BT.spd.get(), lbl: document.getElementById('hDay').textContent, spd: document.getElementById('dayChip').classList.contains('spd') }));
   ok(T.s === 2 && /×2/.test(T.lbl) && T.spd, 'GÜN kutusu hızı değiştirmedi ' + JSON.stringify(T));
   const hit = await p.evaluate(b => { const c = document.getElementById('dayChip'); const e = document.elementFromPoint(b.x + b.width / 2, b.y - 6); return !!e && (e === c || c.contains(e)); }, box);
-  ok(box && box.height + 16 >= 44 && hit, 'GÜN kutusunun dokunma alanı küçük ' + JSON.stringify(box) + ' ' + hit);
+  ok(box && box.height + 20 >= 44 && hit, 'GÜN kutusunun dokunma alanı küçük ' + JSON.stringify(box) + ' ' + hit);
   /* çizim: tekne dönüşte (sandıklar + martılar) ve iki görüntü ayarında hatasız */
   await p.evaluate(() => { BT.spd.set(1); BT.boat.set({ t: 4 }); document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); });
   await sleep(1200);

@@ -6,7 +6,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-  await ctx.addInitScript(() => { window.HK_DJ_OFF = 0; });
+  await ctx.addInitScript(() => { window.HK_DJ_OFF = 0; window.HK_COMBO_OFF = 0; });
   const p = await ctx.newPage();
   const errs = [], fail = [], ok = (c, m) => { if (!c) fail.push(m); };
   p.on('pageerror', e => errs.push(e.message));
@@ -32,6 +32,9 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     o.reloadSame = JSON.stringify(BT.dj.save()) === JSON.stringify(sv);
     BT.dj.load([2, [['yok', 5, 0], ['serve', -3, 0], ['fish', 'x', 1]], 1, 'q']); o.bad = BT.dj.st();
     BT.dj.load({ hack: 1 }); o.bad2 = BT.dj.st();
+    /* Bereket Serisi */
+    const m = []; for (let i = 0; i < 9; i++) m.push(BT.combo.serve(0.9)); o.combo = { m: m.map(x => +x.toFixed(2)), n: BT.combo.st().n, best: BT.day.st.combo };
+    BT.combo.serve(0.2); o.comboSad = BT.combo.st().n; BT.combo.serve(0.9); BT.combo.serve(0.9); BT.combo.serve(0.9); BT.combo.lost(); o.comboLost = BT.combo.st().n;
     return o;
   });
   ok(R.started, 'oyun başlamadı ' + JSON.stringify(R));
@@ -42,6 +45,8 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   ok(R.end && R.end.a === 3 && R.allDone === 1, 'gün sonunda 3/3 olmadı ' + JSON.stringify([R.end, R.mid]));
   ok(R.cleared === null && R.reloadSame, 'kayıt/yükleme tutmadı');
   ok(R.bad === null && R.bad2 === null, 'bozuk kayıt kabul edildi ' + JSON.stringify([R.bad, R.bad2]));
+  ok(R.combo.m.join() === '1,1,1.05,1.1,1.15,1.2,1.25,1.25,1.25' && R.combo.n === 9 && R.combo.best === 9, 'seri çarpanı yanlış ' + JSON.stringify(R.combo));
+  ok(R.comboSad === 0 && R.comboLost === 0, 'seri bozulmadı ' + R.comboSad + '/' + R.comboLost);
   ok(!errs.length, 'sayfa hatası ' + errs.join(' | '));
   console.log(JSON.stringify(R));
   if (fail.length) { console.log('GUNLUK_FAIL\n - ' + fail.join('\n - ')); process.exitCode = 1; } else console.log('GUNLUK_OK');

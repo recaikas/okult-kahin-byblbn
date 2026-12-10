@@ -1,5 +1,5 @@
 /* Instagram Reels / TikTok / YouTube Shorts için dikey video kareleri.
-   v2.27: iki kip — promo (45 sn tanıtım: vapur, lodos, lokanta, Sefer Teknesi, ×3 hız) ve devlog (gelişim günlüğü: "Oyun geliştiriyoruz • Sezon 2 • Gün N").
+   v2.28: kapanış kartında oyunun tabela logosu; devlog Gün 1 metni gece cilasına göre. v2.27: iki kip — promo (45 sn tanıtım: vapur, lodos, lokanta, Sefer Teknesi, ×3 hız) ve devlog (gelişim günlüğü: "Oyun geliştiriyoruz • Sezon 2 • Gün N").
    540×960 @2x = 1080×1920, 30 fps, oyunun saati sanal adımlanır (capture-video.js ile aynı yöntem).
    Çıktı: store/video/reel-frames-<dil>/NNNNN.jpg
    Kullanım: node store/tools/capture-reel.js tr|en   (oyun klasörü 8099'da sunulmalı)
@@ -34,14 +34,14 @@ const T = {
 /* gelişim günlüğü metinleri (Sezon 2). Etiket: HATA / YENİ / DENGE */
 const D = {
   '1': { title: 'OYUN GELİŞTİRİYORUZ', sub: 'Sezon 2 • Gün ' + DAYN, s: [
-    ['', 'Bugün 1 saat oynadım, takıldığım her yeri not aldım'],
-    ['HATA', 'Çöp kutusu satılacak filetoyu yutuyordu. Düzeldi'],
-    ['DENGE', 'Vapur yolcuları artık %30 fazla ödüyor'],
-    ['YENİ', 'Sefer Teknesi: limanın kendi teknesi'],
-    ['YENİ', 'Av ağlara dolar, fazlası Hal\'e satılır'],
-    ['YENİ', 'GÜN kutusuna dokun: oyun ×3 hızda'],
-    ['DENGE', 'Yağmurda güveç ve füme %20 daha çok kazandırır'],
-  ], end: 'Yarın Gün ' + (parseInt(DAYN, 10) + 1) + ': telefon kontrolleri' }
+    ['', 'Bu gece oyunu baştan sona oynayıp elden geçirdim'],
+    ['YENİ', 'Günün İşleri: her gün 3 hedef, ödül ve ikramiye'],
+    ['YENİ', 'Bereket Serisi: memnun müşteri zinciri, +%25 kazanç'],
+    ['YENİ', 'Sefer Teknesi: dedenin teknesi yeniden denizde'],
+    ['YENİ', 'İlk seferde Liman Gazetesi özel sayı basar'],
+    ['HATA', 'Kalabalıkta karakter kaybolmuyor, GÜN kutusu kolay dokunuluyor'],
+    ['DENGE', 'Yeni açılış: tabela logosu, OYNA ve hemen başla'],
+  ], end: 'Yarın Gün ' + (parseInt(DAYN, 10) + 1) + ': müşteriler ve lokanta' }
 }[DAYN] || null;
 (async () => {
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
@@ -50,7 +50,7 @@ const D = {
   const errs = []; p.on('pageerror', e => { errs.push(e.message); console.log('ERR', e.message); });
   await p.evaluate(() => { const z = document.querySelector('#zoomSeg button[data-z="3"]'); if (z) z.click(); const s = document.getElementById('settingsScreen'); if (s) s.classList.add('hidden'); });
   /* v2.27: lokanta + tarif + tekne bu videoda açık (test bayrakları kapatır) */
-  await p.evaluate(() => { window.HK_LOK_OFF = 0; window.HK_LOK_EVOFF = 1; window.HK_TARIF_OFF = 0; window.HK_BOAT_OFF = 0; window.HK_WX_OFF = 1; });
+  await p.evaluate(() => { window.HK_LOK_OFF = 0; window.HK_LOK_EVOFF = 1; window.HK_TARIF_OFF = 0; window.HK_BOAT_OFF = 0; window.HK_WX_OFF = 1; window.HK_DJ_OFF = 0; window.HK_COMBO_OFF = 0; });   /* v2.28: Günün İşleri + Bereket Serisi de */
   await richCove(p, 20);
   const env = await p.evaluate(() => {
     const o = { lok: false, boat: false };
@@ -71,11 +71,12 @@ const D = {
       '#achPop,#pauseBadge,#toast{display:none!important}';
     document.head.appendChild(st);
     const c = document.createElement('div'); c.id = 'pc'; c.innerHTML = '<em></em><span></span>'; document.body.appendChild(c);
-    const k = document.createElement('div'); k.id = 'pcard'; k.innerHTML = '<i></i><h1></h1><img src="store/logo/logo-stacked-' + lang + '.png"><b></b>'; document.body.appendChild(k);
+    const k = document.createElement('div'); k.id = 'pcard'; k.innerHTML = '<i></i><h1></h1>' + (BT.logo ? '<canvas id="pcLogo" width="352" height="184" style="width:84%;image-rendering:pixelated"></canvas>' : '<img src="store/logo/logo-stacked-' + lang + '.png">') + '<b></b>'; document.body.appendChild(k);   /* v2.28: oyunun kendi tabela logosu */
     const bar = document.createElement('div'); bar.id = 'dvbar'; document.body.appendChild(bar);
     if (d) { bar.textContent = d.title + ' • ' + d.sub.toUpperCase(); }
     window.__cap = (txt, a, tag) => { c.querySelector('span').textContent = txt; const e = c.querySelector('em'); e.textContent = tag || ''; e.className = tag || ''; c.style.opacity = a; };
-    window.__card = (txt, a, h) => { k.querySelector('b').textContent = txt; k.querySelector('h1').textContent = h || ''; k.style.opacity = a; k.style.display = a > 0 ? 'flex' : 'none'; bar.style.display = d && !(a > 0) ? 'block' : 'none'; };
+    const lc = document.getElementById('pcLogo'); let lt = 0;
+    window.__card = (txt, a, h) => { if (lc && a > 0) { lt += 1 / 30; BT.logo(lc, lt); } k.querySelector('b').textContent = txt; k.querySelector('h1').textContent = h || ''; k.style.opacity = a; k.style.display = a > 0 ? 'flex' : 'none'; bar.style.display = d && !(a > 0) ? 'block' : 'none'; };
     document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden'));
   }, [T, MODE === 'devlog' ? D : null, lang]);
   await sleep(600);
