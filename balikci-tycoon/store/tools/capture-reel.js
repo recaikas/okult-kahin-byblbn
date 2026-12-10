@@ -87,7 +87,7 @@ const D = {
     if (!D) throw new Error('Bu gün için metin yok: ' + DAYN);
     const L = D.s;
     SEG = [
-      { at: 0, len: 3.2, card: D.sub, h: D.title, ferry: true },
+      { at: 0, len: 3.2, cap: D.sub + ': bugün ne değişti?', tag: '', ferry: true, from: [16.0, 1.0], to: [16.8, 0.6] },   /* ilk saniyede oynanış (kanca), başlık üst bantta */
       { at: 3.2, len: 4.5, cap: L[0][1], tag: L[0][0], from: [3.2, 2.2], to: [5.6, 3.0] },
       { at: 7.7, len: 4.5, cap: L[1][1], tag: L[1][0], from: [7.6, 1.6], to: [8.4, 3.2] },
       { at: 12.2, len: 4.5, cap: L[2][1], tag: L[2][0], from: [16.6, 0.6], to: [17.4, 0.2] },
@@ -99,7 +99,7 @@ const D = {
     ];
   } else {
     SEG = [
-      { at: 0, len: 3, card: T.open, ferry: true },
+      { at: 0, len: 3, cap: T.open, ferry: true, from: [16.0, 1.0], to: [16.8, 0.6] },   /* ilk saniyede oynanış, logo sonda */
       { at: 3, len: 5, cap: T.c1, from: [6.0, 3.2], to: [6.8, 7.8] },
       { at: 8, len: 5, cap: T.c2, from: [16.6, 0.6], to: [17.4, 0.2] },
       { at: 13, len: 5, cap: T.c3, wx: true, from: [11.2, 7.4], to: [11.9, 7.0] },
