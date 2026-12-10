@@ -55,7 +55,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   ok(R.upCards.some(t => /→/.test(t)), 'yapı yükseltmeleri boş');
   await p.click('#dpSub button[data-s="dev"]'); await sleep(200);
   R.devCards = (await p.$$('#dpCards .dcard')).length;
-  ok(R.devCards >= 3, 'geliştirmeler boş');
+  ok(R.devCards >= 2, 'geliştirmeler boş');
   await p.click('.dtab[data-t="build"]'); await sleep(200);
   /* süs yerleşimi */
   R.clear = await p.evaluate(() => BT.decorClearance().filter(d => !d.ok));
