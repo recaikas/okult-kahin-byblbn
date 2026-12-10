@@ -42,6 +42,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   R.roles = await p.evaluate(async () => {
     BT.areas.forEach(a => { a.lvl = 3; }); BT.rebuildCounters();
     const r = { z0: BT.zoneRoles(0), z3: BT.zoneRoles(3), cap3: BT.zoneStaffCap(3) };
+    if (BT.lok && BT.lok.X && BT.lok.X.setBuildZone) BT.lok.X.setBuildZone(3);   /* v2.24+: PERSONEL bölge çipiyle seçilir */
     document.querySelector('.dtab[data-t="staff"]').click(); await new Promise(q => setTimeout(q, 200));
     const cards = [...document.querySelectorAll('#dpCards .dcard')];
     const i3 = cards.findIndex(c => /Balıkçı Mutfağı/.test(c.innerText) && /Personel|personel/.test(c.innerText));
