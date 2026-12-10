@@ -2319,7 +2319,7 @@ function loadDay(d) {
   if (d && d.dst && typeof d.dst === 'object') {
     var ds = d.dst;
     day.st.inc = numIn(ds.inc, 0, 1e13); day.st.served = numIn(ds.served, 0, 1e7, true); day.st.lost = numIn(ds.lost, 0, 1e7, true); day.st.fish = numIn(ds.fish, 0, 1e8, true);
-    day.st.by = numMap(ds.by); day.st.out = numMap(ds.out); day.st.wage = numIn(ds.wage, 0, 1e12); day.st.tax = numIn(ds.tax, 0, 1e12);
+    day.st.by = numMap(ds.by); day.st.out = numMap(ds.out); day.st.wage = numIn(ds.wage, 0, 1e12); day.st.tax = numIn(ds.tax, 0, 1e12); day.st.fume = numIn(ds.fume, 0, 1e8, true); day.st.boat = numIn(ds.boat, 0, 1e5, true);
     if (Array.isArray(ds.spec)) day.st.spec = ds.spec.filter(function (q) { return typeof q === 'string' && q.length < 40; }).slice(0, 40);
   }
   /* v2.21: gün kartı açıkken kaydedilip yüklenen oyun günü ikinci kez kapatmaz (çift kira/maaş, inşaat günü atlama): yeni güne geçilir */
@@ -2663,7 +2663,7 @@ var day = {
   n: 1, t: 0, phase: 'play', ph: 0, market: false,
   st: null, last: null
 };
-function newDayStats() { return { inc: 0, served: 0, lost: 0, fish: 0, by: {}, out: {}, outAt: {}, spec: [], wage: 0, tax: 0 }; }   /* v2.21: maaş + vergi gün kartında */
+function newDayStats() { return { inc: 0, served: 0, lost: 0, fish: 0, by: {}, out: {}, outAt: {}, spec: [], wage: 0, tax: 0, fume: 0, boat: 0 }; }   /* v2.21: maaş + vergi gün kartında */
 day.st = newDayStats();
 function isMarketDay(n) { return n > 1 && n % MARKET_EVERY === 0; }
 function dayNext() { return isMarketDay(day.n + 1); }
@@ -2673,6 +2673,7 @@ function noteDayIncome(v) { day.st.inc += v; }
 function noteDaySale(cu) {
   day.st.served++;
   day.st.fish += cu.ord.need;
+  if (cu.ord.k === 'fume') day.st.fume = (day.st.fume | 0) + cu.ord.need;   /* v2.28: Günün İşleri */
   var key = cu.ord.f;
   day.st.by[key] = (day.st.by[key] || 0) + cu.ord.need;
 }
@@ -2785,6 +2786,7 @@ function endDay() {
     wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0), wait: counters.reduce(function (a, c) { return a + trayValue(c); }, 0),
     next: isMarketDay(day.n + 1), auc: auc, wx: day.st.wx ? 1 : 0   /* v2.26: lodos/yağmur günü */
   };
+  day.last.dj = djDayEnd();                        /* v2.28: Günün İşleri (sakin gün işi gün sonunda biter) */
   day.last.pet = petDayEnd();                      /* v2.18-deneme: hayvanların mama ücreti */
   day.last.rent = rentDayEnd();                    /* v2.24-deneme: dükkân kirası (kapalı olsa da) */
   day.last.opex = opexDayEnd(day.last.inc);        /* v2.25: işletme gideri (ciro payı) */
@@ -2811,6 +2813,7 @@ function beginNextDay(skipPrep) {
   day.market = isMarketDay(day.n);
   insDue();                                        /* v2.18-deneme: gün başında biten inşaatlar tamamlanır */
   day.st = newDayStats();
+  djNew();                                         /* v2.28: Günün İşleri */
   day.t = 0;
   TAX.on = false;
   if (day.n % TAX_EVERY === TAX_EVERY - 1 && (taxQ().items > 0 || taxDebtNext() > 0)) setTimeout(function () {   /* v2.14: bir gün önceden haber */
@@ -3469,7 +3472,7 @@ var PADS = [
 var S = {
   cash: 0, rep: 0, capLvl: 0, spdLvl: 0, priceLvl: 0,
   served: 0, lost: 0, caught: 0, tut: 0, started: false, play: 0, savedAt: 0,
-  earned: 0, company: '', runId: '', ctrl: 0, auto: [], hero: null, autoMin: 0, met: [], env: 0, fumeM: [0, 0, 0], smkLv: 0, specLast: {}, mgr: [], mgrCand: [], chSeen: false, chSeenPct: 0, ch1: false, roadFl: 0, roadBb: 0, adLv: 0, ads: [], capHint: 0, lvFloor: 0, names: [], story: null, custSeen: {}, specN: {}, custNewF: false, stallSt: {}, help: {}, jobs: [], mx: null, specForce: null, emek: 1, emekGift: 1, rentD: 0, rentN: 0, opexD: 0, opexN: 0, stLv: {}, boat: null     /* v2.18-deneme: emek = Emekçi Mod (bu dalda varsayılan açık), emekGift = eski kayıt hediyesi verildi; skor: kasaya giren toplam gelir + işletme adı */
+  earned: 0, company: '', runId: '', ctrl: 0, auto: [], hero: null, autoMin: 0, met: [], env: 0, fumeM: [0, 0, 0], smkLv: 0, specLast: {}, mgr: [], mgrCand: [], chSeen: false, chSeenPct: 0, ch1: false, roadFl: 0, roadBb: 0, adLv: 0, ads: [], capHint: 0, lvFloor: 0, names: [], story: null, custSeen: {}, specN: {}, custNewF: false, stallSt: {}, help: {}, jobs: [], mx: null, specForce: null, emek: 1, emekGift: 1, rentD: 0, rentN: 0, opexD: 0, opexN: 0, stLv: {}, boat: null, dj: null, djStreak: 0     /* v2.18-deneme: emek = Emekçi Mod (bu dalda varsayılan açık), emekGift = eski kayıt hediyesi verildi; skor: kasaya giren toplam gelir + işletme adı */
 };
 /* skor: kasaya giren her gerçek gelir (satış, mezat, bina, kontrat, temettü, işletme).
    İade ve hisse satışı sayılmaz — skor "kazanılan para"dır, çevrilen para değil. */
@@ -3642,7 +3645,7 @@ function buildSave() {
     adLv: adLvl(), ads: adSave(),                     /* v2.18-deneme: İlan Bürosu seviyesi + yayındaki reklamlar [{id, left}] */
     insaat: insSave(),                                /* v2.18-deneme: sürmekte olan inşaatlar {bina: {lv, left}} */
     day: [day.n, Math.round(day.t), day.market ? 1 : 0, day.feat || '', (day.spec || []).join(','), day.sp || 0, day.normals || 0, day.phase === 'summary' ? 1 : 0, day.sp3 || 0],
-    dst: { inc: Math.round(day.st.inc || 0), served: day.st.served | 0, lost: day.st.lost | 0, fish: day.st.fish | 0, by: day.st.by || {}, out: day.st.out || {}, spec: (day.st.spec || []).slice(0, 40), wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0) },   /* v2.21: gün istatistiği */
+    dst: { inc: Math.round(day.st.inc || 0), served: day.st.served | 0, lost: day.st.lost | 0, fish: day.st.fish | 0, by: day.st.by || {}, out: day.st.out || {}, spec: (day.st.spec || []).slice(0, 40), wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0), fume: day.st.fume | 0, boat: day.st.boat | 0 },   /* v2.21: gün istatistiği (v2.28: füme + sefer) */
     stalls: counters.map(function (c) { return [c.key, c.open ? 1 : 0]; }),
     workers: workers.filter(function (w) { return !ROLES[w.role].lok; }).map(function (w) { return (w.lv | 0) > 1 ? [w.role, w.zone === undefined ? 0 : w.zone, w.lv | 0] : [w.role, w.zone === undefined ? 0 : w.zone]; }),   /* v2.18-deneme: usta seviyesi (yoksa 1) */
     emek: S.emek === 0 ? 0 : 1, eg: S.emekGift ? 1 : 0, nb: emekBoxSave(), pet: petSave(),   /* v2.18-deneme: hayvanlar */
@@ -3654,6 +3657,7 @@ function buildSave() {
     road: [S.roadFl | 0, S.roadBb | 0],               /* v1.9.3: yol çiçeklikleri + reklam panoları */
     rent: [S.rentD | 0, S.rentN ? 1 : 0],
     opx: [S.opexD | 0, S.opexN ? 1 : 0],
+    dj: djSave(),                                     /* v2.28: Günün İşleri */
     boat: boatSave(),                                 /* v2.27: Sefer Teknesi */               /* v2.26.3: işletme gideri geçişi + ilk bilgi verildi */             /* v2.24-deneme: kira başlangıç günü + ilk bilgi verildi */
     q: queueSave(),                                   /* v1.9.1: tezgâh stoğu, kasadaki para ve kuyruktaki müşteriler */
     loose: looseSave(),                               /* v2.21: masa/hasır/ağ stoğu ve eldeki mallar */
@@ -3841,6 +3845,7 @@ function loadFrom(d) {
     S.rentD = rnt ? numIn(rnt[0], 0, 1e6, true) : day.n + 1; S.rentN = rnt && rnt[1] ? 1 : 0;
     var opx = Array.isArray(d.opx) ? d.opx : null;    /* v2.26.3: eski kayıt → gider yüklemeden sonraki günden kademeli */
     S.opexD = opx ? numIn(opx[0], 0, 1e6, true) : day.n + 1; S.opexN = opx && opx[1] ? 1 : 0;
+    djLoad(d.dj);                                     /* v2.28: Günün İşleri */
     boatLoad(d.boat);                                 /* v2.27: Sefer Teknesi */
     emekLoading = d.emek !== undefined;               /* v2.18-deneme: bu daldaki kayıt mod kapalıyken açılsa da emek kadrosu düşmesin */
     if (d.workers) d.workers.forEach(function (r) {
@@ -8729,11 +8734,16 @@ function syncHUD(dt) {
   } else {
     var o = urgentOrder();
     /* §7: görev bandı yalnız gerektiğinde */
+    var djH = o && o.pat < 26 ? null : djHud();
     if (o && o.pat < 26) {
-      el.objective.classList.remove('hidden');
+      el.objective.classList.remove('hidden'); el.objective.classList.remove('dj');
       el.objLbl.textContent = T('orderOf', { n: UP(NM(o.type.n)) });
       el.objText.textContent = prodName(o.ord.k, o.ord.f) + ' x' + (o.ord.need - o.ord.got) + ' - ' + Math.ceil(o.pat) + 's';
-    } else el.objective.classList.add('hidden');
+    } else if (djH) {                                  /* v2.28: Günün İşleri — sıradaki işin ilerlemesi */
+      el.objective.classList.remove('hidden'); el.objective.classList.add('dj');
+      if (el.objLbl.textContent !== djH.l) el.objLbl.textContent = djH.l;
+      if (el.objText.textContent !== djH.t) el.objText.textContent = djH.t;
+    } else { el.objective.classList.add('hidden'); el.objective.classList.remove('dj'); }
   }
   /* v1.2 gün çipi */
   el.dayNum.textContent = day.n + (day.market ? ' 🐟' : '');
@@ -9371,6 +9381,7 @@ function showDayCard() {
   if (outT > 0) { var net = Math.round(L.inc - outT); h += dayRow(net >= 0 ? '📈' : '📉', T('dayNet'), '<b style="color:' + (net >= 0 ? 'var(--green)' : '#ff6b5a') + '">' + (net < 0 ? '−' : '+') + money(Math.abs(net)) + '</b>'); }
   if (L.wait >= 1) h += dayRow('🪙', T('dayWait'), money(L.wait));
   if (L.wx) h += dayRow('🌧️', T('wxDayL'), T('wxDayV'));   /* v2.26 */
+  if (L.dj && L.dj.n) h += dayRow('📋', T('djDay'), L.dj.a + '/' + L.dj.n + (L.dj.v > 0 ? '  +' + money(L.dj.v) : ''), L.dj.a ? 'g' : '');   /* v2.28 */
   if (L.insp) h += dayRow('🕵️', T('dayInsp'), T(L.insp.good ? 'inspGood' : 'inspBad', { v: money(L.insp.v), r: L.insp.r }), L.insp.good ? 'g' : 'r');
   if (S.company) {
     submitScore(true);
@@ -9894,6 +9905,7 @@ function gameStep(dt, sim) {
   updateCustomers(dt);
   updateTax(dt);                    /* v2.14 — vergi memuru */
   updateGz(dt);                     /* v2.16 — gazeteci çocuk + yerdeki özel sayı */
+  djTick(dt);                       /* v2.28 — Günün İşleri */
   adTick(dt);                       /* v2.18-deneme — İlan Bürosu: tellal, gazeteci çocuk, dolmuş, radyo */
   ferryTick(dt);                    /* v2.26 — yolcu vapuru */
   boatTick(dt);                     /* v2.27 — Sefer Teknesi */
@@ -12472,6 +12484,7 @@ function boatLand() {
   });
   if (cash > 0) { S.cash += cash; noteDayIncome(cash); addFloat(d.x, d.y - 0.6, '+' + money(cash), '#ffe27a'); }
   q.sea = 0; q.n = (q.n | 0) + 1; q.st = 0; q.t = 0;
+  day.st.boat = (day.st.boat | 0) + 1;                  /* v2.28: Günün İşleri */
   toast(T(cash > 0 ? 'boatBackHal' : 'boatBack', { c: parts.join(', '), v: money(cash) }));
   sfx.coin(); BOAT.catchN = 2.5;
   save();
@@ -12588,6 +12601,96 @@ Object.assign(STR.tr, { rainHot: '🌧️ Yağmur: sıcak yemek ve füme %20 faz
 Object.assign(STR.en, { rainHot: '🌧️ Rain: hot dishes and smoked fish earn 20% more, the restaurant fills up' });
 Object.assign(STR.tr, { spdSet: '⏩ Oyun hızı ×{n}', spdLater: 'Önce limanı tanı: öğretici bitince hızlandırabilirsin', spdHint: '💡 GÜN kutusuna dokunarak oyunu ×2, ×3 hızlandırabilirsin' });
 Object.assign(STR.en, { spdSet: '⏩ Game speed ×{n}', spdLater: 'Learn the harbor first: speed-up unlocks after the tutorial', spdHint: '💡 Tap the DAY box to run the game at ×2 or ×3' });
+
+/* =========================================================
+   v2.28 — GÜNÜN İŞLERİ: öğretici bitince her gün 3 küçük iş (hizmet, ciro, füme, sefer, özel müşteri, sakin gün).
+   Biten iş hemen ödül verir (para + itibar); üçü birden biterse "Tam gün" ikramiyesi. Gece notlarındaki
+   "ilk 21 gün ölü zaman" için: oyuncunun her gün kovalayacağı bir şey olur. Kayıtta S.dj = { d, j: [[id, n, done]], all }.
+   ========================================================= */
+var DJ = { t: 0 };
+function djOn() { return !window.HK_DJ_OFF && S.started && S.tut >= tutN(); }
+function djAvgInc() { return Math.max(200 + 150 * Math.min(repLevel(), 12), (typeof RET !== 'undefined' && RET.dayInc) || 0); }   /* bugünkü ciroya bakmaz: ödül gün içinde şişmesin */
+function djNice(v) { var m = v >= 5000 ? 500 : v >= 1000 ? 100 : 50; return Math.max(m, Math.round(v / m) * m); }
+function djReward() { return djNice(djAvgInc() * 0.15); }
+var DJ_POOL = {
+  serve: { g: 'a', ok: function () { return true; }, n: function (lv) { return 8 + 3 * Math.min(lv, 10); }, cur: function () { return day.st.served | 0; } },
+  fish:  { g: 'a', ok: function () { return true; }, n: function (lv) { return 15 + 8 * Math.min(lv, 10); }, cur: function () { return day.st.fish | 0; } },
+  inc:   { g: 'b', ok: function () { return day.n >= 2; }, n: function () { return djNice(djAvgInc() * 1.1); }, cur: function () { return Math.round(day.st.inc || 0); }, money: 1 },
+  fume:  { g: 'c', ok: function () { return !AREAS[smoker.z].locked; }, n: function (lv) { return 4 + 2 * Math.min(lv, 8); }, cur: function () { return day.st.fume | 0; } },
+  boat:  { g: 'c', ok: function () { return boatOwned(); }, n: function () { return 2; }, cur: function () { return day.st.boat | 0; } },
+  spec:  { g: 'c', ok: function () { return !!(day.spec && day.spec.length); }, n: function () { return 2; }, cur: function () { return (day.st.spec || []).length; } },
+  calm:  { g: 'c', ok: function () { return true; }, n: function () { return 1; }, cur: function () { return 0; }, end: 1 }
+};
+function djNew() {
+  S.dj = null;
+  if (window.HK_DJ_OFF || S.tut < tutN()) return;
+  var lv = repLevel(), r = seedRnd((day.n * 7919 + (String(S.runId || '').length * 31)) >>> 0), pick = function (g) {
+    var ids = Object.keys(DJ_POOL).filter(function (k) { return DJ_POOL[k].g === g && DJ_POOL[k].ok(); });
+    return ids.length ? ids[Math.floor(r() * ids.length)] : null;
+  };
+  var a = pick('a'), ids = [a, pick('b') || (a === 'serve' ? 'fish' : 'serve'), pick('c')].filter(function (q, i, a) { return q && a.indexOf(q) === i; });
+  S.dj = { d: day.n, j: ids.map(function (id) { return [id, DJ_POOL[id].n(lv), 0]; }), all: 0, v: 0 };
+}
+function djText(j) {
+  var p = DJ_POOL[j[0]]; if (!p) return '';
+  var t = T('dj_' + j[0], { n: p.money ? money(j[1]) : j[1] });
+  if (j[2]) return '✓ ' + t;
+  if (p.end) return t + ' (' + T('djLost', { n: day.st.lost | 0 }) + ')';
+  var c = Math.min(j[1], p.cur());
+  return t + ' (' + (p.money ? money(c) + '/' + money(j[1]) : c + '/' + j[1]) + ')';
+}
+function djDone(j) {
+  j[2] = 1;
+  var v = djReward(), rp = 4 + 2 * Math.min(repLevel(), 10);
+  S.cash += v; S.rep += rp; S.dj.v = (S.dj.v || 0) + v;
+  addFloat(player.x, player.y - 1.4, '+' + money(v), '#ffe27a'); addPuff(player.x, player.y, '#ffc94a');
+  sfx.star(); toast(T('djOK', { t: T('dj_' + j[0], { n: DJ_POOL[j[0]].money ? money(j[1]) : j[1] }), v: money(v) }));
+  if (!S.dj.all && S.dj.j.every(function (q) { return q[2]; })) {
+    S.dj.all = 1; var b = djNice(v * 1.5); S.cash += b; S.dj.v += b;
+    setTimeout(function () { sfx.coin(); toast(T('djAll', { v: money(b) })); }, 1400);
+    S.djStreak = (S.djStreak | 0) + 1;
+  }
+  checkRepLevel(); save();
+}
+function djTick(dt) {
+  if (!djOn() || day.phase !== 'play') return;
+  if (!S.dj || S.dj.d !== day.n) { djNew(); return; }
+  DJ.t += dt; if (DJ.t < 0.5) return; DJ.t = 0;
+  for (var i = 0; i < S.dj.j.length; i++) {
+    var j = S.dj.j[i], p = DJ_POOL[j[0]];
+    if (!j[2] && p && !p.end && p.cur() >= j[1]) djDone(j);
+  }
+}
+function djDayEnd() {
+  if (!S.dj || S.dj.d !== day.n) return null;
+  S.dj.j.forEach(function (j) { if (!j[2] && DJ_POOL[j[0]] && DJ_POOL[j[0]].end && !(day.st.lost | 0) && (day.st.served | 0) >= 5) djDone(j); });
+  var a = S.dj.j.filter(function (j) { return j[2]; }).length;
+  if (!S.dj.all) S.djStreak = 0;
+  return { a: a, n: S.dj.j.length, v: S.dj.v || 0 };
+}
+function djHud() {
+  if (!djOn() || !S.dj || S.dj.d !== day.n || day.phase !== 'play') return null;
+  var a = S.dj.j.filter(function (j) { return j[2]; }).length, nx = null;
+  for (var i = 0; i < S.dj.j.length; i++) if (!S.dj.j[i][2]) { nx = S.dj.j[i]; break; }
+  if (!nx) return null;
+  return { l: T('djLbl', { a: a, b: S.dj.j.length }), t: djText(nx) };
+}
+function djSave() { return S.dj ? [S.dj.d | 0, S.dj.j.map(function (j) { return [j[0], j[1], j[2] ? 1 : 0]; }), S.dj.all ? 1 : 0, Math.round(S.dj.v || 0), S.djStreak | 0] : null; }
+function djLoad(a) {
+  S.dj = null; S.djStreak = 0;
+  if (!Array.isArray(a) || !Array.isArray(a[1])) return;
+  var j = a[1].filter(function (q) { return Array.isArray(q) && DJ_POOL[q[0]] && isFinite(q[1]) && q[1] > 0 && q[1] < 1e9; }).slice(0, 3)
+    .map(function (q) { return [q[0], Math.round(q[1]), q[2] ? 1 : 0]; });
+  if (!j.length) return;
+  S.dj = { d: Math.max(1, parseInt(a[0], 10) || 1), j: j, all: a[2] ? 1 : 0, v: numIn(a[3], 0, 1e12) };
+  S.djStreak = numIn(a[4], 0, 1e5, true);
+}
+Object.assign(STR.tr, { djLbl: 'GÜNÜN İŞLERİ {a}/{b}', djDay: 'Günün işleri', djLost: 'kaçan {n}', djOK: '📋 İş tamam: {t} • +{v}', djAll: '🏅 Tam gün! Üç iş de bitti • ikramiye +{v}',
+  dj_serve: '{n} müşteriye hizmet et', dj_fish: 'Tezgâhtan {n} balık sat', dj_inc: 'Bugün {n} ciro yap', dj_fume: '{n} füme sat', dj_boat: 'Tekneyle {n} sefer tamamla',
+  dj_spec: '{n} özel müşteri ağırla', dj_calm: 'Kimseyi kızgın gönderme' });
+Object.assign(STR.en, { djLbl: "TODAY'S JOBS {a}/{b}", djDay: "Today's jobs", djLost: 'lost {n}', djOK: '📋 Job done: {t} • +{v}', djAll: '🏅 Full day! All three jobs done • bonus +{v}',
+  dj_serve: 'Serve {n} customers', dj_fish: 'Sell {n} fish at the stalls', dj_inc: 'Make {n} in sales today', dj_fume: 'Sell {n} smoked fish', dj_boat: 'Finish {n} boat trips',
+  dj_spec: 'Host {n} special customers', dj_calm: 'Send nobody away angry' });
 
 function meydanCards(out) {
   var lvNow = repLevel(), nx;
@@ -21698,6 +21801,7 @@ if (netOn()) fbFlush();                                  /* açılışta bekleye
 window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /* bağlantı gelince bekleyen görüşler */
 
 window.BT = {
+  dj: { st: function () { return S.dj; }, new: djNew, tick: function (dt) { DJ.t = 1; djTick(dt || 0); }, end: djDayEnd, hud: djHud, save: djSave, load: djLoad, POOL: DJ_POOL },   /* v2.28 (test) */
   logo: function (cv, t) { drawLogo(cv, t || 0); },   /* v2.28 (test) */
   st: { lv: stLv, steps: stSteps, spd: stSpd, cnt: stCnt, profit: stProfit, cost: stCost, price: stPrice, buy: stBuy, cards: stCards, trayCap: trayCap, areaStock: areaStock, pileCap: pileCap, areaNetMul: areaNetMul, smokerMax: smokerMax, crateCap: crateCap, smokeBoost: smokeBoost, KINDS: ST_KINDS, deco: drawStationLvDeco },   /* v2.22-ist (test) */
   depo: { rawCount: rawCount, coldCount: coldCount, rawCap: rawCap, coldCap: coldCap, rawFree: rawFree, depotFree: depotFree, depotCap: depotCap, depotHasKiler: depotHasKiler, wings: DEPOT_WINGS,
