@@ -1478,7 +1478,7 @@ if (SHOT) fs.mkdirSync(SHOT, { recursive: true });
     const vEmek = [[1300, 1], [13800, 1], [28500, 1], [46500, 0.5]].map(c => Math.round(c[0] * 0.75 * 0.03 * c[1])).join();   /* v2.21: lokanta Sv1 ×0,5 */
     ok(r.costs === '0,1300,13800,28500,98700', 'açılış bedelleri ×3 (Fümehane, Mutfak, Lokanta): ' + r.costs);
     ok(r.emek && r.lv1 === vEmek && r.iskele === 0 && r.zones === '1,2,3,4', 'kira = açılış bedelinin %3\'ü (Emekçi ölçeği), iskele kirasız: ' + JSON.stringify(r));
-    ok(r.f2 === Math.round(13800 * 0.75 * 0.03 * 1.5) && r.f3 === Math.round(13800 * 0.75 * 0.03 * 2) && r.l3 === Math.round(46500 * 0.75 * 0.03 * 0.8) && r.l5 === Math.round(46500 * 0.75 * 0.03 * 1.1), 'Sv2 ×1,5, Sv3 ×2; lokanta (v2.21) Sv3 ×0,8, Sv5 ×1,1: ' + JSON.stringify(r));
+    ok(r.f2 === Math.round(13800 * 0.75 * 0.03 * 1.5) && r.f3 === Math.round(13800 * 0.75 * 0.03 * 2) && r.l3 === Math.round(46500 * 0.75 * 0.03 * 0.6) && r.l5 === Math.round(46500 * 0.75 * 0.03 * 0.7), 'Sv2 ×1,5, Sv3 ×2; lokanta (v2.26.3) Sv3 ×0,6, Sv5 ×0,7: ' + JSON.stringify(r));
     ok(r.work === '1,1.2,1.24,1,1', 'seviye etkisi: Sv3 personel +%20, müşteri +%24 (lokanta ve bölgesiz işçi hariç): ' + r.work);
     ok(r.n === 4 && r.paid === r.tot && r.rentN === 1 && r.low === '0,100,true', 'kapalı dükkân da kira öder, kasa yetmezse 0: ' + JSON.stringify(r));
     ok(r.oldD === 'true,true', 'eski kayıt: kira yeni gün başından: ' + r.oldD);

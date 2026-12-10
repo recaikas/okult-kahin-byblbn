@@ -2003,8 +2003,14 @@ function hireCost(role, z) {
   var have = role === 'halhamal' ? halStaff() : DEPOT_ROLES.indexOf(role) >= 0 ? depotStaff() : zoneStaff(z);
   if (ROLES[role] && ROLES[role].zone && z >= 0) have = Math.max(0, have - (z === KITCHEN_Z ? 1 : 0));   /* v2.0: Mutfak'ın 5. rolü fiyatı katlamasın */
   if (role === 'kasiyer' && z >= 0 && roleCount(z, 'kasiyer') === 0) have = Math.min(have, 1);   /* v2.21: bölgenin ilk Tahsildar'ı sıra basamağına binmez (kasası dolan tezgâh müşteri almıyor; şart) */
-  return upCost(Math.round(base * Math.pow(emek() && ROLES[role].zone ? EMEK_HIRE_GROW : 1.85, have) * (1 + (z || 0) * 0.35)));   /* v2.18-deneme: Emekçi Mod artışı */
+  var c = upCost(Math.round(base * Math.pow(emek() && ROLES[role].zone ? EMEK_HIRE_GROW : 1.85, have) * (1 + (z || 0) * 0.35)));   /* v2.18-deneme: Emekçi Mod artışı */
+  if (firstHire(role)) c = Math.max(50, Math.round(c * FIRST_HIRE / 10) * 10);   /* v2.28: ilk personel indirimi */
+  return c;
 }
+/* v2.28: öğreticinin "ilk personel" adımı 2. günde $80 kasayla $800 istiyordu (elle oynayışta en uzun bekleme).
+   Hiç bölge personeli yokken ilk işe alım %70 indirimli; HK_FH_OFF eski testler için. */
+var FIRST_HIRE = 0.3;
+function firstHire(role) { return !window.HK_FH_OFF && !!ROLES[role] && !!ROLES[role].zone && staffTotal() === 0; }
 function workerSpeedMul() { return 1 + slotEff(null, 'wspeed') + perkSum('wspeed') + servEff('wspeed'); }
 
 /* ---------------- büyük proje (GDD §23) ---------------- */
@@ -5268,6 +5274,7 @@ function tutProgress() {
   if (emek()) {
     if (S.tut === 1 || S.tut === 2) { var n2 = 0; for (var i2 = 0; i2 < player.carry.length; i2++) if (isFish(player.carry[i2])) n2++; return n2 ? ' · 🐟 ' + n2 : ''; }
     if (S.tut === 4) { var g2 = 0; for (var j2 = 0; j2 < player.carry.length; j2++) if (isGoods(player.carry[j2])) g2++; return g2 ? ' · 🍽 ' + g2 : ''; }
+    if (S.tut === 7 && !window.HK_FH_OFF) { var hc = hireCost('tezgahtar', 0); return ' · ' + money(Math.min(S.cash, hc)) + '/' + money(hc) + (S.cash >= hc ? ' ✓' : ''); }   /* v2.28: ne kadar kaldı */
     return '';
   }
   if (S.tut === 1 || S.tut === 2) { var n = 0; for (var i = 0; i < player.carry.length; i++) if (isFish(player.carry[i])) n++; return n ? ' · 🐟 ' + n : ''; }
@@ -8376,7 +8383,7 @@ function playerOccluded() {
   var occ = [];
   if (!AREAS[project.z].locked && project.done) occ.push({ x: project.x, y: project.y, w: 60, h: 62 });
   for (i = 0; i < PLOTS.length; i++) if (PLOTS[i].b && plotActive(PLOTS[i])) occ.push({ x: PLOTS[i].x, y: PLOTS[i].y, w: 46, h: 72 });
-  for (i = 0; i < counters.length; i++) if (!AREAS[counters[i].z].locked) occ.push({ x: counters[i].x, y: counters[i].y, w: 30, h: 30 });
+  for (i = 0; i < counters.length; i++) if (!AREAS[counters[i].z].locked) occ.push({ x: counters[i].x, y: counters[i].y, w: 34, h: 44 });   /* v2.28: tente de örter (elle oynayışta oyuncu tentenin arkasında kayboluyordu) */
   for (i = 0; i < SLOTS.length; i++) if (SLOTS[i].b && slotActive(SLOTS[i])) occ.push({ x: SLOTS[i].x, y: SLOTS[i].y, w: 26, h: 28 });
   if (!AREAS[smoker.z].locked) occ.push({ x: smoker.x, y: smoker.y, w: 26, h: 26 });
   if (!AREAS[kitchen.z].locked) occ.push({ x: kitchen.x, y: kitchen.y, w: 26, h: 26 });
