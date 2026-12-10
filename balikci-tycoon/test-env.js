@@ -27,14 +27,14 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   /* YAPI › Dekoratif: seviye yetmezse kilitli, parası yetmezse alınmaz, ikisi de varsa alınır */
   await p.evaluate(() => { BT.achMute(true); BT.S.rep = 0; BT.S.cash = 50000; });   /* başarım ödülleri para kontrolünü bozmasın */
   await p.click('.dtab[data-t="build"]'); await sleep(250); await p.click('#dpSub button[data-s="decor"]'); await sleep(250);
-  R.locked = await p.evaluate(() => { const c = document.querySelector('#dpCards .dcard'); return { t: c.querySelector('b').textContent, btn: c.querySelector('.buy').textContent }; });
+  R.locked = await p.evaluate(() => { const c = [...document.querySelectorAll('#dpCards .dcard')].find(c => /Yol|Arnavut|Kaldırım/.test((c.querySelector('b') || {}).textContent || '')); return { t: c.querySelector('b').textContent, btn: c.querySelector('.buy').textContent }; });
   ok(/Çakıl Yol/.test(R.locked.t) && /Seviye 3/.test(R.locked.btn), 'çakıl yol kartı kilitli değil ' + JSON.stringify(R.locked));
-  await p.evaluate(() => document.querySelector('#dpCards .dcard .buy').click()); await sleep(200);
+  await p.evaluate(() => [...document.querySelectorAll('#dpCards .dcard')].find(c => /Yol|Arnavut|Kaldırım/.test((c.querySelector('b') || {}).textContent || '')).querySelector('.buy').click()); await sleep(200);
   ok(await p.evaluate(() => BT.envStage()) === 0, 'seviye şartı olmadan alındı');
   await p.evaluate(() => { BT.S.rep = 50; }); await p.click('#dpSub button[data-s="decor"]'); await sleep(250);
   const flow0 = await p.evaluate(() => BT.envFlow());
-  for (let k = 0; k < 2; k++) { await p.evaluate(() => document.querySelector('#dpCards .dcard .buy').click()); await sleep(200); }
-  R.bought = await p.evaluate(() => ({ env: BT.envStage(), cash: BT.S.cash, flow: BT.envFlow(), next: document.querySelector('#dpCards .dcard b').textContent }));
+  for (let k = 0; k < 2; k++) { await p.evaluate(() => [...document.querySelectorAll('#dpCards .dcard')].find(c => /Yol|Arnavut|Kaldırım/.test((c.querySelector('b') || {}).textContent || '')).querySelector('.buy').click()); await sleep(200); }
+  R.bought = await p.evaluate(() => ({ env: BT.envStage(), cash: BT.S.cash, flow: BT.envFlow(), next: [...document.querySelectorAll('#dpCards .dcard')].find(c => /Yol|Arnavut|Kaldırım/.test((c.querySelector('b') || {}).textContent || '')).querySelector('b').textContent }));
   ok(flow0 === 0 && R.bought.env === 1 && R.bought.cash === 48200 && R.bought.flow > 0.07 && /Arnavut/.test(R.bought.next), 'çakıl yol alınamadı ' + JSON.stringify(R.bought));
   await sleep(1300);
   R.toast = await p.evaluate(() => document.getElementById('toast').textContent);
