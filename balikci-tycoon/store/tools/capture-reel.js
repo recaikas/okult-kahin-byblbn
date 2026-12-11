@@ -1,5 +1,5 @@
 /* Instagram Reels / TikTok / YouTube Shorts için dikey video kareleri.
-   v2.28: kapanış kartında oyunun tabela logosu; devlog Gün 1 metni gece cilasına göre. v2.27: iki kip — promo (45 sn tanıtım: vapur, lodos, lokanta, Sefer Teknesi, ×3 hız) ve devlog (gelişim günlüğü: "Oyun geliştiriyoruz • Sezon 2 • Gün N").
+   v2.28: kapanış kartında oyunun tabela logosu; devlog Gün 1 metni gece cilasına göre; Gün 2: 2.28.1 hata avı. v2.27: iki kip — promo (45 sn tanıtım: vapur, lodos, lokanta, Sefer Teknesi, ×3 hız) ve devlog (gelişim günlüğü: "Oyun geliştiriyoruz • Sezon 2 • Gün N").
    540×960 @2x = 1080×1920, 30 fps, oyunun saati sanal adımlanır (capture-video.js ile aynı yöntem).
    Çıktı: store/video/reel-frames-<dil>/NNNNN.jpg
    Kullanım: node store/tools/capture-reel.js tr|en   (oyun klasörü 8099'da sunulmalı)
@@ -41,7 +41,15 @@ const D = {
     ['YENİ', 'İlk seferde Liman Gazetesi özel sayı basar'],
     ['HATA', 'Kalabalıkta karakter kaybolmuyor, GÜN kutusu kolay dokunuluyor'],
     ['DENGE', 'Yeni açılış: tabela logosu, OYNA ve hemen başla'],
-  ], end: 'Yarın Gün ' + (parseInt(DAYN, 10) + 1) + ': müşteriler ve lokanta' }
+  ], end: 'Yarın Gün ' + (parseInt(DAYN, 10) + 1) + ': müşteriler ve lokanta' },
+  '2': { title: 'OYUN GELİŞTİRİYORUZ', sub: 'Sezon 2 • Gün ' + DAYN, s: [
+    ['', 'Bugün hata avı: oyunu yine baştan sona oynattım'],
+    ['HATA', 'Hikâye 8. bölümde takılmıyor: yunus görev bandında'],
+    ['DENGE', 'İlk personel %70 indirimli: $800 yerine $240'],
+    ['HATA', 'Tezgâh tentesi artık karakteri saklamıyor'],
+    ['YENİ', 'Lokanta baştan sona denendi: ocak, servis, hesap'],
+    ['DENGE', 'Geçen test sayısı 54\'ten 66\'ya çıktı'],
+  ], end: 'Yarın Gün ' + (parseInt(DAYN, 10) + 1) + ': denge ve cila' }
 }[DAYN] || null;
 (async () => {
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });

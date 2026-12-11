@@ -84,12 +84,14 @@ jobs:
             python3 store/tools/frame-check.py store/video/reel-frames-$L 30 | tee /tmp/reel/kontrol-$L.txt
             ffmpeg -y -loglevel error -i /tmp/reel/hamsi-koyu-tanitim-45sn-1080x1920-$L.mp4 -vf "fps=1/3,scale=216:384,tile=5x3" -frames:v 1 /tmp/reel/ozet-$L.jpg || true
           done
-          node store/tools/capture-reel.js tr devlog 1
-          ffmpeg -y -loglevel error -framerate 30 -i store/video/devlog-frames-tr/%05d.jpg -i /tmp/devlog-music.wav \
-            -af "apad,afade=t=out:st=39:d=2" -t 41 -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 18 -r 30 \
-            -c:a aac -b:a 192k -ar 48000 -movflags +faststart "/tmp/reel/oyun-gelistiriyoruz-sezon2-gun1-1080x1920.mp4"
-          python3 store/tools/frame-check.py store/video/devlog-frames-tr 30 | tee /tmp/reel/kontrol-devlog.txt
-          ffmpeg -y -loglevel error -i "/tmp/reel/oyun-gelistiriyoruz-sezon2-gun1-1080x1920.mp4" -vf "fps=1/3,scale=216:384,tile=5x3" -frames:v 1 /tmp/reel/ozet-devlog.jpg || true
+          for N in 1 2; do
+            node store/tools/capture-reel.js tr devlog $N
+            ffmpeg -y -loglevel error -framerate 30 -i store/video/devlog-frames-tr/%05d.jpg -i /tmp/devlog-music.wav \
+              -af "apad,afade=t=out:st=39:d=2" -t 41 -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 18 -r 30 \
+              -c:a aac -b:a 192k -ar 48000 -movflags +faststart "/tmp/reel/oyun-gelistiriyoruz-sezon2-gun$N-1080x1920.mp4"
+            python3 store/tools/frame-check.py store/video/devlog-frames-tr 30 | tee /tmp/reel/kontrol-devlog-gun$N.txt
+            ffmpeg -y -loglevel error -i "/tmp/reel/oyun-gelistiriyoruz-sezon2-gun$N-1080x1920.mp4" -vf "fps=1/3,scale=216:384,tile=5x3" -frames:v 1 /tmp/reel/ozet-devlog-gun$N.jpg || true
+          done
           for f in /tmp/reel/*.mp4; do echo "$f $(ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 "$f" | tr '\n' ' ')"; done
           ls -la /tmp/reel
       - uses: actions/upload-artifact@v4
