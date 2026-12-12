@@ -49,6 +49,7 @@ const D = {
     ['HATA', 'Tezgâh tentesi artık karakteri saklamıyor'],
     ['YENİ', 'Lokanta baştan sona denendi: ocak, servis, hesap'],
     ['DENGE', 'Geçen test sayısı 54\'ten 66\'ya çıktı'],
+    ['YENİ', 'Android APK\'sı 2.28.1 sürümüyle hazır'],
   ], end: 'Yarın Gün ' + (parseInt(DAYN, 10) + 1) + ': denge ve cila' }
 }[DAYN] || null;
 (async () => {
