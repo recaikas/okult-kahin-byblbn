@@ -6,7 +6,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : {});
   const errs = [];
   const p = await b.newPage({ viewport: { width: 430, height: 860 } });
-  await p.addInitScript(() => { window.__vib = []; navigator.vibrate = x => { window.__vib.push(x); return true; }; });
+  await p.addInitScript(() => { window.HK_HAP_OFF = 0; window.__vib = []; navigator.vibrate = x => { window.__vib.push(x); return true; }; });
   p.on('pageerror', e => errs.push('PE: ' + e.message));
   await p.goto(process.env.URL || 'http://localhost:8106/index.html');
   await sleep(1600);
