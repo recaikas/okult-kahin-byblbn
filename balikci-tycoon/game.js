@@ -162,7 +162,8 @@ var STR = {
     zoneFull: 'Bu bölgenin kadrosu dolu', zoneOf: '{n} bölgesi',
     stallSwitch: 'AÇIK TEZGÂHLAR', stallSwitchD: '{a}/{b} tezgâh açık — aç/kapat',
     stallManage: 'AÇ / KAPAT', stallTitle: 'TEZGÂHLAR',
-    stToday: 'Bugün', stNetPM: 'Net', stAllToday: 'Tüm tezgâhlar bugün', stTapHint: 'Ayrıntı için tezgâha dokun. Oklar: bugün düne göre, hız bir önceki yarım dakikaya göre.', stQueue: 'kuyruk {n}', stRate: 'Gelir hızı', stExp: 'Gider', stExpD: 'bölge maaşından pay', stSales: 'Satış', stFume: '{n} füme', stLost: 'Kaçan müşteri', stAvg: 'Ortalama sepet', stItems: '{n} ürün', stTop: 'En çok gelen', stSpecials: 'Özel müşteriler', stTotal: 'Toplam gelir', stTotN: '{n} satış', stNow: 'Şu an', stVsY: 'dün {v}',
+    stToday: 'Bugün', stNetPM: 'Net', stAllToday: 'Tüm tezgâhlar bugün', stTag: 'Fiyat etiketi', stTag0: 'HESAPLI', stTag1: 'NORMAL', stTag2: 'PAHALI', stTagD0: 'Fiyat −{p}, müşteri +{c}, sabır +{s}', stTagD1: 'Olağan fiyat, olağan kalabalık', stTagD2: 'Fiyat +{p}, müşteri −{c}, sabır −{s}',
+    stTipUp: 'Mal az, kuyruk uzun: PAHALI etiketi aynı balıktan daha çok kazandırır.', stTipDn: 'Mal bol, kuyruk kısa: HESAPLI etiketi rafı eritir.', stTipOk: 'Etiket tezgâhın hâline uygun.', stTapHint: 'Ayrıntı için tezgâha dokun. Oklar: bugün düne göre, hız bir önceki yarım dakikaya göre.', stQueue: 'kuyruk {n}', stRate: 'Gelir hızı', stExp: 'Gider', stExpD: 'bölge maaşından pay', stSales: 'Satış', stFume: '{n} füme', stLost: 'Kaçan müşteri', stAvg: 'Ortalama sepet', stItems: '{n} ürün', stTop: 'En çok gelen', stSpecials: 'Özel müşteriler', stTotal: 'Toplam gelir', stTotN: '{n} satış', stNow: 'Şu an', stVsY: 'dün {v}',
     newStallLbl: 'YENİ', newStallHint: 'Yeni tezgâh hazır — sağ üstteki 🐟 düğmesinden aç',
     howToOpen: 'SAĞ ÜSTTEKİ BALIK › AÇIK TEZGÂHLAR', stallNewN: '{n} yeni tezgâh kararını bekliyor',
     stallSub: 'Yetişemediğin tezgâhı kapat: kapalı tezgâha müşteri gelmez, ağ o türü üretmez.',
@@ -240,7 +241,7 @@ var STR = {
     stB3: 'Mutfak Tezgâhı', stHAL: 'Kapalı Pazar', stallRefund: 'Ek Tezgâh kalktı: {n} tezgâhın parası ({m}) iade edildi. Palamut ve Somon artık Balıkçı Mutfağı\'nda!', stKitchen: 'MUTFAK', kitchenIng: 'Palamut + Somon → Reis Güveci'
   },
   en: {
-    money: 'CASH', carry: 'CARRY', rep: 'REP', goal: 'GOAL', guideLbl: 'ANCHOVY COACH', guideHi: 'Hi! I am the Anchovy Coach. We will build this harbour together, just follow me!', menu: 'HARBOR',
+    money: 'CASH', carry: 'CARRY', rep: 'REP', goal: 'GOAL', guideLbl: 'ANCHOVY COACH', guideHi: 'Hi! I am the Anchovy Coach. We will build this harbor together, just follow me!', menu: 'HARBOR',
     play: 'PLAY', settings: 'SETTINGS', ok: 'OK', cont: 'CONTINUE', reset: 'RESET SAVE',
     story: '📰 STORY', board: '🏆 SCORES', boardTitle: '🏆 LEADERBOARD', boardSub: 'Ranked by total fish caught',
     boardEmpty: 'Nobody here yet — be the first!', boardYou: 'YOU', boardDay: 'Day {d}',
@@ -252,9 +253,9 @@ var STR = {
     welcomeCo: '{n} is open for business!', tapStart: '▶ TAP TO BEGIN', skip: 'SKIP ▶▶',
     dayScore: 'Score (total fish)', dayRank: '{s} • #{r}', fishN: '{n} fish',
     tag: 'FROM A TINY PIER TO A GRAND HARBOR',
-    langLbl: 'DİL / LANGUAGE', soundLbl: 'SOUND', zoomLbl: 'VIEW / ZOOM', taxWarn: '🎩 Tomorrow the tax collector Mr. Haşmet will visit the harbour…', taxRiskAsk: '🎩 Careful: Mr. Haşmet comes in {d} day(s) and will ask for about {v}. After this purchase you won\'t have that much; unpaid tax becomes debt, and debt left for three weeks gets the harbour sealed (seizure). Buy anyway?', taxRiskYes: 'BUY ANYWAY', taxPaid: '🧾 Tax receipt: {n} items · −{v}', taxName: 'Tax Collector Mr. Haşmet', guardLbl: 'Alp Er Tunga · on watch', dolphLbl: '🐬 The dolphin is calling you', dolphHint: '🐬 A dolphin is leaping by the west edge of the pier… go to it!', dolphHintN: '🐬 A dolphin is leaping at the north end of the pier… go to it!', taxWarnDebt: '🎩 Mr. Haşmet comes tomorrow! Your debt with interest: {v}. Keep cash in the safe!', taxWarnLast: '⚠ LAST WEEK! If you can\'t pay your {v} debt tomorrow, the harbour will be sealed!', taxDebt: '📕 Unpaid tax added to your debt: {v}. It doubles next week!', taxDebtOff: '✅ Your debt to Mr. Haşmet is cleared', overK: 'HARBOUR SEALED', overT: 'SEIZED!', overBy: 'MR. HAŞMET ALWAYS COMES BACK', overGo: 'MAIN MENU', overP: '{c} was sealed over unpaid taxes. Mr. Haşmet seized the {v} in the till; the debt is cleared and reputation fell by 20%. Your {d} days of work are kept: MAIN MENU › PLAY to carry on — and keep money aside for tax this time!', visLbl: 'GRAPHICS', visClassic: 'LOW', visFine: 'HIGH', hapLbl: 'VIBRATION', hapOn: 'ON', hapOff: 'OFF', gfxAsk: 'The game is stuttering a little on this device. Switch graphics to LOW? It will run smoother; you can change it back any time in Settings › GRAPHICS.', gfxAskYes: 'SWITCH TO LOW', gfxLowOn: 'Graphics: LOW',
-    /* v2.16 — Harbour Gazette special issue */
-    gzBoy: 'Paperboy', gzYell: 'Breaking news! Harbour Gazette special issue!', gzYellMorn: 'Paaaper! Harbour Gazette!', gzOnGround: 'Special issue!', gzFame: 'Wall of Fame · {n}/{m}', gzArch: 'HARBOUR GAZETTE ARCHIVE', gzArchN: '{a}/{n} issues', gzDay: 'DAY {d}', gzRead: 'READ', gzShareBtn: 'SHARE', gzLockedD: 'This issue is not out yet', gzMissedD: 'That day had long passed in this save', gzMissed: 'You missed this issue', gzOpenRow: 'First issue', gzCh1Row: 'End of Chapter 1', gzShareTxt: 'I made the Harbour Gazette headlines! Play Hamsi Koyu too:', gzShareTag: 'A FISHING HARBOUR ON THE BLACK SEA', gzSaved: '📰 Newspaper image downloaded', gzShareErr: 'Could not prepare the image',
+    langLbl: 'DİL / LANGUAGE', soundLbl: 'SOUND', zoomLbl: 'VIEW / ZOOM', taxWarn: '🎩 Tomorrow the tax collector Mr. Haşmet will visit the harbor…', taxRiskAsk: '🎩 Careful: Mr. Haşmet comes in {d} day(s) and will ask for about {v}. After this purchase you won\'t have that much; unpaid tax becomes debt, and debt left for three weeks gets the harbor sealed (seizure). Buy anyway?', taxRiskYes: 'BUY ANYWAY', taxPaid: '🧾 Tax receipt: {n} items · −{v}', taxName: 'Tax Collector Mr. Haşmet', guardLbl: 'Alp Er Tunga · on watch', dolphLbl: '🐬 The dolphin is calling you', dolphHint: '🐬 A dolphin is leaping by the west edge of the pier… go to it!', dolphHintN: '🐬 A dolphin is leaping at the north end of the pier… go to it!', taxWarnDebt: '🎩 Mr. Haşmet comes tomorrow! Your debt with interest: {v}. Keep cash in the safe!', taxWarnLast: '⚠ LAST WEEK! If you can\'t pay your {v} debt tomorrow, the harbor will be sealed!', taxDebt: '📕 Unpaid tax added to your debt: {v}. It doubles next week!', taxDebtOff: '✅ Your debt to Mr. Haşmet is cleared', overK: 'HARBOR SEALED', overT: 'SEIZED!', overBy: 'MR. HAŞMET ALWAYS COMES BACK', overGo: 'MAIN MENU', overP: '{c} was sealed over unpaid taxes. Mr. Haşmet seized the {v} in the till; the debt is cleared and reputation fell by 20%. Your {d} days of work are kept: MAIN MENU › PLAY to carry on — and keep money aside for tax this time!', visLbl: 'GRAPHICS', visClassic: 'LOW', visFine: 'HIGH', hapLbl: 'VIBRATION', hapOn: 'ON', hapOff: 'OFF', gfxAsk: 'The game is stuttering a little on this device. Switch graphics to LOW? It will run smoother; you can change it back any time in Settings › GRAPHICS.', gfxAskYes: 'SWITCH TO LOW', gfxLowOn: 'Graphics: LOW',
+    /* v2.16 — Harbor Gazette special issue */
+    gzBoy: 'Paperboy', gzYell: 'Breaking news! Harbor Gazette special issue!', gzYellMorn: 'Paaaper! Harbor Gazette!', gzOnGround: 'Special issue!', gzFame: 'Wall of Fame · {n}/{m}', gzArch: 'HARBOR GAZETTE ARCHIVE', gzArchN: '{a}/{n} issues', gzDay: 'DAY {d}', gzRead: 'READ', gzShareBtn: 'SHARE', gzLockedD: 'This issue is not out yet', gzMissedD: 'That day had long passed in this save', gzMissed: 'You missed this issue', gzOpenRow: 'First issue', gzCh1Row: 'End of Chapter 1', gzShareTxt: 'I made the Harbor Gazette headlines! Play Hamsi Koyu too:', gzShareTag: 'A FISHING HARBOR ON THE BLACK SEA', gzSaved: '📰 Newspaper image downloaded', gzShareErr: 'Could not prepare the image',
     resetAsk: 'Erase all progress?',
     intro1: '🎣 Wait by the net, fish pile up',
     intro2: '🧺 Walk over the crate to carry them (big fish weigh more)',
@@ -282,7 +283,7 @@ var STR = {
     autoGive: '⚙ HAND OVER', autoBack: '↩ TAKE BACK', autoNeed: 'Missing roles: {n}', roleOrder: 'Hire the missing roles first: {m}', missShort: 'missing: {m}', autoMissing: 'Missing staff: {m}',
     autoOn: '⚙ {n} handed to staff — it now runs itself', autoOff: '{n} is back in your hands',
     heroTitle: 'YOUR CHARACTER', heroSub: 'Who is the harbor\'s new fisher? Pick a look.', heroNameLbl: 'YOUR NAME',
-    heroRandom: '🎲 RANDOM', heroGo: 'NEXT ▶', hero_hs: 'Hair style', hero_hc: 'Hair colour', hero_sk: 'Skin tone',
+    heroRandom: '🎲 RANDOM', heroGo: 'NEXT ▶', hero_hs: 'Hair style', hero_hc: 'Hair color', hero_sk: 'Skin tone',
     hero_hw: 'Headwear', hero_fc: 'Moustache / beard', hero_co: 'Sweater', hero_ap: 'Apron',
     welcomeHero: 'Good luck {h}! {n} is open for business.',
     stBin: 'BIN', trashed: '🗑 {n} items thrown away', trashHint: '🗑 The stall won\'t take it — dump extras in the BIN (stand in front of it)',
@@ -307,7 +308,7 @@ var STR = {
     custTitle: '📖 CUSTOMER BOOK', custSub: 'Everyone who visits the cove. Unseen are shadows; those who haven\'t told their name are ?????. Finish their order to learn it.', custStory: 'STORY', custSpec: 'SPECIAL', custTypes: 'TYPES', custTap: 'Tap a card.', custNever: 'Hasn\'t visited the cove yet.', custNoName: 'Hasn\'t told you their name yet. Complete their order and they\'ll introduce themselves. Their job shows once they finish talking.', custVisits: 'Visits: {n}', custServed: 'Served: {n}', custTypeD: 'Order {a}–{b} · patience {p}s · price ×{m}', custStoryD: 'Part of The Promise Below.', custNewName: '📖 Added to the book: {n}',
     termsAsk: 'The leaderboard is public. To show your business and character names you must accept the Community Rules: no profanity, hate, harassment, personal information or advertising. Inappropriate names can be reported and are removed.', termsAccept: 'I ACCEPT', termsLater: 'NOT NOW', termsThanks: 'Thanks! Your name is on the leaderboard.', termsChk: 'I accept the Community Rules and Terms of Use', termsLink: 'Read', repMenu: 'Options for this player', repTitle: 'About this name', repSub: 'Saw an inappropriate name? Report it and we will review and remove it. Hide it and you will not see it on this device again.', repBtn: '🚩 REPORT AND HIDE', repHide: '🚫 JUST HIDE', repThanks: 'Reported, thank you. We will review it.', repLimit: 'You sent many reports today; the row is hidden.', repOffline: 'Could not send the report (offline); the row is hidden on this device.', repHidN: '{n} players hidden · show', termsBtn: '📜 Community Rules', lineIng: 'ingredient for {d} (not sold at a stall, goes to the kitchen)', mxCreditF: 'on credit', mxCredit: 'The headman bought on credit: he\'ll pay {v} tomorrow morning', mxCreditPay: 'The headman paid his debt: +{v}', mxHoron: '🎻 Horon time! For 15 s nobody gets impatient', mxLive: '🎥 Live broadcast! 30 s: each sale earns reputation, each lost customer costs', mxFcast: '⚓ The captain: "Tomorrow brings {e}, be ready." Nets fill a little faster tomorrow', mxReviewUp: '📝 Critic Sedef liked it: more customers tomorrow', mxStrict: '🧐 Mr. Tally filed a complaint', mxSouv: '🧳 Uncle Mehmet left a keepsake: {n}', mxSouvCash: '🧳 Uncle Mehmet left some foreign cash: +{v}', dayInsp: 'Secret inspector', inspGood: 'Clean report ({r}% lost): +{v}', inspBad: 'Bad report ({r}% lost): −{v} fine', helpGot: 'GOT IT', helpReset: '💡 Show tab tips again', helpResetD: 'Tips reset: each tab will explain itself again on first open',
     storyName: 'The Promise Below', storyNext: 'Next: Day {d} · {t} — someone from the cove will visit your stall', storyFin: 'Story complete. Title: Keeper of the Promise Below', storyBer: 'Bounty Gauge', storyBerD: 'net yield {p}%', storyBuffs: 'Permanent effects', storyFaces: 'Faces of the cove', storyDone: '✦ The Promise Below complete: Keeper of the Promise Below',
-    perBook: 'Traveller Log: guests from around the world', perBookD: 'Travellers from all over the world drop by and greet you in their own language at the stall', rareBook: 'Rare Fish Log', rareBookD: 'Nets now and then bring up a rare fish; twice as often in its season', rareHint: 'Not seen yet · in {a} nets', rareFirst: '★ Rare fish: {n}! Logged ({c}/{t}) · +{v}', rareAgain: '★ Another {n}! +{v}', albMet: 'Special customers you\'ve met', albLeft: '{n} more to meet — 2 special customers visit every day.', albNone: 'You haven\'t met anyone yet. 2 special customers visit every day.', albFav: 'Loves',
+    perBook: 'Traveler Log: guests from around the world', perBookD: 'Travelers from all over the world drop by and greet you in their own language at the stall', rareBook: 'Rare Fish Log', rareBookD: 'Nets now and then bring up a rare fish; twice as often in its season', rareHint: 'Not seen yet · in {a} nets', rareFirst: '★ Rare fish: {n}! Logged ({c}/{t}) · +{v}', rareAgain: '★ Another {n}! +{v}', albMet: 'Special customers you\'ve met', albLeft: '{n} more to meet — 2 special customers visit every day.', albNone: 'You haven\'t met anyone yet. 2 special customers visit every day.', albFav: 'Loves',
     featDay: 'Customer of the day: {n}', levelUp: '⭐ New rank: {t}!', lvlN: 'LEVEL {l}', lvShort: 'LV {l}', lvCap: 'CAP', lvCapHint: 'Your reputation is piling up at the Lv{l} cap. Open {n} to rank up!', lvCapHintAny: 'Your reputation is piling up at the Lv{l} cap. Open a new area to rank up!', mCap: 'Cap: {n} areas open → up to Lv{l}', lvBonus: 'Sales bonus {p}',
     areaOpen: '🔓 {n} unlocked!',
     areaLvUp: '🏗️ {n} → Lv.{l}',
@@ -316,7 +317,7 @@ var STR = {
     projDone: '🎉 {n} completed!',
     decorBought: '✨ {n} placed', yardName: 'SERVICE YARD', onlineLbl: 'ONLINE LEADERBOARD', onlOn: 'ON', onlOff: 'OFF', onlineOnT: 'Your score will be sent to the public leaderboard', onlineOffT: 'Online sharing off — leaderboard on this device only', forgetBtn: 'DELETE MY LEADERBOARD DATA', privBtn: 'PRIVACY POLICY', privClose: '▶ CLOSE', forgetAsk: 'Delete all of this device\'s leaderboard entries (server and device)? Your game saves are not affected.', forgetYes: 'DELETE', forgetDone: 'Leaderboard data deleted, new anonymous ID created', forgetFail: 'Could not reach the server — check your connection and try again', servRefund: 'The Service Yard is gone: your buildings were refunded (+{n})', restoIdle: 'no surplus', chTitle: '🪜 CHAPTER 1 — From Pier to Business',
     chGoal: 'Your goal: grow all three stalls to the max. Open and upgrade the zones, buy everything on offer and put a manager in every zone. When the counter is full, Chapter 1 ends.',
-    chAuto: 'Full automation (every zone + Seaside Restaurant run by staff)', chSceneBand: 'The harbour now runs itself… Nets fill, stalls sell, the restaurant welcomes its guests.', chSceneSkip: 'tap: continue ▸',
+    chAuto: 'Full automation (every zone + Seaside Restaurant run by staff)', chSceneBand: 'The harbor now runs itself… Nets fill, stalls sell, the restaurant welcomes its guests.', chSceneSkip: 'tap: continue ▸',
     chAreas: 'Open the zones (Fish Market, Smokehouse, Fishermen\'s Kitchen)', chLevels: 'Zone levels', chPads: 'Upgrades (basket, boots, price)', chSlots: 'Build spots',
     chDecor: 'Decorations', chEnv: 'Surroundings', chFume: 'Smoker boxes', chProj: 'Covered Market', chMeydan: 'Square buildings (hut, depot, hall)', chMgr: 'Zone managers',
     chEndK: 'CHAPTER 1 COMPLETE', chEndT: 'HARBOR MOGUL',
@@ -372,7 +373,8 @@ var STR = {
     zoneFull: "This zone's crew is full", zoneOf: '{n} zone',
     stallSwitch: 'OPEN STALLS', stallSwitchD: '{a}/{b} stalls open — switch on/off',
     stallManage: 'ON / OFF', stallTitle: 'STALLS',
-    stToday: 'Today', stNetPM: 'Net', stAllToday: 'All stalls today', stTapHint: 'Tap a stall for details. Arrows: today vs yesterday, rate vs the previous half minute.', stQueue: 'queue {n}', stRate: 'Income rate', stExp: 'Expense', stExpD: 'share of zone wages', stSales: 'Sales', stFume: '{n} smoked', stLost: 'Lost customers', stAvg: 'Average basket', stItems: '{n} items', stTop: 'Most frequent', stSpecials: 'Special customers', stTotal: 'Total income', stTotN: '{n} sales', stNow: 'Right now', stVsY: 'yesterday {v}',
+    stToday: 'Today', stNetPM: 'Net', stAllToday: 'All stalls today', stTag: 'Price tag', stTag0: 'CHEAP', stTag1: 'NORMAL', stTag2: 'PRICEY', stTagD0: 'Price −{p}, customers +{c}, patience +{s}', stTagD1: 'Usual price, usual crowd', stTagD2: 'Price +{p}, customers −{c}, patience −{s}',
+    stTipUp: 'Low stock, long queue: a PRICEY tag earns more from the same fish.', stTipDn: 'Plenty of stock, short queue: a CHEAP tag clears the shelf.', stTipOk: 'The tag suits the stall right now.', stTapHint: 'Tap a stall for details. Arrows: today vs yesterday, rate vs the previous half minute.', stQueue: 'queue {n}', stRate: 'Income rate', stExp: 'Expense', stExpD: 'share of zone wages', stSales: 'Sales', stFume: '{n} smoked', stLost: 'Lost customers', stAvg: 'Average basket', stItems: '{n} items', stTop: 'Most frequent', stSpecials: 'Special customers', stTotal: 'Total income', stTotN: '{n} sales', stNow: 'Right now', stVsY: 'yesterday {v}',
     newStallLbl: 'NEW', newStallHint: 'New stall ready — open it from the 🐟 button, top right',
     howToOpen: 'TOP-RIGHT FISH › OPEN STALLS', stallNewN: '{n} new stall awaiting your call',
     stallSub: "Switch off a stall you can't keep up with: no customers arrive and its net stops.",
@@ -853,7 +855,7 @@ var SONG_YESILCAM = {
   bass: [45, 46, 45, 45,  45, 50, 46, 45,  50, 43, 46, 50,  50, 46, 43, 45]
 };
 var SONG_LIMAN = {
-  id: 'liman', n: { tr: 'Liman Yolu', en: 'Harbour Road' }, d: { tr: 'Rast havası • hafif hareketli • 120 BPM', en: 'Rast mode • light and lively • 120 BPM' }, bpm: 120, style: 'liman',
+  id: 'liman', n: { tr: 'Liman Yolu', en: 'Harbor Road' }, d: { tr: 'Rast havası • hafif hareketli • 120 BPM', en: 'Rast mode • light and lively • 120 BPM' }, bpm: 120, style: 'liman',
   lead: [
     [67,1],[71,1],[74,2],[74,1],[72,1],[71,2],  [72,1],[71,1],[69,2],[69,1],[71,1],[72,2],
     [71,1],[69,1],[67,2],[69,1],[71,1],[69,1],[67,1],  [66,2],[69,2],[67,4],
@@ -2889,7 +2891,7 @@ var TAX = { on: false };
 var TAX_LOOK = { coat: '#3f3a44', coat2: '#57515f', pants: '#2a262e', boot: '#141012', boots: false, tall: true, belly: true,
   tie: '#7a1a1a', thickMust: true, hair: '#17121a', hairStyle: 0, fedora: '#2e2a30', fedoraBand: '#120e10', briefcase: '#4a2c18' };
 var TAX_LINES = [
-  [{ tr: 'Hah hah haaa! Demek limanın yeni esnafı sensin…', en: 'Ha ha haaa! So you are the new trader of this harbour…' },
+  [{ tr: 'Hah hah haaa! Demek limanın yeni esnafı sensin…', en: 'Ha ha haaa! So you are the new trader of this harbor…' },
    { tr: 'Ne güzel tezgâhlar… ne güzel balıklar… hepsi deftere!', en: 'Lovely stalls… lovely fish… all going in my ledger!' },
    { tr: '{n} ürün sattın: {v}. Gözyaşların vergiden muaf değil!', en: '{n} items sold: {v}. Your tears are not tax-exempt!' }],
   [{ tr: 'Yine ben! Haşmet! Unuttun mu yoksa?', en: 'Me again! Haşmet! Did you forget me?' },
@@ -2898,7 +2900,7 @@ var TAX_LINES = [
   [{ tr: 'Kaçın bakalım, kaçın! Haşmet geldi!', en: 'Run, run all of you! Haşmet is here!' },
    { tr: 'Hımm… bu hamsiler fazla parlak. Şüpheli…', en: 'Hmm… these anchovies shine too much. Suspicious…' },
    { tr: '{n} ürün, {v}. Haftaya yine buradayım!', en: '{n} items, {v}. I will be back next week!' }],
-  [{ tr: 'Bana bak! Deden balık tutarken ben bu limanı biliyordum!', en: 'Listen! I knew this harbour when your grandpa was still fishing!' },
+  [{ tr: 'Bana bak! Deden balık tutarken ben bu limanı biliyordum!', en: 'Listen! I knew this harbor when your grandpa was still fishing!' },
    { tr: 'Defterim hiç yalan söylemez… ya sen?', en: 'My ledger never lies… and you?' },
    { tr: '{v}… Az ama olsun. Şimdilik!', en: '{v}… Little, but fine. For now!' }],
   [{ tr: 'Yağmur yağsa da güneş açsa da… vergi günü değişmez!', en: 'Rain or shine… tax day never changes!' },
@@ -2907,14 +2909,14 @@ var TAX_LINES = [
   [{ tr: 'Ne o, beni görünce müşterilerin mi kaçtı? Vah vah… hah hah!', en: 'What, your customers ran off when they saw me? Tsk tsk… ha ha!' },
    { tr: 'Şu terazi biraz eğri gibi… neyse, bu hafta görmedim say.', en: 'That scale looks a bit crooked… fine, I did not see it this week.' },
    { tr: '{v}. Merhamet mi? O başka memurun işi.', en: '{v}. Mercy? That is another clerk\'s job.' }],
-  [{ tr: 'Seni gidi seni… Liman büyümüş, kasa büyümüş!', en: 'Well, well… The harbour has grown, and so has the safe!' },
+  [{ tr: 'Seni gidi seni… Liman büyümüş, kasa büyümüş!', en: 'Well, well… The harbor has grown, and so has the safe!' },
    { tr: 'Her balığın hesabı var, her tanesinin!', en: 'Every fish is counted, every single one!' },
    { tr: '{n} ürün çarpı adalet: {v}!', en: '{n} items times justice: {v}!' }],
   [{ tr: 'Bıyıklarım titriyor… vergi kokusu alıyorum!', en: 'My moustache is twitching… I smell taxes!' },
    { tr: 'Şu çay ocağı da güzelmiş… deftere yazayım mı? Şaka şaka!', en: 'Nice tea stove there… shall I write it down? Just kidding!' },
    { tr: '{v}. Ağlama! Ağlamak da vergiye tabi.', en: '{v}. Don\'t cry! Crying is taxable too.' }],
   [{ tr: 'Dokuz hafta oldu, hâlâ ayaktasın. Takdir ediyorum… biraz.', en: 'Nine weeks and you are still standing. I admire that… a little.' },
-   { tr: 'Bu limanı ben de sevmeye başladım galiba… yok, hayır!', en: 'I think I am starting to like this harbour… no. No!' },
+   { tr: 'Bu limanı ben de sevmeye başladım galiba… yok, hayır!', en: 'I think I am starting to like this harbor… no. No!' },
    { tr: '{v}! Duygusallık kasaya girmez.', en: '{v}! Sentiment does not go in the safe.' }],
   [{ tr: 'Onuncu hafta! Bu şerefe bir vergi daha!', en: 'Week ten! Another tax in its honour!' },
    { tr: 'Biliyor musun… iyi esnafsın. Vergisini veren esnaf.', en: 'You know… you are a good trader. One who pays.' },
@@ -2938,9 +2940,9 @@ var TAX_DEBT_LINES = [
   { tr: 'Vay vay vay… borçlu esnafım! Defterde faiziyle {d} yazıyor!', en: 'Well, well, well… my indebted trader! With interest, my ledger says {d}!' },
   { tr: 'Kasa boş mu? Vah vah… Haftaya iki katı! Hah hah haaa!', en: 'Empty safe? Tsk tsk… Double next week! Ha ha haaa!' },
   { tr: 'İki haftadır ödemiyorsun… Haftaya dört katı! Defterim kızardı!', en: 'Two weeks unpaid… Four times next week! My ledger is blushing!' },
-  { tr: 'SON UYARI! Haftaya ödemezsen bu limanı mühürlerim!', en: 'FINAL WARNING! Pay next week or I seal this harbour!' },
+  { tr: 'SON UYARI! Haftaya ödemezsen bu limanı mühürlerim!', en: 'FINAL WARNING! Pay next week or I seal this harbor!' },
   { tr: 'Borcunu kuruşu kuruşuna kapattın ha… Aferin. Şimdilik!', en: 'Paid off every penny, eh… Bravo. For now!' },
-  { tr: 'Süre doldu! Mühürleyin! Bu liman artık devletin malıdır! Hah hah haaa!', en: 'Time\'s up! Seal it! This harbour now belongs to the state! Ha ha haaa!' }
+  { tr: 'Süre doldu! Mühürleyin! Bu liman artık devletin malıdır! Hah hah haaa!', en: 'Time\'s up! Seal it! This harbor now belongs to the state! Ha ha haaa!' }
 ];
 /* v2.15 — Haşmet gelince kaçışan müşteriler (20) */
 var TAX_FLEE_LINES = [
@@ -4814,7 +4816,7 @@ var RARE_P = 0.006;
 var RARE = [
   { id: 'kirlangic', z: 0, v: 60, se: 'kis', n: { tr: 'Kırlangıç', en: 'Gurnard' }, d: { tr: 'Kanat gibi açılan yüzgeçleriyle dipte yürür gibi yüzer', en: 'Its wing-like fins make it seem to walk on the seabed' } },
   { id: 'barbun', z: 1, v: 90, se: 'ilk', n: { tr: 'Barbun', en: 'Red Mullet' }, d: { tr: 'Çenesinin altındaki bıyıklarla kumda yem arar', en: 'Searches the sand for food with the barbels under its chin' } },
-  { id: 'lufer', z: 1, v: 140, se: 'son', n: { tr: 'Lüfer', en: 'Bluefish' }, d: { tr: 'Sonbaharın gözdesi; keskin dişli, hırçın bir avcı', en: 'Autumn favourite; a fierce, sharp-toothed hunter' } },
+  { id: 'lufer', z: 1, v: 140, se: 'son', n: { tr: 'Lüfer', en: 'Bluefish' }, d: { tr: 'Sonbaharın gözdesi; keskin dişli, hırçın bir avcı', en: 'Autumn favorite; a fierce, sharp-toothed hunter' } },
   { id: 'kalkan', z: 2, v: 200, se: 'ilk', n: { tr: 'Kalkan', en: 'Turbot' }, d: { tr: 'Yassı gövdeli Karadeniz balığı; iki gözü de aynı yanda', en: 'A flat Black Sea fish with both eyes on one side' } },
   { id: 'torik', z: 3, v: 300, se: 'son', n: { tr: 'Torik', en: 'Large Bonito' }, d: { tr: 'Palamudun irisine torik denir; sonbaharın kıymetli avı', en: 'A big bonito is called torik; a prized autumn catch' } },
   { id: 'altin', z: -1, v: 500, n: { tr: 'Altın Hamsi', en: 'Golden Anchovy' }, d: { tr: 'Balıkçıların masalı: görenin ağı bir hafta dolu çıkarmış', en: 'A fisherman\'s tale: whoever sees it has full nets for a week' } }
@@ -5031,7 +5033,7 @@ function patienceMul(z) { return (1 + decorCount() * 0.02) * (1 + mgrEff(z, 'pat
 function updateCounter(c, dt) {
   if (!c.open) return;                       /* v2.1: kapalı tezgâha müşteri gelmez */
   var custMul = (event ? stormMul(event) : 1) * (1 + 0.06 * storyBuff('sert')) * areaFlow(c.z) * dayCustMul() * (1 + envFlow() + roadFlow()) * rushMul() * adCust() * wxMul();   /* v2.26: yağmurda ×0,4, yağmur sonrası ×1,5; v1.2: çevre yatırımı; v1.9.3: yol çiçeklikleri + panolar */
-  c.spawnT -= dt * custMul * petFlow(c) * areaCustMul(c.z) * seasonCustMul();   /* v2.29: Yaz turist mevsimi */   /* v2.24: bölge Sv başına +%12 müşteri */         /* v2.18-deneme: hayvanlı tezgâh (+%5 kedi, +%3 köpek; toplam en çok +%10) */
+  c.spawnT -= dt * custMul * petFlow(c) * areaCustMul(c.z) * seasonCustMul() * tagMul(c, 'cust');   /* v2.29: Yaz turist mevsimi */   /* v2.24: bölge Sv başına +%12 müşteri */         /* v2.18-deneme: hayvanlı tezgâh (+%5 kedi, +%3 köpek; toplam en çok +%10) */
   var qmax = queueMax(c.z), freeIdx = -1, i;
   for (i = 0; i < qmax; i++) if (!c.slots[i]) { freeIdx = i; break; }
   if (c.spawnT <= 0 && freeIdx >= 0) {
@@ -5059,7 +5061,7 @@ function updateCounter(c, dt) {
       var q = queueSlotPos(c, freeIdx);
       var cu = {
         x: Math.max(11.0, Math.min(13.9, q.x + 2.0)), y: -7 - rnd(0, 1.5), z: 0, bob: rnd(0, 6), face: -1, type: type, ord: ord,
-        state: 'walk', slot: freeIdx, c: c, pat: type.pat * patienceMul(c.z), patMax: type.pat * patienceMul(c.z),
+        state: 'walk', slot: freeIdx, c: c, pat: type.pat * patienceMul(c.z) * tagMul(c, 'pat'), patMax: type.pat * patienceMul(c.z) * tagMul(c, 'pat'),
         mood: 1, hair: irnd(0, 2), tone: irnd(0, 2)
       };
       if (WX.on) cu.umb = 1;                         /* v2.26: yağmurda gelen şemsiyesiyle gelir */
@@ -5134,7 +5136,7 @@ function finishOrder(c, cu) {
   var happy = cu.pat / cu.patMax;
   var unit = prodValue(cu.ord.k, cu.ord.f) * tarifOrdMul(cu.ord);   /* v2.18-deneme: yemekli siparişte fileto × çarpan */
   var pay = Math.round(cu.ord.need * unit * cu.type.mult * (happy > 0.5 ? 1.2 : 1) *
-    (1 + perkSum('custval') + servEff('custval') + repBonus() + (cu.type.id === 'toptanci' ? servEff('wholesale') : 0)) * (1 + mgrEff(c.z, 'value')) * (1 + 0.04 * storyBuff('adil')) * (1 + stProfit(c)));
+    (1 + perkSum('custval') + servEff('custval') + repBonus() + (cu.type.id === 'toptanci' ? servEff('wholesale') : 0)) * (1 + mgrEff(c.z, 'value')) * (1 + 0.04 * storyBuff('adil')) * (1 + stProfit(c)) * (cu.spec ? 1 : tagMul(c, 'pay')));
   if (cu.ferry) pay = Math.round(pay * FERRY_PAY);
   if ((WX.on || WX.after > 0) && (cu.ord.k === 'fume' || cu.ord.dm)) { pay = Math.round(pay * RAIN_HOT); if (!WX.hot) { WX.hot = 1; toast(T('rainHot')); } }   /* v2.26.3: vapur yolcusu acelecidir, üstünü bırakır (gece notu A3: vapur gelire hiç katmıyordu) */
   pay = specPay(cu, c, pay, happy);
@@ -6351,7 +6353,7 @@ var PER_C = [
 ];
 /* f(c1, c2): kıyafete eklenecek parçalar; coat/coat2 verilmezse bayrak renkleri kullanılır */
 var PER_L = [
-  { id: 'gezgin', n: { tr: 'Gezgin', en: 'Traveller' }, f: function (a, b) { return { sunHat: b, bag: true, glasses: true }; } },
+  { id: 'gezgin', n: { tr: 'Gezgin', en: 'Traveler' }, f: function (a, b) { return { sunHat: b, bag: true, glasses: true }; } },
   { id: 'isinsani', n: { tr: 'İş İnsanı', en: 'Businessperson' }, f: function (a, b) { return { tie: b, briefcase: true, pants: '#26262c' }; } },
   { id: 'ogrenci', n: { tr: 'Öğrenci', en: 'Student' }, f: function (a, b) { return { beanie: b, bag: true }; } },
   { id: 'ressam', n: { tr: 'Ressam', en: 'Painter' }, f: function (a, b) { return { beanie: a, apron: '#e8dcc0', beard: true }; } },
@@ -8946,74 +8948,79 @@ function rollCash(dt) {
   if (HUDC.popT <= 0) { el.money.classList.add('pop'); HUDC.popT = 0.3; }
   return HUDC.v;
 }
+/* v2.29: üst şerit her karede eşitlenir; değer değişmediyse sayfaya hiç dokunma (telefonda boşuna yeniden yerleşim/boyama olmasın) */
+function hst(e, t) { t = '' + t; if (e.textContent !== t) e.textContent = t; }
+function hcl(e, c, on) { on = !!on; if (e.classList.contains(c) !== on) e.classList.toggle(c, on); }
+function hwd(e, w) { if (e._w !== w) { e._w = w; e.style.width = w + '%'; } }
 function syncHUD(dt) {
-  var hm = hudMoney(rollCash(dt)); if (el.money.textContent !== hm) el.money.textContent = hm;
-  el.carry.textContent = carryW(player) + '/' + capacity();
+  var hm = hudMoney(rollCash(dt)); if (el.money.textContent !== hm) hst(el.money, hm);
+  hst(el.carry, carryW(player) + '/' + capacity());
   setChipIcon(el.carryIcon, carryIcon());
-  el.rep.textContent = S.rep;
+  hst(el.rep, S.rep);
   checkRepLevel();
   var lvl = repLevel();
   var capd = repCapped();
-  if (el.hRep.dataset.l !== lvl + lang + capd) { el.hRep.dataset.l = lvl + lang + capd; el.hRep.textContent = (window.innerWidth <= 420 ? '' : T('rep') + ' · ') + T('lvShort', { l: lvl }) + (capd ? ' · ' + T('lvCap') : ''); }   /* v2.21: dar ekranda yalnız seviye (yıldız simgesi itibarı anlatır) */
+  if (el.hRep.dataset.l !== lvl + lang + capd) { el.hRep.dataset.l = lvl + lang + capd; hst(el.hRep, (window.innerWidth <= 420 ? '' : T('rep') + ' · ') + T('lvShort', { l: lvl }) + (capd ? ' · ' + T('lvCap') : '')); }   /* v2.21: dar ekranda yalnız seviye (yıldız simgesi itibarı anlatır) */
   var cur = REP_LEVELS[lvl - 1].need, nxt = lvl < REP_LEVELS.length ? REP_LEVELS[lvl].need : cur + 1;
-  el.repfill.style.width = (capd ? 100 : clamp((S.rep - cur) / (nxt - cur) * 100, 0, 100)) + '%';
+  hwd(el.repfill, (capd ? 100 : clamp((S.rep - cur) / (nxt - cur) * 100, 0, 100)));
   if (capd && S.capHint !== lvl) {                                   /* v2.2: tavan ipucu (seviye başına bir kez) */
     S.capHint = lvl;
     var nextA = null; for (var ai = 1; ai < AREAS.length; ai++) if (AREAS[ai].locked && !(AREAS[ai].lok && window.HK_LOK_OFF)) { nextA = AREAS[ai]; break; }
     notify(nextA ? T('lvCapHint', { l: lvl, n: NM(nextA.n) }) : T('lvCapHintAny', { l: lvl }), 'mid');
   }
   if (event) {
-    el.eventChip.classList.remove('hidden');
+    hcl(el.eventChip, 'hidden', 0);
     setChipIcon(el.eventIcon, EMO_MAP[event.icon] || 'hamsi');
-    el.eventName.textContent = T(event.name);
-    el.eventT.textContent = Math.ceil(eventT) + 's';
-  } else el.eventChip.classList.add('hidden');
+    hst(el.eventName, T(event.name));
+    hst(el.eventT, Math.ceil(eventT) + 's');
+  } else hcl(el.eventChip, 'hidden', 1);
   var adT = adChipText();                                            /* v2.18-deneme: HUD "📣 N gün" rozeti */
-  if (el.adChip.textContent !== adT) el.adChip.textContent = adT;
-  el.adChip.classList.toggle('hidden', !adT);
+  if (el.adChip.textContent !== adT) hst(el.adChip, adT);
+  hcl(el.adChip, 'hidden', !adT);
   var gOn = S.tut < tutN() && !window.HK_GUIDE_OFF, gHi = gOn && S.tut <= 1 && (S.play || 0) < 6;
   guideTick(dt, gOn, gHi ? -2 : S.tut);           /* v2.29: konuşan hamsi rehber */
   if (S.tut < tutN()) {
-    el.objective.classList.remove('hidden');
-    el.objLbl.textContent = gOn ? (S.tut + 1) + '/' + tutN() : T('goal') + ' ' + (S.tut + 1) + '/' + tutN();
-    el.objText.textContent = gHi ? '“' + T('guideHi') + '”' : gOn ? '“' + TE('tut')[S.tut] + '”' + tutProgress() : TE('tut')[S.tut] + tutProgress();
+    hcl(el.objective, 'hidden', 0);
+    hst(el.objLbl, gOn ? (S.tut + 1) + '/' + tutN() : T('goal') + ' ' + (S.tut + 1) + '/' + tutN());
+    hst(el.objText, gHi ? '“' + T('guideHi') + '”' : gOn ? '“' + TE('tut')[S.tut] + '”' + tutProgress() : TE('tut')[S.tut] + tutProgress());
   } else if (undecidedStalls().length) {
-    el.objective.classList.remove('hidden');
-    el.objLbl.textContent = T('newStallLbl');
-    el.objText.textContent = T('newStallHint');
+    hcl(el.objective, 'hidden', 0);
+    hst(el.objLbl, T('newStallLbl'));
+    hst(el.objText, T('newStallHint'));
   } else if (dolph && storyVis === dolph && dolph.st === 'wait' && !storyOpenNow()) {   /* v2.28: yunus kıyıda bekliyor (toast kaçarsa hikâye 8. bölümde takılı kalıyordu) */
-    el.objective.classList.remove('hidden'); el.objective.classList.remove('dj');
-    el.objLbl.textContent = T('dolphLbl');
-    el.objText.textContent = T(dolph.oy < 0 ? 'dolphGoN' : 'dolphGo');
+    hcl(el.objective, 'hidden', 0); hcl(el.objective, 'dj', 0);
+    hst(el.objLbl, T('dolphLbl'));
+    hst(el.objText, T(dolph.oy < 0 ? 'dolphGoN' : 'dolphGo'));
   } else {
     var o = urgentOrder();
     /* §7: görev bandı yalnız gerektiğinde */
     var djH = o && o.pat < 26 ? null : djHud();
     if (o && o.pat < 26) {
-      el.objective.classList.remove('hidden'); el.objective.classList.remove('dj');
-      el.objLbl.textContent = T('orderOf', { n: UP(NM(o.type.n)) });
-      el.objText.textContent = prodName(o.ord.k, o.ord.f) + ' x' + (o.ord.need - o.ord.got) + ' - ' + Math.ceil(o.pat) + 's';
+      hcl(el.objective, 'hidden', 0); hcl(el.objective, 'dj', 0);
+      hst(el.objLbl, T('orderOf', { n: UP(NM(o.type.n)) }));
+      hst(el.objText, prodName(o.ord.k, o.ord.f) + ' x' + (o.ord.need - o.ord.got) + ' - ' + Math.ceil(o.pat) + 's');
     } else if (djH) {                                  /* v2.28: Günün İşleri — sıradaki işin ilerlemesi */
-      el.objective.classList.remove('hidden'); el.objective.classList.add('dj');
-      if (el.objLbl.textContent !== djH.l) el.objLbl.textContent = djH.l;
-      if (el.objText.textContent !== djH.t) el.objText.textContent = djH.t;
-    } else { el.objective.classList.add('hidden'); el.objective.classList.remove('dj'); }
+      hcl(el.objective, 'hidden', 0); hcl(el.objective, 'dj', 1);
+      if (el.objLbl.textContent !== djH.l) hst(el.objLbl, djH.l);
+      if (el.objText.textContent !== djH.t) hst(el.objText, djH.t);
+    } else { hcl(el.objective, 'hidden', 1); hcl(el.objective, 'dj', 0); }
   }
   /* v1.2 gün çipi */
   var seH = season();                              /* v2.29: mevsim simgesi GÜN kutusunda */
-  el.dayNum.textContent = day.n + (day.market ? ' 🐟' : seH ? ' ' + seH.ic : '');   /* pazar günü balık simgesi öncelikli (dar ekranda sığsın) */
+  hst(el.dayNum, day.n + (day.market ? ' 🐟' : seH ? ' ' + seH.ic : ''));   /* pazar günü balık simgesi öncelikli (dar ekranda sığsın) */
+  hcl(el.dayChip, 'sim', !!(day.market || seH));   /* v2.29: dar ekranda simge varken güneş/ay gizlenir, yazı kutudan taşmaz */
   setChipIcon(el.dayIcon, day.market ? 'pazar' : 'gun');
-  el.dayfill.style.width = clamp(day.t / DAY_LEN * 100, 0, 100) + '%';
+  hwd(el.dayfill, Math.round(clamp(day.t / DAY_LEN * 100, 0, 100)));
   if (day.phase === 'intro') {
-    el.dayBanner.classList.remove('hidden');
-    el.dayBannerT.textContent = T('dayN', { d: day.n });
+    hcl(el.dayBanner, 'hidden', 0);
+    hst(el.dayBannerT, T('dayN', { d: day.n }));
     var fc = day.feat && custById(day.feat);
-    el.dayBannerS.textContent = (day.market ? T('mktDayLbl') + (fc ? ' • ' : '') : '') + (fc ? T('featDay', { n: NM(fc.n) }) : '');
-  } else el.dayBanner.classList.add('hidden');
+    hst(el.dayBannerS, (day.market ? T('mktDayLbl') + (fc ? ' • ' : '') : '') + (fc ? T('featDay', { n: NM(fc.n) }) : ''));
+  } else hcl(el.dayBanner, 'hidden', 1);
   var w = waitingCount();
-  if (w >= 4) { el.queueHint.classList.remove('hidden'); el.queueHint.textContent = T('waiting', { n: w }); }
-  else el.queueHint.classList.add('hidden');
-  if (toastT > 0) { toastT -= dt; if (toastT <= 0) el.toast.classList.remove('on'); }
+  if (w >= 4) { hcl(el.queueHint, 'hidden', 0); hst(el.queueHint, T('waiting', { n: w })); }
+  else hcl(el.queueHint, 'hidden', 1);
+  if (toastT > 0) { toastT -= dt; if (toastT <= 0) hcl(el.toast, 'on', 0); }
   if (cfT > 0) { cfT -= dt; if (cfT <= 0 && cfId) { cfId = null; renderBar(); } }
   barLiveRefresh(dt);
   barHot();
@@ -9759,6 +9766,9 @@ function renderStallScreen() {
   Array.prototype.forEach.call(el.stallRows.querySelectorAll('.srow'), function (r) {
     r.onclick = function (ev) { if (ev.target.closest('.sw')) return; sfx.tap(); stallOpenK = stallOpenK === r.dataset.d ? null : r.dataset.d; renderStallScreen(); };
   });
+  Array.prototype.forEach.call(el.stallRows.querySelectorAll('[data-tg]'), function (b) {
+    b.onclick = function (ev) { ev.stopPropagation(); sfx.tap(); setTag(counterByKey(stallOpenK), +b.dataset.tg); renderStallScreen(); };
+  });
   Array.prototype.forEach.call(el.stallRows.querySelectorAll('.sw:not([disabled])'), function (b) {
     b.onclick = function (ev) {
       if (ev) ev.stopPropagation();
@@ -9792,6 +9802,23 @@ function counterByKey(k) { for (var i = 0; i < counters.length; i++) if (counter
 var STALL_WIN = 30;
 function stNew() { return { inc: 0, n: 0, items: 0, fume: 0, lost: 0, by: {}, y: null, tot: 0, totN: 0, rate: 0, prev: 0, acc: 0, t: 0 }; }
 function stSt(c) { var m = S.stallSt || (S.stallSt = {}); return m[c.key] || (m[c.key] = stNew()); }
+/* v2.29 — FİYAT ETİKETİ: her tezgâhta HESAPLI / NORMAL / PAHALI. Hesaplı daha çok ve daha sabırlı müşteri çeker, pahalı az balıktan çok kazandırır.
+   Özel müşteri ve vergi etiketten etkilenmez. Kayıt: S.stallSt[k].tag (0 hesaplı, 1 normal, 2 pahalı). Tabelada küçük bir etiket olarak görünür. */
+var TAGS = [{ pay: 0.9, cust: 1.18, pat: 1.1 }, { pay: 1, cust: 1, pat: 1 }, { pay: 1.15, cust: 0.88, pat: 0.85 }];
+function stallTag(c) { var m = c && c.key && S.stallSt && S.stallSt[c.key]; return m && (m.tag === 0 || m.tag === 2) ? m.tag : 1; }
+function tagMul(c, k) { return TAGS[stallTag(c)][k]; }
+function setTag(c, t) { if (!c || !TAGS[t]) return; stSt(c).tag = t; save(); }
+/* öneri: rafın doluluğu ve kuyruk (kuyruktaki sipariş toplamı raftan çoksa mal az) */
+function tagTip(c) {
+  var want = 0; for (var i = 0; i < c.slots.length; i++) { var q = c.slots[i]; if (q && q.state !== 'leave') want += q.ord.need - q.ord.got; }
+  var fill = c.buffer.length / Math.max(1, counterMax(c)), t = stallTag(c);
+  return want > c.buffer.length + 2 && fill < 0.35 ? (t === 2 ? 0 : 1) : fill > 0.7 && want < c.buffer.length * 0.4 ? (t === 0 ? 0 : -1) : 0;
+}
+function tagH(c) {
+  var t = stallTag(c), g = TAGS[t], p = function (v) { return pct(Math.round(Math.abs(v - 1) * 100)); }, tip = c.open ? tagTip(c) : 0;
+  return '<div class="stag"><small>' + T('stTag') + '</small><span>' + [0, 1, 2].map(function (k) { return '<button class="tg tg' + k + (k === t ? ' on' : '') + '" data-tg="' + k + '">' + T('stTag' + k) + '</button>'; }).join('') + '</span>' +
+    '<em>' + T('stTagD' + t, { p: p(g.pay), c: p(g.cust), s: p(g.pat) }) + '</em><em class="' + (tip ? 'dn' : 'up') + '">' + T(tip > 0 ? 'stTipUp' : tip < 0 ? 'stTipDn' : 'stTipOk') + '</em></div>';
+}
 function stallSale(c, cu, pay) {
   if (!c || !c.key) return;
   var st = stSt(c), id = cu && cu.spec ? 'spec' : (cu && cu.type ? cu.type.id : '?');
@@ -9821,6 +9848,7 @@ function stallLoad(d) {
     var st = stNew();
     ['inc', 'n', 'items', 'fume', 'lost', 'tot', 'totN', 'rate', 'prev', 'acc', 't'].forEach(function (f) { st[f] = num(x[f]); });
     st.t = Math.min(st.t, STALL_WIN);
+    if (x.tag === 0 || x.tag === 2) st.tag = x.tag;
     if (x.by && typeof x.by === 'object') for (var b in x.by) if (/^[a-z0-9_?]+$/.test(b)) st.by[b] = num(x.by[b], 1e7) | 0;
     if (x.y && typeof x.y === 'object') st.y = { inc: num(x.y.inc), n: num(x.y.n), lost: num(x.y.lost), fume: num(x.y.fume) };
     o[k] = st;
@@ -9854,7 +9882,7 @@ function stallDetailH(c) {
     cell(T('stAvg'), money(avg), T('stItems', { n: st.items })) +
     cell(T('stTop'), escH(tnm), tn ? '×' + tn : '') +
     cell(T('stTotal'), money(st.tot), T('stTotN', { n: st.totN })) +
-    cell(T('stNow'), T('nowStock', { n: c.buffer.length }), T('stQueue', { n: stallQueue(c) })) +
+    cell(T('stNow'), T('nowStock', { n: c.buffer.length }), T('stQueue', { n: stallQueue(c) })) + tagH(c) +
     '</div>';
 }
 
@@ -11320,7 +11348,7 @@ var NAME_FIX = ['Hamsi Keyfi', 'Martı Balıkçılık', 'Mavi Liman', 'Poyraz Ba
 /* v1.9.5 — İngilizce arayüzde öneriler İngilizce kalıpla (kişi adları Türkçe kalır: özel isim) */
 var NAME_FMT_EN = ["{f}'s Fish House", '{f} Seafood', '{f} & Sons', 'Captain {f} Fisheries', "{f}'s Kitchen", '{f} Fish Market',
   "{f}'s Stall", '{f} Brothers', '{f} Fisheries', "{f}'s Table"];
-var NAME_FIX_EN = ['Anchovy Delight', 'Seagull Fisheries', 'Blue Harbour', 'North Wind Fish', 'Moonlit Fish House', 'Evil Eye Fisheries',
+var NAME_FIX_EN = ['Anchovy Delight', 'Seagull Fisheries', 'Blue Harbor', 'North Wind Fish', 'Moonlit Fish House', 'Evil Eye Fisheries',
   'Black Sea Table', 'Southwind Seafood', 'Pier Head', 'Net & Line', 'Wave Fisheries', 'Bonito Stop', 'Quay Fish House', 'Mackerel Brothers'];
 function randomCompany(avoid) {
   var en = lang === 'en';
@@ -14786,7 +14814,7 @@ function syncMeydanBtn() {
   if (b.dataset.a !== (k || '')) { b.classList.toggle('hidden', !k); document.body.classList.toggle('actOn', !!k); }   /* v2.21.1: yalnız değişince (her kare DOM'a dokunma) */
   var kk = k + lang + (k === 'pet' ? petBtnTxt() : '') + (k === 'lokon' ? (lokOn() ? 1 : 0) : '');
   if (k && b.dataset.k !== kk) { b.dataset.k = kk; b.innerHTML = PX(k === 'hut' ? '👷 ' + T('hutBtn') : k === 'hal' ? '🏪 ' + T('halBtn') : k === 'ad' ? '📣 ' + T('adBtn') : k === 'lokon' ? T(lokOn() ? 'lkGateClose' : 'lkGateOpen') : k === 'lok' ? '🍽 ' + T('lkBtn') : petBtnTxt()); }
-  b.dataset.a = k || '';
+  if (b.dataset.a !== (k || '')) b.dataset.a = k || '';
 }
 
 /* =========================================================
@@ -15198,20 +15226,20 @@ function guardOn() { var st = S.story; return !!(STORY_SPECS.st_a && st && st.st
 /* v2.18-deneme: nöbetçi replikleri — yakınındayken ~60 sn'de bir konuşma balonu (4 sn). Sıra oyuncuya özel karıştırılır ve kayıtla korunur:
    S.alpOrd = ALP_LINES.length'lik permütasyon, S.alpI = sıradaki indeks; liste bitmeden tekrar yok, bitince yeniden karıştırılır. */
 var ALP_LINES = [
-  ['Bu limanda haksızlık olmayacak!', "There'll be no injustice in this harbour!"],
+  ['Bu limanda haksızlık olmayacak!', "There'll be no injustice in this harbor!"],
   ['Ben buradayken kimse hamsiye el uzatamaz!', "Nobody touches the anchovies while I'm here!"],
   ['Dağları devirdim, bir martı mı korkutacak?', "I've toppled mountains; a gull won't scare me."],
   ['Tek başıma yüz kişiye bedelim!', "Alone, I'm worth a hundred men!"],
   ['Kılıcım paslanmaz, sözüm eğilmez!', "My sword won't rust, my word won't bend!"],
   ["Haşmet Bey'e söyleyin: nöbette ben varım!", "Tell Mr. Haşmet: I'm on watch!"],
   ['Bu iskeleye yan bakan, denizi boylar!', 'Whoever eyes this pier ends up in the sea!'],
-  ['Ateş olsam cürmüm kadar yakarım; ama bu liman benim!', "If I were fire I'd burn my share; but this harbour is mine!"],
+  ['Ateş olsam cürmüm kadar yakarım; ama bu liman benim!', "If I were fire I'd burn my share; but this harbor is mine!"],
   ['Hamsi kokusu… zafer kokusu!', 'The smell of anchovy… the smell of victory!'],
   ['Yeter! Bu kuyruk böyle ilerlemez!', "Enough! This queue won't move like this!"],
   ['Ben uyumam; deniz uyur, ben beklerim!', "I don't sleep; the sea sleeps, I keep watch!"],
   ['Kalkanım dalga, mızrağım rüzgâr!', 'My shield is the wave, my spear the wind!'],
   ['Korkma! Arkanda Alp Er Tunga var!', 'Fear not! Alp Er Tunga has your back!'],
-  ['Bir gün bu limanın destanı yazılacak!', "One day they'll write the saga of this harbour!"],
+  ['Bir gün bu limanın destanı yazılacak!', "One day they'll write the saga of this harbor!"],
   ['Düşman kapıda değil, tezgâhta! Satın!', "The enemy's not at the gate, it's at the stall! Sell!"],
   ['Bu ağ boş kalmayacak, yemin olsun!', "This net won't stay empty, I swear it!"],
   ['Lodos gelse, fırtına gelse… ben buradayım!', "Let the southwester come, the storm come… I'm here!"],
@@ -15222,7 +15250,7 @@ var ALP_LINES = [
   ['Kim demiş Karadeniz sakin diye?', 'Who said the Black Sea is calm?'],
   ["Turan'ın kılıcı, Hamsi Koyu'nun bekçisi!", 'Sword of Turan, keeper of Anchovy Cove!'],
   ['Sabır! Balık da zafer de sabırla gelir.', 'Patience! Fish and victory both come with patience.'],
-  ['Bir kere söz verdim: bu liman batmayacak!', "I gave my word once: this harbour won't sink!"],
+  ['Bir kere söz verdim: bu liman batmayacak!', "I gave my word once: this harbor won't sink!"],
   ['Yüz martıyı tek okla düşürürüm… düşürmem, hayvancağız.', "I could down a hundred gulls with one arrow… I won't, poor things."],
   ['Ölürüm de nöbeti bırakmam!', "I'd die before leaving my post!"],
   ["Hey gidi günler… Ötüken'de böyle hamsi yoktu.", 'Ah, the old days… Ötüken had no anchovy like this.'],
@@ -15236,11 +15264,11 @@ var ALP_LINES = [
   ['Ben bir vurdum mu, dalga bile geri çekilir!', 'When I strike, even the wave pulls back!'],
   ['Kaçan balık büyük olur derler; benden kaçan olmaz!', 'They say the one that got away is big; none gets past me!'],
   ['Kahraman geri adım atmaz… kuyruk hariç.', 'A hero never steps back… except in the queue.'],
-  ['Kopuzumu getirin, bu limana destan yakacağım!', "Bring my kopuz, I'll sing this harbour a saga!"],
+  ['Kopuzumu getirin, bu limana destan yakacağım!', "Bring my kopuz, I'll sing this harbor a saga!"],
   ['Yiğit düştüğü yerden kalkar, esnaf battığı yerden!', 'A hero rises where he falls, a merchant where he sinks!'],
   ['Aslan yattığı yerden belli olur; ben bu iskeleden!', "A lion is known by its den; I'm known by this pier!"],
   ['Benim adım Alp Er Tunga. Unutma!', "My name is Alp Er Tunga. Don't forget it!"],
-  ['Hırsız mı? Bu limanda mı? Benim nöbetimde mi?', 'A thief? In this harbour? On my watch?'],
+  ['Hırsız mı? Bu limanda mı? Benim nöbetimde mi?', 'A thief? In this harbor? On my watch?'],
   ['Kalabalık iyi, ama düzen daha iyi!', 'Crowds are good, but order is better!'],
   ['Yaralı da olsam bu iskeleyi korurum!', "Wounded or not, I'll guard this pier!"],
   ['Denizden ejderha çıksa… ilk ben karşılarım.', "If a dragon rose from the sea… I'd meet it first."],
@@ -15253,9 +15281,9 @@ var ALP_LINES = [
   ['Ben gelmeden martılar kraldı. Artık değil.', 'Before me, the gulls were kings here. Not anymore.'],
   ['Bir kılıç, bir yay, bir de balık ekmek. Başka ne lazım?', 'A sword, a bow and a fish sandwich. What else?'],
   ['Haksızlığa susan dilsiz şeytandır!', 'He who stays silent before injustice is a mute devil!'],
-  ['Bu limana söz verdim, sözümü tutarım!', 'I made this harbour a promise, and I keep it!'],
+  ['Bu limana söz verdim, sözümü tutarım!', 'I made this harbor a promise, and I keep it!'],
   ['Gözlerim deniz gibi: her şeyi görür!', 'My eyes are like the sea: they see everything!'],
-  ['Dur yolcu! Önce bir hamsi al, sonra geç!', 'Halt, traveller! Buy an anchovy, then pass!'],
+  ['Dur yolcu! Önce bir hamsi al, sonra geç!', 'Halt, traveler! Buy an anchovy, then pass!'],
   ['Ateşle oynama evlat; o ızgara için!', "Don't play with fire, kid; it's for the grill!"],
   ['Destanlar kılıçla değil, emekle yazılır!', "Sagas aren't written with swords, but with toil!"]
 ];
@@ -15537,7 +15565,7 @@ var HELP = {
   m_yardim: { ic: '❓', tr: ['YARDIM', 'Oyunun temel döngüsü ve kontroller. İpuçlarını yeniden görmek istersen buradaki düğmeyi kullan.'], en: ['HELP', 'The core loop and the controls. Use the button here to see the tips again.'] },
   m_basarim: { ic: '🏆', tr: ['BAŞARIMLAR', 'Oynadıkça açılan rozetler. Kilitli olanın nasıl açılacağı yazar.'], en: ['ACHIEVEMENTS', 'Badges you unlock as you play. Locked ones say how to get them.'] },
   m_gazete: { ic: '📰', tr: ['GAZETELER', 'Liman Gazetesi\'nin senin limanını yazdığı bütün sayılar. Büyük bir dönüm noktasından sonra gazeteci çocuk özel sayıyı koşa koşa getirir; yere düşen gazetenin üstünden geçince açılır.', 'OKU ile yeniden okursun, PAYLAŞ ile sayfanın görselini paylaşırsın. Aldığın her sayı meydandaki Şeref Panosu\'na asılır.'],
-              en: ['NEWSPAPERS', 'Every issue in which the Harbour Gazette wrote about your harbour. After a big milestone the paperboy runs the special issue over; walk over the paper on the ground to open it.', 'READ opens it again, SHARE shares an image of the page. Every issue you get is framed on the Wall of Fame in the square.'] },
+              en: ['NEWSPAPERS', 'Every issue in which the Harbor Gazette wrote about your harbor. After a big milestone the paperboy runs the special issue over; walk over the paper on the ground to open it.', 'READ opens it again, SHARE shares an image of the page. Every issue you get is framed on the Wall of Fame in the square.'] },
   of_market: { ic: '📈', tr: ['PİYASA', 'Koyun borsası: genel endeks ve şirketlerin hisse fiyatları, günlük yüzde değişimleriyle. Bir şirkete dokununca ŞİRKET sekmesinde ayrıntısı açılır.'], en: ['MARKET', 'The cove\'s stock market: the index and each company\'s share price with its daily change. Tap a company to open it in COMPANY.'] },
   of_co: { ic: '🏢', tr: ['ŞİRKET', 'Seçili şirketin fiyat geçmişi, sağlığı, büyümesi ve riski. Buradan hisse alıp satarsın.', 'Payın %5, %15 ve %51\'e ulaşınca ek avantajlar açılır; ilişkin yüksekse şirketi tamamen satın alabilirsin.'], en: ['COMPANY', 'The selected company\'s price history, health, growth and risk. Buy and sell shares here.', 'Reaching 5%, 15% and 51% unlocks extra perks; with a strong relationship you can take the company over.'] },
   of_ctr: { ic: '📜', tr: ['KONTRAT', 'Şirketlerin teslim teklifleri: belli sürede belli miktarda ürün teslim et, ödülü ve şirketle ilişki puanını al. Aynı anda alabileceğin kontrat sayısı sınırlı.'], en: ['CONTRACTS', 'Delivery offers from companies: deliver a set amount in time to earn the reward and relationship points. You can only hold a few at once.'] },
@@ -15800,12 +15828,12 @@ function overPaper() {
       sub: both('Haşmet Bey dört haftadır kapıdaydı. Kasa boştu, defter kabarıktı. Sabah olduğunda bütün tezgâhlarda kırmızı bir mühür vardı.',
         'Mr. Haşmet had been at the door for four weeks. The safe was empty, the ledger fat. By morning, every stall bore a red seal.') },
     { art: 'snap', mono: true, date: both(day.n + '. GÜN', 'DAY ' + day.n),
-      hl: both(co ? co + ' İFLAS ETTİ' : 'LİMAN İFLAS ETTİ', co ? co + ' GOES BANKRUPT' : 'THE HARBOUR GOES BANKRUPT'),
+      hl: both(co ? co + ' İFLAS ETTİ' : 'LİMAN İFLAS ETTİ', co ? co + ' GOES BANKRUPT' : 'THE HARBOR GOES BANKRUPT'),
       cap: both('▲ Son fotoğraf: boş iskele', '▲ The last photo: an empty pier'),
       sub: both('Bir zamanlar müşterilerin sıraya dizildiği iskele bomboş kaldı. Ağlar yine kurudu, martılar bile başka limana gitti.',
-        'The pier where customers once queued stood empty. The nets dried out again; even the gulls left for another harbour.') },
+        'The pier where customers once queued stood empty. The nets dried out again; even the gulls left for another harbor.') },
     { art: 'batti', date: both('ERTESİ SABAH', 'THE NEXT MORNING'),
-      hl: both('LİMAN BATTI, AMA DENİZ HÂLÂ ORADA', 'THE HARBOUR SANK, BUT THE SEA IS STILL THERE'),
+      hl: both('LİMAN BATTI, AMA DENİZ HÂLÂ ORADA', 'THE HARBOR SANK, BUT THE SEA IS STILL THERE'),
       cap: both('▲ Dedemin ağı yine omzumda', '▲ Grandpa\'s net on my shoulder again'),
       sub: both('Dedemin ağını omzuma alıp iskeleden son kez indim. Hamsiler hâlâ koydaydı… Belki bir gün, yeniden.',
         'I put grandpa\'s net on my shoulder and walked off the pier one last time. The anchovies were still in the bay… Maybe one day, again.') }
@@ -15899,7 +15927,7 @@ var GZ_PAPERS = {
   hasmet: { hl: { tr: 'HAŞMET BEY GELDİ, GİTTİ: {c} İLK VERGİSİNİ ÖDEDİ ({v})', en: 'MR. HAŞMET CAME AND WENT: {c} PAYS ITS FIRST TAX ({v})' },
     hlDebt: { tr: 'HAŞMET BEY GELDİ, GİTTİ: {c} AYAKTA, AMA DEFTERDE BORÇ VAR', en: 'MR. HAŞMET CAME AND WENT: {c} STANDS, BUT OWES THE LEDGER' },
     sub: { tr: 'Müşteriler kaçıştı ama liman yerinde duruyor. Kalender: "Haşmet geldi, gitti; biz hâlâ buradayız!" Haşmet Bey\'in köşesi: "Haftaya yine buradayım. Hah hah haaa!"',
-      en: 'Customers scattered, but the harbour still stands. Kalender: "Haşmet came and went; we\'re still here!" Mr. Haşmet\'s corner: "See you next week. Ha ha haaa!"' },
+      en: 'Customers scattered, but the harbor still stands. Kalender: "Haşmet came and went; we\'re still here!" Mr. Haşmet\'s corner: "See you next week. Ha ha haaa!"' },
     cap: { tr: '▲ Vergi gününün akşamı', en: '▲ The evening of tax day' } },
   mudur: { hl: { tr: '{c} İLK MÜDÜRÜNÜ ATADI: {m}', en: '{c} APPOINTS ITS FIRST MANAGER: {m}' },
     sub: { tr: 'Bundan sonra tezgâhın başında bir müdür var. Temel Dede: "İş büyüyünce omuz da büyür." Haşmet Bey\'in köşesi: "Müdür mü? Pazarlığa hazırım."',
@@ -22276,7 +22304,7 @@ window.BT = {
   zoneChain: function (z) { return zoneChain(z); }, setZoneAuto: function (z, on) { setZoneAuto(z, on); }, reassignWorkers: function () { reassignWorkers(); }, player: player, spots: spots, tables: tables, smoker: smoker, counters: counters,
   pads: PADS, areas: AREAS, slots: SLOTS, project: project, decor: DECOR, workers: workers,
   help: function () { return { seen: Object.keys(S.help || {}), open: !el.helpScr.classList.contains('hidden'), title: el.helpT.textContent, keys: Object.keys(HELP) }; },
-  stallSt: function (k) { var c = counterByKey(k); return c ? stSt(c) : null; }, stallExpPM: function (k) { var c = counterByKey(k); return c ? stallExpPM(c) : 0; }, stallTick: stallTick, stallNewDay: stallNewDay,
+  updateCounter: updateCounter, stallTag: function (k, t) { var c = counterByKey(k); if (c && t !== undefined) setTag(c, t); return c ? stallTag(c) : null; }, tagTip: function (k) { return tagTip(counterByKey(k)); }, stallSt: function (k) { var c = counterByKey(k); return c ? stSt(c) : null; }, stallExpPM: function (k) { var c = counterByKey(k); return c ? stallExpPM(c) : 0; }, stallTick: stallTick, stallNewDay: stallNewDay,
   terms: function () { return { ok: termsOK, consent: consent, hidden: hiddenRuns.slice() }; }, setTerms: function (v) { consent = v ? 1 : -1; termsOK = !!v; }, openReport: openReport, doReport: doReport, hideRun: hideRun,
   roleBlock: roleBlock, roleCount: roleCount,
   mx: function () { return { cfg: SPEC_CFG, st: S.mx, horonT: horonT, liveT: liveT, force: S.specForce, insp: day.insp, mxRep: day.mxRep || 0 }; }, mxInspect: mxInspect, mxNewDay: mxNewDay, custDrain: custDrain, specArrive: specArrive,

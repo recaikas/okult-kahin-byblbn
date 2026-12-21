@@ -17,7 +17,7 @@ const CAP = {
   ],
   en: [
     ['liman', 'From a tiny pier to a grand harbor', 'Catch, fillet, sell. Grow your cove.'],
-    ['yolcu', '1089 travellers, one cove', 'Guests from 33 countries greet you in their own language.'],
+    ['yolcu', '1089 travelers, one cove', 'Guests from 33 countries greet you in their own language.'],
     ['lokanta', 'The Seaside Restaurant', 'Cooks cook, waiters run, tables fill up.'],
     ['ozel', '90 quirky customers', 'Finish their order to learn their name.'],
     ['nadir', 'On the trail of rare fish', 'Six rare fish hide in your nets. One is golden.'],

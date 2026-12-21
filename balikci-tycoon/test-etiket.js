@@ -1,46 +1,58 @@
-/* v1.9.6 — dünya etiketleri: yazı kutusunun tam ortasında (iPhone Safari'de U+FE0F'li emoji içeren etiket kutunun
-   ortasından başlayıp sağa taşıyordu). Ortalamayı tarayıcıya bırakmıyoruz: her fillText 'left' hizada ve yazı
-   ortası kutu ortasıyla çakışmalı. TR ve EN'de meydan (kurulmamış binalar + emojili etiketler) ve bölgeler. */
+/* v2.29 Tezgâh fiyat etiketi: HESAPLI/NORMAL/PAHALI ödemeyi, müşteri akışını ve sabrı değiştirir; özel müşteriyi değiştirmez; kayıtta kalır; öneri doğru.
+   Kullanım: node test-etiket.js (PW_EXE, URL, SC isteğe bağlı) */
 const { chromium } = require('./test-offline');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const URL = process.env.URL || 'http://localhost:8099/index.html';
 (async () => {
-  const b = await chromium.launch(); const fail = [], errs = [], seen = [];
-  for (const lang of ['tr', 'en']) {
-    const p = await b.newPage({ viewport: { width: 390, height: 844 } });
-    p.on('pageerror', e => errs.push(e.message));
-    await p.goto(URL); await sleep(900);
-    await p.evaluate(l => BT.setLang(l), lang);
-    await p.click('#introSkip'); await p.click('#playBtn'); await p.click('#slotRows .sb[data-n="1"]');
-    await p.click('#heroGo'); await p.click('#nameGo'); await p.click('#autoOpts button[data-m="10"]'); await sleep(600);
-    await p.evaluate(() => {
-      BT.S.ctrl = 2; BT.S.tut = 99;
-      const g = document.getElementById('ui').getContext('2d'), log = window.__lab = [];
-      let lastBox = null;
-      const fr = g.fillRect.bind(g), ft = g.fillText.bind(g);
-      g.fillRect = function (x, y, w, h) { if (this.fillStyle === '#0a1a27' && h >= 12 && h <= 20) lastBox = { x, w }; return fr(x, y, w, h); };
-      g.fillText = function (s, x, y) {
-        const w = g.measureText(s).width;
-        log.push({ s, align: g.textAlign, mid: x + w / 2, box: lastBox ? lastBox.x + lastBox.w / 2 : null });
-        lastBox = null; return ft(s, x, y);
-      };
-    });
-    for (const [x, y] of [[16.4, 3.4], [18.2, 6.5], [5, 3], [5, 9]]) {
-      await p.evaluate(q => { BT.player.x = q[0]; BT.player.y = q[1]; window.__lab.length = 0; }, [x, y]); await sleep(700);
-      const r = await p.evaluate(() => window.__lab.slice());
-      for (const q of r) {
-        seen.push(q.s);
-        if (q.align !== 'left') fail.push(lang + ': hizalama ' + q.align + ' — ' + q.s);
-        if (q.box !== null && Math.abs(q.mid - q.box) > 1.5) fail.push(lang + ': yazı kutudan kaymış (' + (q.mid - q.box).toFixed(1) + ' px) — ' + q.s);
-      }
+  const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : {});
+  const errs = [], p = await b.newPage({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2 });
+  p.on('pageerror', e => errs.push('PE: ' + e.message));
+  await p.goto(process.env.URL || 'http://localhost:8106/index.html'); await sleep(1200);
+  await p.click('#introSkip'); await p.click('#playBtn'); await p.click('#slotRows .sb[data-n="1"]'); await p.click('#heroGo'); await p.click('#nameGo'); await p.click('#autoOpts button[data-m="10"]'); await sleep(1200);
+  await p.evaluate(() => { BT.S.tut = 99; BT.S.ctrl = 2; BT.achMute(true); BT.day.phase = 'play'; BT.day.t = 10; BT.customers.length = 0; document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); });
+  /* ödeme: aynı müşteri, aynı sipariş, üç etiket */
+  const pay = await p.evaluate(() => {
+    const c = BT.counters[0], out = {}, rnd = Math.random;
+    for (const t of [0, 1, 2]) for (const spec of [null, 1]) {
+      BT.stallTag('b0', t); BT.S.stallSt.b0.inc = 0;
+      const ty = Object.assign({}, BT.CUST ? BT.CUST[0] : BT.customers[0] && BT.customers[0].type, {});
+      const cu = { type: { id: 'x', mult: 1, rep: 1, pat: 40, n: { tr: 'x', en: 'x' } }, ord: { k: 'fileto', f: c.fish, need: 20, got: 20 }, pat: 40, patMax: 40, slot: 0, c, x: 12, y: 4, spec: spec ? 'yok_boyle' : undefined };
+      BT.S.rep = 0; BT.finishOrder(c, cu); out[(spec ? 's' : 'n') + t] = BT.S.stallSt.b0.inc;
     }
-    await p.close();
-  }
+    return out;
+  });
+  /* akış ve sabır: 0,1 sn adımlarla 600 sn müşteri doğumu (kuyruk hep boşaltılır) */
+  const flow = await p.evaluate(() => {
+    const c = BT.counters[0], out = {}; let sd = 7; const R = Math.random; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (const t of [0, 1, 2]) {
+      BT.stallTag('b0', t); sd = 7; let n = 0, pat = 0;
+      c.tray.items.length = 0;
+      for (let i = 0; i < 24000; i++) { while (c.buffer.length < 10) c.buffer.push({ k: 'fileto', f: c.fish }); BT.day.t = 10; BT.updateCounter(c, 0.1);
+        for (let k = 0; k < c.slots.length; k++) if (c.slots[k]) { const q = c.slots[k]; n++; pat += q.patMax / q.type.pat; c.slots[k] = null; } BT.customers.length = 0; }
+      out[t] = [n, +(pat / n).toFixed(3)];
+    }
+    Math.random = R; return out;
+  });
+  /* öneri */
+  const tip = await p.evaluate(() => {
+    const c = BT.counters[0], ord = n => ({ state: 'wait', ord: { need: n, got: 0 } }); BT.stallTag('b0', 1); const o = {};
+    c.buffer.length = 0; c.slots[0] = ord(6); c.slots[1] = ord(5); o.az = BT.tagTip('b0');
+    c.slots.fill(null); while (c.buffer.length < 18) c.buffer.push({ k: 'fileto', f: c.fish }); o.bol = BT.tagTip('b0');
+    BT.stallTag('b0', 0); o.uygun = BT.tagTip('b0'); return o;
+  });
+  /* arayüz + kayıt */
+  await p.evaluate(() => { BT.stallTag('b0', 1); BT.stallScreen(); }); await sleep(300);
+  await p.click('.srow[data-d="b0"] .nm'); await sleep(200); await p.click('[data-tg="2"]'); await sleep(200);
+  const ui = await p.evaluate(() => ({ on: document.querySelector('.stag .on').textContent, d: document.querySelector('.stag em').textContent, t: BT.stallTag('b0'), over: document.documentElement.scrollWidth > innerWidth }));
+  if (process.env.SC) await p.screenshot({ path: process.env.SC + '/etiket-1.png' });
+  await p.click('#stallGo'); await p.evaluate(() => { BT.S.rep = 30; BT.player.x = 9.6; BT.player.y = 6.2; }); await sleep(900);
+  if (process.env.SC) await p.screenshot({ path: process.env.SC + '/etiket-2.png' });
+  await p.reload(); await sleep(1200);
+  await p.evaluate(() => { const i = document.getElementById('introSkip'); if (i && i.offsetParent) i.click(); }); await p.click('#playBtn'); await sleep(200);
+  await p.evaluate(() => { const e = document.querySelector('#slotRows .sb[data-n="1"]'); if (e && e.offsetParent) e.click(); }); await sleep(1200);
+  const kept = await p.evaluate(() => BT.stallTag('b0'));
   await b.close();
-  const labs = [...new Set(seen)];
-  if (!labs.some(s => /️/.test(s))) fail.push('emojili (U+FE0F) etiket hiç çizilmedi: test bir şey ölçmedi');
-  if (errs.length) fail.push('sayfa hatası: ' + errs.join(' | '));
-  console.log(labs.length + ' farklı etiket', JSON.stringify(labs.slice(0, 12)));
-  console.log(fail.length ? 'ETIKET_FAIL\n - ' + [...new Set(fail)].slice(0, 20).join('\n - ') : 'TAMAM: etiket hizası testi geçti');
-  process.exit(fail.length ? 1 : 0);
-})();
+  const ok = Math.abs(pay.n0 / pay.n1 - 0.9) < 0.01 && Math.abs(pay.n2 / pay.n1 - 1.15) < 0.01 && pay.s0 === pay.s1 && pay.s2 === pay.s1 &&
+    flow[0][0] > flow[1][0] * 1.08 && flow[2][0] < flow[1][0] * 0.95 && Math.abs(flow[0][1] / flow[1][1] - 1.1) < 0.01 && Math.abs(flow[2][1] / flow[1][1] - 0.85) < 0.01 &&
+    tip.az === 1 && tip.bol === -1 && tip.uygun === 0 && ui.on === 'PAHALI' && ui.t === 2 && !ui.over && kept === 2 && !errs.length;
+  console.log(JSON.stringify({ ETIKET_OK: ok, pay, flow, tip, ui, kept, errs })); process.exit(ok ? 0 : 1);
+})().catch(e => { console.error(e); process.exit(2); });

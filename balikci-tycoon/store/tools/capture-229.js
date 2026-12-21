@@ -67,7 +67,7 @@ const FLAGS = `window.HK_STORE_SHOT=1;`;
       await shot(p, 'ozel', async () => { await clean(p); await p.evaluate(() => { const cu = BT.customers.find(q => q.spec === 'temel'); if (cu) { cu.sayT = 1.5; cu.pat = Math.max(cu.pat || 0, 60); } }); });
     }
     if (want('nadir')) { await clean(p); await p.evaluate(() => { document.getElementById('menuBtn').click(); }); await sleep(400); await p.click('#menuTabs .tab[data-t="album"]'); await sleep(400);
-      await shot(p, 'nadir', () => p.evaluate(() => { const e = [...document.querySelectorAll('#tabBody *')].filter(x => /^(Yolcu Defteri|Traveller Log)/.test(x.textContent.trim())).pop(); e && e.scrollIntoView({ block: 'start' }); })); await clean(p); }
+      await shot(p, 'nadir', () => p.evaluate(() => { const e = [...document.querySelectorAll('#tabBody *')].filter(x => /^(Yolcu Defteri|Travell?er Log)/.test(x.textContent.trim())).pop(); e && e.scrollIntoView({ block: 'start' }); })); await clean(p); }
     if (want('ofis')) { await p.evaluate(() => BT.openOffice()); await sleep(400); await p.click('#ofTabs .tab[data-t="co"]'); await sleep(200); await p.evaluate(() => { const M = BT.M(), k = M.co.map((c, i) => [c.own ? Math.max(...c.hist) / Math.min(...c.hist) + (c.price > c.hist[0] ? 2 : 0) : 0, i]).sort((a, b) => b[0] - a[0])[0][1]; document.querySelectorAll('#ofBody [data-sel]')[k].click(); }); await sleep(400); await shot(p, 'ofis'); await clean(p); }
     if (want('soz')) { await p.evaluate(l => { HK_STORY.open(8, { lang: l, ber: 6, flags: {}, known: ['k', 'h', 't', 'a', 's'] }); }, lang); await sleep(2600);
       for (let i = 0; i < 3; i++) { await p.evaluate(() => HK_STORY._tap()); await sleep(250); await p.evaluate(() => HK_STORY._tap()); await sleep(900); }

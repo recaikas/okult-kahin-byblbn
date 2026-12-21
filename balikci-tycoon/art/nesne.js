@@ -1001,7 +1001,21 @@ HKA.drawStallSign = function (c) {
   var k = WSIGN['z_' + a.id] ? 'z_' + a.id : 'z_iskele', px0 = c.x + 0.8, py0 = c.y - 1.15;
   at(spr('zsign|' + k + '|' + G().K, 0, 0, function (b) { wsSignK(b, 0, 0, k); }), px0, py0, 31);
   /* v2.23: tabela altındaki ad yazısı kaldırıldı (yalnız levha) */
+  var tg = gf('stallTag')(c);
+  if (tg !== 1) at(tagSpr(tg), px0, py0, 31);
 };
+/* v2.29: fiyat etiketi — levhanın altında ipe asılı küçük karton: yeşil ↓ hesaplı, altın ↑ pahalı */
+var TAGX = 14, TAGY = -22;
+function tagSpr(t) {
+  return spr('stag|' + t + '|' + G().K, 0, 0, function (b) {
+    var x = TAGX, y = TAGY, c = t ? '#ffc94a' : '#7ee29a', d = t ? '#b8821c' : '#3a9a58';
+    b.rect(x + 5, y - 5, 1, 5, '#d8c8a0');
+    b.rect(x, y, 11, 12, c); b.rect(x, y + 11, 11, 1, d); b.rect(x + 10, y, 1, 12, d); b.rect(x + 5, y + 1, 1, 1, '#3a2614');
+    for (var i = 0; i < 4; i++) { var yy = t ? y + 3 + i : y + 9 - i; b.rect(x + 5 - i, yy, 1 + i * 2, 1, '#2b1a0c'); }
+    b.rect(x + 4, t ? y + 6 : y + 3, 3, 4, '#2b1a0c');
+    b.outline(0.55);
+  });
+}
 /* çöp kovası (galvaniz): kapak zıplar */
 function binSpr(pop) {
   return spr('bin|' + pop + '|' + G().K, 0, 0, function (b) {

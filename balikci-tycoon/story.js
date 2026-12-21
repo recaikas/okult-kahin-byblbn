@@ -1800,7 +1800,7 @@
       look: { coat: '#8a7a5a', coat2: '#9e8e6a', cap: '#3a3028', beard: true, hair: '#e8e4da', hairStyle: 4, sk: 1, pants: '#4a4034' } },
     a: { n: { tr: 'Alp Er Tunga', en: 'Alp Er Tunga' }, job: { tr: 'Yabancı', en: 'Stranger' }, sfx: 'drum', fx: '✦', fxc: '#e4b94a',
       look: { tall: 1, coat: '#7a3a24', coat2: '#94502e', beanie: '#c0392b', sash: '#e4b94a', cape: '#4a2a1a', must: true, hair: '#1d1713', hairStyle: 0, sk: 2, pants: '#3a2a1a' } },
-    v: { n: { tr: 'Hasta Vezir', en: 'The Sick Vizier' }, job: { tr: 'Yolcu', en: 'Traveller' }, sfx: 'sigh', fx: '·', fxc: '#b8c0e0',
+    v: { n: { tr: 'Hasta Vezir', en: 'The Sick Vizier' }, job: { tr: 'Yolcu', en: 'Traveler' }, sfx: 'sigh', fx: '·', fxc: '#b8c0e0',
       look: { coat: '#2a3050', coat2: '#3a4268', turban: '#e8e2d2', chain: true, hair: '#4a3a2a', hairStyle: 0, sk: 0, pants: '#1e2238', bigBag: '#6b4a2a' } }
   };
   var VISIT = [null, 'k', 'h', 'h', 'k', 't', 'h', 'a', 'a', 'v', 'v', 't', 'a'];

@@ -123,6 +123,7 @@
     #eventChip{position:fixed;right:4px;top:calc(84px + env(safe-area-inset-top,0px));z-index:5}
     #queueHint{top:calc(122px + env(safe-area-inset-top,0px))}
   }
+  @media (max-width:400px){ #dayChip.sim #dayIcon{display:none} }
   /* hiçbir şey ekranı yana taşırmasın */
   .hud{max-width:100vw;overflow:hidden}
   .hud .chip{flex-shrink:1}
@@ -474,6 +475,9 @@
   .sdet b{display:block;font-size:13px;color:var(--ink)}
   .sdet b small{display:inline;font-size:9px}
   .sdet em{display:block;font-style:normal;font-size:9.5px;color:var(--ink2)}
+  .sdet .stag{grid-column:1/-1} .stag span{display:flex;gap:3px;margin:3px 0}
+  .stag .tg{flex:1;min-height:34px;font-family:inherit;font-size:11px;letter-spacing:.5px;background:var(--pnl);border:3px solid var(--edge);color:var(--ink2);cursor:pointer;padding:0 2px}
+  .stag .tg.on{color:#1b1206;border-color:#fff1c9} .tg0.on{background:#7ee29a} .tg1.on{background:#d9cfae} .tg2.on{background:#ffc94a}
   /* tezgâh aç/kapat anahtarı */
   .sw{min-width:64px;font-size:11px;letter-spacing:1px;padding:0 6px}
   .sw.on{background:var(--green);border-color:#17532a;color:#062f14}
