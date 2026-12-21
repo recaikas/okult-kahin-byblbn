@@ -216,7 +216,7 @@ var STR = {
     corpRaise: '{n}: sermaye artırımı', corpBuy: '{n}: geri alım', corpSplit: '{n}: hisse bölünmesi',
     divPaid: 'Temettü: +{v}', privOffer: 'Yeni işletme satışta!', boardReady: '{n}: yönetim kurulu kararı',
     ctrFull: 'Aktif kontrat limiti ({n})', ctrAccepted: '{n} kontratı kabul edildi',
-    ctrFailed: '{n}: kontrat süresi doldu', ctrPart: '{n}: süre doldu, eksik teslim için {v} ödendi', ctrEarly: 'Erken teslim +%10', ctrSer: 'Seri ×{n} (+%{p})', ctrStock: 'Depoda {n}', ctrHag: 'PAZARLIK', ctrHagD: 'şans {p}', ctrHagOk: '{n} kabul etti: ödül %15 arttı', ctrHagNo: '{n} pazarlığa gelmedi, teklifini geri çekti', ctrDur: 'Süre {t}', whisUp: 'Dostundan fısıltı: {s} yarın canlanacak', whisDn: 'Dostundan fısıltı: {s} yarın zayıflayacak', whisLock: 'Fısıltı: ilişki 40 olunca dostların yarının sektörünü haber verir', avgLine: 'Ortalama alışın {v}', hiLo: 'En düşük {a} • en yüksek {b}', ctrDone: '{n} teslim edildi: {v}',
+    ctrFailed: '{n}: kontrat süresi doldu', ctrPart: '{n}: süre doldu, eksik teslim için {v} ödendi', ctrEarly: 'Erken teslim +%10', ctrSer: 'Seri ×{n} (+%{p})', ctrStock: 'Depoda {n}', ctrRoad: 'yolda {n}', ctrNoStaff: 'Sevkiyatçı alırsan depo ekibi kontrat malını kendi ayırıp teslim eder', ctrHag: 'PAZARLIK', ctrHagD: 'şans {p}', ctrHagOk: '{n} kabul etti: ödül %15 arttı', ctrHagNo: '{n} pazarlığa gelmedi, teklifini geri çekti', ctrDur: 'Süre {t}', whisUp: 'Dostundan fısıltı: {s} yarın canlanacak', whisDn: 'Dostundan fısıltı: {s} yarın zayıflayacak', whisLock: 'Fısıltı: ilişki 40 olunca dostların yarının sektörünü haber verir', avgLine: 'Ortalama alışın {v}', hiLo: 'En düşük {a} • en yüksek {b}', ctrDone: '{n} teslim edildi: {v}',
     noShares: 'Serbest hisse yok', need51: 'Holding lisansı gerekli', orderTooBig: 'Emir çok büyük (böl)',
     sellLock: 'Aynı pazar gününde satılamaz', sold: 'Satış: +{v}',
     threshold: '{n}: %{p} ortaklık!', subsidiary: '{n} bağlı ortaklık oldu', privBought: '{n} satın alındı',
@@ -423,7 +423,7 @@ var STR = {
     corpRaise: '{n}: capital raise', corpBuy: '{n}: buyback', corpSplit: '{n}: share split',
     divPaid: 'Dividend: +{v}', privOffer: 'A business is up for sale!', boardReady: '{n}: board decision',
     ctrFull: 'Active contract limit ({n})', ctrAccepted: '{n} contract accepted',
-    ctrFailed: '{n}: contract expired', ctrPart: '{n}: time ran out, {v} paid for the part you delivered', ctrEarly: 'Early delivery +10%', ctrSer: 'Streak ×{n} (+{p}%)', ctrStock: '{n} in depot', ctrHag: 'HAGGLE', ctrHagD: 'chance {p}', ctrHagOk: '{n} agreed: reward up 15%', ctrHagNo: '{n} would not haggle and withdrew the offer', ctrDur: 'Time {t}', whisUp: 'A friend whispers: {s} will pick up tomorrow', whisDn: 'A friend whispers: {s} will weaken tomorrow', whisLock: 'Whispers: at 40 relations, friends tell you about tomorrow\'s sector', avgLine: 'Your average buy {v}', hiLo: 'Low {a} • high {b}', ctrDone: '{n} delivered: {v}',
+    ctrFailed: '{n}: contract expired', ctrPart: '{n}: time ran out, {v} paid for the part you delivered', ctrEarly: 'Early delivery +10%', ctrSer: 'Streak ×{n} (+{p}%)', ctrStock: '{n} in depot', ctrRoad: '{n} on the way', ctrNoStaff: 'Hire a Dispatcher and the depot crew sets contract goods aside and delivers them', ctrHag: 'HAGGLE', ctrHagD: 'chance {p}', ctrHagOk: '{n} agreed: reward up 15%', ctrHagNo: '{n} would not haggle and withdrew the offer', ctrDur: 'Time {t}', whisUp: 'A friend whispers: {s} will pick up tomorrow', whisDn: 'A friend whispers: {s} will weaken tomorrow', whisLock: 'Whispers: at 40 relations, friends tell you about tomorrow\'s sector', avgLine: 'Your average buy {v}', hiLo: 'Low {a} • high {b}', ctrDone: '{n} delivered: {v}',
     noShares: 'No free shares', need51: 'Holding license required', orderTooBig: 'Order too big (split it)',
     sellLock: 'Cannot sell on the same market day', sold: 'Sold: +{v}',
     threshold: '{n}: {p}% stake!', subsidiary: '{n} is now a subsidiary', privBought: '{n} acquired',
@@ -6497,23 +6497,24 @@ function drawCustomer(cu) {
   /* beklerken küçük kıpırdanma: sabırsızlaştıkça hızlanır */
   if (cu.state === 'wait') {
     var rate = 0.7 + (1 - cu.mood) * 2.4;
-    cu.fidget = (cu.fidget || 0) + 0.016 * rate;
+    cu.fidget = (cu.fidget || 0) + FDT * rate;
     if (Math.sin(cu.fidget * 3) > 0.94) o.face = -cu.face;      /* etrafa bakınma */
   }
   var spq = cu.spec ? specById(cu.spec) : null, z0 = cu.z;
   if (spq && spq.moon && cu.state !== 'wait') o.face = -o.face;                 /* v1.1: moonwalk */
-  if (spq && spq.dance && cu.state === 'wait') { cu.z = Math.abs(Math.sin((cu.fidget || 0) * 5)) * 0.18; if (Math.sin((cu.fidget || 0) * 2.5) > 0) o.face = -o.face; }
+  if (spq && spq.dance && cu.state === 'wait') { cu.z = Math.abs(Math.sin((cu.fidget || 0) * 5)) * 4; if (Math.sin((cu.fidget || 0) * 2.5) > 0) o.face = -o.face; }   /* v2.29: yükseklik piksel; 0,18 iken dans görünmüyordu */
+  if (cu.state === 'leave' && cu.happyLeave !== false && !cu.flee && !cu.ferry && (cu.leaveT || 0) < 0.5) cu.z = Math.abs(Math.sin((cu.leaveT || 0) / 0.5 * Math.PI * 2)) * 5;   /* v2.29: siparişi tamamlanan sevinçten iki kez zıplar */
   drawPersonAt(cu, o);
   cu.z = z0;
   if (cu.umb) drawUmbrella(cu, o);          /* v2.26: yağmurda şemsiye (ince modda HKA.drawUmbrella) */
   if (cu.spec) drawSpecialTag(cu);
   if (cu.state === 'leave') {                                    /* mutlu ayrılış */
-    if ((cu.leaveT = (cu.leaveT || 0) + 0.016) < 1.2) drawEmote(cu.x, cu.y, 34, cu.happyLeave === false ? 'angry' : 'love');
+    if ((cu.leaveT = (cu.leaveT || 0) + FDT) < 1.2) drawEmote(cu.x, cu.y, 34, cu.happyLeave === false ? 'angry' : 'love');
     return;
   }
   if (cu.state !== 'wait') return;
   var pqH = perOf(cu);                               /* v2.29: dünyadan yolcu tezgâha varınca kendi dilinde selam verir */
-  if (pqH && (cu.hiT = (cu.hiT || 0) + 0.016) < 2.4) { if (cu.hiT < 0.02) perMet(cu); uiText(cu.x, cu.y, 44, pqH.c.hi + '!', '#ffffff', 10, 1, -8, -6); }
+  if (pqH && (cu.hiT = (cu.hiT || 0) + FDT) < 2.4) { if (cu.hiP !== pqH.id) { cu.hiP = pqH.id; perMet(cu); } uiText(cu.x, cu.y, 44, pqH.c.hi + '!', '#ffffff', 10, 1, -8, -6); }
 
   var sx = R(pX(cu.x, cu.y)), sy = R(pY(cu.x, cu.y, 0));
   var bx = sx + 14, by = sy - 30;
@@ -10184,7 +10185,9 @@ function fpsWatch(raw) {
     Array.prototype.forEach.call(document.querySelectorAll('#visSeg button'), function (o) { o.classList.toggle('on', o.dataset.v === '0'); });
   });
 }
-var pauseFr = 5;
+/* v2.29: müşteri canlandırmaları gerçek geçen süreyle ilerler (FDT). Eskiden her çizimde sabit 0,016 sn eklenirdi:
+   120 Hz telefonda kalp, selam ve kıpırdanma iki kat hızlı, takılan telefonda yavaş oynuyordu. */
+var pauseFr = 5, FDT = 0.016;
 function frame(ts) {
   requestAnimationFrame(frame);
   var rawDt = (ts - last) / 1000 || 0, dt = Math.min(0.05, rawDt);
@@ -10200,6 +10203,7 @@ function frame(ts) {
     if (ttl && el.logoCv) drawLogo(el.logoCv, gameT);
     return;
   }
+  FDT = paused ? 0 : dt;
   if (paused) {                                    /* duraklatıldı: dünya tamamen donar */
     /* v2.29: donmuş sahneyi saniyede 60 kez yeniden çizmek yerine 6 karede bir çizilir (menü açıkken telefon boşuna ısınmasın); süs düzenlemede her kare */
     if (!document.hidden && (ARR.on || (pauseFr = (pauseFr + 1) % 6) === 0)) render();
@@ -10844,12 +10848,22 @@ function updateContracts(dt) {
     }
   }
 }
-function contractWants(it) {
+function contractWants(it) {                              /* v2.29: aynı ürünü isteyen iki kontrattan süresi önce dolacak olan */
+  var best = null;
   for (var i = 0; i < M.active.length; i++) {
     var a = M.active[i];
-    if (a.k === it.k && a.f === it.f && a.got < a.need) return a;
+    if (a.k === it.k && a.f === it.f && a.got < a.need && (!best || a.left < best.left)) best = a;
   }
-  return null;
+  return best;
+}
+/* v2.29 — DEPO EKİBİ KONTRATI BİLİR: Sevkiyatçı varsa Depo Hamalı, kabul edilmiş kontratların eksik malını Soğuk Oda'da ayırır
+   (en çok boş yer kadar), ayrılan malı tezgâha geri taşımaz. Sevkiyatçı da süresi en az kalan kontrattan başlar. */
+function ctrReserve(k) {
+  if (!M || !M.office || !M.active.length || !depotRoleStaff('sevkiyat')) return 0;
+  var n = 0, i, j, it = keyItem(k);
+  for (i = 0; i < M.active.length; i++) if (M.active[i].k === it.k && M.active[i].f === it.f) n += Math.max(0, M.active[i].need - M.active[i].got);
+  for (i = 0; n > 0 && i < workers.length; i++) if (workers[i].role === 'sevkiyat') n -= carryKeyCount(workers[i], k);   /* yolda olan */
+  return Math.max(0, n);
 }
 function iDeliverContract(a, dt) {
   if (!M || !M.office || !M.active.length) return false;
@@ -11012,7 +11026,8 @@ var PERK_N = { netrate: { tr: 'Ağ hızı', en: 'Net speed' }, rate: { tr: 'Üre
   ctrmul: { tr: 'Kontrat ödülü', en: 'Contract reward' }, premium: { tr: 'Seçkin müşteri', en: 'Premium customers' }, vip: { tr: 'VIP müşteri', en: 'VIP customers' }, rare: { tr: 'Nadir balık', en: 'Rare catch' } };
 function fmtPct(v) { var n = (Math.round(Math.abs(v) * 10) / 10).toString(), sg = v >= 0 ? '+' : '-'; return lang === 'tr' ? sg + '%' + n.replace('.', ',') : sg + n + '%'; }
 
-function ctrStock(a) { return T('ctrStock', { n: DEPOT.shelf ? DEPOT.shelf[a.k + '|' + a.f] | 0 : 0 }); }
+function ctrStock(a) { return T('ctrStock', { n: DEPOT.shelf[a.k + '|' + a.f] | 0 }); }
+function ctrRoad(a) { var n = 0; workers.forEach(function (w) { if (w.role === 'sevkiyat') n += carryKeyCount(w, a.k + '|' + a.f); }); return n ? ' • ' + T('ctrRoad', { n: n }) : ''; }
 function ctrSerTxt(c) { var n = Math.min(CTR_SER_MAX, c.ser | 0); return n ? ' • ' + T('ctrSer', { n: c.ser | 0, p: n * 3 }) : ''; }
 function mmss(t) { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
 /* v2.29: hisse grafiği — geçmiş çizgisi, altı dolgulu; varsa ortalama alış çizgisi. Yalnız ekran açılınca bir kez çizilir. */
@@ -11098,11 +11113,11 @@ function renderOffice() {
       (M.co[i].id === ofSel ? 'border-color:#ffc94a' : '') + '">' + NM(cdef(M.co[i].id).n).slice(0, 4) + '</button>';
     h += '</div>';
   } else if (ofTab === 'ctr') {
-    h += '<div class="note">' + T('deliverAt') + ' • ' + T('activeCtr') + ': ' + M.active.length + '/' + maxActive() + '</div>';
+    h += '<div class="note">' + T('deliverAt') + ' • ' + T('activeCtr') + ': ' + M.active.length + '/' + maxActive() + (DEPOT.lvl && !depotRoleStaff('sevkiyat') ? '<br>' + T('ctrNoStaff') : '') + '</div>';
     for (i = 0; i < M.active.length; i++) {
       var a = M.active[i], ad = cdef(a.co);
       h += '<div class="ctrc"><b>' + NM(ad.n) + ' — ' + NM(ctype(a.ty).n) + '</b>' +
-        '<small>' + prodName(a.k, a.f) + ' ' + a.got + '/' + a.need + ' • ' + money(ctrPay(a)) + ' • ' + ctrStock(a) + '</small>' +
+        '<small>' + prodName(a.k, a.f) + ' ' + a.got + '/' + a.need + ' • ' + money(ctrPay(a)) + ' • ' + ctrStock(a) + ctrRoad(a) + '</small>' +
         '<div class="pbar2"><i style="width:' + Math.round(a.got / a.need * 100) + '%"></i></div>' +
         '<div class="tbar"><i style="width:' + Math.round(clamp(a.left / a.dur, 0, 1) * 100) + '%" class="' + (a.left >= a.dur * 0.5 ? 'e' : a.left < a.dur * 0.2 ? 'l' : '') + '"></i></div>' +
         '<small>' + T('ctrDur', { t: mmss(a.left) }) + (a.left >= a.dur * 0.5 ? ' • ' + T('ctrEarly') : '') + ctrSerTxt(cst(a.co)) + '</small></div>';
@@ -12557,7 +12572,7 @@ function depotRefillTarget(w) {
     for (var j = 0; j < workers.length; j++) if (workers[j] !== w && workers[j].tc === c && workers[j].task === 'refill') taken = true;
     if (taken) continue;
     for (var k in DEPOT.shelf) {
-      if (!acceptsAt(c, keyItem(k)) || binN(c, keyItem(k)) >= 4) continue;
+      if (!acceptsAt(c, keyItem(k)) || binN(c, keyItem(k)) >= 4 || DEPOT.shelf[k] <= ctrReserve(k)) continue;   /* v2.29: kontrat malı tezgâha gitmez */
       if (!best || c.buffer.length < best.c.buffer.length) best = { c: c, k: k };
     }
   }
@@ -12581,7 +12596,8 @@ function reserveWant(it, m, w) {
   if (!isGoods(it) || isIng(it) || !DEPOT.lvl) return false;
   var k = itemKey(it), have = (DEPOT.shelf[k] || 0) + (w ? carryKeyCount(w, k) : 0);
   for (var i = 0; i < workers.length; i++) if (workers[i] !== w && workers[i].role === 'depocu') have += carryKeyCount(workers[i], k);
-  return have < DEPOT_RESERVE && matKeyCount(m, k) >= 3;
+  var res = ctrReserve(k);
+  return have < DEPOT_RESERVE + res && matKeyCount(m, k) >= (have < res ? 2 : 3);
 }
 function depotPickable(m, w) { return function (it) { return isSurplus(it) || reserveWant(it, m, w); }; }
 function surplusMat(w) {
@@ -12641,7 +12657,7 @@ function aiDepocu(w, sp, dt) {
       if (goTo(w, DEPOT.door.x, DEPOT.door.y, sp, dt, 0.7)) {
         var room = ctrRoom(c, keyItem(w.k));
         var want = Math.min(8, Math.max(1, room));
-        if (full || !DEPOT.shelf[w.k] || carryKeyCount(w, w.k) >= want || !iDepotOut(w, w.k, want, dt)) w.mode = 'drop';
+        if (full || !DEPOT.shelf[w.k] || DEPOT.shelf[w.k] <= ctrReserve(w.k) || carryKeyCount(w, w.k) >= want || !iDepotOut(w, w.k, want, dt)) w.mode = 'drop';
       }
       return;
     }
@@ -12679,8 +12695,9 @@ function aiDepocu(w, sp, dt) {
 }
 /* Sevkiyatçı: ticaret kontratlarının ürününü depodan alıp Ticaret Merkezi'ne teslim eder */
 function contractKeyInDepot() {
-  for (var k in DEPOT.shelf) if (contractWants(keyItem(k))) return k;
-  return null;
+  var best = null, bl = 1e9, k, c;
+  for (k in DEPOT.shelf) { c = contractWants(keyItem(k)); if (c && c.left < bl) { bl = c.left; best = k; } }   /* v2.29: süresi en az kalan önce */
+  return best;
 }
 function aiSevkiyat(w, sp, dt) {
   var live = DEPOT.lvl && officeBuilt() && M.active.length;
@@ -15121,7 +15138,7 @@ function specTalking(cu) { return !!cu.spec && cu.state === 'wait' && (cu.sayT |
 function drawSpecialTag(cu) {
   var sp = specById(cu.spec); if (!sp || sp.hidden) return;              /* v2.9: gizli müşteri kendini belli etmez */
   if (sp.fx && cu.state !== 'leave' && !paused) {                                 /* v1.1: karakter işareti uçuşur */
-    cu.fxT = (cu.fxT || 0) + 0.016;
+    cu.fxT = (cu.fxT || 0) + FDT;
     if (cu.fxT > 1.3) { cu.fxT = 0; addFloat(cu.x + rnd(-0.3, 0.3), cu.y - 0.6, sp.fx, sp.fxc); }
   }
   uiLabel(cu.x, cu.y, 44, (cu.story ? '✦ ' : '★ ') + specName(sp) + ' · ' + specJob(sp), cu.story ? '#9fe3ff' : '#ffc94a', 0.95);
@@ -16502,7 +16519,10 @@ function arrPick(vx, vy, k) {
     var d = DECOR[i]; if (d.fixed || !d.got || d.box || AREAS[d.z].locked) continue;
     var sx = pX(d.x, d.y) + camOX, sy = pY(d.x, d.y, 0) + camOY;
     var hw = Math.max(11, 22 / k), hb = Math.max(5, 8 / k), ht = Math.max(ARR_HGT[d.id] || 24, 44 / k - hb);   /* dokunma hedefi ≥44px */
-    if (Math.abs(vx - sx) < hw && vy > sy - ht && vy < sy + hb && d.x + d.y > bd) { bd = d.x + d.y; best = i; }
+    if (!(Math.abs(vx - sx) < hw && vy > sy - ht && vy < sy + hb)) continue;
+    /* v2.29: yan yana iki süste parmağın ortasına en yakın olan seçilir (eskiden hep öndeki: banka dokununca Nazar Boncuğu kalkıyordu); eşitse öndeki */
+    var sc = -Math.round(Math.abs(vx - sx) / 4) * 100 - (vy < sy - (ARR_HGT[d.id] || 24) ? 300 : 0) + d.x + d.y;
+    if (sc > bd) { bd = sc; best = i; }
   }
   return best;
 }
@@ -22277,7 +22297,7 @@ window.BT = {
     y0: pY(0, 0, 0) - 46, y1: pY(10, maxOpenY(), 0) + 42 }; },
   snapshot: function () { return JSON.stringify(M); },
   restore: function (j) { M = JSON.parse(j); }, openOffice: openOffice, closeDay: function () { closeDay(); },
-  buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers },   /* v2.29 (test) */
+  buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
   setEvent: function (id) { event = EVENTS.filter(function (e) { return e.id === id; })[0]; eventT = event.dur; },
   /* v0.4 hizmet binaları */
   SERV: SERV, PLOTS: PLOTS,

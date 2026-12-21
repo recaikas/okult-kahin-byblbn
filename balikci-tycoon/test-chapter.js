@@ -22,7 +22,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
     BT.HUT.lvl = 5; BT.DEPOT.lvl = 2; BT.WHALL.built = true;
     BT.rebuildCounters(); BT.counters.forEach(c => BT.setStall(c.key, true));
     for (let z = 0; z < 4; z++) BT.zoneRoles(z).forEach(r => BT.hire(r, true, z));                 /* v2.0: Mutfak'ın aşçısı dâhil */
-    S.mgr = [{ n: 'Sadık Bey', a: 'value', b: 'wspeed', wage: 35, look: 0 }, { n: 'Gülten Hanım', a: 'pat', b: 'flow', wage: 45, look: 1 }, null, { n: 'Levent Bey', a: 'rep', b: 'value', wage: 65, look: 2 }];
+    S.mgr = [{ n: 'Sadık Bey', a: 'value', b: 'wspeed', wage: 35, look: 0 }, { n: 'Gülten Hanım', a: 'pat', b: 'flow', wage: 45, look: 1 }, null, { n: 'Levent Bey', a: 'rep', b: 'value', wage: 65, look: 2 }, { n: 'Nazlı Hanım', a: 'pat', b: 'value', wage: 60, look: 1 }];   /* v2.25: lokantanın da müdürü var */
     S.auto = [true, true, false, true];
     for (let i = 0; i < 11; i++) S.met.push(BT.SPECIALS[i].id);
     /* v2.24: Sahil Lokantası açık, bir ocak + tam kadro (devredilmemiş) */
@@ -49,6 +49,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   ok(await p.evaluate(() => !!BT.S.auto[2]), 'Fümehane personele devredilmedi');
   /* v2.24: Sahil Lokantası — Personele Devret: şart (her ocağa aşçı + garson, bulaşıkçı, şef, tedarikçi), eksik rol yazılır */
   await p.evaluate(() => { const L = BT.lok; L.fire(L.crew('lk_komi')[0]); BT.renderBar(); }); await sleep(200);
+  await p.click('#dpZone button[data-z="9"]'); await sleep(250);   /* v2.24: lokanta kartları Genel çipinde */
   const lc0 = await cardBtn(/Sahil Lokantası — Personele Devret/);
   ok(lc0 && /no/.test(lc0.cls) && /Tedarikçi/.test(lc0.t), 'lokanta devret kartı eksik rolü söyler: ' + JSON.stringify(lc0));
   await p.evaluate(() => { BT.lok.hire('lk_komi'); BT.renderBar(); }); await sleep(200);
