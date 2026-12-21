@@ -4797,11 +4797,12 @@ var SEASON_LEN = 5, SEASON_MUL = 1.2;
 var SEASONS = [
   { id: 'kis', ic: '❄️', z: 0, n: { tr: 'Kış', en: 'Winter' }, d: { tr: 'Hamsi bereketi: İskele ağları %20 hızlı dolar', en: 'Anchovy run: Pier nets fill 20% faster' } },
   { id: 'ilk', ic: '🌱', z: 1, n: { tr: 'İlkbahar', en: 'Spring' }, d: { tr: 'Uskumru akını: Balık Pazarı ağları %20 hızlı dolar', en: 'Mackerel run: Market nets fill 20% faster' } },
-  { id: 'yaz', ic: '☀️', z: -1, ban: 1, n: { tr: 'Yaz', en: 'Summer' }, d: { tr: 'Av yasağı: açık deniz ve uzak seferler kapalı (kıyı ağları ve yakın sefer sürer)', en: 'Fishing ban: open-sea and far trips closed (shore nets and near trips go on)' } },
+  { id: 'yaz', ic: '☀️', z: -1, ban: 1, tour: 1, n: { tr: 'Yaz', en: 'Summer' }, d: { tr: 'Turist mevsimi: tezgâhlara %15 fazla müşteri. Av yasağı: açık deniz ve uzak seferler kapalı', en: 'Tourist season: 15% more customers at the stalls. Fishing ban: open-sea and far trips closed' } },
   { id: 'son', ic: '🍂', z: 3, n: { tr: 'Sonbahar', en: 'Autumn' }, d: { tr: 'Vira bismillah! Palamut bolluğu: Mutfak ağları %20 hızlı dolar', en: 'Season opens! Bonito run: Kitchen nets fill 20% faster' } }
 ];
 function seasonAt(n) { return SEASONS[Math.floor(Math.max(0, (n | 0) - 1) / SEASON_LEN) % SEASONS.length]; }
 function season() { return window.HK_SEASON_OFF ? null : seasonAt(day.n); }
+function seasonCustMul() { var se = season(); return se && se.tour ? 1.15 : 1; }   /* v2.29: Yaz +%15 müşteri */
 function seasonNetMul(z) { var se = season(); return se && se.z === z ? SEASON_MUL : 1; }
 function seasonLine(se) { return se.ic + ' ' + NM(se.n) + ' — ' + NM(se.d); }
 /* v2.29 2. aşama — AV YASAĞI: gerçekte 15 Nisan–1 Eylül gırgır ve trol ava çıkamaz. Oyunda Yaz boyunca Sefer Teknesi'nin
@@ -4971,7 +4972,7 @@ function patienceMul(z) { return (1 + decorCount() * 0.02) * (1 + mgrEff(z, 'pat
 function updateCounter(c, dt) {
   if (!c.open) return;                       /* v2.1: kapalı tezgâha müşteri gelmez */
   var custMul = (event ? stormMul(event) : 1) * (1 + 0.06 * storyBuff('sert')) * areaFlow(c.z) * dayCustMul() * (1 + envFlow() + roadFlow()) * rushMul() * adCust() * wxMul();   /* v2.26: yağmurda ×0,4, yağmur sonrası ×1,5; v1.2: çevre yatırımı; v1.9.3: yol çiçeklikleri + panolar */
-  c.spawnT -= dt * custMul * petFlow(c) * areaCustMul(c.z);   /* v2.24: bölge Sv başına +%12 müşteri */         /* v2.18-deneme: hayvanlı tezgâh (+%5 kedi, +%3 köpek; toplam en çok +%10) */
+  c.spawnT -= dt * custMul * petFlow(c) * areaCustMul(c.z) * seasonCustMul();   /* v2.29: Yaz turist mevsimi */   /* v2.24: bölge Sv başına +%12 müşteri */         /* v2.18-deneme: hayvanlı tezgâh (+%5 kedi, +%3 köpek; toplam en çok +%10) */
   var qmax = queueMax(c.z), freeIdx = -1, i;
   for (i = 0; i < qmax; i++) if (!c.slots[i]) { freeIdx = i; break; }
   if (c.spawnT <= 0 && freeIdx >= 0) {
@@ -21966,7 +21967,7 @@ window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /*
 
 window.BT = {
   hap: function () { return HAP; },   /* v2.29 (test) */
-  season: { at: seasonAt, now: function () { return season(); }, mul: seasonNetMul, ban: seasonBan, vira: viraBismillah, LIST: SEASONS },   /* v2.29 (test) */
+  season: { at: seasonAt, now: function () { return season(); }, mul: seasonNetMul, cust: seasonCustMul, ban: seasonBan, vira: viraBismillah, LIST: SEASONS },   /* v2.29 (test) */
   combo: { st: function () { return COMBO; }, serve: comboServe, mul: comboMul, lost: noteDayLost },   /* v2.28 (test) */
   dj: { st: function () { return S.dj; }, new: djNew, tick: function (dt) { DJ.t = 1; djTick(dt || 0); }, end: djDayEnd, hud: djHud, save: djSave, load: djLoad, POOL: DJ_POOL },   /* v2.28 (test) */
   logo: function (cv, t) { drawLogo(cv, t || 0); },   /* v2.28 (test) */
