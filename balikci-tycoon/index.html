@@ -148,6 +148,10 @@
     text-align:center;max-width:78vw;line-height:1.15;white-space:nowrap;overflow:hidden;
     text-overflow:ellipsis;display:flex;gap:6px;align-items:center}
   #objective .lbl{font-size:9px;letter-spacing:1px;color:var(--gold);flex:0 0 auto}
+  #objFish{width:48px;height:20px;flex:0 0 auto;image-rendering:pixelated}  /* v2.29: konuşan hamsi rehber */
+  #objFish.hidden{display:none} #objFish.talk{animation:objFishB .32s steps(2) infinite}
+  @keyframes objFishB{50%{transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){#objFish.talk{animation:none}}
   #queueHint{position:fixed;right:6px;top:calc(104px + env(safe-area-inset-top,0px));z-index:5;
     background:#4a1710;border:3px solid #190603;color:#ffc1b3;padding:4px 8px;font-size:12px;pointer-events:none}
   #toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));
@@ -1053,7 +1057,7 @@
 </div>
 
 <div id="adChip" class="hidden"></div>
-<div id="objective" class="hidden"><span class="lbl" id="objLbl">HEDEF</span><span id="objText">—</span></div>
+<div id="objective" class="hidden"><canvas id="objFish" class="hidden" width="24" height="10"></canvas><span class="lbl" id="objLbl">HEDEF</span><span id="objText">—</span></div>
 <div id="queueHint" class="hidden"></div>
 <div id="toast"></div>
 <div id="hasmetBan" aria-live="assertive"></div>

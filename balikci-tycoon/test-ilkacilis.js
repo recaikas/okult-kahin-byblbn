@@ -42,7 +42,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   const ev1 = calls.filter(c => c.name === 'bt_event').map(c => c.body.p_ev);
   ok(ev1.includes('oyun'), "'oyun' olayı gitmedi " + JSON.stringify(ev1));
   const o0 = await p.evaluate(() => document.getElementById('objText').textContent);
-  ok(/Ağın yanında|Sandığın üstünden/.test(o0), 'eğitim hedefi görünmüyor: ' + o0);
+  ok(/Ağın yanında|Ağın başında|Sandığın üstünden|Hamsi Hoca/.test(o0), 'eğitim hedefi görünmüyor: ' + o0);
   await p.screenshot({ path: SC + '/v19-rehber.png' });
   let tut1 = false; for (let i = 0; i < 40 && !tut1; i++) { await sleep(500); tut1 = calls.some(c => c.name === 'bt_event' && c.body.p_ev === 'tut1'); }
   const t1 = await p.evaluate(() => ({ toast: document.getElementById('toast').textContent, obj: document.getElementById('objText').textContent, evs: BT.evs() }));
