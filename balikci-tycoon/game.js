@@ -216,7 +216,7 @@ var STR = {
     corpRaise: '{n}: sermaye artırımı', corpBuy: '{n}: geri alım', corpSplit: '{n}: hisse bölünmesi',
     divPaid: 'Temettü: +{v}', privOffer: 'Yeni işletme satışta!', boardReady: '{n}: yönetim kurulu kararı',
     ctrFull: 'Aktif kontrat limiti ({n})', ctrAccepted: '{n} kontratı kabul edildi',
-    ctrFailed: '{n}: kontrat süresi doldu', ctrDone: '{n} teslim edildi: {v}',
+    ctrFailed: '{n}: kontrat süresi doldu', ctrPart: '{n}: süre doldu, eksik teslim için {v} ödendi', ctrEarly: 'Erken teslim +%10', ctrSer: 'Seri ×{n} (+%{p})', ctrStock: 'Depoda {n}', ctrHag: 'PAZARLIK', ctrHagD: 'şans {p}', ctrHagOk: '{n} kabul etti: ödül %15 arttı', ctrHagNo: '{n} pazarlığa gelmedi, teklifini geri çekti', ctrDur: 'Süre {t}', whisUp: 'Dostundan fısıltı: {s} yarın canlanacak', whisDn: 'Dostundan fısıltı: {s} yarın zayıflayacak', whisLock: 'Fısıltı: ilişki 40 olunca dostların yarının sektörünü haber verir', avgLine: 'Ortalama alışın {v}', hiLo: 'En düşük {a} • en yüksek {b}', ctrDone: '{n} teslim edildi: {v}',
     noShares: 'Serbest hisse yok', need51: 'Holding lisansı gerekli', orderTooBig: 'Emir çok büyük (böl)',
     sellLock: 'Aynı pazar gününde satılamaz', sold: 'Satış: +{v}',
     threshold: '{n}: %{p} ortaklık!', subsidiary: '{n} bağlı ortaklık oldu', privBought: '{n} satın alındı',
@@ -423,7 +423,7 @@ var STR = {
     corpRaise: '{n}: capital raise', corpBuy: '{n}: buyback', corpSplit: '{n}: share split',
     divPaid: 'Dividend: +{v}', privOffer: 'A business is up for sale!', boardReady: '{n}: board decision',
     ctrFull: 'Active contract limit ({n})', ctrAccepted: '{n} contract accepted',
-    ctrFailed: '{n}: contract expired', ctrDone: '{n} delivered: {v}',
+    ctrFailed: '{n}: contract expired', ctrPart: '{n}: time ran out, {v} paid for the part you delivered', ctrEarly: 'Early delivery +10%', ctrSer: 'Streak ×{n} (+{p}%)', ctrStock: '{n} in depot', ctrHag: 'HAGGLE', ctrHagD: 'chance {p}', ctrHagOk: '{n} agreed: reward up 15%', ctrHagNo: '{n} would not haggle and withdrew the offer', ctrDur: 'Time {t}', whisUp: 'A friend whispers: {s} will pick up tomorrow', whisDn: 'A friend whispers: {s} will weaken tomorrow', whisLock: 'Whispers: at 40 relations, friends tell you about tomorrow\'s sector', avgLine: 'Your average buy {v}', hiLo: 'Low {a} • high {b}', ctrDone: '{n} delivered: {v}',
     noShares: 'No free shares', need51: 'Holding license required', orderTooBig: 'Order too big (split it)',
     sellLock: 'Cannot sell on the same market day', sold: 'Sold: +{v}',
     threshold: '{n}: {p}% stake!', subsidiary: '{n} is now a subsidiary', privBought: '{n} acquired',
@@ -524,13 +524,24 @@ function trimLabels() {
   uiQ = rest.concat(bad.slice(0, FINE ? 8 : BADGE_BUDGET)).concat(lab.slice(0, FINE ? 4 : LABEL_BUDGET));
 }
 function uiText(x, y, z, s, col, size, a, dx, dy, outline) { uiQ.push({ t: 3, x: x, y: y, z: z, s: s, c: col, sz: size || 12, a: a === undefined ? 1 : a, dx: dx, dy: dy, o: outline }); }
+/* v2.29: yazı tipinin "fi/fl" bitişik harfi A gibi okunuyordu ("rare fish" → "rare Ash", "fiyat" → "Ayat"); tuvalde araya görünmez ayırıcı girer, HTML'de font-variant-ligatures kapalı */
+var LIG_RE = /f(?=[fijlı])/g;
+function noLig(s) { s = '' + s; return s.indexOf('f') < 0 ? s : s.replace(LIG_RE, 'f\u200c'); }
 function uiFont(px) { return 'bold ' + px + 'px "Pixelify Sans",ui-monospace,monospace'; }
 /* v1.9.6 — ortalı yazı: textAlign='center' yerine başlangıcı genişlikten hesapla. iPhone Safari, U+FE0F'li emoji
    (🏚️ 🏛️ …) içeren metni center hizasında kutunun ortasından BAŞLATIP sağa taşırıyordu (kutu doğru, yazı kayık). */
+/* v2.29: aynı etiketler her karede yeniden ölçülmesin (yazı tipi + metin → genişlik); yazı tipi yüklenince boşalır */
+var TXTW = new Map();
+function textW(g, s) {
+  var k = g.font + '|' + s, w = TXTW.get(k);
+  if (w === undefined) { if (TXTW.size > 800) TXTW.clear(); w = g.measureText(s).width; TXTW.set(k, w); }
+  return w;
+}
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { TXTW.clear(); });
 function textAt(g, s, x, align) {
   g.textAlign = 'left';
   if (align === 'left') return x;
-  var w = g.measureText(s).width;
+  var w = textW(g, s);
   return align === 'right' ? x - w : x - w / 2;
 }
 /* pixel joystick: koyu taban halkası + altın topuz + yön oku */
@@ -571,11 +582,12 @@ function renderUI() {
     var q = uiQ[i];
     var cx = Math.round(uiX(q.x, q.y, q.dx)), cy = Math.round(uiY(q.x, q.y, q.z, q.dy));
     if (cx < -160 || cx > VW + 160 || cy < -60 || cy > VH + 60) continue;
+    q.s = noLig(q.s);
     uctx.globalAlpha = q.a;
     if (q.t === 1 || q.t === 2 || q.t === 4 || q.t === 5) {     /* v2.18-deneme: t=5 gri "⏸ Bekliyor" rozeti */
       var fs = q.t === 2 ? 9.5 : q.t === 4 ? 10.5 : q.t === 5 ? 9 : 10;
       uctx.font = uiFont(fs);
-      var w = Math.round(uctx.measureText(q.s).width) + 9, h = fs + 6;
+      var w = Math.round(textW(uctx, q.s)) + 9, h = fs + 6;
       var rect = { x: cx - w / 2, y: cy - h, w: w, h: h };
       if (VW && w < VW - 8) { rect.x = clamp(rect.x, 4, VW - w - 4); cx = rect.x + w / 2; }   /* v0.9: ekrandan taşmasın */
       for (var tr = 0; tr < 5 && hits(rect); tr++) rect.y -= h + 2;
@@ -5521,6 +5533,7 @@ function shadow(x, y, r) {
   ctx.restore();
 }
 function txt(s, x, y, c, font, align) {
+  s = noLig(s);
   ctx.font = font || F7; var tx = textAt(ctx, s, x, align || 'center');
   ctx.fillStyle = c || '#f4e9d2'; ctx.fillText(s, R(tx), R(y));
 }
@@ -10171,6 +10184,7 @@ function fpsWatch(raw) {
     Array.prototype.forEach.call(document.querySelectorAll('#visSeg button'), function (o) { o.classList.toggle('on', o.dataset.v === '0'); });
   });
 }
+var pauseFr = 5;
 function frame(ts) {
   requestAnimationFrame(frame);
   var rawDt = (ts - last) / 1000 || 0, dt = Math.min(0.05, rawDt);
@@ -10186,7 +10200,12 @@ function frame(ts) {
     if (ttl && el.logoCv) drawLogo(el.logoCv, gameT);
     return;
   }
-  if (paused) { if (!document.hidden) render(); return; }   /* duraklatıldı: dünya tamamen donar */
+  if (paused) {                                    /* duraklatıldı: dünya tamamen donar */
+    /* v2.29: donmuş sahneyi saniyede 60 kez yeniden çizmek yerine 6 karede bir çizilir (menü açıkken telefon boşuna ısınmasın); süs düzenlemede her kare */
+    if (!document.hidden && (ARR.on || (pauseFr = (pauseFr + 1) % 6) === 0)) render();
+    return;
+  }
+  pauseFr = 5;
   var spd = gameSpeed();            /* v2.27: ×2/×3 oyun hızı — aynı adım birkaç kez (dt sınırı korunur) */
   for (var si = 0; si < spd; si++) gameStep(dt);
   fpsWatch(rawDt);                  /* v2.20 — YÜKSEK grafikte takılıyorsa bir kez DÜŞÜK öner */
@@ -10525,11 +10544,12 @@ function cst(id) { for (var i = 0; i < M.co.length; i++) if (M.co[i].id === id) 
 function newMarket() {
   return {
     v: 1, day: 1, t: 0, cycle: 'normal', cycleLeft: 4, seed: (Math.random() * 4294967296) >>> 0,
-    idx: 1000, prevIdx: 1000, news: [], mom: {},
+    idx: 1000, prevIdx: 1000, news: [], mom: {}, nmom: null,
     co: COMPANIES.map(function (c) {
       return { id: c.id, price: c.price, prev: c.price, hist: [c.price], health: 58 + (100 - c.risk) * 0.12,
         growth: 50, risk: c.risk, sent: 0, free: Math.round(10000 * c.fl), own: 0, rel: 0, tot: 10000,
-        div: 0, status: 'ok', ev: [], lockDay: -1, board: 0, listed: true, resc: 0 };
+        div: 0, status: 'ok', ev: [], lockDay: -1, board: 0, listed: true, resc: 0,
+        inv: 0, divBonus: 0, ser: 0 };   /* v2.29: bunlar burada olmayınca yükleme onları atıyordu (ortalama alış ve yönetim kurulu temettüsü her açılışta sıfırlanırdı) */
     }),
     offers: [], active: [], done: 0, failed: 0, divDay: 0,
     office: false, license: false, priv: [], privOffer: null, privDay: 5,
@@ -10611,6 +10631,9 @@ function updateMarket(dt) {
 }
 var CYCLES = ['expand', 'normal', 'slow', 'recover'];
 var CYCLE_SEC = { expand: ['tour', 'resto', 'proc', 'log'], slow: ['tour', 'resto', 'whole'], recover: ['yard', 'mach', 'fleet'] };
+/* v2.29: yarının sektör momentumu bir gün önceden çekilir; ilişkisi 40+ olan şirket kendi sektörünü fısıldar (secWhisper) */
+function drawMom() { var o = {}, secs = Object.keys(SEC); o[sPick(secs)] = sr(0.01, 0.05); o[sPick(secs)] = -sr(0.01, 0.05); return o; }
+function secWhisper(c) { var v = c.rel >= 40 && M.nmom ? +M.nmom[cdef(c.id).sec] || 0 : 0; return v > 0 ? 1 : v < 0 ? -1 : 0; }
 function closeDay() {
   var i, c, d;
   M.day++;
@@ -10618,10 +10641,8 @@ function closeDay() {
   M.cycleLeft--;
   if (M.cycleLeft <= 0) { M.cycle = sPick(CYCLES); M.cycleLeft = Math.round(sr(3, 6)); }
   /* sektör momentumu */
-  M.mom = {};
-  var secs = Object.keys(SEC);
-  M.mom[sPick(secs)] = sr(0.01, 0.05);
-  M.mom[sPick(secs)] = -sr(0.01, 0.05);
+  M.mom = M.nmom && typeof M.nmom === 'object' ? M.nmom : drawMom();   /* v2.29: dün çekilmiş momentum (fısıltı bunu haber verir) */
+  M.nmom = drawMom();
   var cs = CYCLE_SEC[M.cycle];
   if (cs) for (i = 0; i < cs.length; i++) M.mom[cs[i]] = (M.mom[cs[i]] || 0) + (M.cycle === 'slow' ? -0.03 : 0.03);
   /* haberler (§13) */
@@ -10670,7 +10691,7 @@ function closeDay() {
     var evTot = ch;
     c.prev = c.price;
     c.price = Math.max(8, Math.round(c.price * (1 + ch) * 100) / 100);
-    c.hist.push(c.price); if (c.hist.length > 12) c.hist.shift();
+    c.hist.push(c.price); if (c.hist.length > 30) c.hist.shift();   /* v2.29: 12 → 30 gün */
     /* sağlık / büyüme / risk (§5) */
     c.health = clamp(c.health + (55 - c.health) * 0.06 + (sector + evTot) * 35 + c.sent * 2 + sr(-2, 2), 5, 100);
     c.growth = clamp(c.growth + (50 - c.growth) * 0.05 + (ch > 0 ? 2 : -2) + c.sent + sr(-3, 3), 0, 100);
@@ -10785,6 +10806,21 @@ function genOffers() {
       rew: rew, rel: ty.rel, day: M.day });
   }
 }
+/* v2.29 — ANTLAŞMALAR DERİNLEŞTİ (yeni sistem değil, aynı kontratlar):
+   • Seri: aynı şirkete üst üste teslim her seferinde +%3 (en çok +%15); süre kaçarsa sıfırlanır (c.ser).
+   • Erken teslim: sürenin yarısı bitmeden tamamlanan kontrat +%10.
+   • Pazarlık: her teklifte bir kez; şans ilişkiyle artar (%45 → %90). Tutarsa ödül +%15, tutmazsa teklif gider.
+   • Eksik teslim: süre dolunca verilen mal boşa gitmez, payının yarısı ödenir, ilişki kaybı da eksik kalan kadar olur. */
+var CTR_SER = 0.03, CTR_SER_MAX = 5, CTR_EARLY = 0.10, CTR_HAG = 0.15;
+function ctrSerMul(c) { return 1 + Math.min(CTR_SER_MAX, c.ser | 0) * CTR_SER; }
+function ctrPay(a) { var c = cst(a.co); return Math.round(a.rew * ctrSerMul(c) * (a.left >= a.dur * 0.5 ? 1 + CTR_EARLY : 1)); }
+function hagChance(c) { return Math.min(0.9, Math.round(45 + c.rel * 0.45) / 100); }
+function haggle(o) {
+  var c = cst(o.co), n = NM(cdef(o.co).n), i = M.offers.indexOf(o);
+  if (o.hag || i < 0) return false;
+  if (srand() < hagChance(c)) { o.hag = 1; o.rew = Math.round(o.rew * (1 + CTR_HAG)); sfx.coin(); toast(T('ctrHagOk', { n: n })); save(); return true; }
+  M.offers.splice(i, 1); sfx.bad(); toast(T('ctrHagNo', { n: n })); save(); return false;
+}
 function acceptContract(o) {
   if (M.active.length >= maxActive()) { toast(T('ctrFull', { n: maxActive() })); sfx.bad(); return false; }
   var i = M.offers.indexOf(o);
@@ -10799,10 +10835,12 @@ function updateContracts(dt) {
     a.left -= dt;
     if (a.left <= 0) {
       var c = cst(a.co), ty = ctype(a.ty);
-      c.rel = clamp(c.rel - (ty.id === 'rush' || ty.id === 'excl' ? 8 : 5), 0, 100);
-      c.sent -= 0.5;
+      var miss = clamp(1 - a.got / Math.max(1, a.need), 0, 1), part = Math.round(a.rew * (1 - miss) * 0.5);   /* v2.29: eksik teslim */
+      c.rel = clamp(c.rel - (ty.id === 'rush' || ty.id === 'excl' ? 8 : 5) * miss, 0, 100);
+      c.sent -= 0.5 * miss; c.ser = 0;
       M.active.splice(i, 1); M.failed++;
-      notify(T('ctrFailed', { n: NM(cdef(a.co).n) }), 'mid'); sfx.bad(); save();
+      if (part > 0) { S.cash += part; earn(part); }
+      notify(T(part > 0 ? 'ctrPart' : 'ctrFailed', { n: NM(cdef(a.co).n), v: money(part) }), 'mid'); sfx.bad(); save();
     }
   }
 }
@@ -10833,15 +10871,16 @@ function iDeliverContract(a, dt) {
 }
 function completeContract(ct) {
   var c = cst(ct.co), d = cdef(ct.co), ty = ctype(ct.ty);
-  S.cash += ct.rew; earn(ct.rew); noteFishIncome(ct.rew * 0.5);
+  var pay = ctrPay(ct); c.ser = Math.min(99, (c.ser | 0) + 1);   /* v2.29: seri + erken teslim */
+  S.cash += pay; earn(pay); noteFishIncome(pay * 0.5);
   c.rel = clamp(c.rel + ct.rel, 0, 100);
   c.sent += 0.2 + (ty.mul - 1) * 0.5;
   c.health = clamp(c.health + (ty.id === 'proj' || ty.id === 'frame' ? 3 : 1), 0, 100);
   if (ty.rescue) { c.health = clamp(c.health + 25, 0, 100); c.resc = 0; c.rel = clamp(c.rel + 3, 0, 100); }
   S.rep += 1;
   M.active.splice(M.active.indexOf(ct), 1); M.done++;
-  addFloat(office.x, office.y - 0.5, '+' + money(ct.rew), '#ffe27a');
-  notify(T('ctrDone', { n: NM(d.n), v: money(ct.rew) }), 'mid');
+  addFloat(office.x, office.y - 0.5, '+' + money(pay), '#ffe27a');
+  notify(T('ctrDone', { n: NM(d.n), v: money(pay) }), 'mid');
   sfx.coin(); checkRepLevel(); save();
 }
 
@@ -10973,6 +11012,22 @@ var PERK_N = { netrate: { tr: 'Ağ hızı', en: 'Net speed' }, rate: { tr: 'Üre
   ctrmul: { tr: 'Kontrat ödülü', en: 'Contract reward' }, premium: { tr: 'Seçkin müşteri', en: 'Premium customers' }, vip: { tr: 'VIP müşteri', en: 'VIP customers' }, rare: { tr: 'Nadir balık', en: 'Rare catch' } };
 function fmtPct(v) { var n = (Math.round(Math.abs(v) * 10) / 10).toString(), sg = v >= 0 ? '+' : '-'; return lang === 'tr' ? sg + '%' + n.replace('.', ',') : sg + n + '%'; }
 
+function ctrStock(a) { return T('ctrStock', { n: DEPOT.shelf ? DEPOT.shelf[a.k + '|' + a.f] | 0 : 0 }); }
+function ctrSerTxt(c) { var n = Math.min(CTR_SER_MAX, c.ser | 0); return n ? ' • ' + T('ctrSer', { n: c.ser | 0, p: n * 3 }) : ''; }
+function mmss(t) { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+/* v2.29: hisse grafiği — geçmiş çizgisi, altı dolgulu; varsa ortalama alış çizgisi. Yalnız ekran açılınca bir kez çizilir. */
+function stockSvg(hist, w, h, avg, big) {
+  if (!hist || hist.length < 2) return '';
+  var mx = Math.max.apply(null, hist), mn = Math.min.apply(null, hist), i, p = [];
+  if (avg) { mx = Math.max(mx, avg); mn = Math.min(mn, avg); }
+  var sp = mx - mn || 1, Y = function (v) { return Math.round((h - 3 - (v - mn) / sp * (h - 6)) * 10) / 10; }, X = function (k) { return Math.round((k / (hist.length - 1) * (w - 4) + 2) * 10) / 10; };
+  for (i = 0; i < hist.length; i++) p.push(X(i) + ',' + Y(hist[i]));
+  var up = hist[hist.length - 1] >= hist[0], col = up ? '#5fd37a' : '#ff8a6a', o = '<svg class="stk' + (big ? ' big' : '') + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">';
+  if (big) { for (i = 1; i < 4; i++) o += '<path d="M0 ' + Math.round(h * i / 4) + 'H' + w + '" stroke="#24465c" stroke-width="1"/>'; o += '<polygon points="2,' + h + ' ' + p.join(' ') + ' ' + (w - 2) + ',' + h + '" fill="' + col + '" fill-opacity=".16"/>'; }
+  o += '<polyline points="' + p.join(' ') + '" fill="none" stroke="' + col + '" stroke-width="' + (big ? 2 : 1.6) + '" vector-effect="non-scaling-stroke"/>';
+  if (avg) o += '<path d="M0 ' + Y(avg) + 'H' + w + '" stroke="#ffc94a" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>';
+  return o + '</svg>';
+}
 function renderOffice() {
   if (!M) return;
   var body = document.getElementById('ofBody'), h = '';
@@ -10988,7 +11043,7 @@ function renderOffice() {
       var ch = chgPct(c);
       h += '<div class="crow" data-c="' + c.id + '"><span class="sq" style="background:' + d.col + '"></span>' +
         '<div class="nm">' + NM(d.n) + '<small>' + NM(SEC[d.sec]) + (c.own ? ' • ' + T('own') + ' ' + pct(Math.round(ownPct(c) * 1000) / 10) : '') +
-        (c.listed ? '' : ' • ' + T('subsV')) + '</small></div>' +
+        (c.listed ? '' : ' • ' + T('subsV')) + (secWhisper(c) ? ' • ' + (secWhisper(c) > 0 ? '▲' : '▼') : '') + '</small></div>' + stockSvg(c.hist, 56, 22) +
         '<div class="pr">' + money(c.price) + '<small class="' + chgCls(ch) + '">' + fmtPct(ch) + '</small></div></div>';
     }
   } else if (ofTab === 'co') {
@@ -10998,35 +11053,35 @@ function renderOffice() {
     h += '<div class="crow" style="cursor:default"><span class="sq" style="background:' + d.col + '"></span>' +
       '<div class="nm"><b>' + NM(d.n) + '</b><small>' + NM(SEC[d.sec]) + ' • ' + statusName(c.status) + '</small></div>' +
       '<div class="pr">' + money(c.price) + '<small class="' + chgCls(ch2) + '">' + fmtPct(ch2) + '</small></div></div>';
-    if (c.hist.length > 2 && mx > mn) {
-      h += '<div class="spark">';
-      for (i = 0; i < c.hist.length; i++) h += '<i style="height:' + (8 + ((c.hist[i] - mn) / (mx - mn)) * 92) + '%"></i>';
-      h += '</div>';
+    var avg0 = c.own && c.inv ? c.inv / c.own : 0, wh = secWhisper(c);
+    if (c.hist.length > 1) {
+      h += stockSvg(c.hist, 300, 84, avg0, true) + '<div class="note">' + T('hiLo', { a: money(mn), b: money(mx) }) + (avg0 ? ' • <span style="color:#ffc94a">' + T('avgLine', { v: money(avg0) }) + '</span>' : '') + '</div>';
     }
+    h += '<div class="note' + (wh ? ' wh' + (wh > 0 ? 'U' : 'D') : '') + '">' + (wh ? T(wh > 0 ? 'whisUp' : 'whisDn', { s: NM(SEC[d.sec]) }) : c.rel >= 40 ? '' : T('whisLock')) + '</div>';
     h += '<div class="stat">' +
       '<div>' + T('health') + '<b>' + Math.round(c.health) + '</b><span class="mbar"><i style="width:' + Math.round(c.health) + '%;background:#5fd37a"></i></span></div>' +
       '<div>' + T('growth') + '<b>' + Math.round(c.growth) + '</b><span class="mbar"><i style="width:' + Math.round(c.growth) + '%;background:#ffc94a"></i></span></div>' +
       '<div>' + T('risk') + '<b>' + Math.round(c.risk) + '</b><span class="mbar"><i style="width:' + Math.round(c.risk) + '%;background:#e5533d"></i></span></div></div>';
     h += '<div class="stat"><div>' + T('rel') + '<b>' + Math.round(c.rel) + '</b></div>' +
-      '<div>' + T('own') + '<b>%' + (Math.round(ownPct(c) * 1000) / 10) + '</b></div>' +
+      '<div>' + T('own') + '<b>' + pct(Math.round(ownPct(c) * 1000) / 10) + '</b></div>' +
       '<div>' + T('floatSh') + '<b>' + c.free + '</b></div></div>';
-    h += '<div class="note">' + T('relLv')[relLevel(c.rel)] + ' • %5: ' + NM(d.p5.t) + ' • %15: ' + NM(d.p15.t) +
-      ' • %51: ' + NM(d.ctrl) + '</div>';
+    h += '<div class="note">' + T('relLv')[relLevel(c.rel)] + ' • ' + pct(5) + ': ' + NM(d.p5.t) + ' • ' + pct(15) + ': ' + NM(d.p15.t) +
+      ' • ' + pct(51) + ': ' + NM(d.ctrl) + '</div>';
     if (c.listed) {
       h += '<div class="qrow">' +
         '<button class="b" data-b="1">' + T('buyB') + ' 1</button>' +
         '<button class="b" data-b="10">' + T('buyB') + ' 10</button>' +
         '<button class="b" data-b="100">' + T('buyB') + ' 100</button>' +
-        '<button class="b" data-b="f5">' + T('buyB') + ' %5</button></div>';
+        '<button class="b" data-b="f5">' + T('buyB') + ' ' + pct(5) + '</button></div>';
       h += '<div class="qrow">' +
         '<button class="s" data-s="10">' + T('sellB') + ' 10</button>' +
         '<button class="s" data-s="100">' + T('sellB') + ' 100</button>' +
         '<button class="s" data-s="all">' + T('sellB') + ' ' + T('maxInvest') + '</button></div>';
-      h += '<div class="note">' + T('commission') + ' %1,5 • ' + (c.lockDay === M.day ? T('sellLock') : '') + '</div>';
+      h += '<div class="note">' + T('commission') + ' ' + pct(lang === 'tr' ? '1,5' : '1.5') + (c.lockDay === M.day ? ' • ' + T('sellLock') : '') + '</div>';
       if (canTakeover(c)) {
         var tk = takeoverPrice(c, 0.51), tk2 = takeoverPrice(c, 1);
-        h += '<div class="qrow"><button data-t="51">' + T('takeover') + ' %51 — ' + money(tk.cost) + '</button>' +
-          '<button data-t="100">' + T('takeover') + ' %100 — ' + money(tk2.cost) + '</button></div>';
+        h += '<div class="qrow"><button data-t="51">' + T('takeover') + ' ' + pct(51) + ': ' + money(tk.cost) + '</button>' +
+          '<button data-t="100">' + T('takeover') + ' ' + pct(100) + ': ' + money(tk2.cost) + '</button></div>';
       } else if (ownPct(c) >= 0.30) {
         h += '<div class="note">' + T('takeover') + ': ' + (M.license ? '' : T('license') + ' • ') + T('rel') + ' 80+</div>';
       }
@@ -11047,16 +11102,19 @@ function renderOffice() {
     for (i = 0; i < M.active.length; i++) {
       var a = M.active[i], ad = cdef(a.co);
       h += '<div class="ctrc"><b>' + NM(ad.n) + ' — ' + NM(ctype(a.ty).n) + '</b>' +
-        '<small>' + prodName(a.k, a.f) + ' ' + a.got + '/' + a.need + ' • ' + money(a.rew) + ' • ' + Math.ceil(a.left) + 's</small>' +
-        '<div class="pbar2"><i style="width:' + Math.round(a.got / a.need * 100) + '%"></i></div></div>';
+        '<small>' + prodName(a.k, a.f) + ' ' + a.got + '/' + a.need + ' • ' + money(ctrPay(a)) + ' • ' + ctrStock(a) + '</small>' +
+        '<div class="pbar2"><i style="width:' + Math.round(a.got / a.need * 100) + '%"></i></div>' +
+        '<div class="tbar"><i style="width:' + Math.round(clamp(a.left / a.dur, 0, 1) * 100) + '%" class="' + (a.left >= a.dur * 0.5 ? 'e' : a.left < a.dur * 0.2 ? 'l' : '') + '"></i></div>' +
+        '<small>' + T('ctrDur', { t: mmss(a.left) }) + (a.left >= a.dur * 0.5 ? ' • ' + T('ctrEarly') : '') + ctrSerTxt(cst(a.co)) + '</small></div>';
     }
     if (!M.offers.length) h += '<div class="empty">' + T('noContract') + '</div>';
     for (i = 0; i < M.offers.length; i++) {
       var o = M.offers[i], od = cdef(o.co), oc = cst(o.co);
       h += '<div class="ctrc"><b>' + NM(od.n) + ' — ' + NM(ctype(o.ty).n) + '</b>' +
-        '<small>' + prodName(o.k, o.f) + ' x' + o.need + ' • ' + Math.round(o.dur) + 's • +' + o.rel + ' ' + T('rel') +
-        ' • ' + T('relLv')[relLevel(oc.rel)] + '</small>' +
-        '<button class="go2" data-o="' + o.id + '">' + T('accept') + ' — ' + money(o.rew) + '</button></div>';
+        '<small>' + prodName(o.k, o.f) + ' x' + o.need + ' • ' + ctrStock(o) + ' • ' + mmss(o.dur) + ' • +' + o.rel + ' ' + T('rel') +
+        ' • ' + T('relLv')[relLevel(oc.rel)] + ctrSerTxt(oc) + '</small>' +
+        '<div class="crow2"><button class="go2" data-o="' + o.id + '">' + T('accept') + ': ' + money(o.rew * ctrSerMul(oc)) + '</button>' +
+        (o.hag ? '' : '<button class="hag" data-h="' + o.id + '">' + T('ctrHag') + '<small>' + T('ctrHagD', { p: pct(Math.round(hagChance(oc) * 100)) }) + '</small></button>') + '</div></div>';
     }
   } else if (ofTab === 'port') {
     var tot = 0, inv = 0;
@@ -11150,6 +11208,9 @@ function renderOffice() {
       for (var q = 0; q < M.offers.length; q++) if (M.offers[q].id === b.dataset.o) { acceptContract(M.offers[q]); break; }
       renderOffice();
     };
+  });
+  Array.prototype.forEach.call(body.querySelectorAll('[data-h]'), function (b) {
+    b.onclick = function () { for (var q = 0; q < M.offers.length; q++) if (M.offers[q].id === b.dataset.h) { haggle(M.offers[q]); break; } renderOffice(); };
   });
   Array.prototype.forEach.call(body.querySelectorAll('[data-tp]'), function (b) {
     b.onclick = function () { toptanSell(b.dataset.tp); renderOffice(); };
@@ -13228,9 +13289,15 @@ function drawMainBridge(o) {
   }
 }
 /* ufuk (kasaba) kırpması + kıyı kırpması (kemerli yüz kumsalın üstüne taşmaz) + uzakta sis */
+function mainBrOff(o) {
+  if (window.HK_CULL_OFF || (FK > 1 && window.HKA && !HKA.bridgeReady)) return false;   /* ince çizim adım adım üretilir: bitene dek çağrılır */
+  var a = o.x - 1, b = o.x + o.w + 1.5, m = 30;
+  return pX(b, o.y0) + camOX < -m || pX(a, o.y1) + camOX - m > W || pY(b, o.y1, 0) + camOY + MAINBR_DZ + m < 0 || pY(a, o.y0, 0) + camOY - 40 - m > H;
+}
 function drawMainBridgeScene() {
   var o = MAINBR, hz = R(pY(0, 0, 0)) - HORIZON_GAP;   /* ufuk (dünya-ekran düzleminde; horizonY kamera kaymalıdır) */
   o.t = gameT;
+  if (mainBrOff(o)) return;                              /* v2.29: ekranda değilse kırpma ve sis hiç yapılmaz */
   ctx.save(); ctx.beginPath();
   ctx.rect(-1e5, hz + 2, 2e5, 2e5);
   ctx.moveTo(pX(-0.7, -0.7), pY(-0.7, -0.7, 0)); ctx.lineTo(pX(LANDX, -0.7), pY(LANDX, -0.7, 0));
@@ -13243,7 +13310,7 @@ function drawMainBridgeScene() {
   ctx.closePath(); ctx.clip();
   var g = ctx.createLinearGradient(0, hz, 0, hz + 60);
   g.addColorStop(0, 'rgba(178,218,228,0.9)'); g.addColorStop(0.4, 'rgba(178,218,228,0.35)'); g.addColorStop(1, 'rgba(178,218,228,0)');
-  ctx.fillStyle = g; ctx.fillRect(-1e5, hz, 2e5, 130);
+  ctx.fillStyle = g; ctx.fillRect(-camOX - 4, hz, W + 8, 130);   /* v2.29: yalnız ekran genişliği (eskiden 200.000 piksel) */
   ctx.restore();
 }
 /* v2.26.1: köprünün adaya indiği yer (yoldan sonra, kırpmasız): güverte taşları kısa bir rampayla kuma/yola dağılır, korkuluk uçlarında
@@ -22161,6 +22228,7 @@ if (netOn()) fbFlush();                                  /* açılışta bekleye
 window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /* bağlantı gelince bekleyen görüşler */
 
 window.BT = {
+  noLig: noLig,   /* v2.29 (test) */
   hap: function () { return HAP; },   /* v2.29 (test) */
   per: { C: PER_C, L: PER_L, of: perOf, q: perQ, count: perCount, total: perTotal, assign: perAssign, met: perMet },   /* v2.29 (test) */
   rare: { LIST: RARE, got: function (id) { var r = RARE.filter(function (q) { return q.id === id; })[0]; return r ? rareGot(r) : null; }, q: rareQ, found: rareFound, tryAt: rareTry },   /* v2.29 (test) */
@@ -22209,7 +22277,7 @@ window.BT = {
     y0: pY(0, 0, 0) - 46, y1: pY(10, maxOpenY(), 0) + 42 }; },
   snapshot: function () { return JSON.stringify(M); },
   restore: function (j) { M = JSON.parse(j); }, openOffice: openOffice, closeDay: function () { closeDay(); },
-  buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract,
+  buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers },   /* v2.29 (test) */
   setEvent: function (id) { event = EVENTS.filter(function (e) { return e.id === id; })[0]; eventT = event.dur; },
   /* v0.4 hizmet binaları */
   SERV: SERV, PLOTS: PLOTS,

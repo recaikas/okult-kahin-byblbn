@@ -36,7 +36,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   const row = await p.evaluate(() => BT.chapter().g.find(g => g.ic === '⚙️')); ok(row && row.n === 5 && row.d === 3 && /Tam otomasyon/.test(row.t), 'Tam otomasyon satırı (4 bölge + lokanta): ' + JSON.stringify(row));
   await p.click('#chBtn'); await sleep(500); await p.screenshot({ path: SC + '1-sayac.png' }); await p.click('#chClose'); await sleep(300);
   /* son eksik: Fümehane müdürü — arayüzden */
-  await p.click('.dtab[data-t="staff"]'); await sleep(400);   /* v2.22: müdür kartları PERSONEL'de */
+  await p.click('.dtab[data-t="staff"]'); await sleep(400); await p.click('#dpZone button[data-z="2"]'); await sleep(300);   /* v2.23: bölge çipi; v2.22: müdür kartları PERSONEL'de */
   await p.evaluate(() => [...document.querySelectorAll('#dpCards .dcard')].find(d => /Müdür gerekli/.test(d.textContent)).querySelector('.buy').click()); await sleep(300);
   await p.screenshot({ path: SC + '2-mudur-adaylari.png' });
   await p.evaluate(() => document.querySelectorAll('#dpCards .dcard .buy')[1].click()); await sleep(200);

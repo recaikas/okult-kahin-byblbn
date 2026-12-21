@@ -109,17 +109,19 @@ L.Buf = Buf;
 L.buf = function () { return new Buf(); };
 
 /* ---------------- sprite önbelleği ---------------- */
-var cache = new Map(), MAXC = 3000;
+/* v2.29: iki kuşaklı önbellek. Eskiden 3000'e varınca HEPSİ siliniyordu: ekrandaki bütün çizimler aynı anda yeniden
+   üretiliyor, oyun bir an donuyordu. Şimdi kuşak dolunca yalnız son kuşakta hiç kullanılmayanlar atılır. */
+var cache = new Map(), eski = new Map(), MAXC = 1500;
 L.sprite = function (key, build) {
   var s = cache.get(key);
   if (s) return s;
-  var b = new Buf(); build(b);
-  s = b.toSprite();
-  if (cache.size > MAXC) cache.clear();        /* basit üst sınır: dolunca baştan (nadiren olur) */
+  s = eski.get(key);
+  if (!s) { var b = new Buf(); build(b); s = b.toSprite(); }
+  if (cache.size >= MAXC) { eski = cache; cache = new Map(); }
   cache.set(key, s);
   return s;
 };
-L.cacheSize = function () { return cache.size; };
+L.cacheSize = function () { return cache.size + eski.size; };
 /* sprite'ı ana tuvale çiz: (ax, ay) çapanın dünya-ekran konumu (sanat pikseli, kesirli olabilir; ince piksele hizalanır) */
 L.blit = function (s, ax, ay, alpha) {
   if (!s || !s.cv) return;
@@ -226,5 +228,5 @@ L.shadowB = function (b, cx, cy, rw, rh, a) {
 /* ince modu kapat/aç ya da ayar değişince önbellekleri temizle (sanatçılar HKA.onReset'e kendi temizliklerini ekler) */
 HKA._resets = HKA._resets || [];
 HKA.onReset = function (fn) { HKA._resets.push(fn); };
-HKA.reset = function () { cache.clear(); HKA._resets.forEach(function (f) { try { f(); } catch (e) { } }); };
+HKA.reset = function () { cache.clear(); eski.clear(); HKA._resets.forEach(function (f) { try { f(); } catch (e) { } }); };
 })();

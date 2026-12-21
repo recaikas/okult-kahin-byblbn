@@ -1,7 +1,7 @@
 /* v1.9.2 (Faz B) kabul testi:
-   1) Liman Meydanı ile Hizmet Sahası kabaca eşit (alan oranı 0.75–1.33);
+   1) (v2.22) meydan doğuya genişledi, Hizmet Sahası'nın yerini Sahil Lokantası aldı: alan eşitliği artık aranmaz, doğu ucu LAND_UMAX (35.8) içinde;
    2) meydan binaları (kulübe, depo, ofis, hal, tabela) ekranda birbirinin önüne düşmez ve meydanın içinde;
-   3) kapılar ve ofisin teslim noktası yürünebilir; köprüden meydana, meydandan sahaya yürünür;
+   3) kapılar ve ofisin teslim noktası yürünebilir; iskeleden bütün kapılara ve lokanta kumsalına kesintisiz yol vardır (dolgu taraması);
    4) saha yayaları: bina kurulunca gelir, hiçbir parselin ayak izinden geçmez, sahayı ya da yolu terk etmez;
    5) bütün seviyelerde sahne hatasız çizilir. */
 const { chromium } = require('./test-offline');
@@ -29,15 +29,19 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     const outside = B.filter(([n, o]) => o.x - o.w / 2 < M.x0 || o.x + o.w / 2 > M.x1 || o.y - o.h / 2 < M.y0 || o.y + o.h / 2 > M.y1).map(q => q[0]);
     const doors = [['kulübe', BT.HUT.door], ['depo', BT.DEPOT.door], ['hal', BT.WHALL.door], ['ofis', { x: office.x, y: office.y + 1.1 }]]
       .filter(([n, d]) => !BT.canStand(d.x, d.y)).map(q => q[0]);
-    const walk = [[15.5, 2.4], [18.2, 5.0], [18.1, 11.5], [19.7, 13.0]].filter(q => !BT.canStand(q[0], q[1]));
+    /* ayakta durulabilen kareler üzerinden iskeleden başlayan dolgu: hedefe 0,6 birimden yakın kare bulunmalı */
+    const st = 0.25, key = (i, j) => i + ',' + j, seen = new Set(), q = [[Math.round(BT.player.x / st), Math.round(BT.player.y / st)]]; seen.add(key(...q[0]));
+    for (let h = 0; h < q.length && q.length < 60000; h++) for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const i = q[h][0] + a, j = q[h][1] + c, k = key(i, j); if (seen.has(k) || i * st < -6 || i * st > 40 || j * st < -4 || j * st > 40 || !BT.canStand(i * st, j * st)) continue; seen.add(k); q.push([i, j]); }
+    const near = (x, y) => q.some(p => Math.hypot(p[0] * st - x, p[1] * st - y) < 0.6);
+    const walk = [[15.5, 2.4], [18.2, 5.0], [BT.HUT.door.x, BT.HUT.door.y], [BT.DEPOT.door.x, BT.DEPOT.door.y], [BT.WHALL.door.x, BT.WHALL.door.y], [office.x, office.y + 1.1]].filter(t => !near(t[0], t[1]));
     return { ratio: +(area(M) / area(Y)).toFixed(2), bad, outside, doors, walk, eastCorner: +(M.x1 - M.y0).toFixed(2) };
   });
-  ok(R.geo.ratio >= 0.75 && R.geo.ratio <= 1.33, 'meydan/saha eşit değil ' + R.geo.ratio);
   ok(R.geo.bad.length === 0, 'meydan binaları ekranda üst üste: ' + R.geo.bad.join(' | '));
   ok(R.geo.outside.length === 0, 'meydan dışında bina: ' + R.geo.outside.join(','));
   ok(R.geo.doors.length === 0, 'yürünemeyen kapı: ' + R.geo.doors.join(','));
   ok(R.geo.walk.length === 0, 'yürüyüş yolu kopuk: ' + JSON.stringify(R.geo.walk));
-  ok(R.geo.eastCorner <= 21.5, 'meydan kameranın ulaşamadığı doğu ucuna taştı');
+  ok(R.geo.eastCorner <= 35.8, 'meydan kameranın ulaşamadığı doğu ucuna taştı');
 
   /* v2.22-deneme: Hizmet Sahası kalktı (yerine Sahil Lokantası) — sahada yaya yok */
   R.folk0 = await p.evaluate(async () => { await new Promise(r => setTimeout(r, 3000)); return BT.yardFolk().length; });

@@ -33,7 +33,9 @@ function init() {
 }
 
 /* ---------------- önbellek ---------------- */
-var OUT = new Map(), OUT_MAX = 600, builds = 0;
+/* v2.29: iki kuşak × 90 kıyafet (eskiden 600'e dek birikirdi: her biri 10+ küçük tuval, telefonda bellek ve ısı).
+   Ekrandaki herkes (≤40 müşteri + personel) canlı kuşakta kalır; oyuncu ve personel çizimi artık hiç atılmaz. */
+var OUT = new Map(), OUT0 = new Map(), OUT_MAX = 90, builds = 0;
 function okey(o) {
   var s = '';
   for (var k in o) {
@@ -47,16 +49,14 @@ function okey(o) {
 function outfitSlots(o) {
   var key = okey(o), e = OUT.get(key);
   if (!e) {
-    if (OUT.size >= OUT_MAX) {                        /* en eski yarıyı at (Map ekleme sırasını korur) */
-      var n = OUT.size >> 1, it = OUT.keys();
-      while (n-- > 0) OUT.delete(it.next().value);
-    }
-    e = new Array(160); OUT.set(key, e);
+    e = OUT0.get(key) || new Array(160);
+    if (OUT.size >= OUT_MAX) { OUT0 = OUT; OUT = new Map(); }
+    OUT.set(key, e);
   }
   return e;
 }
 var CATS = new Map(), EMO = new Map();
-HKA.onReset(function () { OUT.clear(); CATS.clear(); EMO.clear(); gShadow = null; });
+HKA.onReset(function () { OUT.clear(); OUT0.clear(); CATS.clear(); EMO.clear(); gShadow = null; });
 
 /* =====================================================================
    KİŞİ SPRITE'I
@@ -1380,5 +1380,5 @@ HKA.drawUmbrella = function (cu, ol) {
 };
 
 /* test / tanı */
-HKA.karakterStats = function () { return { outfits: OUT.size, builds: builds, cats: CATS.size, emotes: EMO.size, pets: PETS.size }; };
+HKA.karakterStats = function () { return { outfits: OUT.size + OUT0.size, builds: builds, cats: CATS.size, emotes: EMO.size, pets: PETS.size }; };
 })();

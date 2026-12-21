@@ -1027,6 +1027,7 @@ HKA.drawMainBridge = function (o) {
   if (!BR || BR.K !== K) { BR = brBuild(); if (!BR) return false; }
   if (!BR.s) { if (now() > budgetEnd || !brStep(BR)) return false; }
   if (!BR.s) return false;
+  HKA.bridgeReady = true;
   put(BR.s, BR.s.ox, BR.s.oy);
   var t = o.t || 0, g = H.ctx;                                                            /* mahmuz dibinde dalgalanan köpük */
   for (var k = 0; k <= BR.n; k++) {

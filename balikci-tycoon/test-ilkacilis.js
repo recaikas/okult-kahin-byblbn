@@ -44,6 +44,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   const o0 = await p.evaluate(() => document.getElementById('objText').textContent);
   ok(/Ağın yanında|Ağın başında|Sandığın üstünden|Hamsi Hoca/.test(o0), 'eğitim hedefi görünmüyor: ' + o0);
   await p.screenshot({ path: SC + '/v19-rehber.png' });
+  await p.evaluate(() => { const s = BT.spots[0]; BT.player.x = s.x + 0.6; BT.player.y = s.y + 0.6; });   /* v2.18 Emekçi: ağ yalnız başında biri varken dolar */
   let tut1 = false; for (let i = 0; i < 40 && !tut1; i++) { await sleep(500); tut1 = calls.some(c => c.name === 'bt_event' && c.body.p_ev === 'tut1'); }
   const t1 = await p.evaluate(() => ({ toast: document.getElementById('toast').textContent, obj: document.getElementById('objText').textContent, evs: BT.evs() }));
   ok(tut1 && /Balık birikti/.test(t1.toast) && t1.evs.includes('tut1'), 'eğitim adımı olayı/tebriki yok ' + JSON.stringify(t1));

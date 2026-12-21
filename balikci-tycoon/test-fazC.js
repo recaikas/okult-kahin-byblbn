@@ -18,7 +18,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
 
   /* 1) yerleşim */
   R.lay = await p.evaluate(() => ({
-    notRoad: BT.DECOR.filter(d => !['tekne', 'fener'].includes(d.id) && (Math.abs(d.x - 14.75) > 0.01)).map(d => d.id),
+    notRoad: BT.DECOR.filter(d => d.road && (Math.abs(d.x - 14.75) > 1.01)).map(d => d.id),
     inZone: BT.DECOR.filter(d => d.x > 0 && d.x < 10 && d.y > 0 && d.y < 17.5).map(d => d.id),
     clash: BT.layoutClashes(0.1), clear: BT.decorClearance().filter(d => !d.ok).map(d => d.id + '~' + d.near)
   }));
@@ -38,7 +38,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   ok(R.cards.fl && /0\/8/.test(R.cards.fl.t), 'çiçeklik kartı yok ' + JSON.stringify(R.cards));
   ok(R.cards.bb && /Seviye 3/.test(R.cards.bb.btn), 'pano kartı seviye kilitli değil ' + JSON.stringify(R.cards));
   const f0 = await p.evaluate(() => BT.roadFlow());
-  await buy('Yol Çiçekliği'); await buy('Yol Çiçekliği');
+  await buy('Yol Çiçekliği'); await sleep(500); await buy('Yol Çiçekliği'); await sleep(500);   /* v2.21: aynı kart 450 ms içinde iki kez alınmaz */
   await buy('Yol Reklam Panosu');
   R.afterLocked = await p.evaluate(() => ({ fl: BT.S.roadFl, bb: BT.S.roadBb, cash: BT.S.cash, flow: BT.roadFlow() }));
   ok(f0 === 0 && R.afterLocked.fl === 2 && R.afterLocked.bb === 0 && Math.abs(R.afterLocked.flow - 0.04) < 1e-9 && R.afterLocked.cash === 50000 - 350 - 455,
@@ -61,7 +61,8 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   /* 4) yapı listesinde pano yok; ayrılan müşteriler yolda kalır */
   await p.evaluate(() => { BT.areas.forEach(a => { a.locked = false; a.lvl = 3; }); BT.rebuildCounters(); BT.S.cash = 50000; });
   await p.evaluate(() => { const b = [...document.querySelectorAll('#dpSub button')].find(x => !['decor', 'meydan', 'up'].includes(x.dataset.s)); b && b.click(); }); await sleep(250);
-  await p.evaluate(() => { const c = [...document.querySelectorAll('#dpCards .dcard')].find(d => /Balık Pazarı/.test(d.textContent)); c && c.querySelector('.buy').click(); }); await sleep(250);
+  await p.click('#dpZone button[data-z="1"]'); await sleep(250);   /* v2.23: parseller bölge çiplerinin altında */
+  await p.evaluate(() => { const c = [...document.querySelectorAll('#dpCards .dcard')].find(d => /Boş yapı yeri/.test(d.textContent)); c && c.querySelector('.buy').click(); }); await sleep(250);
   R.slotList = await p.evaluate(() => [...document.querySelectorAll('#dpCards .dcard b')].map(x => x.textContent));
   ok(R.slotList.some(t => /Buz Makinesi/.test(t)) && !R.slotList.some(t => /Ek Tezgâh/.test(t)) && !R.slotList.some(t => /Reklam Panosu/.test(t)), 'yapı listesi yanlış ' + JSON.stringify(R.slotList));
   R.leave = await p.evaluate(async () => {

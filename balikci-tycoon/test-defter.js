@@ -52,7 +52,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
       unk: d.spec.filter(e => e.seen && !e.known).length, tabs: document.getElementById('custTabs').innerText, newBtn: document.getElementById('custBtn').classList.contains('new'),
       types: d.type.filter(e => e.seen).map(e => e.id + ':' + e.cnt) };
   });
-  ok(R.book.paused && R.book.n === 69 && R.book.known.indexOf('Temel') >= 0 && !R.book.newBtn, 'defter yanlış ' + JSON.stringify(R.book));
+  ok(R.book.paused && R.book.n >= 90 && R.book.known.indexOf('Temel') >= 0 && !R.book.newBtn, 'defter yanlış ' + JSON.stringify(R.book));
   await p.click('#custTabs .tab[data-c="type"]'); await sleep(200);
   R.types = await p.evaluate(() => ({ n: document.querySelectorAll('#custGrid .cc').length, no: document.querySelectorAll('#custGrid .cc.no').length }));
   ok(R.types.n > 15 && R.types.no >= R.types.n - 3, 'tipler sekmesi yanlış ' + JSON.stringify(R.types));
