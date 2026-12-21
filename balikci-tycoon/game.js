@@ -91,7 +91,7 @@ var STR = {
     custTitle: '📖 MÜŞTERİ DEFTERİ', custSub: 'Koya gelen herkes. Görmediğin kara gölge, adını söylemeyen ?????. Siparişini bitir, adını öğren.', custStory: 'HİKÂYE', custSpec: 'ÖZEL', custTypes: 'TİPLER', custTap: 'Bir karta dokun.', custNever: 'Henüz koya gelmedi.', custNoName: 'Adını henüz söylemedi. Siparişini tamamla, kendini tanıtsın. Mesleği, konuşmasını bitirince belli olur.', custVisits: 'Kaç kez geldi: {n}', custServed: 'Servis edilen: {n}', custTypeD: 'Sipariş {a}–{b} · sabır {p} sn · fiyat ×{m}', custStoryD: 'Dipteki Söz hikâyesinin bir parçası.', custNewName: '📖 Deftere yazıldı: {n}',
     termsAsk: 'Skor tablosu herkese açıktır. İşletme ve karakter adının görünmesi için Topluluk Kuralları\'nı kabul etmelisin: küfür, nefret, taciz, kişisel bilgi ve reklam yok. Uygunsuz adlar bildirilebilir ve kaldırılır.', termsAccept: 'KABUL EDİYORUM', termsLater: 'ŞİMDİ DEĞİL', termsThanks: 'Teşekkürler! Adın skor tablosunda.', termsChk: 'Topluluk Kuralları\'nı ve Kullanım Koşulları\'nı kabul ediyorum', termsLink: 'Oku', repMenu: 'Bu oyuncu için seçenekler', repTitle: 'Bu ad hakkında', repSub: 'Uygunsuz bir ad mı gördün? Bildir; inceleyip kaldırırız. Gizlersen bu cihazda bir daha görmezsin.', repBtn: '🚩 BİLDİR VE GİZLE', repHide: '🚫 YALNIZ GİZLE', repThanks: 'Bildirdin, teşekkürler. İnceleyeceğiz.', repLimit: 'Bugün çok bildirim gönderdin; satır gizlendi.', repOffline: 'Bildirim gönderilemedi (bağlantı yok); satır bu cihazda gizlendi.', repHidN: '{n} oyuncu gizli · göster', termsBtn: '📜 Topluluk Kuralları', lineIng: '{d} malzemesi (tezgâhta satılmaz, mutfağa gider)', mxCreditF: 'veresiye', mxCredit: 'Muhtar veresiye aldı: yarın sabah {v} ödeyecek', mxCreditPay: 'Muhtar borcunu ödedi: +{v}', mxHoron: '🎻 Horon başladı! 15 sn kimse sabırsızlanmıyor', mxLive: '🎥 Canlı yayın! 30 sn: her satış itibar, kaçan müşteri kayıp', mxFcast: '⚓ Kaptan: "Yarın {e} var, hazırlıklı ol." Yarın ağlar biraz daha hızlı dolar', mxReviewUp: '📝 Sedef Hanım beğendi: yarın daha çok müşteri gelecek', mxStrict: '🧐 Bay Hesapçı şikâyet etti', mxSouv: '🧳 Mehmet Amca bir hatıra bıraktı: {n}', mxSouvCash: '🧳 Mehmet Amca döviz bıraktı: +{v}', dayInsp: 'Gizli müfettiş', inspGood: 'Temiz rapor (kaçan %{r}): +{v}', inspBad: 'Olumsuz rapor (kaçan %{r}): −{v} ceza', helpGot: 'ANLADIM', helpReset: '💡 Sekme ipuçlarını yeniden göster', helpResetD: 'İpuçları sıfırlandı: her sekme ilk açılışta yeniden anlatılacak',
     storyName: 'Dipteki Söz', storyNext: 'Sıradaki: Gün {d} · {t} — bir koy sakini tezgâhına gelecek', storyFin: 'Hikâye tamamlandı. Unvan: Dipteki Sözün Bekçisi', storyBer: 'Bereket Ölçeri', storyBerD: 'ağ verimi {p}%', storyBuffs: 'Kalıcı etkiler', storyFaces: 'Koyun yüzleri', storyDone: '✦ Dipteki Söz tamamlandı: Dipteki Sözün Bekçisi',
-    albMet: 'Tanıştığın özel müşteriler', albLeft: 'Henüz tanışmadığın {n} kişi daha var — her gün 2 özel müşteri gelir.', albNone: 'Henüz kimseyle tanışmadın. Her gün 2 özel müşteri gelir.', albFav: 'Sevdiği',
+    rareBook: 'Nadir Balık Defteri', rareBookD: 'Ağlardan arada bir nadir balık çıkar; mevsiminde iki kat sık', rareHint: 'Henüz görülmedi · {a} ağlarında', rareFirst: '★ Nadir balık: {n}! Deftere işlendi ({c}/{t}) · +{v}', rareAgain: '★ Yine {n}! +{v}', albMet: 'Tanıştığın özel müşteriler', albLeft: 'Henüz tanışmadığın {n} kişi daha var — her gün 2 özel müşteri gelir.', albNone: 'Henüz kimseyle tanışmadın. Her gün 2 özel müşteri gelir.', albFav: 'Sevdiği',
     featDay: 'Günün müşterisi: {n}', levelUp: '⭐ Yeni seviye: {t}!', lvlN: 'SEVİYE {l}', lvShort: 'SV {l}', lvCap: 'TAVAN', lvCapHint: 'İtibarın Sv{l} tavanında birikiyor. {n} bölgesini açınca seviye atlarsın!', lvCapHintAny: 'İtibarın Sv{l} tavanında birikiyor. Yeni bölge açınca seviye atlarsın!', mCap: 'Tavan: {n} bölge açık → en çok Sv{l}', lvBonus: 'Satış primi {p}',
     areaOpen: '🔓 {n} açıldı!',
     areaLvUp: '🏗️ {n} → Sv.{l}',
@@ -307,7 +307,7 @@ var STR = {
     custTitle: '📖 CUSTOMER BOOK', custSub: 'Everyone who visits the cove. Unseen are shadows; those who haven\'t told their name are ?????. Finish their order to learn it.', custStory: 'STORY', custSpec: 'SPECIAL', custTypes: 'TYPES', custTap: 'Tap a card.', custNever: 'Hasn\'t visited the cove yet.', custNoName: 'Hasn\'t told you their name yet. Complete their order and they\'ll introduce themselves. Their job shows once they finish talking.', custVisits: 'Visits: {n}', custServed: 'Served: {n}', custTypeD: 'Order {a}–{b} · patience {p}s · price ×{m}', custStoryD: 'Part of The Promise Below.', custNewName: '📖 Added to the book: {n}',
     termsAsk: 'The leaderboard is public. To show your business and character names you must accept the Community Rules: no profanity, hate, harassment, personal information or advertising. Inappropriate names can be reported and are removed.', termsAccept: 'I ACCEPT', termsLater: 'NOT NOW', termsThanks: 'Thanks! Your name is on the leaderboard.', termsChk: 'I accept the Community Rules and Terms of Use', termsLink: 'Read', repMenu: 'Options for this player', repTitle: 'About this name', repSub: 'Saw an inappropriate name? Report it and we will review and remove it. Hide it and you will not see it on this device again.', repBtn: '🚩 REPORT AND HIDE', repHide: '🚫 JUST HIDE', repThanks: 'Reported, thank you. We will review it.', repLimit: 'You sent many reports today; the row is hidden.', repOffline: 'Could not send the report (offline); the row is hidden on this device.', repHidN: '{n} players hidden · show', termsBtn: '📜 Community Rules', lineIng: 'ingredient for {d} (not sold at a stall, goes to the kitchen)', mxCreditF: 'on credit', mxCredit: 'The headman bought on credit: he\'ll pay {v} tomorrow morning', mxCreditPay: 'The headman paid his debt: +{v}', mxHoron: '🎻 Horon time! For 15 s nobody gets impatient', mxLive: '🎥 Live broadcast! 30 s: each sale earns reputation, each lost customer costs', mxFcast: '⚓ The captain: "Tomorrow brings {e}, be ready." Nets fill a little faster tomorrow', mxReviewUp: '📝 Critic Sedef liked it: more customers tomorrow', mxStrict: '🧐 Mr. Tally filed a complaint', mxSouv: '🧳 Uncle Mehmet left a keepsake: {n}', mxSouvCash: '🧳 Uncle Mehmet left some foreign cash: +{v}', dayInsp: 'Secret inspector', inspGood: 'Clean report ({r}% lost): +{v}', inspBad: 'Bad report ({r}% lost): −{v} fine', helpGot: 'GOT IT', helpReset: '💡 Show tab tips again', helpResetD: 'Tips reset: each tab will explain itself again on first open',
     storyName: 'The Promise Below', storyNext: 'Next: Day {d} · {t} — someone from the cove will visit your stall', storyFin: 'Story complete. Title: Keeper of the Promise Below', storyBer: 'Bounty Gauge', storyBerD: 'net yield {p}%', storyBuffs: 'Permanent effects', storyFaces: 'Faces of the cove', storyDone: '✦ The Promise Below complete: Keeper of the Promise Below',
-    albMet: 'Special customers you\'ve met', albLeft: '{n} more to meet — 2 special customers visit every day.', albNone: 'You haven\'t met anyone yet. 2 special customers visit every day.', albFav: 'Loves',
+    rareBook: 'Rare Fish Log', rareBookD: 'Nets now and then bring up a rare fish; twice as often in its season', rareHint: 'Not seen yet · in {a} nets', rareFirst: '★ Rare fish: {n}! Logged ({c}/{t}) · +{v}', rareAgain: '★ Another {n}! +{v}', albMet: 'Special customers you\'ve met', albLeft: '{n} more to meet — 2 special customers visit every day.', albNone: 'You haven\'t met anyone yet. 2 special customers visit every day.', albFav: 'Loves',
     featDay: 'Customer of the day: {n}', levelUp: '⭐ New rank: {t}!', lvlN: 'LEVEL {l}', lvShort: 'LV {l}', lvCap: 'CAP', lvCapHint: 'Your reputation is piling up at the Lv{l} cap. Open {n} to rank up!', lvCapHintAny: 'Your reputation is piling up at the Lv{l} cap. Open a new area to rank up!', mCap: 'Cap: {n} areas open → up to Lv{l}', lvBonus: 'Sales bonus {p}',
     areaOpen: '🔓 {n} unlocked!',
     areaLvUp: '🏗️ {n} → Lv.{l}',
@@ -3693,6 +3693,7 @@ function buildSave() {
     rent: [S.rentD | 0, S.rentN ? 1 : 0],
     opx: [S.opexD | 0, S.opexN ? 1 : 0],
     dj: djSave(),                                     /* v2.28: Günün İşleri */
+    rare: rareSave(),                                 /* v2.29: Nadir Balık Defteri */
     boat: boatSave(),                                 /* v2.27: Sefer Teknesi */               /* v2.26.3: işletme gideri geçişi + ilk bilgi verildi */             /* v2.24-deneme: kira başlangıç günü + ilk bilgi verildi */
     q: queueSave(),                                   /* v1.9.1: tezgâh stoğu, kasadaki para ve kuyruktaki müşteriler */
     loose: looseSave(),                               /* v2.21: masa/hasır/ağ stoğu ve eldeki mallar */
@@ -3881,6 +3882,7 @@ function loadFrom(d) {
     var opx = Array.isArray(d.opx) ? d.opx : null;    /* v2.26.3: eski kayıt → gider yüklemeden sonraki günden kademeli */
     S.opexD = opx ? numIn(opx[0], 0, 1e6, true) : day.n + 1; S.opexN = opx && opx[1] ? 1 : 0;
     djLoad(d.dj);                                     /* v2.28: Günün İşleri */
+    rareLoad(d.rare);                                 /* v2.29: Nadir Balık Defteri */
     boatLoad(d.boat);                                 /* v2.27: Sefer Teknesi */
     emekLoading = d.emek !== undefined;               /* v2.18-deneme: bu daldaki kayıt mod kapalıyken açılsa da emek kadrosu düşmesin */
     if (d.workers) d.workers.forEach(function (r) {
@@ -4790,6 +4792,45 @@ function spotPick(i) {
   for (k = 0; k < ls.length; k++) { r -= ls[k].w; if (r <= 0) return ls[k].f; }
   return ls[0].f;
 }
+/* v2.29 — NADİR BALIK DEFTERİ (1. aşama): ağ her balık verdiğinde küçük bir şansla o bölgenin nadir balığı da çıkar.
+   Nadir balık zincire girmez (tezgâh/kesim bilmez): yakalanınca doğrudan kasaya değeri kadar para ve 1 itibar verir, deftere
+   işlenir. Defter: Liman menüsü › ALBÜM. Mevsiminde (season) şans iki katı. Kayıt: rare = {id: adet}. window.HK_RARE_OFF = 1 kapatır.
+   2. aşama (sonra): Balık Akvaryumu süsünde bulunan nadir balıklar yüzer. */
+var RARE_P = 0.006;
+var RARE = [
+  { id: 'kirlangic', z: 0, v: 60, se: 'kis', n: { tr: 'Kırlangıç', en: 'Gurnard' }, d: { tr: 'Kanat gibi açılan yüzgeçleriyle dipte yürür gibi yüzer', en: 'Its wing-like fins make it seem to walk on the seabed' } },
+  { id: 'barbun', z: 1, v: 90, se: 'ilk', n: { tr: 'Barbun', en: 'Red Mullet' }, d: { tr: 'Çenesinin altındaki bıyıklarla kumda yem arar', en: 'Searches the sand for food with the barbels under its chin' } },
+  { id: 'lufer', z: 1, v: 140, se: 'son', n: { tr: 'Lüfer', en: 'Bluefish' }, d: { tr: 'Sonbaharın gözdesi; keskin dişli, hırçın bir avcı', en: 'Autumn favourite; a fierce, sharp-toothed hunter' } },
+  { id: 'kalkan', z: 2, v: 200, se: 'ilk', n: { tr: 'Kalkan', en: 'Turbot' }, d: { tr: 'Yassı gövdeli Karadeniz balığı; iki gözü de aynı yanda', en: 'A flat Black Sea fish with both eyes on one side' } },
+  { id: 'torik', z: 3, v: 300, se: 'son', n: { tr: 'Torik', en: 'Large Bonito' }, d: { tr: 'Palamudun irisine torik denir; sonbaharın kıymetli avı', en: 'A big bonito is called torik; a prized autumn catch' } },
+  { id: 'altin', z: -1, v: 500, n: { tr: 'Altın Hamsi', en: 'Golden Anchovy' }, d: { tr: 'Balıkçıların masalı: görenin ağı bir hafta dolu çıkarmış', en: 'A fisherman\'s tale: whoever sees it has full nets for a week' } }
+];
+function rareQ() { return S.rare || (S.rare = {}); }
+function rareFound() { var q = rareQ(); return RARE.filter(function (r) { return q[r.id] > 0; }).length; }
+function rareTry(z, x, y) {
+  if (window.HK_RARE_OFF) return null;
+  var se = season(), cand = RARE.filter(function (r) { return r.z === z || (r.z === -1 && z === 0); });
+  if (!cand.length) return null;
+  var r = pick(cand), p = RARE_P * (r.z === -1 ? 0.25 : 1) * (se && r.se === se.id ? 2 : 1);
+  if (Math.random() >= p) return null;
+  return rareGot(r, x, y);
+}
+function rareGot(r, x, y) {
+  var q = rareQ(), first = !(q[r.id] > 0);
+  q[r.id] = (q[r.id] | 0) + 1;
+  S.cash += r.v; earn(r.v); noteDayIncome(r.v); S.rep += 1;
+  if (x !== undefined) addFloat(x, y - 1.2, '★ ' + NM(r.n) + ' +' + money(r.v), '#ffd35a');
+  sfx.star(); HAP.buy();
+  if (first) notify(T('rareFirst', { n: NM(r.n), v: money(r.v), c: rareFound(), t: RARE.length }), 'high');
+  else toast(T('rareAgain', { n: NM(r.n), v: money(r.v) }));
+  return r.id;
+}
+function rareSave() { var q = rareQ(), o = {}, k; for (k in q) if (q[k] > 0) o[k] = q[k] | 0; return o; }
+function rareLoad(a) {
+  S.rare = {};
+  if (!a || typeof a !== 'object') return;
+  RARE.forEach(function (r) { var n = parseInt(a[r.id], 10); if (n > 0) S.rare[r.id] = Math.min(n, 1e6); });
+}
 /* v2.29 — MEVSİMLER (1. aşama): her 5 gün (bir pazar döngüsü) bir mevsim, yıl 20 gün, oyun Kış'ta başlar.
    Mevsimin balığının bölgesinde ağlar %20 hızlı dolar. Yaz şimdilik nötr (2. aşama: av yasağı, 15 Nisan–1 Eylül,
    gırgır/trol; Sefer Teknesi limanda). Kayıt gerekmez: gün sayısından hesaplanır. window.HK_SEASON_OFF = 1 kapatır. */
@@ -4830,6 +4871,7 @@ function updateStations(dt) {
       if (!nf) continue;                      /* açık hat yoksa bu ağ üretmez */
       var it = { k: 'fish', f: nf };
       s.stock.push(it); S.caught++;
+      rareTry(s.z, s.x, s.y);                     /* v2.29: nadir balık */
       var ox = s.face === 'n' ? s.x + rnd(-1, 1) : s.x - rnd(2, 3.2);
       var oy = s.face === 'n' ? s.y - rnd(2, 3.2) : s.y + rnd(-1, 1);
       fly(ox, oy, 2, s.x, s.y + 0.9, 8, it, 0.55);
@@ -9771,6 +9813,14 @@ function renderTab() {
       h += row('★', escH(specName(q)) + ' · ' + escH(specJob(q)), escH(q.trait ? NM(q.trait) : NM(q.hi)), '', T('albFav') + ': ' + NM(FISH[q.fav].n));
     });
     if (met.length && met.length < SPECIALS.length) h += '<div class="empty">' + T('albLeft', { n: SPECIALS.length - met.length }) + '</div>';
+    if (!window.HK_RARE_OFF) {                     /* v2.29: Nadir Balık Defteri */
+      var rq = rareQ();
+      h += row('🐠', T('rareBook'), T('rareBookD'), rareFound() + '/' + RARE.length);
+      RARE.forEach(function (r) {
+        h += rq[r.id] > 0 ? row('★', escH(NM(r.n)), escH(NM(r.d)), '×' + rq[r.id], money(r.v))
+          : row('?', '???', T('rareHint', { a: NM(r.z < 0 ? AREAS[0].n : AREAS[r.z].n) }), '');
+      });
+    }
   } else {
     h += row('🕹️', T('mCtrl'), T('ctrl'), '');
     h += row('🎣', T('mLoop'), T('mLoopE'), '');
@@ -21967,6 +22017,7 @@ window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /*
 
 window.BT = {
   hap: function () { return HAP; },   /* v2.29 (test) */
+  rare: { LIST: RARE, got: function (id) { var r = RARE.filter(function (q) { return q.id === id; })[0]; return r ? rareGot(r) : null; }, q: rareQ, found: rareFound, tryAt: rareTry },   /* v2.29 (test) */
   season: { at: seasonAt, now: function () { return season(); }, mul: seasonNetMul, cust: seasonCustMul, ban: seasonBan, vira: viraBismillah, LIST: SEASONS },   /* v2.29 (test) */
   combo: { st: function () { return COMBO; }, serve: comboServe, mul: comboMul, lost: noteDayLost },   /* v2.28 (test) */
   dj: { st: function () { return S.dj; }, new: djNew, tick: function (dt) { DJ.t = 1; djTick(dt || 0); }, end: djDayEnd, hud: djHud, save: djSave, load: djLoad, POOL: DJ_POOL },   /* v2.28 (test) */
