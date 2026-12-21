@@ -11850,7 +11850,8 @@ function guideTick(dt, on, idx) {
   if (idx !== GUIDE.last) { GUIDE.last = idx; GUIDE.talk = 2.2; }
   if (GUIDE.talk > 0) GUIDE.talk -= dt;
   GUIDE.cv.classList.toggle('talk', GUIDE.talk > 0);
-  guideDraw(gameT);
+  var fr = Math.floor(gameT * 8);   /* küçük tuval: saniyede 8 kez çiz, her karede değil */
+  if (fr !== GUIDE.fr) { GUIDE.fr = fr; guideDraw(gameT); }
 }
 function drawLogo(cv, t) {
   if (!cv || !cv.getContext) return;

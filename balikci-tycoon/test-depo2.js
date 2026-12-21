@@ -38,7 +38,7 @@ const SHOT = __dirname + '/screenshots/depo/';
   const buyDepo = async () => {
     for (let k = 0; k < 2; k++) {                                                    /* ilk dokunuş ONAYLA? ister */
       await q(() => { const c = [...document.querySelectorAll('#dpCards .dcard')].find(d => /^Depo|^Depot/.test(d.querySelector('b').textContent)); c.querySelector('.buy').click(); });
-      await sleep(150);
+      await sleep(300);   /* v2.21 çift dokunuş koruması 450 ms: onay ile önceki alım arasında bekle */
     }
   };
   for (let i = 1; i <= 5; i++) {
@@ -92,7 +92,7 @@ const SHOT = __dirname + '/screenshots/depo/';
   });
   ok(R.lay.clash.length === 0, 'yerleşim çakışması ' + JSON.stringify(R.lay.clash));
   ok(R.lay.bad.length === 0, 'bölme ekranda başka binayla binmiş ' + R.lay.bad.join(' | '));
-  ok(Math.max(...R.lay.east) <= 23.6, 'bölme kameranın ulaşamadığı uca taştı ' + R.lay.east);
+  ok(Math.max(...R.lay.east) <= 35.7, /* v2.22: meydan doğuya 35.4'e genişledi (LAND_UMAX) */ 'bölme kameranın ulaşamadığı uca taştı ' + R.lay.east);
   ok(R.lay.petHit.length === 0, 'bölme hayvan evi varsayılanına bindi');
 
   /* ---------- 2) ayrık depolama ---------- */
