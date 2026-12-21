@@ -6,7 +6,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : {});
   const errs = [];
   const p = await b.newPage({ viewport: { width: 390, height: 760 } });
-  await p.addInitScript(() => { window.HK_SEASON_OFF = 0; });
+  await p.addInitScript(() => { window.HK_SEASON_OFF = 0; window.HK_BOAT_OFF = 0; });
   p.on('pageerror', e => errs.push('PE: ' + e.message));
   await p.goto(process.env.URL || 'http://localhost:8106/index.html'); await sleep(1500);
   await p.click('#introSkip'); await p.click('#playBtn'); await p.click('#slotRows .sb[data-n="1"]'); await p.click('#heroGo');
@@ -20,13 +20,22 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const on = await meas(); window.HK_SEASON_OFF = 1; const off = await meas(); window.HK_SEASON_OFF = 0;
     return { on, off, k: on / off, mul0: BT.season.mul(0), mul1: BT.season.mul(1) };
   });
+  /* av yasağı (Yaz, gün 11): açık/uzak sefer kapalı, yakın sefer açık; Vira Bismillah ağları doldurur */
+  const ban = await p.evaluate(() => {
+    BT.S.rep = 1e5; BT.S.lvFloor = 99; BT.boat.buy();
+    const o = {}; BT.day.n = 11; o.acik = BT.boat.why('acik'); o.yakin = BT.boat.why('yakin');
+    BT.day.n = 16; o.acik16 = BT.boat.why('acik');
+    BT.spots[0].stock.length = 0; o.vira = BT.season.vira(); o.full = BT.spots[0].stock.length;
+    BT.day.n = 5; return o;
+  });
   /* gün 5 kartı: yarın İlkbahar */
   await p.evaluate(() => { BT.day.n = 5; BT.day.spec = null; BT.day.sp = 0; BT.customers.length = 0; BT.endDay(); });
   await p.waitForFunction(() => !document.getElementById('dayScr').classList.contains('hidden'), null, { timeout: 75000 });
   const card = await p.evaluate(() => document.getElementById('dayRows').innerText.replace(/\s+/g, ' '));
   await p.close(); await b.close();
   const ok = cal === 'kis,kis,ilk,yaz,son,son,kis' && rate.mul0 === 1.2 && rate.mul1 === 1 && rate.k > 1.1 && rate.k < 1.3 &&
-    /Yarın mevsim dönüyor İlkbahar/.test(card) && !errs.length;
-  console.log(JSON.stringify({ cal, rate, card: card.slice(0, 300), MEVSIM_OK: ok, errs }, null, 1));
+    /Yarın mevsim dönüyor İlkbahar/.test(card) &&
+    /Av yasağı/.test(ban.acik) && ban.yakin === '' && ban.acik16 === '' && ban.vira > 0 && ban.full >= 12 && !errs.length;
+  console.log(JSON.stringify({ cal, rate, ban, card: card.slice(0, 300), MEVSIM_OK: ok, errs }, null, 1));
   process.exit(ok ? 0 : 1);
 })();

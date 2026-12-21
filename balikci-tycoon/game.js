@@ -150,7 +150,7 @@ var STR = {
     dayInc: 'Günlük gelir', dayServed: 'Müşteri', dayFish: 'Satılan balık', dayWage: 'Maaşlar', dayTax: 'Vergi', dayNet: 'Net (gelir − gider)', dayWait: 'Tezgâh kasalarında bekleyen',
     dayLost: 'Kaçan müşteri', dayTop: 'En çok satan', dayOut: 'Stok dışı süre', dayAuction: 'Mezat satışı',
     goNextDay: 'YENİ GÜN ▶', goPrep: 'PAZARA HAZIRLAN ▶',
-    mktTomorrow: 'YARIN BALIK PAZARI', mktExpect: 'Beklenen yoğunluk: Yüksek — tezgâhları doldur', seaNow: 'Mevsim', seaTomorrow: 'Yarın mevsim dönüyor', seaTurn: 'Mevsim döndü!', dgTitle: 'SIRADAKİ HEDEF', dgCash: 'Para', dgRep: 'İtibar', dgRank: 'Yeni unvan: {t}', dgReady: 'Hazır! Yarın ALAN sekmesinden açabilirsin',
+    mktTomorrow: 'YARIN BALIK PAZARI', mktExpect: 'Beklenen yoğunluk: Yüksek — tezgâhları doldur', seaNow: 'Mevsim', seaTomorrow: 'Yarın mevsim dönüyor', seaTurn: 'Mevsim döndü!', seaVira: '⚓ Vira bismillah! Av yasağı bitti, ağlar dolu: +{n} balık', boatBan: 'Av yasağı: Sonbahar\'a kadar yalnız yakın sefer', dgTitle: 'SIRADAKİ HEDEF', dgCash: 'Para', dgRep: 'İtibar', dgRank: 'Yeni unvan: {t}', dgReady: 'Hazır! Yarın ALAN sekmesinden açabilirsin',
     mktDayTitle: '🐟 BALIK PAZARI GÜNÜ',
     prepSub: 'Bugün müşteri akışı iki katına çıkacak. Tezgâh stoklarını kontrol et.',
     goMarket: 'PAZARI AÇ ▶',
@@ -361,7 +361,7 @@ var STR = {
     dayInc: 'Daily income', dayServed: 'Customers', dayFish: 'Fish sold', dayWage: 'Wages', dayTax: 'Tax', dayNet: 'Net (income − costs)', dayWait: 'Waiting in stall tills',
     dayLost: 'Lost customers', dayTop: 'Top seller', dayOut: 'Stock-out time', dayAuction: 'Auction sale',
     goNextDay: 'NEW DAY ▶', goPrep: 'PREPARE FOR MARKET ▶',
-    mktTomorrow: 'FISH MARKET TOMORROW', mktExpect: 'Expected demand: High — stock your stalls', seaNow: 'Season', seaTomorrow: 'Season turns tomorrow', seaTurn: 'The season turned!', dgTitle: 'NEXT GOAL', dgCash: 'Cash', dgRep: 'Reputation', dgRank: 'New title: {t}', dgReady: 'Ready! Open it tomorrow from the AREA tab',
+    mktTomorrow: 'FISH MARKET TOMORROW', mktExpect: 'Expected demand: High — stock your stalls', seaNow: 'Season', seaTomorrow: 'Season turns tomorrow', seaTurn: 'The season turned!', seaVira: '⚓ Vira bismillah! The ban is over, nets are full: +{n} fish', boatBan: 'Fishing ban: only near trips until Autumn', dgTitle: 'NEXT GOAL', dgCash: 'Cash', dgRep: 'Reputation', dgRank: 'New title: {t}', dgReady: 'Ready! Open it tomorrow from the AREA tab',
     mktDayTitle: '🐟 FISH MARKET DAY',
     prepSub: 'Customer flow doubles today. Check your stall stock before opening.',
     goMarket: 'OPEN THE MARKET ▶',
@@ -2843,7 +2843,10 @@ function beginNextDay(skipPrep) {
   insDue();                                        /* v2.18-deneme: gün başında biten inşaatlar tamamlanır */
   day.st = newDayStats();
   djNew();                                         /* v2.28: Günün İşleri */
-  if (!window.HK_SEASON_OFF && day.n > 1 && (day.n - 1) % SEASON_LEN === 0) notify(T('seaTurn') + ' ' + seasonLine(seasonAt(day.n)), 'mid');   /* v2.29: mevsim döndü */
+  if (!window.HK_SEASON_OFF && day.n > 1 && (day.n - 1) % SEASON_LEN === 0) {   /* v2.29: mevsim döndü; Sonbahar sabahı Vira Bismillah */
+    notify(T('seaTurn') + ' ' + seasonLine(seasonAt(day.n)), 'mid');
+    if (seasonAt(day.n).id === 'son') setTimeout(viraBismillah, 900);
+  }
   COMBO.n = 0; COMBO.t = 0;
   day.t = 0;
   TAX.on = false;
@@ -4794,13 +4797,26 @@ var SEASON_LEN = 5, SEASON_MUL = 1.2;
 var SEASONS = [
   { id: 'kis', ic: '❄️', z: 0, n: { tr: 'Kış', en: 'Winter' }, d: { tr: 'Hamsi bereketi: İskele ağları %20 hızlı dolar', en: 'Anchovy run: Pier nets fill 20% faster' } },
   { id: 'ilk', ic: '🌱', z: 1, n: { tr: 'İlkbahar', en: 'Spring' }, d: { tr: 'Uskumru akını: Balık Pazarı ağları %20 hızlı dolar', en: 'Mackerel run: Market nets fill 20% faster' } },
-  { id: 'yaz', ic: '☀️', z: -1, n: { tr: 'Yaz', en: 'Summer' }, d: { tr: 'Sakin deniz: kıyı ağları her zamanki gibi', en: 'Calm sea: shore nets as usual' } },
+  { id: 'yaz', ic: '☀️', z: -1, ban: 1, n: { tr: 'Yaz', en: 'Summer' }, d: { tr: 'Av yasağı: açık deniz ve uzak seferler kapalı (kıyı ağları ve yakın sefer sürer)', en: 'Fishing ban: open-sea and far trips closed (shore nets and near trips go on)' } },
   { id: 'son', ic: '🍂', z: 3, n: { tr: 'Sonbahar', en: 'Autumn' }, d: { tr: 'Vira bismillah! Palamut bolluğu: Mutfak ağları %20 hızlı dolar', en: 'Season opens! Bonito run: Kitchen nets fill 20% faster' } }
 ];
 function seasonAt(n) { return SEASONS[Math.floor(Math.max(0, (n | 0) - 1) / SEASON_LEN) % SEASONS.length]; }
 function season() { return window.HK_SEASON_OFF ? null : seasonAt(day.n); }
 function seasonNetMul(z) { var se = season(); return se && se.z === z ? SEASON_MUL : 1; }
 function seasonLine(se) { return se.ic + ' ' + NM(se.n) + ' — ' + NM(se.d); }
+/* v2.29 2. aşama — AV YASAĞI: gerçekte 15 Nisan–1 Eylül gırgır ve trol ava çıkamaz. Oyunda Yaz boyunca Sefer Teknesi'nin
+   açık deniz ve uzak seferleri kapalı; yakın sefer (kıyı balıkçılığı) ve ağlar sürer. Sonbaharın ilk sabahı "Vira Bismillah":
+   yasak biter, açık bölgelerin ağları dolu başlar. */
+function seasonBan(tr) { var se = season(); return !!(se && se.ban && tr && tr.k !== 'yakin'); }
+function viraBismillah() {
+  var i, n = 0, sp;
+  for (i = 0; i < spots.length; i++) {
+    sp = spots[i]; if (AREAS[sp.z].locked) continue;
+    while (sp.stock.length < areaStock(sp.z)) { var f = spotPick(i); if (!f) break; sp.stock.push({ k: 'fish', f: f }); S.caught++; n++; }
+  }
+  notify(T('seaVira', { n: n }), 'high'); sfx.levelUp();
+  return n;
+}
 function updateStations(dt) {
   var i, s, t, fishMul = event ? event.fishMul : 1;
   for (i = 0; i < spots.length; i++) {
@@ -12552,6 +12568,7 @@ function boatWhy(tr) {                    /* sefer düğmesi neden kapalı: '' =
   if (S.boat.sea) return T('boatAway');
   if (repLevel() < tr.l) return T('needLv', { l: tr.l });
   if (WX.on) return T('boatStormNo');
+  if (seasonBan(tr)) return T('boatBan');          /* v2.29: av yasağı */
   if (day.phase !== 'play') return T('boatDayNo');
   return '';
 }
@@ -21935,7 +21952,7 @@ window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /*
 
 window.BT = {
   hap: function () { return HAP; },   /* v2.29 (test) */
-  season: { at: seasonAt, now: function () { return season(); }, mul: seasonNetMul, LIST: SEASONS },   /* v2.29 (test) */
+  season: { at: seasonAt, now: function () { return season(); }, mul: seasonNetMul, ban: seasonBan, vira: viraBismillah, LIST: SEASONS },   /* v2.29 (test) */
   combo: { st: function () { return COMBO; }, serve: comboServe, mul: comboMul, lost: noteDayLost },   /* v2.28 (test) */
   dj: { st: function () { return S.dj; }, new: djNew, tick: function (dt) { DJ.t = 1; djTick(dt || 0); }, end: djDayEnd, hud: djHud, save: djSave, load: djLoad, POOL: DJ_POOL },   /* v2.28 (test) */
   logo: function (cv, t) { drawLogo(cv, t || 0); },   /* v2.28 (test) */
