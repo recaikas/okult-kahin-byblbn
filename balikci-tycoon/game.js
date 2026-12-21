@@ -32,7 +32,7 @@ var STR = {
     welcomeCo: 'Hayırlı olsun! {n} kapılarını açtı.', tapStart: '▶ BAŞLAMAK İÇİN DOKUN', skip: 'ATLA ▶▶',
     dayScore: 'Skor (toplam balık)', dayRank: '{s} • {r}. sıra', fishN: '{n} balık',
     tag: 'KÜÇÜK İSKELEDEN BÜYÜK LİMANA',
-    langLbl: 'DİL / LANGUAGE', soundLbl: 'SES', zoomLbl: 'GÖRÜNTÜ / ZOOM', taxWarn: '🎩 Yarın vergi memuru Haşmet Bey limana uğrayacak…', taxRiskAsk: '🎩 Dikkat: Haşmet Bey {d} gün içinde gelecek ve yaklaşık {v} isteyecek. Bu alımdan sonra kasada o kadar kalmıyor; ödenmeyen vergi borca yazılır, borç büyüyüp üç hafta ödenmezse liman mühürlenir (haciz). Yine de alınsın mı?', taxRiskYes: 'YİNE DE AL', taxPaid: '🧾 Vergi makbuzu: {n} ürün · −{v}', taxName: 'Vergi Memuru Haşmet Bey', guardLbl: 'Alp Er Tunga · nöbette', dolphLbl: '🐬 Yunus seni çağırıyor', dolphHint: '🐬 İskelenin batı kıyısında bir yunus sıçrıyor… yanına git!', dolphHintN: '🐬 İskelenin kuzey ucunda bir yunus sıçrıyor… yanına git!', taxWarnDebt: '🎩 Yarın Haşmet Bey geliyor! Faiziyle borcun: {v}. Kasada para olsun!', taxWarnLast: '⚠ SON HAFTA! Yarın {v} borcunu ödeyemezsen liman mühürlenir!', taxDebt: '📕 Ödenemeyen vergi borca yazıldı: {v}. Haftaya iki katı!', taxDebtOff: '✅ Haşmet Bey\'e borcun kapandı', overK: 'LİMAN MÜHÜRLENDİ', overT: 'HACİZ!', overBy: 'HAŞMET BEY HER ZAMAN GELİR', overGo: 'ANA MENÜ', overP: '{c} vergi borcu yüzünden mühürlendi. Haşmet Bey kasadaki {v} paraya el koydu; borç silindi, itibar %20 düştü. {d} günlük emeğin duruyor: ANA MENÜ › OYNA ile kaldığın yerden devam et — bu sefer vergiye para ayır!', visLbl: 'GRAFİK', visClassic: 'DÜŞÜK', visFine: 'YÜKSEK', gfxAsk: 'Oyun bu cihazda biraz takılıyor. Grafiği DÜŞÜK\'e alalım mı? Daha akıcı olur; istediğin zaman Ayarlar › GRAFİK\'ten geri alabilirsin.', gfxAskYes: 'DÜŞÜK\'E AL', gfxLowOn: 'Grafik: DÜŞÜK',
+    langLbl: 'DİL / LANGUAGE', soundLbl: 'SES', zoomLbl: 'GÖRÜNTÜ / ZOOM', taxWarn: '🎩 Yarın vergi memuru Haşmet Bey limana uğrayacak…', taxRiskAsk: '🎩 Dikkat: Haşmet Bey {d} gün içinde gelecek ve yaklaşık {v} isteyecek. Bu alımdan sonra kasada o kadar kalmıyor; ödenmeyen vergi borca yazılır, borç büyüyüp üç hafta ödenmezse liman mühürlenir (haciz). Yine de alınsın mı?', taxRiskYes: 'YİNE DE AL', taxPaid: '🧾 Vergi makbuzu: {n} ürün · −{v}', taxName: 'Vergi Memuru Haşmet Bey', guardLbl: 'Alp Er Tunga · nöbette', dolphLbl: '🐬 Yunus seni çağırıyor', dolphHint: '🐬 İskelenin batı kıyısında bir yunus sıçrıyor… yanına git!', dolphHintN: '🐬 İskelenin kuzey ucunda bir yunus sıçrıyor… yanına git!', taxWarnDebt: '🎩 Yarın Haşmet Bey geliyor! Faiziyle borcun: {v}. Kasada para olsun!', taxWarnLast: '⚠ SON HAFTA! Yarın {v} borcunu ödeyemezsen liman mühürlenir!', taxDebt: '📕 Ödenemeyen vergi borca yazıldı: {v}. Haftaya iki katı!', taxDebtOff: '✅ Haşmet Bey\'e borcun kapandı', overK: 'LİMAN MÜHÜRLENDİ', overT: 'HACİZ!', overBy: 'HAŞMET BEY HER ZAMAN GELİR', overGo: 'ANA MENÜ', overP: '{c} vergi borcu yüzünden mühürlendi. Haşmet Bey kasadaki {v} paraya el koydu; borç silindi, itibar %20 düştü. {d} günlük emeğin duruyor: ANA MENÜ › OYNA ile kaldığın yerden devam et — bu sefer vergiye para ayır!', visLbl: 'GRAFİK', visClassic: 'DÜŞÜK', visFine: 'YÜKSEK', hapLbl: 'TİTREŞİM', hapOn: 'AÇIK', hapOff: 'KAPALI', gfxAsk: 'Oyun bu cihazda biraz takılıyor. Grafiği DÜŞÜK\'e alalım mı? Daha akıcı olur; istediğin zaman Ayarlar › GRAFİK\'ten geri alabilirsin.', gfxAskYes: 'DÜŞÜK\'E AL', gfxLowOn: 'Grafik: DÜŞÜK',
     /* v2.16 — Liman Gazetesi özel sayı */
     gzBoy: 'Gazeteci Çocuk', gzYell: 'Son dakika! Liman Gazetesi özel sayı!', gzYellMorn: 'Gazeteee! Liman Gazetesi!', gzOnGround: 'Özel sayı!', gzFame: 'Şeref Panosu · {n}/{m}', gzArch: 'LİMAN GAZETESİ ARŞİVİ', gzArchN: '{a}/{n} sayı', gzDay: '{d}. GÜN', gzRead: 'OKU', gzShareBtn: 'PAYLAŞ', gzLockedD: 'Bu sayı henüz çıkmadı', gzMissed: 'Bu sayı kaçırıldı', gzMissedD: 'Bu kayıtta o gün çoktan geçmişti', gzOpenRow: 'Açılış sayısı', gzCh1Row: 'Bölüm 1 sonu', gzShareTxt: 'Liman Gazetesi\'nde manşet oldum! Hamsi Koyu\'nu sen de oyna:', gzShareTag: 'KARADENİZ\'DE BİR BALIKÇI LİMANI', gzSaved: '📰 Gazete görseli indirildi', gzShareErr: 'Görsel hazırlanamadı',
     resetAsk: 'Tüm ilerleme silinsin mi?',
@@ -252,7 +252,7 @@ var STR = {
     welcomeCo: '{n} is open for business!', tapStart: '▶ TAP TO BEGIN', skip: 'SKIP ▶▶',
     dayScore: 'Score (total fish)', dayRank: '{s} • #{r}', fishN: '{n} fish',
     tag: 'FROM A TINY PIER TO A GRAND HARBOR',
-    langLbl: 'DİL / LANGUAGE', soundLbl: 'SOUND', zoomLbl: 'VIEW / ZOOM', taxWarn: '🎩 Tomorrow the tax collector Mr. Haşmet will visit the harbour…', taxRiskAsk: '🎩 Careful: Mr. Haşmet comes in {d} day(s) and will ask for about {v}. After this purchase you won\'t have that much; unpaid tax becomes debt, and debt left for three weeks gets the harbour sealed (seizure). Buy anyway?', taxRiskYes: 'BUY ANYWAY', taxPaid: '🧾 Tax receipt: {n} items · −{v}', taxName: 'Tax Collector Mr. Haşmet', guardLbl: 'Alp Er Tunga · on watch', dolphLbl: '🐬 The dolphin is calling you', dolphHint: '🐬 A dolphin is leaping by the west edge of the pier… go to it!', dolphHintN: '🐬 A dolphin is leaping at the north end of the pier… go to it!', taxWarnDebt: '🎩 Mr. Haşmet comes tomorrow! Your debt with interest: {v}. Keep cash in the safe!', taxWarnLast: '⚠ LAST WEEK! If you can\'t pay your {v} debt tomorrow, the harbour will be sealed!', taxDebt: '📕 Unpaid tax added to your debt: {v}. It doubles next week!', taxDebtOff: '✅ Your debt to Mr. Haşmet is cleared', overK: 'HARBOUR SEALED', overT: 'SEIZED!', overBy: 'MR. HAŞMET ALWAYS COMES BACK', overGo: 'MAIN MENU', overP: '{c} was sealed over unpaid taxes. Mr. Haşmet seized the {v} in the till; the debt is cleared and reputation fell by 20%. Your {d} days of work are kept: MAIN MENU › PLAY to carry on — and keep money aside for tax this time!', visLbl: 'GRAPHICS', visClassic: 'LOW', visFine: 'HIGH', gfxAsk: 'The game is stuttering a little on this device. Switch graphics to LOW? It will run smoother; you can change it back any time in Settings › GRAPHICS.', gfxAskYes: 'SWITCH TO LOW', gfxLowOn: 'Graphics: LOW',
+    langLbl: 'DİL / LANGUAGE', soundLbl: 'SOUND', zoomLbl: 'VIEW / ZOOM', taxWarn: '🎩 Tomorrow the tax collector Mr. Haşmet will visit the harbour…', taxRiskAsk: '🎩 Careful: Mr. Haşmet comes in {d} day(s) and will ask for about {v}. After this purchase you won\'t have that much; unpaid tax becomes debt, and debt left for three weeks gets the harbour sealed (seizure). Buy anyway?', taxRiskYes: 'BUY ANYWAY', taxPaid: '🧾 Tax receipt: {n} items · −{v}', taxName: 'Tax Collector Mr. Haşmet', guardLbl: 'Alp Er Tunga · on watch', dolphLbl: '🐬 The dolphin is calling you', dolphHint: '🐬 A dolphin is leaping by the west edge of the pier… go to it!', dolphHintN: '🐬 A dolphin is leaping at the north end of the pier… go to it!', taxWarnDebt: '🎩 Mr. Haşmet comes tomorrow! Your debt with interest: {v}. Keep cash in the safe!', taxWarnLast: '⚠ LAST WEEK! If you can\'t pay your {v} debt tomorrow, the harbour will be sealed!', taxDebt: '📕 Unpaid tax added to your debt: {v}. It doubles next week!', taxDebtOff: '✅ Your debt to Mr. Haşmet is cleared', overK: 'HARBOUR SEALED', overT: 'SEIZED!', overBy: 'MR. HAŞMET ALWAYS COMES BACK', overGo: 'MAIN MENU', overP: '{c} was sealed over unpaid taxes. Mr. Haşmet seized the {v} in the till; the debt is cleared and reputation fell by 20%. Your {d} days of work are kept: MAIN MENU › PLAY to carry on — and keep money aside for tax this time!', visLbl: 'GRAPHICS', visClassic: 'LOW', visFine: 'HIGH', hapLbl: 'VIBRATION', hapOn: 'ON', hapOff: 'OFF', gfxAsk: 'The game is stuttering a little on this device. Switch graphics to LOW? It will run smoother; you can change it back any time in Settings › GRAPHICS.', gfxAskYes: 'SWITCH TO LOW', gfxLowOn: 'Graphics: LOW',
     /* v2.16 — Harbour Gazette special issue */
     gzBoy: 'Paperboy', gzYell: 'Breaking news! Harbour Gazette special issue!', gzYellMorn: 'Paaaper! Harbour Gazette!', gzOnGround: 'Special issue!', gzFame: 'Wall of Fame · {n}/{m}', gzArch: 'HARBOUR GAZETTE ARCHIVE', gzArchN: '{a}/{n} issues', gzDay: 'DAY {d}', gzRead: 'READ', gzShareBtn: 'SHARE', gzLockedD: 'This issue is not out yet', gzMissedD: 'That day had long passed in this save', gzMissed: 'You missed this issue', gzOpenRow: 'First issue', gzCh1Row: 'End of Chapter 1', gzShareTxt: 'I made the Harbour Gazette headlines! Play Hamsi Koyu too:', gzShareTag: 'A FISHING HARBOUR ON THE BLACK SEA', gzSaved: '📰 Newspaper image downloaded', gzShareErr: 'Could not prepare the image',
     resetAsk: 'Erase all progress?',
@@ -1364,6 +1364,29 @@ Object.keys(SFX_GAP).forEach(function (k) {
   };
 });
 function sfxFrom(ctx, fn) { var o = sfxCtx; sfxCtx = ctx; try { fn(); } finally { sfxCtx = o; } }
+/* v2.29 — DOKUNSAL TİTREŞİM (telefon/APK): yalnız oyuncunun kendi eylemleri (ağdan alma, tezgâha koyma, kasadan para)
+   ve arayüz anları (satın alma, inşaat, seviye atlama) kısaca titrer; çalışanların işi titretmez. Art arda gelen titreşimler
+   seyreltilir (eşik). Ayarlar › TİTREŞİM: AÇIK / KAPALI (tercih 'hap'). navigator.vibrate yoksa (iOS, masaüstü) sessizce hiçbir şey yapmaz.
+   Testler: window.HK_HAP_OFF = 1 kapatır; HAP.n kaç titreşim istendiğini sayar. */
+var HAP = {
+  on: true, last: 0, n: 0,
+  ok: function () { return HAP.on && !window.HK_HAP_OFF && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'; },
+  go: function (ms, gap) {
+    if (!HAP.ok()) return;
+    var now = Date.now(); if (now - HAP.last < gap) return;
+    HAP.last = now; HAP.n++;
+    try { navigator.vibrate(ms); } catch (e) { }
+  },
+  tick: function () { HAP.go(8, 80); },                       /* al / bırak */
+  coin: function () { HAP.go(14, 110); },                     /* kasadan para */
+  buy: function () { HAP.go(22, 160); },                      /* satın alma */
+  build: function () { HAP.go([18, 40, 30], 300); },          /* inşaat / yükseltme */
+  big: function () { HAP.go([35, 60, 35, 60, 90], 600); }     /* seviye atlama */
+};
+[['buy', 'buy'], ['build', 'build'], ['levelUp', 'big']].forEach(function (q) {
+  var f = sfx[q[0]]; if (typeof f !== 'function') return;
+  sfx[q[0]] = function () { if (!sfxCtx || sfxCtx.isPlayer) HAP[q[1]](); return f.apply(sfx, arguments); };
+});
 /* --- çok hafif liman ortam sesi: dalga soluğu (yalnız tam seste) --- */
 var ambT = 0;
 /* v2.1 — DENİZ YATAĞI: oyun sırasında sürekli, çok alçak dalga uğultusu. Döngülü gürültü → alçak geçiren → kazanç;
@@ -3614,7 +3637,7 @@ var termsOK = false, hiddenRuns = [];  /* v2.11: topluluk kuralları kabul edild
 /* v2.12 — giriş onayı: 0 henüz sorulmadı, 1 kabul (çevrimiçi), -1 çevrimdışı oyna. Onay yokken sunucuya hiçbir şey gitmez. */
 var consent = 0, CONSENT_VER = 1;
 var onlineAsked = false;              /* KVKK aydınlatma: bilgilendirme bir kez gösterildi mi — gösterilmeden hiçbir şey gönderilmez */
-function savePref() { Store.set(PREF_KEY, JSON.stringify({ lang: lang, snd: volLvl, zoom: zoomLvl, mus: musicEnabled ? 1 : 0, mp: musicPick, onn: onlineAsked ? 1 : 0, vol: [VOL.mus, VOL.sfx, VOL.amb], trm: termsOK ? 1 : 0, hid: hiddenRuns.slice(-200), cns: consent, cnsV: CONSENT_VER, vis: FINE ? 1 : 0, gfa: FPSW.asked ? 1 : 0 })); }
+function savePref() { Store.set(PREF_KEY, JSON.stringify({ lang: lang, snd: volLvl, zoom: zoomLvl, mus: musicEnabled ? 1 : 0, mp: musicPick, onn: onlineAsked ? 1 : 0, vol: [VOL.mus, VOL.sfx, VOL.amb], trm: termsOK ? 1 : 0, hid: hiddenRuns.slice(-200), cns: consent, cnsV: CONSENT_VER, vis: FINE ? 1 : 0, gfa: FPSW.asked ? 1 : 0, hap: HAP.on ? 1 : 0 })); }
 function loadPref() {
   try {
     var d = JSON.parse(Store.get(PREF_KEY) || 'null'); if (!d) return;
@@ -3622,7 +3645,8 @@ function loadPref() {
     if (d.snd !== undefined) { volLvl = clamp(d.snd | 0, 0, 2); applyVolume(); }
     if (d.zoom) zoomLvl = d.zoom;
     if (d.vis === 0 || d.vis === 1) setFine(d.vis === 1);              /* v2.13: Görünüm — Klasik / İnce (v2.20: GRAFİK DÜŞÜK / YÜKSEK) */
-    if (d.gfa) FPSW.asked = true;                                       /* v2.20: düşük grafik önerisi bu cihazda bir kez soruldu */
+    if (d.gfa) FPSW.asked = true;
+    if (d.hap === 0 || d.hap === 1) HAP.on = d.hap === 1;                /* v2.29: titreşim tercihi */                                       /* v2.20: düşük grafik önerisi bu cihazda bir kez soruldu */
     if (d.mus !== undefined) musicEnabled = !!d.mus;
     if (typeof d.mp === 'number') musicPick = d.mp >= 0 && d.mp < SONGS.length ? d.mp | 0 : -1;
     if (Array.isArray(d.vol)) { VOL.mus = clamp(+d.vol[0] || 0, 0, 1); VOL.sfx = clamp(+d.vol[1] || 0, 0, 1); VOL.amb = clamp(+d.vol[2] || 0, 0, 1); applyBusVol(); }
@@ -4201,7 +4225,7 @@ function iPickFish(a, s, dt) {
   return tryTake(a, dt, function () {
     s.stock.splice(idx, 1); a.carry.push(it);
     fly(s.x, s.y + 0.9, 8, a.x, a.y, carryTopZ(a, a.carry.length), it, 0.26);
-    if (a.isPlayer) sfx.splash(); else sfx.pick();
+    if (a.isPlayer) { sfx.splash(); HAP.tick(); } else sfx.pick();
   });
 }
 /* v2.2 — TÜR BAŞINA MASA GİRİŞİ: iki türlü masada (Mutfak: palamut + somon, Pazar: uskumru + orkinos) her tür
@@ -4219,7 +4243,7 @@ function iDropTable(a, tb, dt) {
   if (!hasCarry(a, ok)) return false;
   return tryTake(a, dt, function () {
     var it = popCarry(a, ok); tb.inn.push(it);
-    fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), tb.x, tb.y, 11, it, 0.26); sfx.drop();
+    fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), tb.x, tb.y, 11, it, 0.26); sfx.drop(); if (a.isPlayer) HAP.tick();
   });
 }
 function iPickMat(a, mat, dt, filter) {
@@ -4230,7 +4254,7 @@ function iPickMat(a, mat, dt, filter) {
   if (!fits(a, it)) return false;
   return tryTake(a, dt, function () {
     mat.items.splice(idx, 1); a.carry.push(it);
-    fly(mat.x, mat.y, 6, a.x, a.y, carryTopZ(a, a.carry.length), it, 0.26); sfx.pick();
+    fly(mat.x, mat.y, 6, a.x, a.y, carryTopZ(a, a.carry.length), it, 0.26); sfx.pick(); if (a.isPlayer) HAP.tick();
   });
 }
 function smokable(it) { return isFileto(it) && canProcess('fume', it.f); }
@@ -4238,7 +4262,7 @@ function iDropSmoker(a, dt) {
   if (smoker.inn.length >= smokerMax() || !hasCarry(a, smokable)) return false;
   return tryTake(a, dt, function () {
     var it = popCarry(a, smokable); smoker.inn.push(it);
-    fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), smoker.x, smoker.y, 12, it, 0.26); sfx.drop();
+    fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), smoker.x, smoker.y, 12, it, 0.26); sfx.drop(); if (a.isPlayer) HAP.tick();
   });
 }
 /* v2.0 — mutfak: palamut/somon filetosu ocağa (v2.2: tür başına en çok 5) */
@@ -4248,7 +4272,7 @@ function iDropKitchen(a, dt) {
   if (!hasCarry(a, kitchenTakes)) return false;
   return tryTake(a, dt, function () {
     var it = popCarry(a, kitchenTakes); if (!it) return; kitchen.inn.push(it);
-    fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), kitchen.x, kitchen.y, 12, it, 0.26); sfx.drop();
+    fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), kitchen.x, kitchen.y, 12, it, 0.26); sfx.drop(); if (a.isPlayer) HAP.tick();
   });
 }
 function kitchenHas(f) { for (var i = 0; i < kitchen.inn.length; i++) if (kitchen.inn[i].f === f) return i; return -1; }
@@ -4337,7 +4361,7 @@ function iDropCounter(a, c, dt) {
     var pickIt = want || any;
     var got = popCarry(a, function (q) { return q === pickIt; });
     c.buffer.push(got);
-    fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), c.x, c.y, 13, got, 0.26); sfx.drop();
+    fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), c.x, c.y, 13, got, 0.26); sfx.drop(); if (a.isPlayer) HAP.tick();
   });
 }
 function iPickMoney(a, c, dt) {
@@ -4346,7 +4370,7 @@ function iPickMoney(a, c, dt) {
   if (!fits(a, it)) return false;
   return tryTake(a, dt, function () {
     c.tray.items.pop(); a.carry.push(it);
-    fly(c.tray.x, c.tray.y, 6, a.x, a.y, carryTopZ(a, a.carry.length), it, 0.26); sfx.pick();
+    fly(c.tray.x, c.tray.y, 6, a.x, a.y, carryTopZ(a, a.carry.length), it, 0.26); sfx.pick(); if (a.isPlayer) HAP.tick();
   }, stSpd(c.z, 'tray'));
 }
 /* v0.5 — oyuncu tezgâh kasasından geçince para doğrudan hesaba geçer (merkeze dönmek gerekmez) */
@@ -4357,7 +4381,7 @@ function iCollectTray(a, c, dt) {
   var it = c.tray.items.pop();
   S.cash += it.v; earn(it.v);
   fly(c.tray.x, c.tray.y, 6, a.x, a.y, 22, it, 0.22);
-  addFloat(a.x, a.y - 0.9, '+' + money(it.v), '#8ef2a2'); sfx.coin();
+  addFloat(a.x, a.y - 0.9, '+' + money(it.v), '#8ef2a2'); sfx.coin(); if (a.isPlayer) HAP.coin();
   return true;
 }
 /* tezgâh kasası kapasitesi: dolunca o tezgâha yeni müşteri gelmez */
@@ -8643,6 +8667,7 @@ function applyLang() {
   el.setTitle.textContent = T('settings'); el.setLang.textContent = T('langLbl');
   el.setSound.textContent = T('soundLbl'); el.setZoom.textContent = T('zoomLbl');
   (function () { var a = document.getElementById('setVis'), b = document.getElementById('visClassic'), c = document.getElementById('visFine'); if (a) a.textContent = T('visLbl'); if (b) b.textContent = T('visClassic'); if (c) c.textContent = T('visFine'); })();
+  (function () { var a = document.getElementById('setHap'), b = document.getElementById('hapOn'), c = document.getElementById('hapOff'); if (a) a.textContent = T('hapLbl'); if (b) b.textContent = T('hapOn'); if (c) c.textContent = T('hapOff'); })();
   (function () { var a = document.getElementById('setTheme'), k = document.getElementById('thK'); if (a) a.textContent = T('themeLbl'); if (k) k.textContent = T('themeClassic'); })();
   syncEmekUI();                                    /* v2.18-deneme */
   el.setOnline.textContent = T('onlineLbl'); syncOnlineLbl();
@@ -9765,6 +9790,14 @@ Array.prototype.forEach.call(document.querySelectorAll('#visSeg button'), functi
     savePref(); sfx.tap();
   };
 });
+/* v2.29 — Titreşim: AÇIK / KAPALI. Açarken bir kez kısa titrer ki oyuncu hissetsin. */
+Array.prototype.forEach.call(document.querySelectorAll('#hapSeg button'), function (b) {
+  b.onclick = function () {
+    HAP.on = b.dataset.h === '1';
+    Array.prototype.forEach.call(document.querySelectorAll('#hapSeg button'), function (o) { o.classList.toggle('on', o === b); });
+    savePref(); sfx.tap(); if (HAP.on) { HAP.last = 0; HAP.go(30, 0); }
+  };
+});
 el.setBtn.onclick = function () { el.startScreen.classList.add('hidden'); openSettings(false); };
 el.setClose.onclick = function () {
   var from = el.settingsScreen.dataset.from;
@@ -9861,6 +9894,7 @@ function syncSettingsUI() {
   });
   Array.prototype.forEach.call(document.querySelectorAll('#zoomSeg button'), function (o) { o.classList.toggle('on', parseInt(o.dataset.z, 10) === zoomLvl); });
   Array.prototype.forEach.call(document.querySelectorAll('#visSeg button'), function (o) { o.classList.toggle('on', (o.dataset.v === '1') === FINE); });
+  Array.prototype.forEach.call(document.querySelectorAll('#hapSeg button'), function (o) { o.classList.toggle('on', (o.dataset.h === '1') === HAP.on); });
   syncEmekUI();                                    /* v2.18-deneme */
 }
 
