@@ -99,8 +99,6 @@
   .chip i{font-style:normal;font-size:12px}
   .chip small{font-size:8px;color:var(--ink2);display:block;letter-spacing:.5px}
   #money{color:var(--green)} #rep{color:var(--gold)}
-  #fpsMeter{position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:60;pointer-events:none;font:bold 11px ui-monospace,monospace;padding:2px 5px;background:rgba(0,0,0,.55);color:#7fe0b8}
-  #fpsMeter.mid{color:#ffd35a} #fpsMeter.low{color:#ff6b5a}   /* v2.29: FPS göstergesi */
   #money{display:inline-block;transition:transform .12s ease-out;transform-origin:left center} #money.pop{transform:scale(1.14)}   /* v2.29: para sayacı zıplaması */
   .bar{width:30px;height:6px;background:var(--n0a1a27);border:2px solid var(--n0a1a27)}
   .bar i{display:block;height:100%;width:0;background:var(--gold)}
@@ -1146,10 +1144,6 @@
     <span class="lbl" id="setHap">TİTREŞİM</span>
     <div class="seg" id="hapSeg">
       <button data-h="1" id="hapOn" class="on">AÇIK</button><button data-h="0" id="hapOff">KAPALI</button>
-    </div>
-    <span class="lbl" id="setFps">FPS GÖSTERGESİ</span>
-    <div class="seg" id="fpsSeg">
-      <button data-f="1" id="fpsOn">GÖSTER</button><button data-f="0" id="fpsOff" class="on">GİZLE</button>
     </div>
     <!-- v2.22: arayüz teması (deneme; yalnız CSS değişkenleri, canvas dünyası değişmez) -->
     <span class="lbl" id="setTheme" style="display:none">ARAYÜZ TEMASI (deneme)</span>
