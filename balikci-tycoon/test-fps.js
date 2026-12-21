@@ -15,9 +15,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#fpsOff'); await sleep(300);
   const off = await p.evaluate(() => { const e = document.getElementById('fpsMeter'); return { hidden: !e || e.style.display === 'none', pref: JSON.parse(localStorage.getItem('balikci_pref')).fpsm }; });
   /* yazı genişliği önbelleği: aynı sonuç */
+  const cap = await p.evaluate(() => { const F = BT.fcap(), so = F.iv.slice().sort((a, b) => a - b); return { hi: F.hi, med: +so[so.length >> 1].toFixed(1), n: F.iv.length }; });
   const tw = await p.evaluate(() => { const a = BT.textW('Hamsi Koyu ★'), c = BT.textW('Hamsi Koyu ★'); return a === c && a > 0; });
   await p.close(); await b.close();
-  const ok = lbl.vis && lbl.off && /FPS/.test(lbl.t) && on.shown && /^\d+ FPS$/.test(on.txt) && on.pref === 1 && off.hidden && off.pref === 0 && tw && !errs.length;
-  console.log(JSON.stringify({ lbl, on, off, tw, FPS_OK: ok, errs }));
+  const ok = lbl.vis && lbl.off && /FPS/.test(lbl.t) && on.shown && /^\d+ FPS$/.test(on.txt) && on.pref === 1 && off.hidden && off.pref === 0 && tw && cap.hi === false && cap.med > 12 && !errs.length;
+  console.log(JSON.stringify({ lbl, on, off, tw, cap, FPS_OK: ok, errs }));
   process.exit(ok ? 0 : 1);
 })();

@@ -10091,13 +10091,23 @@ function fpsWatch(raw) {
     Array.prototype.forEach.call(document.querySelectorAll('#visSeg button'), function (o) { o.classList.toggle('on', o.dataset.v === '0'); });
   });
 }
-/* v2.29 — KARE SINIRI: 90/120/144 Hz ekranlı telefonlarda tarayıcı saniyede 120+ kare ister; oyun her birini baştan
-   çizince işlemci iki kat yorulur, ısınır ve kare kaçırır. 9,5 ms'den kısa aralıkla gelen kare atlanır:
-   120 Hz → 60 kare, 144 Hz → 72 kare, 60 ve 90 Hz değişmez. window.HK_NOCAP = 1 kapatır. */
-var FRAME_MIN = 9.5;
+/* v2.29 — KARE SINIRI: 120/144 Hz ekranlı telefonlarda tarayıcı saniyede 120+ kare ister; oyun her birini baştan
+   çizince işlemci iki kat yorulur. Ekran 100 Hz'in üstündeyse (son 60 ham kare aralığının ortancası 10 ms'den kısa)
+   kareler sırayla bir çizilir bir atlanır: her çizilen kare tam iki ekran yenilemesi sürer, hareket düzgün kalır.
+   60 ve 90 Hz'de sınır yok. (İlk sürüm "9,5 ms'den kısa aralığı atla" diyordu; iPhone'un titreşen zaman damgalarında
+   9,5 ile 19 ms arasında gidip gelen düzensiz kareler üretip yürürken takılma yapıyordu.) window.HK_NOCAP = 1 kapatır. */
+var FCAP = { iv: [], hi: false, odd: 0, raw: 0, n: 0 };
+function capSkip(ts) {
+  if (window.HK_NOCAP) { FCAP.hi = false; return false; }
+  var d = ts - FCAP.raw; FCAP.raw = ts;
+  if (d > 0 && d < 100) { FCAP.iv.push(d); if (FCAP.iv.length > 60) FCAP.iv.shift(); }
+  if (++FCAP.n % 30 === 0 && FCAP.iv.length >= 30) { var so = FCAP.iv.slice().sort(function (a, b) { return a - b; }); FCAP.hi = so[so.length >> 1] < 10; }
+  if (!FCAP.hi) return false;
+  FCAP.odd ^= 1; return FCAP.odd === 1;
+}
 function frame(ts) {
   requestAnimationFrame(frame);
-  if (!window.HK_NOCAP && last && ts - last < FRAME_MIN && ts >= last) return;
+  if (capSkip(ts)) return;
   fpsMeter(ts);
   var rawDt = (ts - last) / 1000 || 0, dt = Math.min(0.05, rawDt);
   last = ts;
@@ -22063,7 +22073,7 @@ window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /*
 
 window.BT = {
   hap: function () { return HAP; },   /* v2.29 (test) */
-  fpsm: function () { return FPSM; }, textW: function (s) { return textW(uctx, s); },   /* v2.29 (test) */
+  fpsm: function () { return FPSM; }, capSkip: capSkip, fcap: function () { return FCAP; }, textW: function (s) { return textW(uctx, s); },   /* v2.29 (test) */
   rare: { LIST: RARE, got: function (id) { var r = RARE.filter(function (q) { return q.id === id; })[0]; return r ? rareGot(r) : null; }, q: rareQ, found: rareFound, tryAt: rareTry },   /* v2.29 (test) */
   season: { at: seasonAt, now: function () { return season(); }, mul: seasonNetMul, cust: seasonCustMul, ban: seasonBan, vira: viraBismillah, LIST: SEASONS },   /* v2.29 (test) */
   combo: { st: function () { return COMBO; }, serve: comboServe, mul: comboMul, lost: noteDayLost },   /* v2.28 (test) */
