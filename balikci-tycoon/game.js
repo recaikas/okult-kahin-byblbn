@@ -4825,6 +4825,9 @@ function rareGot(r, x, y) {
   else toast(T('rareAgain', { n: NM(r.n), v: money(r.v) }));
   return r.id;
 }
+/* v2.29 2. aşama: Balık Akvaryumu'nda defterdeki nadir balıklar da yüzer. o.rare = [{id, c, c2}] (renk: gövde, karın/yüzgeç) */
+var RARE_COL = { kirlangic: ['#d0563b', '#f2b08a'], barbun: ['#e8707a', '#ffd0c8'], lufer: ['#4f7fa8', '#c8dcea'], kalkan: ['#8a7252', '#d8c8a0'], torik: ['#3f5f86', '#e0e8f0'], altin: ['#f2c21a', '#fff2a0'] };
+function rareAqua() { if (window.HK_RARE_OFF) return []; var q = rareQ(); return RARE.filter(function (r) { return q[r.id] > 0; }).map(function (r) { var c = RARE_COL[r.id] || ['#ccc', '#fff']; return { id: r.id, c: c[0], c2: c[1] }; }); }
 function rareSave() { var q = rareQ(), o = {}, k; for (k in q) if (q[k] > 0) o[k] = q[k] | 0; return o; }
 function rareLoad(a) {
   S.rare = {};
@@ -20831,7 +20834,7 @@ function drawLokDecor(o) {
     isoBox(x - o.hw + 0.1, y - o.hh + 0.05, 0.4, 0.3, 0, 4, '#6a8a3c', '#4e6a2a', '#5c7a34'); isoBox(x + o.hw - 0.5, y - o.hh + 0.05, 0.4, 0.3, 0, 4, '#c49a3a', '#9a7428', '#b08a32');
   }
   else if (o.id === 'zeytin') { isoBox(x - 0.2, y - 0.2, 0.4, 0.4, 0, 8, '#b4643e', '#8a4528', '#9c5232'); px(sx - 1, sy - 16, 3, 8, '#7a6248'); px(sx - 9, sy - 24, 18, 6, '#728555'); px(sx - 7, sy - 28, 14, 5, '#83975f'); px(sx - 4, sy - 31, 8, 4, '#94a86c'); }
-  else if (o.id === 'akvaryum') { isoBox(x - o.hw, y - o.hh, o.hw * 2, o.hh * 2, 0, 6, '#6f4526', '#4a2f1c', '#5d3c1c'); isoBox(x - o.hw + 0.05, y - o.hh + 0.05, o.hw * 2 - 0.1, o.hh * 2 - 0.1, 6, 18, '#7fc0d8', '#4f90b0', '#6aa8c4'); for (k = 0; k < 3; k++) { var fx2 = sx - 6 + ((k * 7 + Math.round(t * 6)) % 12); px(fx2, sy - 13 + k * 3, 3, 2, k % 2 ? '#f2a03a' : '#e5533d'); } }
+  else if (o.id === 'akvaryum') { isoBox(x - o.hw, y - o.hh, o.hw * 2, o.hh * 2, 0, 6, '#6f4526', '#4a2f1c', '#5d3c1c'); isoBox(x - o.hw + 0.05, y - o.hh + 0.05, o.hw * 2 - 0.1, o.hh * 2 - 0.1, 6, 18, '#7fc0d8', '#4f90b0', '#6aa8c4'); for (k = 0; k < 3; k++) { var fx2 = sx - 6 + ((k * 7 + Math.round(t * 6)) % 12); px(fx2, sy - 13 + k * 3, 3, 2, k % 2 ? '#f2a03a' : '#e5533d'); } if (o.rare) for (k = 0; k < o.rare.length; k++) { var fx3 = sx - 6 + ((k * 5 + 3 + Math.round(t * (4 + k))) % 12); px(fx3, sy - 14 + (k % 3) * 3 + 1, 3, 2, o.rare[k].c); } }   /* v2.29: nadir balıklar */
   else if (o.id === 'cesme') { isoBox(x - 0.4, y - 0.4, 0.8, 0.8, 0, 6, '#b87333', '#8a5426', '#9c6430'); isoQuad(x - 0.32, y - 0.32, 0.64, 0.64, 6, '#6fb0cc'); px(sx - 1, sy - 18, 3, 12, '#c07a3a'); px(sx - 3, sy - 20, 7, 2, '#d08a4a'); px(sx, sy - 10 - ((t * 20) % 4), 1, 3, '#cfe8f2'); }
 }
 function lokStoneWall(x0, y0, x1, y1, h) {
@@ -21160,7 +21163,7 @@ function lokPush(push) {
   }
   LOK_DC.forEach(function (d) {                                               /* v2.22: yerdeki süsler (saz köşesi kendi çizimiyle yukarıda) */
     if (d.at !== 'yer' || d.id === 'saz' || !lokDcOn(d.id)) return;
-    push(d.x + d.y, function () { drawLokDecor({ id: d.id, x: d.x, y: d.y, hw: d.hw, hh: d.hh, t: gameT, night: lokNight(), lv: q.lv }); });
+    push(d.x + d.y, function () { drawLokDecor({ id: d.id, x: d.x, y: d.y, hw: d.hw, hh: d.hh, t: gameT, night: lokNight(), lv: q.lv, rare: d.id === 'akvaryum' ? rareAqua() : null }); });   /* v2.29: akvaryumda nadir balıklar */
   });
   LOK_SL.forEach(function (d) {                                              /* v2.23: ocak yerleri — dolu: o türün ocağı; boş: soluk taban; kilitli: daha soluk + Sv */
     var k = d.id, lv = lokStLv(k), s = LKS[k], ty = lokSlType(k);

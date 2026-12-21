@@ -393,6 +393,15 @@ function drawAkvaryum(o) {
     L.fr(ax, ay, dir > 0 ? p[0] - 4 : p[0] + 2, p[1] - 1 + ((Math.floor(t * 6) + i) & 1), 2, 2, F.c);
     L.fr(ax, ay, dir > 0 ? p[0] + 1 : p[0] - 2, p[1] - 1, 1, 1, '#0a1a27');
   }
+  var RF = o.rare || [];                                                        /* v2.29: defterdeki nadir balıklar da yüzer */
+  for (i = 0; i < RF.length; i++) {
+    var sp2 = 0.05 + (i % 3) * 0.022, u2 = (t * sp2 + 0.37 * i + 0.2) % 2, pos2 = u2 < 1 ? u2 : 2 - u2, dir2 = u2 < 1 ? 1 : -1;
+    var fx2 = g.x0 + 0.11 + span * (pos2 * pos2 * (3 - 2 * pos2)), fy2 = Math.min(0.12 + (i % 3) * 0.06, yl);
+    p = OF(fx2, fy2, 8 + (i * 3.1) % 9 + Math.sin(t * 1.3 + i) * 0.6);
+    L.fr(ax, ay, p[0] - 2, p[1] - 1, 4, 3, RF[i].c); L.fr(ax, ay, p[0] - 2 + (dir2 > 0 ? 0 : 1), p[1], 3, 1, RF[i].c2);
+    L.fr(ax, ay, dir2 > 0 ? p[0] - 4 : p[0] + 2, p[1] - 1 + ((Math.floor(t * 5) + i) & 1), 2, 2, RF[i].c);
+    L.fr(ax, ay, dir2 > 0 ? p[0] + 1 : p[0] - 2, p[1] - 1, 1, 1, '#0a1a27');
+  }
   for (i = 0; i < 3; i++) {                                                    /* kabarcıklar */
     var bz = g.z0 + 1.5 + ((t * 4 + i * 4.1) % (g.zw - g.z0 - 2));
     p = OF(g.x1 - 0.14, g.y1 - 0.02, bz); L.fr(ax, ay, p[0] + R(Math.sin(t * 5 + i) * 1.2), p[1], 1, 1, o.night ? '#e8ffff' : '#e8f8ff');
