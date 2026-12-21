@@ -8816,7 +8816,8 @@ function syncHUD(dt) {
     } else { el.objective.classList.add('hidden'); el.objective.classList.remove('dj'); }
   }
   /* v1.2 gün çipi */
-  el.dayNum.textContent = day.n + (day.market ? ' 🐟' : '');
+  var seH = season();                              /* v2.29: mevsim simgesi GÜN kutusunda */
+  el.dayNum.textContent = day.n + (day.market ? ' 🐟' : seH ? ' ' + seH.ic : '');   /* pazar günü balık simgesi öncelikli (dar ekranda sığsın) */
   setChipIcon(el.dayIcon, day.market ? 'pazar' : 'gun');
   el.dayfill.style.width = clamp(day.t / DAY_LEN * 100, 0, 100) + '%';
   if (day.phase === 'intro') {
