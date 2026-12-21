@@ -27,7 +27,7 @@ Füme hattı: Balık → Kesim → (bant) → Fümehane → Füme paketi (2.4× 
 - **Av yasağı ve Vira Bismillah (mevsimler 2. aşama):** gerçekte 15 Nisan–1 Eylül gırgır ve trol ava çıkamaz. Oyunda Yaz boyunca Sefer Teknesi'nin Açık Deniz ve Uzak seferleri kapalı (düğme "Av yasağı" der); yakın sefer ve kıyı ağları sürer. Sonbaharın ilk sabahı "Vira bismillah!": yasak biter, açık bölgelerin ağları dolu başlar.
 - **Yolcu Defteri (müşteri çeşidi):** tezgâh müşterilerinin yarısı dünyadan bir yolcu olarak gelir: 33 ülke (renkleri giysisinde, kendi dilinde selam verir) × 33 tip (gezgin, aile, başörtülü teyze, takkeli amca, rahibe, papaz, keşiş, fesli dede, dedektif, şair, profesör, korsan kılıklı, sihirbaz vb.) = 1089 farklı müşteri. Tanışılan her yolcu deftere işlenir: Liman menüsü › ALBÜM › Yolcu Defteri. Yalnız giysi/renk değişir, ek çizim yükü yok. Kayıt: `per`. Test: `test-yolcu.js` (eski testlerde `HK_PER_OFF = 1`).
 - **Hamsi Hoca:** eğitimde hedef kutusunun yanında konuşan küçük bir hamsi; ilk saniyelerde kendini tanıtır, sonra her adımı o söyler. Eğitim bitince kaybolur. Eski testlerde `HK_GUIDE_OFF = 1`.
-- **Tezgâh fiyat etiketi:** tezgâh ayrıntısında HESAPLI (fiyat −%10, müşteri +%18, sabır +%10), NORMAL, PAHALI (+%15, −%12, −%15). Oyun rafa ve kuyruğa bakıp hangisinin uyduğunu söyler; tabelanın altında küçük etiket olarak görünür. Özel müşteriyi etkilemez. Kayıt `S.stallSt[k].tag`. Test: `test-etiket.js`.
+- **Tezgâh fiyat etiketi:** tezgâh ayrıntısında HESAPLI (fiyat −%10, müşteri +%18, sabır +%10), NORMAL, PAHALI (+%15, −%12, −%15). Oyun rafa ve kuyruğa bakıp hangisinin uyduğunu söyler; tabelanın altında küçük etiket olarak görünür. Özel müşteriyi etkilemez. Kayıt `S.stallSt[k].tag`. Test: `test-fiyatetiket.js`.
 - **Ticaret antlaşmaları:** teklif başına bir pazarlık, arka arkaya teslimde seri primi (+%3, en çok +%15), sürenin yarısı dolmadan teslimde +%10, eksik teslimde teslim edilen kadar ödeme; depodaki ve yoldaki miktar kartta. Test: `test-ticaret.js`.
 - **Borsa:** 30 günlük çizgi grafik, ortalama alış çizgisi, ilişki 40+ şirketten ertesi gün fısıltısı. Ortalama alış fiyatı ve kâr payı ikramiyesi artık kayıtta korunur.
 - **Depo ekibi:** hamal antlaşma malını depoda ayırır, sevkiyatçı süresi az kalan antlaşmayı önce yükler. Test: `test-depoekip.js`.
@@ -427,7 +427,7 @@ yalnız ilk tezgâhla ~32 dakikada, 3 bölgeyle ~7 dakikada Efsane olunuyordu.
   solda, yazı sağa ekran dışına). Artık hiçbir yazı tarayıcının ortalamasına bırakılmıyor: başlangıç noktası ölçülen
   genişlikten hesaplanıp soldan çiziliyor (`textAt`). Dünya etiketleri, rozetler, serbest yazılar ve dünya tuvalindeki
   küçük yazılar (TR ve EN) hep bu yoldan geçer.
-- Test: `test-etiket.js` — TR ve EN'de meydan ile bölgelerde çizilen her etiket soldan hizalı ve yazı ortası kutu
+- Test: `test-fiyatetiket.js` — TR ve EN'de meydan ile bölgelerde çizilen her etiket soldan hizalı ve yazı ortası kutu
   ortasıyla ±1.5 px içinde (eski kodla kırılır).
 
 ---
