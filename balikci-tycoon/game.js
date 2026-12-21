@@ -21881,6 +21881,7 @@ if (netOn()) fbFlush();                                  /* açılışta bekleye
 window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /* bağlantı gelince bekleyen görüşler */
 
 window.BT = {
+  hap: function () { return HAP; },   /* v2.29 (test) */
   combo: { st: function () { return COMBO; }, serve: comboServe, mul: comboMul, lost: noteDayLost },   /* v2.28 (test) */
   dj: { st: function () { return S.dj; }, new: djNew, tick: function (dt) { DJ.t = 1; djTick(dt || 0); }, end: djDayEnd, hud: djHud, save: djSave, load: djLoad, POOL: DJ_POOL },   /* v2.28 (test) */
   logo: function (cv, t) { drawLogo(cv, t || 0); },   /* v2.28 (test) */
