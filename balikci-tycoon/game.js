@@ -8764,8 +8764,21 @@ function carryIcon() {
   for (var k in n) if (n[k] > n[top]) top = k;
   return top === 'fish' ? 'hamsi' : top === 'fileto' || top === 'plate' ? 'tezgah' : top === 'fume' ? 'kesim' : 'para';
 }
+/* v2.29 — PARA SAYACI: kazanınca HUD'daki para sayarak artar ve hafifçe zıplar; harcayınca hemen düşer (net görünsün).
+   Gerçek para (S.cash) hiç değişmez, yalnız gösterim. window.HK_ROLL_OFF = 1 kapatır (eski testler). */
+var HUDC = { v: null, popT: 0 };
+function rollCash(dt) {
+  dt = dt || 0;
+  if (HUDC.popT > 0) { HUDC.popT -= dt; if (HUDC.popT <= 0.12) el.money.classList.remove('pop'); }
+  if (window.HK_ROLL_OFF || HUDC.v === null || !(dt > 0) || S.cash <= HUDC.v || S.cash - HUDC.v > 1e7) { HUDC.v = S.cash; return S.cash; }
+  var d = S.cash - HUDC.v;
+  if (d < 0.5) { HUDC.v = S.cash; return S.cash; }
+  HUDC.v = Math.min(S.cash, HUDC.v + Math.max(1, d * Math.min(1, dt * 7)));
+  if (HUDC.popT <= 0) { el.money.classList.add('pop'); HUDC.popT = 0.3; }
+  return HUDC.v;
+}
 function syncHUD(dt) {
-  var hm = hudMoney(S.cash); if (el.money.textContent !== hm) el.money.textContent = hm;
+  var hm = hudMoney(rollCash(dt)); if (el.money.textContent !== hm) el.money.textContent = hm;
   el.carry.textContent = carryW(player) + '/' + capacity();
   setChipIcon(el.carryIcon, carryIcon());
   el.rep.textContent = S.rep;
