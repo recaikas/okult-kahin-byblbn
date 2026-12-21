@@ -150,7 +150,7 @@ var STR = {
     dayInc: 'Günlük gelir', dayServed: 'Müşteri', dayFish: 'Satılan balık', dayWage: 'Maaşlar', dayTax: 'Vergi', dayNet: 'Net (gelir − gider)', dayWait: 'Tezgâh kasalarında bekleyen',
     dayLost: 'Kaçan müşteri', dayTop: 'En çok satan', dayOut: 'Stok dışı süre', dayAuction: 'Mezat satışı',
     goNextDay: 'YENİ GÜN ▶', goPrep: 'PAZARA HAZIRLAN ▶',
-    mktTomorrow: 'YARIN BALIK PAZARI', mktExpect: 'Beklenen yoğunluk: Yüksek — tezgâhları doldur',
+    mktTomorrow: 'YARIN BALIK PAZARI', mktExpect: 'Beklenen yoğunluk: Yüksek — tezgâhları doldur', dgTitle: 'SIRADAKİ HEDEF', dgCash: 'Para', dgRep: 'İtibar', dgRank: 'Yeni unvan: {t}', dgReady: 'Hazır! Yarın ALAN sekmesinden açabilirsin',
     mktDayTitle: '🐟 BALIK PAZARI GÜNÜ',
     prepSub: 'Bugün müşteri akışı iki katına çıkacak. Tezgâh stoklarını kontrol et.',
     goMarket: 'PAZARI AÇ ▶',
@@ -361,7 +361,7 @@ var STR = {
     dayInc: 'Daily income', dayServed: 'Customers', dayFish: 'Fish sold', dayWage: 'Wages', dayTax: 'Tax', dayNet: 'Net (income − costs)', dayWait: 'Waiting in stall tills',
     dayLost: 'Lost customers', dayTop: 'Top seller', dayOut: 'Stock-out time', dayAuction: 'Auction sale',
     goNextDay: 'NEW DAY ▶', goPrep: 'PREPARE FOR MARKET ▶',
-    mktTomorrow: 'FISH MARKET TOMORROW', mktExpect: 'Expected demand: High — stock your stalls',
+    mktTomorrow: 'FISH MARKET TOMORROW', mktExpect: 'Expected demand: High — stock your stalls', dgTitle: 'NEXT GOAL', dgCash: 'Cash', dgRep: 'Reputation', dgRank: 'New title: {t}', dgReady: 'Ready! Open it tomorrow from the AREA tab',
     mktDayTitle: '🐟 FISH MARKET DAY',
     prepSub: 'Customer flow doubles today. Check your stall stock before opening.',
     goMarket: 'OPEN THE MARKET ▶',
@@ -8614,7 +8614,7 @@ var el = {};
  'startScreen', 'settingsScreen', 'menuScreen', 'menuBtn', 'dtArea', 'dtLevel', 'dtBuild', 'dtServ',
  'pauseBadge', 'pauseTxt', 'saveInfo', 'setSaveInfo', 'saveBtn', 'saveQuitBtn', 'menuSave', 'newBtn', 'setSaveLbl',
  'dayChip', 'dayIcon', 'dayNum', 'dayfill', 'hDay', 'dayBanner', 'dayBannerT', 'dayBannerS',
- 'dayScr', 'dayTitle', 'dayRows', 'dayNext', 'dayGo', 'dayStalls',
+ 'dayScr', 'dayTitle', 'dayRows', 'dayNext', 'dayGo', 'dayStalls', 'dayGoal',
  'stallScr', 'stallTitle', 'stallSub', 'stallRows', 'stallGo', 'helpScr', 'helpT', 'helpB', 'helpGo', 'consentScr', 'cnsTitle', 'cnsBody', 'cnsState', 'cnsYes', 'cnsNo', 'cnsPriv', 'cnsTerms', 'repScr', 'repTitle', 'repSub', 'repName', 'repGo', 'repHide', 'repNo', 'termsBtn', 'custScr', 'custTitle', 'custSub', 'custTabs', 'custGrid', 'custDet', 'custGo', 'prepScr', 'prepTitle', 'prepSub',
  'prepDepot', 'prepRows', 'prepGo', 'logoCv', 'introScr', 'introCv', 'introSub', 'introNext', 'introSkip', 'introGate',
  'introDots', 'introTap', 'introTag', 'nameScr', 'nameCard', 'nameTitle', 'nameSub', 'nameSign', 'nameIn', 'nameDice', 'nameHint',
@@ -9398,6 +9398,39 @@ function dayRow(ic, t, v, tone) {   /* v2.22: tone 'g' yeşil (gelir) / 'r' kır
   var st = tone === 'r' ? ' style="color:#ff6b5a"' : tone === 'g' ? ' style="color:var(--green)"' : '';
   return '<div class="row"><div class="ic">' + ic + '</div><div class="tx">' + t + '</div><div class="vl"' + st + '>' + v + '</div></div>';
 }
+/* v2.29 — GÜN SONU "SIRADAKİ HEDEF": günü yarım kalmış, yakın görünen bir hedefle bitir ("bir gün daha").
+   Önce açılmamış ilk bölge (para + itibar), hepsi açıksa sıradaki unvan (itibar). İlerleme çubuğu darboğazı gösterir
+   (para ile itibardan hangisi daha geride ise). Bölgeyi açmaz, yalnız gösterir. window.HK_DG_OFF = 1 gizler. */
+function dayGoalInfo() {
+  var i, a = null;
+  for (i = 1; i < AREAS.length; i++) {
+    if (!AREAS[i].locked) continue;
+    if (AREAS[i].lok && window.HK_LOK_OFF) break;
+    a = AREAS[i]; break;
+  }
+  if (a) {
+    var cost = emekCost(a.cost), need = a.rep | 0;
+    var fc = cost > 0 ? clamp(S.cash / cost, 0, 1) : 1, fr = need > 0 ? clamp(S.rep / need, 0, 1) : 1;
+    return { ic: '🗺️', name: NM(a.n), f: Math.min(fc, fr), ready: fc >= 1 && fr >= 1,
+      parts: [T('dgCash') + ' ' + money(Math.min(S.cash, cost)) + ' / ' + money(cost)].concat(need > 0 ? [T('dgRep') + ' ' + fmtN(Math.min(S.rep, need)) + ' / ' + fmtN(need)] : []) };
+  }
+  var l = levelForRep(S.rep);
+  if (l >= REP_LEVELS.length) return null;
+  var nx = REP_LEVELS[l], pv = REP_LEVELS[l - 1].need, f = clamp((S.rep - pv) / Math.max(1, nx.need - pv), 0, 1);
+  return { ic: '⭐', name: T('dgRank', { t: NM(nx.t) }), f: f, ready: false, parts: [T('dgRep') + ' ' + fmtN(S.rep) + ' / ' + fmtN(nx.need)] };
+}
+function renderDayGoal() {
+  if (!el.dayGoal) return;
+  var g = window.HK_DG_OFF ? null : dayGoalInfo();
+  el.dayGoal.classList.toggle('hidden', !g);
+  if (!g) return;
+  var pc = Math.round(g.f * 100);
+  el.dayGoal.innerHTML = '<div class="dgT">' + escH(T('dgTitle')) + '</div>' +
+    '<div class="dgN">' + g.ic + ' ' + escH(g.name) + '</div>' +
+    '<div class="dgBar"><i style="width:' + pc + '%"></i><b>' + (lang === 'tr' ? '%' + pc : pc + '%') + '</b></div>' +
+    '<div class="dgP">' + (g.ready ? escH(T('dgReady')) : g.parts.map(escH).join(' · ')) + '</div>';
+  el.dayGoal.classList.toggle('ready', !!g.ready);
+}
 function showDayCard() {
   var L = day.last, h = '';
   el.dayTitle.textContent = (L.market ? T('mktClose', { d: L.n }) : T('dayClose', { d: L.n }));
@@ -9437,6 +9470,7 @@ function showDayCard() {
     }, 1500);
   }
   el.dayRows.innerHTML = PX(h);
+  renderDayGoal();                                 /* v2.29 */
   el.dayNext.classList.toggle('hidden', !L.next);
   if (L.next) el.dayNext.innerHTML = T('mktTomorrow') + '<br><small>' + T('mktExpect') + '</small>';
   el.dayGo.textContent = L.next ? T('goPrep') : T('goNextDay');

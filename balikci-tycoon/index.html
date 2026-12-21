@@ -426,6 +426,17 @@
   .nextday{margin-top:8px;background:#3d2410;border:3px solid #7a5406;color:#ffd9a0;
     padding:8px;font-size:12.5px;text-align:center;letter-spacing:1px;line-height:1.5}
   .nextday.hidden{display:none}
+  /* v2.29: gün sonu sıradaki hedef — açık deniz yeşili, ilerleme çubuğu */
+  .daygoal{margin-top:8px;background:#123b3a;border:3px solid #2f7f74;color:#d8f3ea;padding:8px 10px;text-align:left}
+  .daygoal.hidden{display:none}
+  .daygoal .dgT{font-size:10.5px;letter-spacing:2px;color:#8fd8c4}
+  .daygoal .dgN{font-size:14px;margin:3px 0 6px;color:#fff}
+  .daygoal .dgBar{position:relative;height:12px;background:#0b2524;border:2px solid #2f7f74}
+  .daygoal .dgBar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#7fe0b8,#3fae86)}
+  .daygoal .dgBar b{position:absolute;right:4px;top:-1px;font-size:10px;font-weight:normal;color:#fff;text-shadow:1px 1px 0 #000}
+  .daygoal .dgP{margin-top:5px;font-size:11.5px;color:#bfe6da}
+  .daygoal.ready{border-color:#ffd35a}
+  .daygoal.ready .dgP{color:#ffd35a}
   .trow{display:flex;align-items:center;gap:6px;background:var(--pnl2);border:3px solid var(--edge);
     padding:6px 7px;margin-bottom:4px}
   .trow .ic{font-size:17px;width:22px;text-align:center}
@@ -1173,6 +1184,7 @@
   <div class="card">
     <h2 id="dayTitle">GÜN 1 KAPANDI</h2>
     <div id="dayRows"></div>
+    <div class="daygoal hidden" id="dayGoal"></div>
     <div class="nextday hidden" id="dayNext">YARIN BALIK PAZARI</div>
     <button class="alt good" id="dayStalls">AÇIK TEZGÂHLAR</button>
     <button class="go" id="dayGo">YENİ GÜN ▶</button>

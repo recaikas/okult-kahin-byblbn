@@ -1,0 +1,31 @@
+/* v2.29 Gün sonu "Sıradaki hedef": ilk günün kartında Balık Pazarı hedefi, para/itibar ve çubuk; şartlar dolunca "Hazır";
+   bütün bölgeler açıkken sıradaki unvan. Kullanım: node test-gunhedef.js (PW_EXE, URL, SC isteğe bağlı) */
+const { chromium } = require('./test-offline');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : {});
+  const errs = [];
+  const p = await b.newPage({ viewport: { width: 390, height: 760 } });
+  p.on('pageerror', e => errs.push('PE: ' + e.message));
+  await p.goto(process.env.URL || 'http://localhost:8106/index.html'); await sleep(1500);
+  await p.click('#introSkip'); await p.click('#playBtn'); await p.click('#slotRows .sb[data-n="1"]'); await p.click('#heroGo');
+  await p.click('#nameGo'); await p.click('#autoOpts button[data-m="10"]'); await sleep(1500);
+  await p.evaluate(() => { BT.S.tut = 99; BT.S.ctrl = 2; BT.achMute(true); BT.day.phase = 'play'; BT.day.t = 10; BT.customers.length = 0;
+    document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); });
+  await sleep(600);
+  await p.evaluate(() => { BT.S.cash = 650; BT.S.rep = 6; BT.day.spec = null; BT.day.sp = 0; BT.customers.length = 0; BT.endDay(); });
+  await p.waitForFunction(() => !document.getElementById('dayScr').classList.contains('hidden'), null, { timeout: 75000 });
+  const g1 = await p.evaluate(() => { const e = document.getElementById('dayGoal'); return { vis: !!e.offsetParent, txt: e.innerText, w: e.querySelector('.dgBar i').style.width }; });
+  if (process.env.SC) await p.screenshot({ path: process.env.SC + '/gunhedef-1.png' });
+  await p.evaluate(() => { document.getElementById('dayGo').click(); });
+  await sleep(800);
+  await p.evaluate(() => { document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); });
+  await p.evaluate(() => { BT.day.phase = 'play'; BT.S.cash = 99999; BT.S.rep = 20; BT.day.spec = null; BT.day.sp = 0; BT.customers.length = 0; BT.endDay(); });
+  await p.waitForFunction(() => !document.getElementById('dayScr').classList.contains('hidden'), null, { timeout: 75000 });
+  const g3 = await p.evaluate(() => { const e = document.getElementById('dayGoal'); return { ready: e.classList.contains('ready'), txt: e.innerText }; });
+  if (process.env.SC) await p.screenshot({ path: process.env.SC + '/gunhedef-2.png' });
+  await p.close(); await b.close();
+  const ok = g1.vis && /Balık Pazarı/.test(g1.txt) && /650/.test(g1.txt) && g1.w === '40%' && g3.ready && /Hazır/.test(g3.txt) && !errs.length;
+  console.log(JSON.stringify({ g1, g3, GUNHEDEF_OK: ok, errs }, null, 1));
+  process.exit(ok ? 0 : 1);
+})();
