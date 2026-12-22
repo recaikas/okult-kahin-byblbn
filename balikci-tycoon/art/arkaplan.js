@@ -134,9 +134,17 @@ function buildSky() {
    ardına iner, kapanışta ay ve yıldızlar çıkar; ikisinin de denize vuran, kıpırdayan bir yolu var. Gündüz hiç çizilmez. */
 function buildGok(gece) {
   var K = G().K, h = SKYH * K, r = new Ras(P, h), i, x, y;
-  var cols = ramp(gece ? ['#141c38', '#1c2848', '#2a3a62', '#40527e', '#6a7698'] : ['#4a5a9c', '#7a5f9c', '#b8688a', '#e8806a', '#ffab62', '#ffd68a'], 20);
+  var cols = ramp(gece === 2 ? ['#4e5c6c', '#5f6e7e', '#73828f', '#8b99a4', '#a5b1b8'] : gece ? ['#141c38', '#1c2848', '#2a3a62', '#40527e', '#6a7698'] : ['#4a5a9c', '#7a5f9c', '#b8688a', '#e8806a', '#ffab62', '#ffd68a'], 20);
   for (y = 0; y < h; y++) { var f = Math.pow(y / (h - 1), gece ? 1.1 : 1.35); for (x = 0; x < P; x++) r.setI(x, y, rampAt(cols, f, x, y)); }
-  if (gece) for (i = 0; i < 90; i++) {
+  if (gece === 2) for (i = 0; i < 26; i++) {                                      /* alçak, yassı fırtına bulutları */
+    var bx = floor(hash(i, 311) * P), by = floor((0.12 + hash(i, 312) * 0.6) * h), bw = 26 + floor(hash(i, 313) * 60), bh = 5 + floor(hash(i, 314) * 9);
+    for (y = -bh; y <= bh; y++) for (x = -bw; x <= bw; x++) {
+      var e = (x * x) / (bw * bw) + (y * y) / (bh * bh) + (hash(x >> 2, y + i) - 0.5) * 0.3; if (e > 1) continue;
+      var X = bx + x; if (X < 0) X += P; if (X >= P) X -= P; if (by + y < 0 || by + y >= h) continue;
+      r.set(X, by + y, y < -bh * 0.3 ? '#8a98a4' : y < bh * 0.4 ? '#6a7885' : '#4c5a68', e > 0.7 ? 0.45 : 0.75);
+    }
+  }
+  if (gece === 1) for (i = 0; i < 90; i++) {
     x = 3 + floor(hash(i, 301) * (P - 6)); y = 3 + floor(Math.pow(hash(i, 302), 1.2) * h * 0.82); var pr = hash(i, 303);
     r.set(x, y, pr > 0.8 ? '#ffffff' : pr > 0.4 ? '#cdd8f2' : '#8f9cc4');
     if (pr > 0.93) { r.set(x - 1, y, '#8f9cc4'); r.set(x + 1, y, '#8f9cc4'); r.set(x, y - 1, '#8f9cc4'); r.set(x, y + 1, '#8f9cc4'); }
@@ -168,13 +176,13 @@ function buildYol(ay, f) {                              /* suya vuran ışık yo
   return r.sprite();
 }
 function gokHal() {                                     /* { b: gün batımı 0-1, g: gece 0-1, s: güneşin yolu 0-1 } */
-  var H = G(), d = H.day, DL = H.v('DAY_LEN') || 300, p = d.phase === 'intro' ? 0 : d.t / DL;
+  var H = G(), d = H.day, DL = DLN || (DLN = H.v('DAY_LEN') || 300), p = d.phase === 'intro' ? 0 : d.t / DL;
   if (!H.started) return { b: 0, g: 0, s: 0 };
   if (d.phase === 'closing' || d.phase === 'summary') return { b: 1, g: d.phase === 'summary' ? 1 : Math.min(1, (d.ph || 0) / 7), s: 1 };
   if (p < 0.1) return { b: 0.7 * (1 - p / 0.1), g: 0, s: 0 };
   return { b: p > 0.64 ? Math.min(1, (p - 0.64) / 0.2) : 0, g: 0, s: p > 0.64 ? (p - 0.64) / 0.36 : 0 };
 }
-var GH = null;
+var GH = null, WXO = null, DLN = 0;
 function glints(r, h, seed, deep) {
   var n = round(P * h / 360), TR = C('#1d5d80'), CR = C('#a4daea'), HI = C('#e6f6fa'), WH = C('#ffffff');
   for (var i = 0; i < n; i++) {
@@ -251,7 +259,7 @@ function small() { return need('small' + G().K, buildSmall, true); }
 function gokKat(ad, gece, al, h0, W, WK, K) {
   var g = G().ctx, s = need(ad + K, buildGok.bind(null, gece)), ga = g.globalAlpha; if (!s) return;
   g.globalAlpha = ga * al;
-  if (h0 - SKYH > 0) { g.fillStyle = gece ? '#141c38' : '#4a5a9c'; g.fillRect(0, 0, W, h0 - SKYH); }
+  if (h0 - SKYH > 0) { g.fillStyle = gece === 2 ? '#4e5c6c' : gece ? '#141c38' : '#4a5a9c'; g.fillRect(0, 0, W, h0 - SKYH); }
   for (var x = 0; x < WK; x += P) put(s, x, (h0 - SKYH) * K);
   g.globalAlpha = ga;
 }
@@ -287,6 +295,7 @@ HKA.drawSea = function () {
     }
     GH = window.HK_LIT_OFF ? { b: 0, g: 0, s: 0 } : gokHal();
     if (GH.b > 0.02) gokAksam(h0, W, WK, K);
+    var wv = window.HK_LIT_OFF ? 0 : ((WXO || (WXO = H.v('WX')) || { vis: 0 }).vis || 0); if (wv > 0.02) gokKat('gokf', 2, wv * 0.92, h0, W, WK, K);     /* fırtına göğü */
     for (i = 0; i < SGULLS.length; i++) {
       var sg = SGULLS[i], gy = h0 - sg[1] + round(sin(t * 0.5 + sg[2]) * 2);
       if (gy < -4 || gy > HH) continue;

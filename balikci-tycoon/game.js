@@ -1473,13 +1473,32 @@ function harborBell(at) {                                               /* iskel
   tone(f * 2.76, 1.2, 'sine', 0.018, { at: at || 0, atk: 0.004, dst: ambBus });
   tone(f * 5.4, 0.5, 'sine', 0.008, { at: at || 0, atk: 0.004, dst: ambBus });
 }
+/* v2.31: akşam cırcır böcekleri, sabah bir horoz, güvercinlerin guruldaması ve kanat sesi (hepsi ortam sesi kanalında, çok kısık) */
+var cirT = 0, horozN = -1;
+function ambAksam(dt) {
+  var p = day.t / DAY_LEN, k = day.phase === 'closing' ? 1 : day.phase === 'play' && p > 0.78 ? Math.min(1, (p - 0.78) / 0.12) : 0, i, f;
+  if (day.phase === 'play' && p > 0.005 && p < 0.05 && horozN !== day.n) {
+    horozN = day.n;
+    [[620, 700, 0.12, 0], [700, 940, 0.16, 0.16], [940, 960, 0.2, 0.36], [900, 520, 0.6, 0.58]].forEach(function (q) { tone(q[0], q[2], 'sawtooth', 0.016, { at: q[3], to: q[1], lp: 1800, dst: ambBus }); });
+  }
+  if (k <= 0 || WX.vis > 0.3) return;
+  cirT -= dt; if (cirT > 0) return;
+  cirT = rnd(0.9, 2.6); f = rnd(4100, 4600);
+  for (i = 0; i < 3; i++) tone(f, 0.03, 'sine', 0.02 * k, { at: i * 0.055, atk: 0.006, dst: ambBus });
+}
+function pigSes(c, kac) {
+  if (volLvl < 2 || !soundOn || !audioReady || dist2(player.x, player.y, PIG_YER[c.s][0], PIG_YER[c.s][1]) > 49) return;
+  var i; if (kac) for (i = 0; i < 7; i++) noise(0.05, 0.03 * (1 - i / 9), { f: 1100 - i * 60, q: 0.8, at: i * 0.075, dst: ambBus });
+  else { tone(430, 0.16, 'sine', 0.03, { to: 520, dst: ambBus }); tone(500, 0.34, 'sine', 0.03, { at: 0.2, to: 380, dst: ambBus }); }
+}
 function updateAmbient(dt) {
   if (volLvl < 2 || !soundOn || !audioReady) return;
+  ambAksam(dt);
   ambT -= dt;
   if (ambT > 0) return;
   ambT = rnd(5.5, 9.5);
   noise(2.2, 0.030, { f: 520, to: 180, q: 0.5, dst: ambBus });          /* kıyıya vuran dalga */
-  if (Math.random() < 0.28) {                                /* uzakta martı */
+  if (Math.random() < (day.phase === 'closing' ? 0 : 0.28)) {                                /* uzakta martı */
     var f0 = rnd(900, 1150);
     tone(f0, 0.10, 'triangle', 0.045, { to: f0 * 1.5, lp: 2600, dst: ambBus });
     tone(f0 * 1.4, 0.09, 'triangle', 0.035, { at: 0.13, to: f0, lp: 2600, dst: ambBus });
@@ -8850,6 +8869,7 @@ function pigKur() {
 function pigYer(s) { var a = pigR() * 6.283, r = 0.25 + pigR() * 0.75; return [PIG_YER[s][0] + Math.cos(a) * r, PIG_YER[s][1] + Math.sin(a) * r * 0.8]; }
 function pigEvde() { return day.phase === 'closing' || day.phase === 'summary' || (day.phase === 'play' && day.t > DAY_LEN * 0.88) || WX.vis > 0.3; }
 function pigKac(c) {                                                                /* bütün küme havalanır, başka köşeye konar */
+  if (!c.ev) pigSes(c, 1);
   var i, n = PIG_YER.length, s = c.s, o = PIG.f[0] === c ? PIG.f[1].s : PIG.f[0].s;
   for (i = 0; i < 9; i++) { s = Math.floor(pigR() * n) % n; if (s !== c.s && s !== o && !pigTehdit(PIG_YER[s][0], PIG_YER[s][1], 2.2)) break; }
   if (s === o) s = c.s;
@@ -8885,7 +8905,7 @@ function pushPigeons(push) {
     if (c.ev) return;
     c.q.forEach(function (b) {
       b.t -= dt;
-      if (b.t <= 0) { b.t = 0.7 + pigR() * 2.4; b.a = pigR() < 0.62 ? 1 : 2; if (b.a === 2) { var y = pigYer(c.s); b.tx = lerp(b.x, y[0], 0.45); b.ty = lerp(b.y, y[1], 0.45); b.f = pX(b.tx, b.ty) >= pX(b.x, b.y) ? 1 : -1; } }
+      if (b.t <= 0) { b.t = 0.7 + pigR() * 2.4; if (pigR() < 0.05) pigSes(c, 0); b.a = pigR() < 0.62 ? 1 : 2; if (b.a === 2) { var y = pigYer(c.s); b.tx = lerp(b.x, y[0], 0.45); b.ty = lerp(b.y, y[1], 0.45); b.f = pX(b.tx, b.ty) >= pX(b.x, b.y) ? 1 : -1; } }
       var fr = 0;
       if (b.a === 2) { var dx = b.tx - b.x, dy = b.ty - b.y, m = Math.hypot(dx, dy); if (m > 0.03) { b.x += dx / m * Math.min(m, dt * 0.45); b.y += dy / m * Math.min(m, dt * 0.45); fr = Math.floor(gameT * 7 + b.c) & 1 ? 2 : 0; } }
       else if (b.a === 1) fr = Math.floor(gameT * 5 + b.d * 9 + b.c) % 3 === 0 ? 0 : 1;
@@ -15373,7 +15393,8 @@ function drawWeather() {
   if (!RN) rainSeed();
   var w = WX.wind, n = FINE ? RAIN_MAX : RAIN_LOW, i, X, Y, l;
   ctx.save();
-  ctx.globalAlpha = 0.24 * a; ctx.fillStyle = '#1a2838'; ctx.fillRect(0, 0, W, H);     /* kapalı hava tonu */
+  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 1;                 /* kapalı hava tonu (v2.31: çarpma, renkler sislenmez) */
+  ctx.fillStyle = 'rgb(' + Math.round(255 - 95 * a) + ',' + Math.round(255 - 74 * a) + ',' + Math.round(255 - 44 * a) + ')'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = (FINE ? 0.6 : 0.45) * a; ctx.strokeStyle = '#dcecf6'; ctx.lineWidth = FINE ? 0.5 : 1;
   ctx.beginPath();
   for (i = 0; i < n; i++) { X = RN.x[i] * W; Y = RN.y[i] * H; l = RN.l[i]; ctx.moveTo(X, Y); ctx.lineTo(X - w * l, Y - l); }

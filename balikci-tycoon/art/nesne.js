@@ -371,7 +371,7 @@ function litNow() {
   if (d.phase === 'closing' || d.phase === 'summary') return 1;
   return p > 0.72 ? Math.min(1, (p - 0.72) / 0.2) : p < 0.07 ? 0.6 * (1 - p / 0.07) : 0;
 }
-HKA.litBasla = function () { LIT.length = 0; LITK = window.HK_LIT_OFF || !G().started ? 0 : litNow(); };
+HKA.litBasla = function () { LIT.length = 0; LITK = window.HK_LIT_OFF || !G().started ? 0 : Math.max(litNow(), 0.6 * (gv('WX').vis || 0)); };   /* yağmurda da lambalar yanar */
 function litS(sx, sy, r, a) {
   if (LITK <= 0.03 || LIT.length >= LIT_MAX * 4) return;
   var g = G(), q = Math.abs(r), ex = sx + g.camOX, ey = sy + g.camOY;
@@ -394,7 +394,7 @@ HKA.lit = lit;                                          /* lokanta gibi öbür �
 HKA.litCiz = function () {
   if (LITK <= 0.03 || !LIT.length) return;
   var g = G().ctx, op = g.globalCompositeOperation, i, fl = 0.94 + Math.sin(T() * 5.3) * 0.03 + Math.sin(T() * 11.7) * 0.03;
-  var gc = G().day.phase !== 'play'; g.globalCompositeOperation = 'lighter';
+  var gc = G().day.phase !== 'play' && G().day.phase !== 'intro'; g.globalCompositeOperation = 'lighter';
   for (i = 0; i < LIT.length; i += 4) L.blit(haleSpr(Math.abs(LIT[i + 2]), LIT[i + 2] < 0), LIT[i], LIT[i + 1], clamp(LITK * LIT[i + 3] * (gc ? 0.78 : 0.62) * fl, 0, 1));
   g.globalCompositeOperation = op;
 };
