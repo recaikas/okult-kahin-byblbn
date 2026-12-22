@@ -6387,7 +6387,36 @@ var PER_L = [
   { id: 'korsan', n: { tr: 'Korsan Kostümlü', en: 'Pirate Costume' }, f: function (a, b) { return { eyepatch: true, sword: '#9aa4ae', headband: a, beard: true }; } },
   { id: 'kahraman', n: { tr: 'Pelerinli Kahraman Kostümlü', en: 'Caped Hero Costume' }, f: function (a, b) { return { cape: b === '#c8102e' || b === '#b22234' ? '#3a5a3a' : b, headband: a }; } },
   { id: 'sihirbaz', n: { tr: 'Sokak Sihirbazı', en: 'Street Magician' }, f: function (a, b) { return { tophat: '#1a1a22', cape: a, bowtie: b }; } },
-  { id: 'sunucu', n: { tr: 'Yarışma Sunucusu', en: 'Game-Show Host' }, f: function (a, b) { return { mic: true, tie: a, coat: b === '#f4f0e6' ? '#3a3a5a' : b }; } }
+  { id: 'sunucu', n: { tr: 'Yarışma Sunucusu', en: 'Game-Show Host' }, f: function (a, b) { return { mic: true, tie: a, coat: b === '#f4f0e6' ? '#3a3a5a' : b }; } },
+  /* v2.29.1: yeni çizimli kılıklar (eşyalar art/karakter.js: sirt, on, el, kol, bas, burun) */
+  { id: 'balon', n: { tr: 'Balon Tutkunu', en: 'Balloon Fan' }, f: function (a, b) { return { el: 'balon', elC: b, hairStyle: 3 }; } },
+  { id: 'sorf', n: { tr: 'Sörfçü', en: 'Surfer' }, f: function (a, b) { return { sirt: 'surf', elC: b, hairStyle: 1, hairC: '#d8b060', shades: true }; } },
+  { id: 'belgesel', n: { tr: 'Belgeselci', en: 'Documentary Maker' }, f: function (a, b) { return { on: 'kamera', cap: '#8a7a50', vest: '#a8986a', beard: true }; } },
+  { id: 'cicekci', n: { tr: 'Çiçekçi', en: 'Florist' }, f: function (a, b) { return { el: 'cicek', apron: '#4a7a4a', hairStyle: 6 }; } },
+  { id: 'kaykay', n: { tr: 'Kaykaycı', en: 'Skateboarder' }, f: function (a, b) { return { kol: 'kaykay', elC: b, beanie: a, chain: true }; } },
+  { id: 'topcu', n: { tr: 'Mahalle Topçusu', en: 'Street Footballer' }, f: function (a, b) { return { kol: 'top', stripes: b, headband: '#f4f0e6', boot: '#f4f0e6' }; } },
+  { id: 'dondurma', n: { tr: 'Dondurma Sever', en: 'Ice Cream Lover' }, f: function (a, b) { return { el: 'dondurma', sunHat: b, skirt: a }; } },
+  { id: 'kitap', n: { tr: 'Kitap Kurdu', en: 'Bookworm' }, f: function (a, b) { return { el: 'kitap', elC: b, glasses: true, hairStyle: 6, knit: b }; } },
+  { id: 'bebek', n: { tr: 'Bebekli Baba', en: 'Dad with Baby' }, f: function (a, b) { return { on: 'bebek', elC: b, beard: true }; } },
+  { id: 'valiz', n: { tr: 'Valizli Turist', en: 'Tourist with Suitcase' }, f: function (a, b) { return { sirt: 'valiz', elC: b, sunHat: '#f0ece0', shades: true }; } },
+  { id: 'olta', n: { tr: 'Olta Meraklısı', en: 'Angler' }, f: function (a, b) { return { sirt: 'olta', cap: b, vest: '#4a5a2e', must: true }; } },
+  { id: 'dj', n: { tr: 'DJ', en: 'DJ' }, f: function (a, b) { return { bas: 'kulaklik', elC: b, shades: true, chain: true, hairStyle: 0 }; } },
+  { id: 'insaat', n: { tr: 'İnşaat Ustası', en: 'Builder' }, f: function (a, b) { return { bas: 'kask', elC: '#f0b81e', vest: '#e87a1e', hammer: '#9aa4ae', hairStyle: 0 }; } },
+  { id: 'kelebek', n: { tr: 'Kelebek Kostümlü', en: 'Butterfly Costume' }, f: function (a, b) { return { sirt: 'kanat', elC: b, headband: a, hairStyle: 2, skirt: a }; } },
+  { id: 'viking', n: { tr: 'Viking Kostümlü', en: 'Viking Costume' }, f: function (a, b) { return { bas: 'viking', beard: true, cape: '#6a4a2e', hairStyle: 0 }; } },
+  { id: 'davul', n: { tr: 'Davulcu', en: 'Drummer' }, f: function (a, b) { return { on: 'davul', elC: b, must: true, vest: '#2a2a30', cap: '#2a2018' }; } },
+  { id: 'akordeon', n: { tr: 'Akordeoncu', en: 'Accordionist' }, f: function (a, b) { return { on: 'akordeon', elC: b, fedora: '#4a3a2a', must: true }; } },
+  { id: 'keman', n: { tr: 'Kemancı', en: 'Violinist' }, f: function (a, b) { return { on: 'keman', bowtie: b, hairStyle: 2 }; } },
+  { id: 'simit', n: { tr: 'Simitçi', en: 'Simit Seller' }, f: function (a, b) { return { bas: 'simit', apron: '#f4f0e6', must: true, hairStyle: 0 }; } },
+  { id: 'dalis', n: { tr: 'Dalış Meraklısı', en: 'Snorkeler' }, f: function (a, b) { return { bas: 'snorkel', elC: b, hairStyle: 0, boot: b }; } },
+  { id: 'kedi', n: { tr: 'Kedi Kulaklı', en: 'Cat Ears' }, f: function (a, b) { return { bas: 'kedi', elC: b, hairStyle: 2, skirt: a }; } },
+  { id: 'kral', n: { tr: 'Kral Kostümlü', en: 'King Costume' }, f: function (a, b) { return { crown: '#e0b040', cape: b, beard: true, hairStyle: 1 }; } },
+  { id: 'palyaco', n: { tr: 'Palyaço', en: 'Clown' }, f: function (a, b) { return { burun: 1, hairC: '#e8702a', hairStyle: 5, bowtie: b }; } },
+  { id: 'postaci', n: { tr: 'Postacı', en: 'Mail Carrier' }, f: function (a, b) { return { el: 'mektup', cap: a, bag: true }; } },
+  { id: 'cayci', n: { tr: 'Çaycı', en: 'Tea Server' }, f: function (a, b) { return { tray: true, vest: '#2a2a30', must: true }; } },
+  { id: 'papagan', n: { tr: 'Papağanlı Gezgin', en: 'Traveler with Parrot' }, f: function (a, b) { return { bird: '#3aa84a', sunHat: '#c9a15e', bag: true }; } },
+  { id: 'astronot', n: { tr: 'Astronot Kostümlü', en: 'Astronaut Costume' }, f: function (a, b) { return { bas: 'fanus', coat: '#eef2f6', coat2: a, stripes: b, pants: '#d8dee4', boot: '#8a949c', hairStyle: 0 }; } },
+  { id: 'coban', n: { tr: 'Çoban', en: 'Shepherd' }, f: function (a, b) { return { kufe: true, cane: '#8a6a3a', vest: '#e8dcc0', beanie: '#5a4a3a', beard: true }; } }
 ];
 function perOf(cu) {
   if (!cu || !cu.per || window.HK_PER_OFF) return null;
