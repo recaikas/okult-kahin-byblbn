@@ -37,13 +37,15 @@ function init() {
    Ekrandaki herkes (≤40 müşteri + personel) canlı kuşakta kalır; oyuncu ve personel çizimi artık hiç atılmaz. */
 var OUT = new Map(), OUT0 = new Map(), OUT_MAX = 90, builds = 0;
 function okey(o) {
+  if (o._k) return o._k;                               /* sabit kıyafet: anahtar hazır */
   var s = '';
   for (var k in o) {
-    if (k === 'face' || k === 'mood' || k === 'walk') continue;
+    if (k === 'face' || k === 'mood' || k === 'walk' || k === 'wave') continue;
     var v = o[k];
     if (v === undefined || v === null) continue;
     s += k + ':' + v + ';';
   }
+  if (o._k === '') o._k = s;
   return s;
 }
 function outfitSlots(o) {
@@ -64,7 +66,7 @@ HKA.onReset(function () { OUT.clear(); OUT0.clear(); CATS.clear(); EMO.clear(); 
    arm : 0 serbest, 1 taşıma/tutma, 2-3 iş (eğilme + 2 kare el hareketi)
    fx  : 1 sağa, -1 sola bakar.  mood: 0 yok, 1 kızgın, 2 düz, 3 mutlu
    ===================================================================== */
-function build(o, pose, arm, fx, mood) {
+function build(o, pose, arm, fx, mood, wave) {
   var b = L.buf();
   var coat = col(o.coat, PAL.indigo), coat2 = col(o.coat2, coat);
   var skin = col(o.skin, PAL.skin[0]), hair = col(o.hair, PAL.hair[0]);
@@ -240,8 +242,8 @@ function build(o, pose, arm, fx, mood) {
     var la = lenOf(fa), ra = lenOf(ba);
     var backRight = fx < 0;                           /* arkadaki kol sağdaki mi */
     /* sol kol (gerçek) */
-    if (!(raise && fx < 0)) { sleeve(-12 - bo, TT + 1, la, false, true); handAt(-12 - bo, TT + 1 + la, false, true); }
-    if (!(raise && fx > 0)) { sleeve(8 + bo, TT + 1, ra, true, true); handAt(8 + bo, TT + 1 + ra, true, true); }
+    if (!(raise && fx < 0) && !(wave && fx > 0)) { sleeve(-12 - bo, TT + 1, la, false, true); handAt(-12 - bo, TT + 1 + la, false, true); }
+    if (!(raise && fx > 0) && !(wave && fx < 0)) { sleeve(8 + bo, TT + 1, ra, true, true); handAt(8 + bo, TT + 1 + ra, true, true); }
     if (!raise) hand = { x: 8 + bo, y: TT + 1 + (fx > 0 ? ra : la) };
     else {                                            /* yöndeki kol bükük: dirsek aşağıda, el önde-yukarıda */
       var rr = fx > 0;
@@ -256,7 +258,11 @@ function build(o, pose, arm, fx, mood) {
         sleeve(8 + bo, TT + 1, 9, rr); rf(9 + bo, TT + 8, 4, 3, rr ? svD : sv); hand = { x: 9 + bo, y: TT + 10 };
       }
     }
-    void backRight;
+    if (wave) {                                       /* v2.29.3: selam — arkadaki kol yukarıda, el iki karede sallanır (öndeki elde eşya olabilir) */
+      var wx = backRight ? 8 + bo : -12 - bo, wo = (wave === 2 ? 2 : 0) * (backRight ? 1 : -1);
+      sleeve(wx, TT - 1, 6, backRight, true); r(wx + (backRight ? 1 : -1), TT - 8, 4, 9, backRight ? svD : sv); r(wx + (backRight ? 1 : -1), TT - 8, 1, 8, backRight ? sv : svL);
+      r(wx + (backRight ? 1 : -1) + wo, TT - 12, 4, 4, backRight ? skS : skin); r(wx + (backRight ? 1 : -1) + wo, TT - 13, 1, 1, skin); r(wx + (backRight ? 3 : 1) + wo, TT - 13, 1, 1, skin);
+    }
   }
   }
 
@@ -501,7 +507,9 @@ function build(o, pose, arm, fx, mood) {
   }
   if (o.el && raise) {
     var ex = hand.x, ey = hand.y;
-    if (o.el === 'balon') {
+    if (o.el === 'cay') {                             /* ince belli bardakta çay (mola veren personel) */
+      rf(ex, ey, 7, 1, '#f4f0e6'); rf(ex + 1, ey + 1, 5, 1, '#c8bfa8'); rf(ex + 2, ey - 6, 4, 1, '#e8f4f8'); rf(ex + 2, ey - 5, 4, 2, '#c8501e'); rf(ex + 3, ey - 3, 2, 1, '#a83a14'); rf(ex + 2, ey - 2, 4, 2, '#b8441a'); pf(ex + 2, ey - 5, '#f0a070');
+    } else if (o.el === 'balon') {
       for (var ba2 = 0; ba2 < 27; ba2++) pf(ex + 2 + (((ba2 >> 3) & 1) ? 1 : 0), ey - ba2, '#e8e2d2');
       ellF(ex + 2, ey - 35, 7, 8, shd(eC)); rf(ex - 2, ey - 40, 2, 3, lite(eC, 0.6)); rf(ex + 1, ey - 27, 3, 2, dark(eC, 0.3));
     } else if (o.el === 'cicek') {
@@ -1009,6 +1017,13 @@ function build(o, pose, arm, fx, mood) {
   return b.toSprite();
 }
 
+var NOBLINK = { robot: 1, kayakgoz: 1, snorkel: 1, ari: 1 };
+function lid(sk, fx) {
+  return L.sprite('kapak|' + sk + (fx > 0 ? 1 : 0), function (b) {
+    var c = col(sk, PAL.skin[0]), d = dark(c, 0.4), x1 = fx > 0 ? -4 : 1, x2 = fx > 0 ? 2 : -5;
+    b.rect(x1, -38, 3, 2, c); b.rect(x1, -36, 3, 1, d); b.rect(x2, -38, 3, 2, c); b.rect(x2, -36, 3, 1, d);
+  });
+}
 /* ---------------- kanca: drawPerson ---------------- */
 HKA.drawPerson = function (a, o) {
   var H = G();
@@ -1030,10 +1045,51 @@ HKA.drawPerson = function (a, o) {
   var m = o.mood, mood = m === undefined ? 0 : m < 0.28 ? 1 : m < 0.55 ? 2 : 3;
   var idx = ((pose * 4 + arm) * 2 + (fx > 0 ? 1 : 0)) * 4 + mood;
   var slots = outfitSlots(o);
-  var spr = slots[idx] || (slots[idx] = build(o, pose, arm, fx, mood));
+  var wv = o.wave && !moving && !arm && !o.noArms ? o.wave : 0;
+  if (wv) { pose = 3; idx = 160 + (wv - 1) * 8 + (fx > 0 ? 4 : 0) + mood; }                                                /* selam kareleri: 160–175 */
+  var spr = slots[idx] || (slots[idx] = build(o, pose, arm, fx, mood, wv));
   L.blit(spr, sx, sy + bodyOff);
+  /* göz kırpma: 3–5 sn'de bir 0,13 sn; yalnız ten rengi iki küçük kapak (kişi başına yeni sprite üretilmez) */
+  if (!moving && !working && !o.mask && !o.shades && !o.eyepatch && !(o.bas && NOBLINK[o.bas])) {
+    var sd = a._bk || (a._bk = 3 + Math.random() * 2.4);
+    if ((H.t + sd * 7) % sd < 0.13) { var up = pose === 4 ? -1 : 0, tl = o.tall ? 8 : o.short ? -4 : 0; L.blit(lid(o.skin, fx), sx, sy + bodyOff + (up - tl) / H.K); }
+  }
   if (carrying) gStack(a.x, a.y, a.carry, 16 + bodyOff - idle, 3.4);
   return true;
+};
+
+/* =====================================================================
+   KÜÇÜK CANLANDIRMALAR (v2.29.3): kılığa göre başın ya da elin yanında uçuşan minik parçalar. Her parça bir kez çizilip saklanır,
+   karede kişi başına en çok iki kopyalama. kind: nota, ari, kelebek, yildiz, buhar, damla, kalp, kar, flas, isik
+   ===================================================================== */
+function ufak(kind, n) {
+  return L.sprite('ufak|' + kind + n, function (b) {
+    function r(x, y, w, h, c) { b.rect(x, y, w, h, c); }
+    if (kind === 'nota') { var nc = ['#fff4c8', '#9fe0ff', '#ffb0c8'][n % 3]; if (n & 1) { r(-2, 1, 3, 3, nc); r(0, -5, 1, 7, nc); r(1, -5, 2, 2, nc); } else { r(-4, 1, 3, 3, nc); r(2, 0, 3, 3, nc); r(-2, -5, 1, 7, nc); r(4, -6, 1, 7, nc); r(-2, -6, 7, 2, nc); } b.outline(0, '#1a2a3a'); return; }
+    if (kind === 'ari') { r(-2, -1, 5, 3, '#ffc94a'); r(-1, -1, 1, 3, '#2a1a0c'); r(1, -1, 1, 3, '#2a1a0c'); r(3, 0, 1, 1, '#2a1a0c'); r(-1, n ? -3 : -4, 3, n ? 2 : 3, '#eaf6ff'); return; }
+    if (kind === 'kelebek') { var kc = '#ff9ac0', kd = '#c04a90'; if (n) { r(-3, -3, 3, 3, kc); r(1, -3, 3, 3, kc); r(-2, 0, 2, 2, kd); r(1, 0, 2, 2, kd); } else { r(-1, -4, 1, 4, kc); r(1, -4, 1, 4, kc); r(-1, 0, 1, 2, kd); r(1, 0, 1, 2, kd); } r(0, -2, 1, 4, '#3a2030'); return; }
+    if (kind === 'yildiz') { var q = n ? 3 : 2; r(-q, 0, q * 2 + 1, 1, '#fff4c8'); r(0, -q, 1, q * 2 + 1, '#fff4c8'); r(-1, -1, 3, 3, '#ffd24a'); r(0, 0, 1, 1, '#ffffff'); return; }
+    if (kind === 'buhar') { var bc = '#ffffff'; b.rect(-1, 2, 2, 2, bc, 0.55); b.rect(0, 0, 2, 2, bc, 0.45); b.rect(-1, -2, 2, 2, bc, 0.35); b.rect(0, -4, 2, 2, bc, 0.2); return; }
+    if (kind === 'damla') { r(0, -2, 1, 1, '#c8ecff'); r(-1, -1, 3, 3, '#7fc8f0'); r(-1, -1, 1, 1, '#ffffff'); return; }
+    if (kind === 'kalp') { r(-3, -2, 3, 3, '#ff7a90'); r(1, -2, 3, 3, '#e85a74'); r(-2, 1, 5, 1, '#e85a74'); r(-1, 2, 3, 1, '#e85a74'); r(0, 3, 1, 1, '#e85a74'); r(-2, -1, 1, 1, '#ffe0e8'); return; }
+    if (kind === 'kar') { r(0, -2, 1, 5, '#ffffff'); r(-2, 0, 5, 1, '#ffffff'); r(-1, -1, 1, 1, '#d8eefc'); r(1, 1, 1, 1, '#d8eefc'); r(1, -1, 1, 1, '#d8eefc'); r(-1, 1, 1, 1, '#d8eefc'); return; }
+    if (kind === 'flas') { for (var i = 0; i < 9; i++) { b.set(i - 4, 0, '#ffffff'); b.set(0, i - 4, '#ffffff'); if (i > 1 && i < 7) { b.set(i - 4, i - 4, '#fff8d8'); b.set(4 - i, i - 4, '#fff8d8'); } } b.circ(0, 0, 2, '#ffffff'); return; }
+    if (kind === 'isik') { b.circ(0, 0, 2, n ? '#ff6a4a' : '#5a1a14'); if (n) b.set(-1, -1, '#ffd0c0'); }
+  });
+}
+/* a: kişi, fx: yön, H2: boy farkı (ince piksel), sd: kişiye özgü sayı */
+HKA.perAnim = function (a, kind, fx, tall, short) {
+  var H = G(); if (H.K !== 2) return; init();
+  var sd = a._bk || (a._bk = 3 + Math.random() * 2.4), t = H.t + sd * 5, x = H.pX(a.x, a.y), y = H.pY(a.x, a.y, a.z || 0) - (tall ? 4 : short ? -2 : 0), i, p, s;
+  if (kind === 'nota') for (i = 0; i < 2; i++) { p = (t * 0.42 + i * 0.5) % 1; L.blit(ufak('nota', (Math.floor(t * 0.42 + i * 0.5) + i) % 6), x + fx * (8 + Math.sin(p * 7 + i) * 2.5), y - 17 - p * 17, p < 0.12 ? p / 0.12 : p > 0.7 ? (1 - p) / 0.3 : 1); }
+  else if (kind === 'ari' || kind === 'kelebek') { s = kind === 'ari' ? 2.6 : 1.5; L.blit(ufak(kind, Math.floor(t * (kind === 'ari' ? 18 : 6)) & 1), x + Math.cos(t * s) * 11, y - 23 + Math.sin(t * s * 1.7) * 5); }
+  else if (kind === 'yildiz') for (i = 0; i < 2; i++) { p = (t * 0.7 + i * 0.5) % 1; s = Math.floor(t * 0.7 + i * 0.5) * 2.4 + i; if (p < 0.55) L.blit(ufak('yildiz', p > 0.15 && p < 0.4 ? 1 : 0), x + Math.sin(s * 3.1) * 11, y - 16 + Math.cos(s * 5.3) * 10); }
+  else if (kind === 'buhar') { p = (t * 0.6) % 1; L.blit(ufak('buhar', 0), x + fx * 7.5 + Math.sin(p * 6) * 0.8, y - 13 - p * 7, 1 - p); }
+  else if (kind === 'damla') { p = (t * 0.8) % 1; L.blit(ufak('damla', 0), x + (Math.floor(t * 0.8) % 2 ? -5 : 5), y - 12 + p * p * 11, p > 0.85 ? (1 - p) / 0.15 : 1); }
+  else if (kind === 'kalp') { p = (t * 0.32) % 1; if (p < 0.6) L.blit(ufak('kalp', 0), x + fx * 5 + Math.sin(p * 12), y - 14 - p * 16, p > 0.4 ? (0.6 - p) / 0.2 : 1); }
+  else if (kind === 'kar') for (i = 0; i < 2; i++) { p = (t * 0.35 + i * 0.5) % 1; L.blit(ufak('kar', 0), x + Math.sin(t + i * 3) * 9, y - 29 + p * 24, p > 0.8 ? (1 - p) / 0.2 : 1); }
+  else if (kind === 'flas') { p = t % 3.4; if (p < 0.16) L.blit(ufak('flas', 0), x + fx * 8, y - 18); }
+  else if (kind === 'isik') L.blit(ufak('isik', Math.floor(t * 1.6) & 1), x, y - 30.5);
 };
 
 /* =====================================================================

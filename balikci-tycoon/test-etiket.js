@@ -9,24 +9,24 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   for (const lang of ['tr', 'en']) {
     const p = await b.newPage({ viewport: { width: 390, height: 844 } });
     p.on('pageerror', e => errs.push(e.message));
+    /* v2.29.3: yazılar bir kez küçük resme dökülüp kopyalanıyor → bütün tuvaller baştan izlenir */
+    await p.addInitScript(() => {
+      window.__lab = []; const P = CanvasRenderingContext2D.prototype, fr = P.fillRect, ft = P.fillText;
+      P.fillRect = function (x, y, w, h) { if (this.fillStyle === '#0a1a27' && h >= 12 && h <= 20) this.__b = { x, w }; return fr.call(this, x, y, w, h); };
+      P.fillText = function (s, x, y) {
+        if (this.canvas.id || !this.canvas.isConnected && this.__b) { const w = this.measureText(s).width; if (this.__b) window.__lab.push({ s, align: this.textAlign, mid: x + w / 2, box: this.__b.x + this.__b.w / 2 }); this.__b = null; }
+        return ft.call(this, s, x, y);
+      };
+    });
     await p.goto(URL); await sleep(900);
     await p.evaluate(l => BT.setLang(l), lang);
     await p.click('#introSkip'); await p.click('#playBtn'); await p.click('#slotRows .sb[data-n="1"]');
     await p.click('#heroGo'); await p.click('#nameGo'); await p.click('#autoOpts button[data-m="10"]'); await sleep(600);
     await p.evaluate(() => {
       BT.S.ctrl = 2; BT.S.tut = 99;
-      const g = document.getElementById('ui').getContext('2d'), log = window.__lab = [];
-      let lastBox = null;
-      const fr = g.fillRect.bind(g), ft = g.fillText.bind(g);
-      g.fillRect = function (x, y, w, h) { if (this.fillStyle === '#0a1a27' && h >= 12 && h <= 20) lastBox = { x, w }; return fr(x, y, w, h); };
-      g.fillText = function (s, x, y) {
-        const w = g.measureText(s).width;
-        log.push({ s, align: g.textAlign, mid: x + w / 2, box: lastBox ? lastBox.x + lastBox.w / 2 : null });
-        lastBox = null; return ft(s, x, y);
-      };
     });
     for (const [x, y] of [[16.4, 3.4], [18.2, 6.5], [5, 3], [5, 9]]) {
-      await p.evaluate(q => { BT.player.x = q[0]; BT.player.y = q[1]; window.__lab.length = 0; }, [x, y]); await sleep(700);
+      await p.evaluate(q => { BT.player.x = q[0]; BT.player.y = q[1]; }, [x, y]); await sleep(700);
       const r = await p.evaluate(() => window.__lab.slice());
       for (const q of r) {
         seen.push(q.s);

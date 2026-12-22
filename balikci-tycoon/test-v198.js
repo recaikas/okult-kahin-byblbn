@@ -51,8 +51,8 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   R.lbl = await p.evaluate(async () => {
     BT.DEPOT.shelf = { 'fileto|hamsi': 3, 'fume|hamsi': 1, 'fileto|somon': 2 };
     BT.player.x = BT.DEPOT.door.x; BT.player.y = BT.DEPOT.door.y + 0.3;
-    const u = document.getElementById('ui').getContext('2d'), ft = u.fillText.bind(u), seen = [];
-    u.fillText = function (s) { seen.push(String(s)); return ft.apply(u, arguments); };
+    const u = CanvasRenderingContext2D.prototype, ft = u.fillText, seen = [];   /* v2.29.3: yazı önce küçük resme dökülüyor */
+    u.fillText = function (s) { seen.push(String(s)); return ft.apply(this, arguments); };
     await new Promise(r => setTimeout(r, 800));
     u.fillText = ft;
     return seen.filter(s => /🐟|🍣/.test(s)).slice(0, 4);

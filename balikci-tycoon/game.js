@@ -32,7 +32,7 @@ var STR = {
     welcomeCo: 'Hayırlı olsun! {n} kapılarını açtı.', tapStart: '▶ BAŞLAMAK İÇİN DOKUN', skip: 'ATLA ▶▶',
     dayScore: 'Skor (toplam balık)', dayRank: '{s} • {r}. sıra', fishN: '{n} balık',
     tag: 'KÜÇÜK İSKELEDEN BÜYÜK LİMANA',
-    langLbl: 'DİL / LANGUAGE', soundLbl: 'SES', zoomLbl: 'GÖRÜNTÜ / ZOOM', taxWarn: '🎩 Yarın vergi memuru Haşmet Bey limana uğrayacak…', taxRiskAsk: '🎩 Dikkat: Haşmet Bey {d} gün içinde gelecek ve yaklaşık {v} isteyecek. Bu alımdan sonra kasada o kadar kalmıyor; ödenmeyen vergi borca yazılır, borç büyüyüp üç hafta ödenmezse liman mühürlenir (haciz). Yine de alınsın mı?', taxRiskYes: 'YİNE DE AL', taxPaid: '🧾 Vergi makbuzu: {n} ürün · −{v}', taxName: 'Vergi Memuru Haşmet Bey', guardLbl: 'Alp Er Tunga · nöbette', dolphLbl: '🐬 Yunus seni çağırıyor', dolphHint: '🐬 İskelenin batı kıyısında bir yunus sıçrıyor… yanına git!', dolphHintN: '🐬 İskelenin kuzey ucunda bir yunus sıçrıyor… yanına git!', taxWarnDebt: '🎩 Yarın Haşmet Bey geliyor! Faiziyle borcun: {v}. Kasada para olsun!', taxWarnLast: '⚠ SON HAFTA! Yarın {v} borcunu ödeyemezsen liman mühürlenir!', taxDebt: '📕 Ödenemeyen vergi borca yazıldı: {v}. Haftaya iki katı!', taxDebtOff: '✅ Haşmet Bey\'e borcun kapandı', overK: 'LİMAN MÜHÜRLENDİ', overT: 'HACİZ!', overBy: 'HAŞMET BEY HER ZAMAN GELİR', overGo: 'ANA MENÜ', overP: '{c} vergi borcu yüzünden mühürlendi. Haşmet Bey kasadaki {v} paraya el koydu; borç silindi, itibar %20 düştü. {d} günlük emeğin duruyor: ANA MENÜ › OYNA ile kaldığın yerden devam et — bu sefer vergiye para ayır!', visLbl: 'GRAFİK', visClassic: 'DÜŞÜK', visFine: 'YÜKSEK', hapLbl: 'TİTREŞİM', hapOn: 'AÇIK', hapOff: 'KAPALI', gfxAsk: 'Oyun bu cihazda biraz takılıyor. Grafiği DÜŞÜK\'e alalım mı? Daha akıcı olur; istediğin zaman Ayarlar › GRAFİK\'ten geri alabilirsin.', gfxAskYes: 'DÜŞÜK\'E AL', gfxLowOn: 'Grafik: DÜŞÜK',
+    langLbl: 'DİL / LANGUAGE', soundLbl: 'SES', zoomLbl: 'GÖRÜNTÜ / ZOOM', taxWarn: '🎩 Yarın vergi memuru Haşmet Bey limana uğrayacak…', taxRiskAsk: '🎩 Dikkat: Haşmet Bey {d} gün içinde gelecek ve yaklaşık {v} isteyecek. Bu alımdan sonra kasada o kadar kalmıyor; ödenmeyen vergi borca yazılır, borç büyüyüp üç hafta ödenmezse liman mühürlenir (haciz). Yine de alınsın mı?', taxRiskYes: 'YİNE DE AL', taxPaid: '🧾 Vergi makbuzu: {n} ürün · −{v}', taxName: 'Vergi Memuru Haşmet Bey', guardLbl: 'Alp Er Tunga · nöbette', dolphLbl: '🐬 Yunus seni çağırıyor', dolphHint: '🐬 İskelenin batı kıyısında bir yunus sıçrıyor… yanına git!', dolphHintN: '🐬 İskelenin kuzey ucunda bir yunus sıçrıyor… yanına git!', taxWarnDebt: '🎩 Yarın Haşmet Bey geliyor! Faiziyle borcun: {v}. Kasada para olsun!', taxWarnLast: '⚠ SON HAFTA! Yarın {v} borcunu ödeyemezsen liman mühürlenir!', taxDebt: '📕 Ödenemeyen vergi borca yazıldı: {v}. Haftaya iki katı!', taxDebtOff: '✅ Haşmet Bey\'e borcun kapandı', overK: 'LİMAN MÜHÜRLENDİ', overT: 'HACİZ!', overBy: 'HAŞMET BEY HER ZAMAN GELİR', overGo: 'ANA MENÜ', overP: '{c} vergi borcu yüzünden mühürlendi. Haşmet Bey kasadaki {v} paraya el koydu; borç silindi, itibar %20 düştü. {d} günlük emeğin duruyor: ANA MENÜ › OYNA ile kaldığın yerden devam et — bu sefer vergiye para ayır!', visLbl: 'GRAFİK', visClassic: 'DÜŞÜK', visFine: 'YÜKSEK', ecoLbl: 'PİL TASARRUFU', ecoNote: 'Oyun daha az kare çizer, telefon daha az ısınır.', hapLbl: 'TİTREŞİM', hapOn: 'AÇIK', hapOff: 'KAPALI', gfxAsk: 'Oyun bu cihazda biraz takılıyor. Grafiği DÜŞÜK\'e alalım mı? Daha akıcı olur; istediğin zaman Ayarlar › GRAFİK\'ten geri alabilirsin.', gfxAskYes: 'DÜŞÜK\'E AL', gfxLowOn: 'Grafik: DÜŞÜK',
     /* v2.16 — Liman Gazetesi özel sayı */
     gzBoy: 'Gazeteci Çocuk', gzYell: 'Son dakika! Liman Gazetesi özel sayı!', gzYellMorn: 'Gazeteee! Liman Gazetesi!', gzOnGround: 'Özel sayı!', gzFame: 'Şeref Panosu · {n}/{m}', gzArch: 'LİMAN GAZETESİ ARŞİVİ', gzArchN: '{a}/{n} sayı', gzDay: '{d}. GÜN', gzRead: 'OKU', gzShareBtn: 'PAYLAŞ', gzLockedD: 'Bu sayı henüz çıkmadı', gzMissed: 'Bu sayı kaçırıldı', gzMissedD: 'Bu kayıtta o gün çoktan geçmişti', gzOpenRow: 'Açılış sayısı', gzCh1Row: 'Bölüm 1 sonu', gzShareTxt: 'Liman Gazetesi\'nde manşet oldum! Hamsi Koyu\'nu sen de oyna:', gzShareTag: 'KARADENİZ\'DE BİR BALIKÇI LİMANI', gzSaved: '📰 Gazete görseli indirildi', gzShareErr: 'Görsel hazırlanamadı',
     resetAsk: 'Tüm ilerleme silinsin mi?',
@@ -255,7 +255,7 @@ var STR = {
     welcomeCo: '{n} is open for business!', tapStart: '▶ TAP TO BEGIN', skip: 'SKIP ▶▶',
     dayScore: 'Score (total fish)', dayRank: '{s} • #{r}', fishN: '{n} fish',
     tag: 'FROM A TINY PIER TO A GRAND HARBOR',
-    langLbl: 'DİL / LANGUAGE', soundLbl: 'SOUND', zoomLbl: 'VIEW / ZOOM', taxWarn: '🎩 Tomorrow the tax collector Mr. Haşmet will visit the harbor…', taxRiskAsk: '🎩 Careful: Mr. Haşmet comes in {d} day(s) and will ask for about {v}. After this purchase you won\'t have that much; unpaid tax becomes debt, and debt left for three weeks gets the harbor sealed (seizure). Buy anyway?', taxRiskYes: 'BUY ANYWAY', taxPaid: '🧾 Tax receipt: {n} items · −{v}', taxName: 'Tax Collector Mr. Haşmet', guardLbl: 'Alp Er Tunga · on watch', dolphLbl: '🐬 The dolphin is calling you', dolphHint: '🐬 A dolphin is leaping by the west edge of the pier… go to it!', dolphHintN: '🐬 A dolphin is leaping at the north end of the pier… go to it!', taxWarnDebt: '🎩 Mr. Haşmet comes tomorrow! Your debt with interest: {v}. Keep cash in the safe!', taxWarnLast: '⚠ LAST WEEK! If you can\'t pay your {v} debt tomorrow, the harbor will be sealed!', taxDebt: '📕 Unpaid tax added to your debt: {v}. It doubles next week!', taxDebtOff: '✅ Your debt to Mr. Haşmet is cleared', overK: 'HARBOR SEALED', overT: 'SEIZED!', overBy: 'MR. HAŞMET ALWAYS COMES BACK', overGo: 'MAIN MENU', overP: '{c} was sealed over unpaid taxes. Mr. Haşmet seized the {v} in the till; the debt is cleared and reputation fell by 20%. Your {d} days of work are kept: MAIN MENU › PLAY to carry on — and keep money aside for tax this time!', visLbl: 'GRAPHICS', visClassic: 'LOW', visFine: 'HIGH', hapLbl: 'VIBRATION', hapOn: 'ON', hapOff: 'OFF', gfxAsk: 'The game is stuttering a little on this device. Switch graphics to LOW? It will run smoother; you can change it back any time in Settings › GRAPHICS.', gfxAskYes: 'SWITCH TO LOW', gfxLowOn: 'Graphics: LOW',
+    langLbl: 'DİL / LANGUAGE', soundLbl: 'SOUND', zoomLbl: 'VIEW / ZOOM', taxWarn: '🎩 Tomorrow the tax collector Mr. Haşmet will visit the harbor…', taxRiskAsk: '🎩 Careful: Mr. Haşmet comes in {d} day(s) and will ask for about {v}. After this purchase you won\'t have that much; unpaid tax becomes debt, and debt left for three weeks gets the harbor sealed (seizure). Buy anyway?', taxRiskYes: 'BUY ANYWAY', taxPaid: '🧾 Tax receipt: {n} items · −{v}', taxName: 'Tax Collector Mr. Haşmet', guardLbl: 'Alp Er Tunga · on watch', dolphLbl: '🐬 The dolphin is calling you', dolphHint: '🐬 A dolphin is leaping by the west edge of the pier… go to it!', dolphHintN: '🐬 A dolphin is leaping at the north end of the pier… go to it!', taxWarnDebt: '🎩 Mr. Haşmet comes tomorrow! Your debt with interest: {v}. Keep cash in the safe!', taxWarnLast: '⚠ LAST WEEK! If you can\'t pay your {v} debt tomorrow, the harbor will be sealed!', taxDebt: '📕 Unpaid tax added to your debt: {v}. It doubles next week!', taxDebtOff: '✅ Your debt to Mr. Haşmet is cleared', overK: 'HARBOR SEALED', overT: 'SEIZED!', overBy: 'MR. HAŞMET ALWAYS COMES BACK', overGo: 'MAIN MENU', overP: '{c} was sealed over unpaid taxes. Mr. Haşmet seized the {v} in the till; the debt is cleared and reputation fell by 20%. Your {d} days of work are kept: MAIN MENU › PLAY to carry on — and keep money aside for tax this time!', visLbl: 'GRAPHICS', visClassic: 'LOW', visFine: 'HIGH', ecoLbl: 'BATTERY SAVER', ecoNote: 'Draws fewer frames, so the phone stays cooler.', hapLbl: 'VIBRATION', hapOn: 'ON', hapOff: 'OFF', gfxAsk: 'The game is stuttering a little on this device. Switch graphics to LOW? It will run smoother; you can change it back any time in Settings › GRAPHICS.', gfxAskYes: 'SWITCH TO LOW', gfxLowOn: 'Graphics: LOW',
     /* v2.16 — Harbor Gazette special issue */
     gzBoy: 'Paperboy', gzYell: 'Breaking news! Harbor Gazette special issue!', gzYellMorn: 'Paaaper! Harbor Gazette!', gzOnGround: 'Special issue!', gzFame: 'Wall of Fame · {n}/{m}', gzArch: 'HARBOR GAZETTE ARCHIVE', gzArchN: '{a}/{n} issues', gzDay: 'DAY {d}', gzRead: 'READ', gzShareBtn: 'SHARE', gzLockedD: 'This issue is not out yet', gzMissedD: 'That day had long passed in this save', gzMissed: 'You missed this issue', gzOpenRow: 'First issue', gzCh1Row: 'End of Chapter 1', gzShareTxt: 'I made the Harbor Gazette headlines! Play Hamsi Koyu too:', gzShareTag: 'A FISHING HARBOR ON THE BLACK SEA', gzSaved: '📰 Newspaper image downloaded', gzShareErr: 'Could not prepare the image',
     resetAsk: 'Erase all progress?',
@@ -469,7 +469,7 @@ function UP(s) {
 /* ---------------- canvas / pixel ---------------- */
 var CHS = { on: false, t: 0, dur: 80, pts: null };   /* v2.24-deneme: bölüm sonu izleme sahnesi (chSceneStart) */
 var cvs = document.getElementById('game');
-var ctx = cvs.getContext('2d');
+var ctx = cvs.getContext('2d'), ctxMain = ctx;
 var ucv = document.getElementById('ui');
 var uctx = ucv.getContext('2d');
 var VW = 0, VH = 0, PXS = 3, zoomLvl = 2, DPR2 = 1;
@@ -481,7 +481,16 @@ var W = 0, H = 0;                 /* sanal (pixel) tuval boyutu */
 var FINE = true, FK = 2, curK = 2;
 var FPSW = { t: 0, n: 0, slow: 0, asked: false };   /* v2.20: düşük grafik önerisi (fpsWatch); loadPref/savePref erken çağrıldığı için burada */
 if (document.body) document.body.classList.add('ince');
-function camT(x, y) { ctx.setTransform(FK, 0, 0, FK, (x || 0) * FK, (y || 0) * FK); }
+/* v2.29.3 — GÖRÜŞ ALANI: ekrana hiç değmeyen çizim tuvale gönderilmez (ölçümde çizimlerin %60'ı ekran dışındaydı; telefon boşuna ısınıyordu).
+   GO geçerli dönüşümün koordinatında ekran dikdörtgenidir; camT ve lokTr günceller. Yalnız ana tuvalde geçerli, portre ve hazır resim çizimlerinde kapalı. */
+var GO = { x0: 0, y0: 0, x1: 1e9, y1: 1e9 };
+function goOut(x0, y0, x1, y1) { return ctx === ctxMain && (x1 < GO.x0 || x0 > GO.x1 || y1 < GO.y0 || y0 > GO.y1); }
+/* dünya noktası (x, y): yanlara w, yukarı h, aşağı d sanat pikseli yer kaplayan nesne ekran dışında mı */
+function goPt(x, y, w, h, d) { var sx = pX(x, y), sy = pY(x, y, 0); return goOut(sx - w, sy - h, sx + w, sy + (d === undefined ? 10 : d)); }
+function camT(x, y) {
+  x = x || 0; y = y || 0; ctx.setTransform(FK, 0, 0, FK, x * FK, y * FK);
+  if (ctx === ctxMain) { GO.x0 = -x; GO.y0 = -y; GO.x1 = W - x; GO.y1 = H - y; if (window.HK_GO_OFF) { GO.x0 = GO.y0 = -1e9; GO.x1 = GO.y1 = 1e9; } }   /* bayrak: test karşılaştırması */
+}
 function setFine(on) {
   FINE = !!on; FK = FINE ? 2 : 1; curK = FK;
   if (document.body) document.body.classList.toggle('ince', FINE);   /* menüler de ince görünüme uyar */
@@ -500,7 +509,7 @@ function resize() {
   cvs.width = W * FK; cvs.height = H * FK; curK = FK;
   ctx.imageSmoothingEnabled = false;
   DPR2 = Math.min(2, window.devicePixelRatio || 1);
-  ucv.width = Math.round(VW * DPR2); ucv.height = Math.round(VH * DPR2);
+  ucv.width = Math.round(VW * DPR2); ucv.height = Math.round(VH * DPR2); uiSig = '';
 }
 
 /* ---- dünya yazıları: tam çözünürlüklü üst katman ---- */
@@ -538,16 +547,16 @@ function uiFont(px) { return 'bold ' + px + 'px "Pixelify Sans",ui-monospace,mon
    (🏚️ 🏛️ …) içeren metni center hizasında kutunun ortasından BAŞLATIP sağa taşırıyordu (kutu doğru, yazı kayık). */
 /* v2.29: aynı etiketler her karede yeniden ölçülmesin (yazı tipi + metin → genişlik); yazı tipi yüklenince boşalır */
 var TXTW = new Map();
-function textW(g, s) {
-  var k = g.font + '|' + s, w = TXTW.get(k);
+function textW(g, s, f) {                                 /* f: bilinen yazı tipi boyu (g.font okumak her seferinde yeniden biçimleme demek) */
+  var k = (f || g.font) + '|' + s, w = TXTW.get(k);
   if (w === undefined) { if (TXTW.size > 800) TXTW.clear(); w = g.measureText(s).width; TXTW.set(k, w); }
   return w;
 }
-if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { TXTW.clear(); });
-function textAt(g, s, x, align) {
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { TXTW.clear(); UIP.clear(); uiSig = ''; });
+function textAt(g, s, x, align, f) {
   g.textAlign = 'left';
   if (align === 'left') return x;
-  var w = textW(g, s);
+  var w = textW(g, s, f);
   return align === 'right' ? x - w : x - w / 2;
 }
 /* pixel joystick: koyu taban halkası + altın topuz + yön oku */
@@ -571,11 +580,54 @@ function drawJoystick(jx, jy, dx, dy, a) {
   px(kx - 3, ky - 4, 2, 2, '#fff4c8');
   ctx.restore();
 }
+/* v2.29.3: yazı katmanı yalnız değişince temizlenip çizilir (oyuncu dururken yazılar da duruyorsa bu tuval hiç ellenmez);
+   yazı tipi de yalnız boy değişince atanır */
+var uiSig = '';
+/* v2.29.3: aynı yazı (×3, Ambar, 12/18 …) her karede harf harf yeniden çizilmez; bir kez küçük resme dökülür, sonra tek kopyalama */
+var UIP = new Map();
+function uiPic(q) {
+  var k = q.t + '|' + (q.sz || 0) + '|' + (q.c || '') + '|' + (q.o || '') + '|' + (FINE ? 1 : 0) + DPR2 + '|' + q.s, P = UIP.get(k);
+  if (P) return P;
+  if (UIP.size > 260) UIP.clear();
+  var cv = document.createElement('canvas'), g = cv.getContext('2d'), lev = q.t !== 3, fs = !lev ? q.sz : q.t === 2 ? 9.5 : q.t === 4 ? 10.5 : q.t === 5 ? 9 : 10;
+  g.font = uiFont(fs);
+  var tw = textW(g, q.s, fs), w = lev ? Math.round(tw) + 9 : tw, h = fs + 6, up = Math.ceil(fs * 1.25) + 3;
+  cv.width = Math.ceil((lev ? w : tw + 8) * DPR2); cv.height = Math.ceil((lev ? h + 2 : up + Math.ceil(fs * 0.45) + 3) * DPR2);
+  g.setTransform(DPR2, 0, 0, DPR2, 0, 0); g.font = uiFont(fs); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  if (lev) {
+    if (FINE) {                                       /* v2.13 ince: köşesi kırık, gölgeli, tek çizgi kenarlı sade levha */
+      g.fillStyle = 'rgba(6,16,24,.35)'; g.fillRect(2, h, w - 3, 2);
+      g.fillStyle = '#0a1a27'; g.fillRect(1, 0, w - 2, h); g.fillRect(0, 1, w, h - 2);
+      g.fillStyle = q.t === 5 ? 'rgba(66,70,74,.94)' : q.t === 4 ? 'rgba(58,16,12,.96)' : q.t === 1 ? 'rgba(22,44,64,.95)' : 'rgba(31,62,88,.95)';
+      g.fillRect(1, 1, w - 2, h - 2);
+      g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(2, 1, w - 4, 1);
+    } else {
+      g.fillStyle = '#0a1a27'; g.fillRect(0, 0, w, h);
+      g.fillStyle = q.t === 5 ? 'rgba(66,70,74,.92)' : q.t === 4 ? 'rgba(58,16,12,.94)' : q.t === 1 ? 'rgba(20,41,60,.92)' : 'rgba(29,58,82,.92)';
+      g.fillRect(2, 2, w - 4, h - 4);
+    }
+    g.fillStyle = q.t === 1 ? '#c9a15e' : q.t === 5 ? '#9a9ea2' : '#7a9ab0';       /* kilim çentiği: üst kenarda iki altın nokta */
+    g.fillRect(2, 2, 2, 1); g.fillRect(w - 4, 2, 2, 1);
+    g.fillStyle = q.c || '#f4e9d2'; g.fillText(q.s, Math.round((w - tw) / 2), h - 5);
+  } else {
+    g.lineWidth = 3; g.strokeStyle = q.o || 'rgba(10,26,39,.92)'; g.lineJoin = 'round';
+    g.strokeText(q.s, 3, up); g.fillStyle = q.c || '#f4e9d2'; g.fillText(q.s, 3, up);
+  }
+  P = { cv: cv, w: w, h: h, up: up }; UIP.set(k, P); return P;
+}
 function renderUI() {
   trimLabels();
-  uctx.setTransform(DPR2, 0, 0, DPR2, 0, 0);
-  uctx.clearRect(0, 0, VW, VH);
-  uctx.textAlign = 'left'; uctx.textBaseline = 'alphabetic';
+  var sg = '', vis = 0, n0;
+  for (n0 = 0; n0 < uiQ.length; n0++) {
+    var q0 = uiQ[n0]; q0._x = Math.round(uiX(q0.x, q0.y, q0.dx)); q0._y = Math.round(uiY(q0.x, q0.y, q0.z, q0.dy));
+    if (q0._x < -160 || q0._x > VW + 160 || q0._y < -60 || q0._y > VH + 60) continue;
+    uiQ[vis++] = q0; sg += q0.t + ',' + q0._x + ',' + q0._y + ',' + q0.s + ',' + (q0.c || '') + ',' + Math.round(q0.a * 50) + ',' + (q0.sz || 0) + (q0.o || '') + ';';
+  }
+  uiQ.length = vis; sg += FINE;
+  if (sg === uiSig) { uiQ.length = 0; return; }
+  uiSig = sg;
+  uctx.setTransform(1, 0, 0, 1, 0, 0);
+  uctx.clearRect(0, 0, ucv.width, ucv.height);
   var taken = [];
   function hits(r) {
     for (var k = 0; k < taken.length; k++) {
@@ -585,45 +637,22 @@ function renderUI() {
     return false;
   }
   for (var i = 0; i < uiQ.length; i++) {
-    var q = uiQ[i];
-    var cx = Math.round(uiX(q.x, q.y, q.dx)), cy = Math.round(uiY(q.x, q.y, q.z, q.dy));
-    if (cx < -160 || cx > VW + 160 || cy < -60 || cy > VH + 60) continue;
+    var q = uiQ[i], cx = q._x, cy = q._y, P;
     q.s = noLig(q.s);
     uctx.globalAlpha = q.a;
     if (q.t === 1 || q.t === 2 || q.t === 4 || q.t === 5) {     /* v2.18-deneme: t=5 gri "⏸ Bekliyor" rozeti */
-      var fs = q.t === 2 ? 9.5 : q.t === 4 ? 10.5 : q.t === 5 ? 9 : 10;
-      uctx.font = uiFont(fs);
-      var w = Math.round(textW(uctx, q.s)) + 9, h = fs + 6;
-      var rect = { x: cx - w / 2, y: cy - h, w: w, h: h };
-      if (VW && w < VW - 8) { rect.x = clamp(rect.x, 4, VW - w - 4); cx = rect.x + w / 2; }   /* v0.9: ekrandan taşmasın */
+      P = uiPic(q);
+      var w = P.w, h = P.h, rect = { x: cx - w / 2, y: cy - h, w: w, h: h };
+      if (VW && w < VW - 8) rect.x = clamp(rect.x, 4, VW - w - 4);                       /* v0.9: ekrandan taşmasın */
       for (var tr = 0; tr < 5 && hits(rect); tr++) rect.y -= h + 2;
       if (hits(rect)) continue;                       /* yer yoksa hiç çizme */
       taken.push(rect);
-      cy = rect.y + h;
-      if (FINE) {                                     /* v2.13 ince: köşesi kırık, gölgeli, tek çizgi kenarlı sade levha */
-        uctx.fillStyle = 'rgba(6,16,24,.35)'; uctx.fillRect(rect.x + 2, rect.y + h, w - 3, 2);
-        uctx.fillStyle = '#0a1a27'; uctx.fillRect(rect.x + 1, rect.y, w - 2, h); uctx.fillRect(rect.x, rect.y + 1, w, h - 2);
-        uctx.fillStyle = q.t === 5 ? 'rgba(66,70,74,.94)' : q.t === 4 ? 'rgba(58,16,12,.96)' : q.t === 1 ? 'rgba(22,44,64,.95)' : 'rgba(31,62,88,.95)';
-        uctx.fillRect(rect.x + 1, rect.y + 1, w - 2, h - 2);
-        uctx.fillStyle = 'rgba(255,255,255,.10)'; uctx.fillRect(rect.x + 2, rect.y + 1, w - 4, 1);
-      } else {
-      uctx.fillStyle = '#0a1a27'; uctx.fillRect(rect.x, rect.y, w, h);
-      uctx.fillStyle = q.t === 5 ? 'rgba(66,70,74,.92)' : q.t === 4 ? 'rgba(58,16,12,.94)' : q.t === 1 ? 'rgba(20,41,60,.92)' : 'rgba(29,58,82,.92)';
-      uctx.fillRect(rect.x + 2, rect.y + 2, w - 4, h - 4);
-      }
-      /* kilim çentiği: üst kenarda iki altın nokta */
-      uctx.fillStyle = q.t === 1 ? '#c9a15e' : q.t === 5 ? '#9a9ea2' : '#7a9ab0';
-      uctx.fillRect(rect.x + 2, rect.y + 2, 2, 1); uctx.fillRect(rect.x + w - 4, rect.y + 2, 2, 1);
-      uctx.fillStyle = q.c || '#f4e9d2';
-      uctx.fillText(q.s, Math.round(textAt(uctx, q.s, cx)), cy - 5);
+      uctx.drawImage(P.cv, Math.round(rect.x * DPR2), Math.round(rect.y * DPR2));
     } else {
-      uctx.font = uiFont(q.sz);
-      uctx.lineWidth = 3; uctx.strokeStyle = q.o || 'rgba(10,26,39,.92)'; uctx.lineJoin = 'round';
-      var tw = textW(uctx, q.s), tx = Math.round(textAt(uctx, q.s, cx));
-      if (cx > 0 && cx < VW && tw < VW - 8) tx = Math.round(clamp(tx, 4, VW - tw - 4));   /* v2.29.3: sahibi ekrandaysa yazı kenardan taşmasın (Merhaba! Ben ...) */
-      uctx.strokeText(q.s, tx, cy);
-      uctx.fillStyle = q.c || '#f4e9d2';
-      uctx.fillText(q.s, tx, cy);
+      P = uiPic(q);
+      var tx = Math.round(cx - P.w / 2);
+      if (cx > 0 && cx < VW && P.w < VW - 8) tx = Math.round(clamp(tx, 4, VW - P.w - 4));   /* v2.29.3: sahibi ekrandaysa yazı kenardan taşmasın (Merhaba! Ben ...) */
+      uctx.drawImage(P.cv, Math.round((tx - 3) * DPR2), Math.round((cy - P.up) * DPR2));
     }
   }
   uctx.globalAlpha = 1;
@@ -3667,7 +3696,8 @@ var termsOK = false, hiddenRuns = [];  /* v2.11: topluluk kuralları kabul edild
 /* v2.12 — giriş onayı: 0 henüz sorulmadı, 1 kabul (çevrimiçi), -1 çevrimdışı oyna. Onay yokken sunucuya hiçbir şey gitmez. */
 var consent = 0, CONSENT_VER = 1;
 var onlineAsked = false;              /* KVKK aydınlatma: bilgilendirme bir kez gösterildi mi — gösterilmeden hiçbir şey gönderilmez */
-function savePref() { Store.set(PREF_KEY, JSON.stringify({ lang: lang, snd: volLvl, zoom: zoomLvl, mus: musicEnabled ? 1 : 0, mp: musicPick, onn: onlineAsked ? 1 : 0, vol: [VOL.mus, VOL.sfx, VOL.amb], trm: termsOK ? 1 : 0, hid: hiddenRuns.slice(-200), cns: consent, cnsV: CONSENT_VER, vis: FINE ? 1 : 0, gfa: FPSW.asked ? 1 : 0, hap: HAP.on ? 1 : 0 })); }
+var ecoWish = false;                                                  /* tercih FPSL'den önce okunur, orada uygulanır */
+function savePref() { Store.set(PREF_KEY, JSON.stringify({ lang: lang, snd: volLvl, zoom: zoomLvl, mus: musicEnabled ? 1 : 0, mp: musicPick, onn: onlineAsked ? 1 : 0, vol: [VOL.mus, VOL.sfx, VOL.amb], trm: termsOK ? 1 : 0, hid: hiddenRuns.slice(-200), cns: consent, cnsV: CONSENT_VER, vis: FINE ? 1 : 0, gfa: FPSW.asked ? 1 : 0, hap: HAP.on ? 1 : 0, eco: FPSL.eco ? 1 : 0 })); }
 function loadPref() {
   try {
     var d = JSON.parse(Store.get(PREF_KEY) || 'null'); if (!d) return;
@@ -3676,6 +3706,7 @@ function loadPref() {
     if (d.zoom) zoomLvl = d.zoom;
     if (d.vis === 0 || d.vis === 1) setFine(d.vis === 1);              /* v2.13: Görünüm — Klasik / İnce (v2.20: GRAFİK DÜŞÜK / YÜKSEK) */
     if (d.gfa) FPSW.asked = true;
+    if (d.eco) { ecoWish = true; if (typeof FPSL === 'object') FPSL.eco = true; }
     if (d.hap === 0 || d.hap === 1) HAP.on = d.hap === 1;                /* v2.29: titreşim tercihi */                                       /* v2.20: düşük grafik önerisi bu cihazda bir kez soruldu */
     if (d.mus !== undefined) musicEnabled = !!d.mus;
     if (typeof d.mp === 'number') musicPick = d.mp >= 0 && d.mp < SONGS.length ? d.mp | 0 : -1;
@@ -5491,7 +5522,7 @@ function updateFx(dt) {
    ========================================================= */
 var F7 = '7px "Pixelify Sans",monospace',
     F8 = '8px "Pixelify Sans",monospace', F10 = '10px "Pixelify Sans",monospace';
-function px(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(R(x), R(y), Math.max(1, R(w)), Math.max(1, R(h))); }
+function px(x, y, w, h, c) { if (ctx === ctxMain && (x > GO.x1 + 1 || y > GO.y1 + 1 || x + w < GO.x0 - 1 || y + h < GO.y0 - 1)) return; ctx.fillStyle = c; ctx.fillRect(R(x), R(y), Math.max(1, R(w)), Math.max(1, R(h))); }
 /* Hamsi Koyu bayrağı (oyunun logosu): lacivert deniz, üstte kırmızı-krem tente şeridi, gümüş hamsi, turuncu kuyruk, altın sikke.
    hkFlagPx(i, j, w, h): bayrağın (i, j) pikselinin rengi; her boyda (9x6 … 28x18) okunur kalacak şekilde ölçeklenir. */
 function hkFlagPx(i, j, w, h) {
@@ -6215,7 +6246,31 @@ var WORK_FIT = {
   asci:      { coat: '#f4f1ea', coat2: '#ffffff', chefHat: true, apron: '#e6e0d2', sash: '#a83d2b', must: true, pants: '#3a3a3a' },
   balikci:   { coat: '#2f7f86', coat2: '#4a9aa0', knit: '#e8ddc8', beanie: '#8d2a2a', beard: true, pants: '#2b3a45' }   /* v2.18-deneme */
 };
+/* v2.29.3: aynı kişinin kıyafeti her karede yeniden kurulmaz; değişmeyen kıyafetin çizim anahtarı da bir kez üretilir (_k gizli alan: kopyaya geçmez) */
+function fitSabit(o) { Object.defineProperty(o, '_k', { value: '', writable: true }); return o; }
 function workerOutfit(w) {
+  var g = w.role + '|' + w.name + '|' + w.tone + '|' + w.hairI;
+  if (!w._wo || w._wg !== g) { w._wo = fitSabit(workerFit(w)); w._wg = w.role + '|' + w.name + '|' + w.tone + '|' + w.hairI; }
+  w._wo.face = w.face; w._wo.mood = w._wo.walk = undefined;
+  return w._wo;
+}
+/* v2.29.3: işi olmayan (7 sn'den uzun boş bekleyen) personel ince belli bardakta çay içer; iş çıkınca bardak gider. Yalnız görüntü. */
+function crewTea(w) {
+  var still = Math.abs(w.vx || 0) + Math.abs(w.vy || 0) < 0.05 && !w.carry.length && !((w.act || 0) > 0.05);
+  w._dur = still ? (w._dur || 0) + FDT : 0;
+  return w._dur > 7 && (w._dur + wHash(w) % 9) % 17 < 10;
+}
+function crewDraw(w) {
+  var o = workerOutfit(w), tea = crewTea(w);
+  if (tea) {
+    if (w._to !== o) { var k, c = {}; for (k in o) c[k] = o[k]; c.el = 'cay'; w._tc = fitSabit(c); w._to = o; }
+    w._tc.face = o.face; o = w._tc;
+  }
+  drawPersonAt(w, o);
+  if (tea && window.HKA && HKA.perAnim && curK > 1 && yardScale(w.x, w.y) >= 0.999 && !goPt(w.x, w.y, 40, 80, 10)) HKA.perAnim(w, 'buhar', o.face > 0 ? 1 : -1, o.tall, o.short);
+  drawRoleTag(w);
+}
+function workerFit(w) {
   var f = WORK_FIT[w.role] || WORK_FIT.hamal, o = {}, k;
   for (k in f) o[k] = f[k];
   o.skin = PAL.skin[(w.tone === undefined ? (w.tone = irnd(0, 3)) : w.tone)];
@@ -6548,6 +6603,11 @@ function perOf(cu) {
    Koylu tipleri ilk gelişinde kendi kılığıyla görünür (deftere öyle geçer), sonraki gelişlerinde yerini yeni bir yolcu alır; sabır, sipariş
    ve fiyat yine tipin kendisinden gelir. Önce en az görülen kılık seçilir: bütün kılıklar birer kez geçmeden aynısı dönmez. Hepsi
    bitince (1000+ müşteri) yeniden rastgele. */
+/* v2.29.3: kılığa özgü küçük canlandırma (art/karakter.js HKA.perAnim). Yalnız görüntü. */
+var PER_ANIM = { muzisyen: 'nota', davul: 'nota', akordeon: 'nota', keman: 'nota', kemence: 'nota', tulum: 'nota', baglama: 'nota', kontrbas: 'nota', teyp: 'nota', dj: 'nota',
+  arici: 'ari', cicekci: 'kelebek', cicektac: 'kelebek', bahcivan: 'kelebek', kelebek: 'kelebek', fotograf: 'flas', selfie: 'flas', belgesel: 'flas',
+  sihirbaz: 'yildiz', kahraman: 'yildiz', sampiyon: 'yildiz', kral: 'yildiz', astronot: 'yildiz', cayci: 'buhar', firinci: 'buhar', dalis: 'damla', sorf: 'damla', maskot: 'damla',
+  kedici: 'kalp', bebek: 'kalp', hediye: 'kalp', kayakci: 'kar', robot: 'isik' };
 var PER_LAST = [];
 function perNext() {
   var q = perQ(), nL = PER_L.length, nC = PER_C.length, cnt = {}, cc = {}, k, i, min = 1e9, pool = [], ci = [];
@@ -6637,7 +6697,7 @@ function perLoad(a) {
 }
 function custOutfit(cu) {
   if (cu.spec && specById(cu.spec)) return specOutfit(specById(cu.spec), cu.face);
-  var pq = perOf(cu); if (pq) return perFit(pq, cu.face);   /* v2.29: dünyadan yolcu */
+  var pq = perOf(cu); if (pq) { if (cu._pi !== pq.id) { cu._pi = pq.id; cu._po = fitSabit(perFit(pq, cu.face)); } cu._po.face = cu.face; cu._po.mood = cu._po.walk = undefined; return cu._po; }   /* v2.29: dünyadan yolcu */
   var t = cu.type, f = CUST_FIT[t.id] || {}, o = {}, k;
   for (k in f) o[k] = f[k];
   o.coat = t.coat; o.coat2 = t.coat2;
@@ -6731,7 +6791,11 @@ function drawCustomer(cu) {
   if (spq && spq.moon && cu.state !== 'wait') o.face = -o.face;                 /* v1.1: moonwalk */
   if (spq && spq.dance && cu.state === 'wait') { cu.z = Math.abs(Math.sin((cu.fidget || 0) * 5)) * 4; if (Math.sin((cu.fidget || 0) * 2.5) > 0) o.face = -o.face; }   /* v2.29: yükseklik piksel; 0,18 iken dans görünmüyordu */
   if (cu.state === 'leave' && cu.happyLeave !== false && !cu.flee && !cu.ferry && (cu.leaveT || 0) < 0.5) cu.z = Math.abs(Math.sin((cu.leaveT || 0) / 0.5 * Math.PI * 2)) * 5;   /* v2.29: siparişi tamamlanan sevinçten iki kez zıplar */
+  var pan = cu._po && o === cu._po ? PER_ANIM[cu._pi.slice(cu._pi.indexOf('.') + 1)] : null;                 /* v2.29.3: kılığa özgü küçük canlandırma */
+  if (pan === 'nota' && cu.state === 'wait' && !cu.z) cu.z = Math.sin((gameT + (cu.fidget || 0)) * 5.2) > 0.2 ? 1 : 0;       /* çalarken hafifçe sallanır */
+  o.wave = cu._po && o === cu._po && cu.state === 'wait' && cu.hiT > 0.15 && cu.hiT < 1.75 ? 1 + (Math.floor(cu.hiT * 5) & 1) : 0;   /* selam verirken el sallar */
   drawPersonAt(cu, o);
+  if (pan && window.HKA && HKA.perAnim && curK > 1 && yardScale(cu.x, cu.y) >= 0.999 && !goPt(cu.x, cu.y, 40, 80, 10)) HKA.perAnim(cu, pan, o.face > 0 ? 1 : -1, o.tall, o.short);
   cu.z = z0;
   if (cu.umb) drawUmbrella(cu, o);          /* v2.26: yağmurda şemsiye (ince modda HKA.drawUmbrella) */
   if (cu.spec) drawSpecialTag(cu);
@@ -8978,7 +9042,7 @@ function render() {
   for (i = 0; i < workers.length; i++) (function (w) {
     var col = w.role === 'hamal' ? '#4f7fae' : w.role === 'filetocu' ? '#5f8f6a' : w.role === 'tezgahtar' ? '#b8624a' : '#7a6ba8';
     push(w.x + w.y + 0.15, function () {
-      quietDraw(w.zone, w.x, w.y, function () { if (ROLES[w.role].lok) lokCrewDraw(w); else { drawPersonAt(w, workerOutfit(w)); drawRoleTag(w); } });
+      quietDraw(w.zone, w.x, w.y, function () { if (ROLES[w.role].lok) lokCrewDraw(w); else crewDraw(w); });
     });
   })(workers[i]);
   push(player.x + player.y + 0.25, function () {
@@ -9022,7 +9086,7 @@ function render() {
   if (S.started) drawWeather();             /* v2.26 — lodos: yağmur çizgileri + koyu ton */
   if (S.started) dayTint();                 /* v1.2 — sabah/gündüz/akşam tonu */
   if (tg) drawTutEdge(tg);                  /* v1.9 — hedef ekran dışındaysa kenarda ok */
-  ctx.translate(camOX, camOY);
+  camT(camOX, camOY);
   renderUI();
   if (ARR.on) arrFrame();
   camT(0, 0);
@@ -9099,6 +9163,7 @@ function applyLang() {
   el.setSound.textContent = T('soundLbl'); el.setZoom.textContent = T('zoomLbl');
   (function () { var a = document.getElementById('setVis'), b = document.getElementById('visClassic'), c = document.getElementById('visFine'); if (a) a.textContent = T('visLbl'); if (b) b.textContent = T('visClassic'); if (c) c.textContent = T('visFine'); })();
   (function () { var a = document.getElementById('setHap'), b = document.getElementById('hapOn'), c = document.getElementById('hapOff'); if (a) a.textContent = T('hapLbl'); if (b) b.textContent = T('hapOn'); if (c) c.textContent = T('hapOff'); })();
+  [['setEco', 'ecoLbl'], ['ecoOn', 'hapOn'], ['ecoOff', 'hapOff'], ['ecoNote', 'ecoNote']].forEach(function (q) { var e = document.getElementById(q[0]); if (e) e.textContent = T(q[1]); });
   (function () { var a = document.getElementById('setTheme'), k = document.getElementById('thK'); if (a) a.textContent = T('themeLbl'); if (k) k.textContent = T('themeClassic'); })();
   syncEmekUI();                                    /* v2.18-deneme */
   el.setOnline.textContent = T('onlineLbl'); syncOnlineLbl();
@@ -9252,7 +9317,7 @@ function syncHUD(dt) {
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) hcl(el.toast, 'on', 0); }
   if (cfT > 0) { cfT -= dt; if (cfT <= 0 && cfId) { cfId = null; renderBar(); } }
   barLiveRefresh(dt);
-  barHot();
+  if ((hotT -= dt) <= 0) { hotT = 0.25; barHot(); }   /* v2.29.3: saniyede 4 kez yeter (eskiden her kare) */
   syncTradeBtn(); syncMeydanBtn(); syncStallBtn();
   ofRefresh -= dt;
   if (ofRefresh <= 0) {
@@ -9817,6 +9882,7 @@ function bindProjExtra() {
     };
   });
 }
+var hotT = 0, DTABS = null;
 function barHot() {
   var hot = { area: false, level: false, build: false, proj: false, serv: false, staff: false }, i;
   for (i = 1; i < AREAS.length; i++) if (AREAS[i].locked && !AREAS[i - 1].locked && !(AREAS[i].lok && window.HK_LOK_OFF) && S.rep >= AREAS[i].rep && S.cash >= emekCost(AREAS[i].cost)) hot.area = true;
@@ -9835,8 +9901,8 @@ function barHot() {
     if (slv === 0) { if (!servLockReason(sd) && S.cash >= upCost(sCost(sd.lv[0].c))) hot.serv = true; }
     else if (slv < 5 && S.cash >= upCost(sCost(sd.lv[slv].c))) hot.serv = true;
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.dtab'), function (b) {
-    b.classList.toggle('hot', !!hot[b.dataset.t] && barTab !== b.dataset.t);
+  Array.prototype.forEach.call(DTABS || (DTABS = document.querySelectorAll('.dtab')), function (b) {
+    hcl(b, 'hot', !!hot[b.dataset.t] && barTab !== b.dataset.t);
   });
 }
 Array.prototype.forEach.call(document.querySelectorAll('.dtab'), function (b) {
@@ -10344,6 +10410,14 @@ Array.prototype.forEach.call(document.querySelectorAll('#hapSeg button'), functi
     savePref(); sfx.tap(); if (HAP.on) { HAP.last = 0; HAP.go(30, 0); }
   };
 });
+/* v2.29.3 — Pil tasarrufu: 30 kare. Varsayılan KAPALI; oyuncu kendi telefonunda dener. */
+Array.prototype.forEach.call(document.querySelectorAll('#ecoSeg button'), function (b) {
+  b.onclick = function () {
+    FPSL.eco = b.dataset.p === '1';
+    Array.prototype.forEach.call(document.querySelectorAll('#ecoSeg button'), function (o) { o.classList.toggle('on', o === b); });
+    savePref(); sfx.tap();
+  };
+});
 el.setBtn.onclick = function () { el.startScreen.classList.add('hidden'); openSettings(false); };
 el.setClose.onclick = function () {
   var from = el.settingsScreen.dataset.from;
@@ -10441,6 +10515,7 @@ function syncSettingsUI() {
   Array.prototype.forEach.call(document.querySelectorAll('#zoomSeg button'), function (o) { o.classList.toggle('on', parseInt(o.dataset.z, 10) === zoomLvl); });
   Array.prototype.forEach.call(document.querySelectorAll('#visSeg button'), function (o) { o.classList.toggle('on', (o.dataset.v === '1') === FINE); });
   Array.prototype.forEach.call(document.querySelectorAll('#hapSeg button'), function (o) { o.classList.toggle('on', (o.dataset.h === '1') === HAP.on); });
+  Array.prototype.forEach.call(document.querySelectorAll('#ecoSeg button'), function (o) { o.classList.toggle('on', (o.dataset.p === '1') === FPSL.eco); });
   syncEmekUI();                                    /* v2.18-deneme */
 }
 
@@ -10451,7 +10526,7 @@ var last = 0, saveT = 0;
 /* v2.20 — GRAFİK: YÜKSEK (ince) bu cihazda akıcı değilse (6 sn'lik iki ardışık ölçümde < 30 kare/sn) cihaz başına bir kez DÜŞÜK (klasik) önerilir.
    Klasik çizim tuvali 2 kat düşük çözünürlükte açar (≈4 kat az piksel). Sekme arkadayken ve testlerde (window.HK_FPS_OFF) ölçmez. */
 function fpsWatch(raw) {
-  if (!FINE || FPSW.asked || window.HK_FPS_OFF || document.hidden || raw <= 0 || raw > 0.5) { FPSW.t = 0; FPSW.n = 0; return; }
+  if (!FINE || FPSL.eco || FPSW.asked || window.HK_FPS_OFF || document.hidden || raw <= 0 || raw > 0.5) { FPSW.t = 0; FPSW.n = 0; return; }
   FPSW.t += raw; FPSW.n++;
   if (FPSW.t < 6) return;
   var fps = FPSW.n / FPSW.t; FPSW.t = 0; FPSW.n = 0;
@@ -10466,8 +10541,14 @@ function fpsWatch(raw) {
 /* v2.29: müşteri canlandırmaları gerçek geçen süreyle ilerler (FDT). Eskiden her çizimde sabit 0,016 sn eklenirdi:
    120 Hz telefonda kalp, selam ve kıpırdanma iki kat hızlı, takılan telefonda yavaş oynuyordu. */
 var pauseFr = 5, FDT = 0.016;
+/* v2.29.3 — KARE SINIRI: 90/120/144 Hz telefonlarda tarayıcı saniyede 120 kez çizdiriyor, oyun iki kat iş yapıp ısıtıyordu; artık
+   saniyede en çok ~60 kare. Ayarlar › PİL TASARRUFU açıksa 30 kare (adım 32 ms: 60 Hz'te tam iki karede bir). Oyun hızı değişmez (dt).
+   Adım bilerek 16,67'nin altında: 60 Hz ekranda hiç kare atlanmaz. */
+var FPSL = { eco: ecoWish, next: 0 };
 function frame(ts) {
   requestAnimationFrame(frame);
+  if (ts < FPSL.next - 2) return;
+  var stp = FPSL.eco ? 32 : 16; FPSL.next = ts - FPSL.next > stp ? ts + stp : FPSL.next + stp;
   var rawDt = (ts - last) / 1000 || 0, dt = Math.min(0.05, rawDt);
   last = ts;
   seaBedSet(!!(S.started && !intro.on && !paused && !document.hidden && volLvl >= 2 && soundOn && audioReady));   /* v2.1: deniz yatağı */
@@ -15133,6 +15214,7 @@ function drawPersonAt(a, o, after) {
   drawScaled(a, sc, function () { drawPerson(a, o); if (after) after(); });
 }
 function drawScaled(a, sc, fn) {
+  if (goPt(a.x, a.y, 34, 90, 12)) return;                           /* v2.29.3: ekran dışında ara tuvale hiç çizme */
   var bw = 40, bh = 72, foot = 6, k = curK;                       /* v2.13: ara tuval de ince ölçekte */
   if (!_mini) _mini = document.createElement('canvas');
   if (_mini.width !== bw * k) { _mini.width = bw * k; _mini.height = bh * k; }
@@ -19905,10 +19987,16 @@ var LOK = {
   saz: { x: 33.6, y: 14.9, hw: 0.45, hh: 0.45 }          /* bahçe (KD köşe) */
 };
 function lokFineFix() { return curK > 1 && !!(window.HKA && HKA.lokV2 && HKA.drawLokFix); }   /* ince modda lokanta eşyasını sanat çiziyor mu (kapı levhası) */
-function lokTr(fn) { ctx.save(); ctx.translate(pX(LOK_OX, LOK_OY), pY(LOK_OX, LOK_OY, 0)); fn(); ctx.restore(); }   /* ev/teras çizimi: tasarım koordinatları → gerçek yer */
+function lokTr(fn) {
+  var dx = pX(LOK_OX, LOK_OY), dy = pY(LOK_OX, LOK_OY, 0), m = ctx === ctxMain;
+  ctx.save(); ctx.translate(dx, dy); if (m) { GO.x0 -= dx; GO.x1 -= dx; GO.y0 -= dy; GO.y1 -= dy; }
+  fn();
+  ctx.restore(); if (m) { GO.x0 += dx; GO.x1 += dx; GO.y0 += dy; GO.y1 += dy; }
+}   /* ev/teras çizimi: tasarım koordinatları → gerçek yer */
 var LOK_PAT = [{ x0: 13.9, y0: 19.8, x1: 15.0, y1: 21.0 }];   /* v2.22: kapının önü (yoldan) + meydandan arka kapıya taş patika */   /* yoldan kapıya taş patika (yatay kol + köşeden kapıya dikey kol) */
 /* v2.23 — meydan ile lokanta arazisi arası alçak taş duvar: ön (güney) yüzü, üst başlığı ve doğu ucu; lokanta kilitliyken de durur */
 function drawLokWallSeg(x0, x1) {
+  if (goOut(pX(x0, LOK_NWALL.y1) - 40, pY(x0, LOK_NWALL.y0, 0) - 40, pX(x1, LOK_NWALL.y0) + 40, pY(x1, LOK_NWALL.y1, 0) + 40)) return;
   var W = LOK_NWALL, y1 = W.y1, H = 6, i, sx0 = R(pX(x0, y1)), sx1 = R(pX(x1, y1));
   quad([[pX(x0, y1), pY(x0, y1, 0)], [pX(x1, y1), pY(x1, y1, 0)], [pX(x1, y1), pY(x1, y1, H)], [pX(x0, y1), pY(x0, y1, H)]], '#9a927e');   /* ön yüz */
   isoQuad(x0, W.y0, x1 - x0, y1 - W.y0, H, '#c0b8a2');                                                                                  /* üst başlık */
@@ -22398,6 +22486,11 @@ function hookLok(name, f0) {
   drawLokHouse = hookV3('drawLokHouse', drawLokHouse);   /* v2.22: yalnız HKA.lokV3 iken ince. o: {part: 'back'|'front', x0, y0, x1, y1 (ev ayak izi, dünya koordinatı: 15,6–28,8 × 13,5–16,9), area, lv (1–5: Sv3+ cumbalı üst kat), star, t, night, smoke (0–1), door: [x0, x1] (arka duvar kapı boşluğu), dc: {süs id: 1} (ev süsleri: biber, tente, kafes, fenertab, saksi, balkon, kosk), wing: null, v2, v3}; 'back' = iç mekân + arka duvar (istasyonlardan önce), 'front' = doğu duvarı + üst kat + çatı + tabela + baca (sonra) */
   drawLokDecor = hook('drawLokDecor', drawLokDecor);      /* v2.22-deneme: yerdeki süsler. o: {id: 'cicek'|'nazar'|'capa'|'guguk'|'kilim'|'zeytin'|'akvaryum'|'cesme', x, y, hw, hh (ayak izi yarı genişlik/derinlik), t, night, lv} (LOK_DC; saz köşesi drawLokFix k:'saz') */
   drawLokTerrace = hookV3('drawLokTerrace', drawLokTerrace);   /* v2.22: yalnız HKA.lokV3 iken ince. o: {part: 'floor'|'west'|'south'|'top', x0, y0, x1, y1 (ev önü → güney kenar), area (15–36 × 13,2–23,6), house {x0,y0,x1,y1}, tb, lv, star, up:{ter,mez,saz,dol,masa,kapi,tabela}, dc: {süs id: 1}, t, night, gate:{x,y}, gap:[y0,y1] (batı duvarı kapı boşluğu), pergola:{x0,x1,y0,y1}, v2, v3}; floor = taş döşeme + bahçe (yer katmanı), west = batı duvarı (kapı boşluklu), south = güney + doğu alçak duvar + kuzey bahçe çiti (ışık zinciri yalnız dc.isik), top = asma çardak (yalnız dc.cardak = up.ter) */
+  /* v2.29.3: ekran dışındaki küçük nesneler için çizim adı, anahtar ve gölge hesabı da yapılmaz (x, y dünya; w yan, h yukarı, d aşağı sanat pikseli) */
+  function az(f, nk, w, h, d) { return nk ? function (o, a, b, c, e) { if (!goPt(o.x, o.y, w, h, d)) return f(o, a, b, c, e); } : function (x, y, a, b, c, e) { if (!goPt(x, y, w, h, d)) return f(x, y, a, b, c, e); }; }
+  fencePost = az(fencePost, 0, 26, 50, 20); drawLamp = az(drawLamp, 0, 60, 90, 40); shadow = az(shadow, 0, 40, 24, 24); drawEmote = az(drawEmote, 0, 20, 90, 30);
+  drawStack = az(drawStack, 0, 30, 130, 30); drawScenery = az(drawScenery, 1, 70, 120, 40); drawJunk = az(drawJunk, 1, 50, 70, 40); drawRoleTag = az(drawRoleTag, 1, 20, 130, 30);
+  drawPerson = az(drawPerson, 1, 44, 110, 14);
   for (var k in SERV_DRAW) SERV_DRAW[k] = { buzhane: drawBuzhane, restoran: drawRestoran, nakliye: drawNakliye, koop: drawKoop, mezat: drawMezat }[k] || SERV_DRAW[k];
 })();
 /* v2.19-deneme: tabak / kirli tabak ince modda da klasik çizilir (HKA.drawItem bilmediği türü para sanır) */
@@ -22423,7 +22516,7 @@ window.HKG = {
   TW: TW, TH: TH, PAL: PAL, WALK: WALK, ANIM: ANIM, FISH: FISH, LANDX: LANDX, LANDY: LANDY,
   pX: pX, pY: pY, R: R, clamp: clamp, lerp: lerp, px: px, dot: dot, quad: quad, isoQuad: isoQuad, isoBox: isoBox, isoLine: isoLine,
   shade: shade, phase2: phase2, phase4: phase4, envStage: function () { return envStage(); },
-  classic: CLASSIC, camT: camT,
+  classic: CLASSIC, camT: camT, out: goOut, outPt: goPt,
   shadow: function (x, y, r) { return shadow(x, y, r); }, drawStack: function (x, y, items, baseZ, gap) { return drawStack(x, y, items, baseZ, gap); },
   /* başka bir tuvale geçici çizim: k=1 ise kancalar devre dışı kalır (klasik çizim), k=FK ise ince */
   withCtx: function (g, k, fn) { var o = ctx, ok = curK; ctx = g; curK = k; try { return fn(); } finally { ctx = o; curK = ok; } },
@@ -22675,9 +22768,10 @@ if (netOn()) fbFlush();                                  /* açılışta bekleye
 window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /* bağlantı gelince bekleyen görüşler */
 
 window.BT = {
+  fps: FPSL, render: function () { FDT = 0; render(); }, donuk: function (v) { paused = !!v; pauseFr = -1e9; }, kamera: function (x, y) { camTX = camX = pX(x, y); camTY = camY = pY(x, y, 0); },   /* v2.29.3 (test-gorus): donmuş an, seçilen yer */
   noLig: noLig,   /* v2.29 (test) */
   hap: function () { return HAP; },   /* v2.29 (test) */
-  per: { C: PER_C, L: PER_L, of: perOf, q: perQ, count: perCount, total: perTotal, name: perName, portrait: function (cv, pq) { custPortrait(cv, perFit(pq, 1)); }, assign: perAssign, met: perMet },   /* v2.29 (test) */
+  per: { C: PER_C, L: PER_L, of: perOf, q: perQ, count: perCount, total: perTotal, name: perName, portrait: function (cv, pq, w) { var o = perFit(pq, w === 2 ? -1 : 1); o.wave = w; custPortrait(cv, o); }, assign: perAssign, met: perMet },   /* v2.29 (test) */
   rare: { LIST: RARE, got: function (id) { var r = RARE.filter(function (q) { return q.id === id; })[0]; return r ? rareGot(r) : null; }, q: rareQ, found: rareFound, tryAt: rareTry },   /* v2.29 (test) */
   season: { at: seasonAt, now: function () { return season(); }, mul: seasonNetMul, cust: seasonCustMul, ban: seasonBan, vira: viraBismillah, LIST: SEASONS },   /* v2.29 (test) */
   combo: { st: function () { return COMBO; }, serve: comboServe, mul: comboMul, lost: noteDayLost },   /* v2.28 (test) */

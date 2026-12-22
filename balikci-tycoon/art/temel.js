@@ -127,6 +127,7 @@ L.blit = function (s, ax, ay, alpha) {
   if (!s || !s.cv) return;
   var H = G(), g = H.ctx, K = H.K;
   var fx = Math.round(ax * K) + s.x0, fy = Math.round(ay * K) + s.y0;
+  if (H.out(fx / K, fy / K, (fx + s.w) / K, (fy + s.h) / K)) return;   /* v2.29.3: ekran dışı */
   if (alpha !== undefined && alpha < 1) { var ga = g.globalAlpha; g.globalAlpha = ga * alpha; g.drawImage(s.cv, fx / K, fy / K, s.w / K, s.h / K); g.globalAlpha = ga; }
   else g.drawImage(s.cv, fx / K, fy / K, s.w / K, s.h / K);
 };
@@ -135,6 +136,7 @@ L.blitFlip = function (s, ax, ay, alpha) {
   if (!s || !s.cv) return;
   var H = G(), g = H.ctx, K = H.K;
   var fx = Math.round(ax * K), fy = Math.round(ay * K) + s.y0;
+  if (H.out((fx - s.x0 - s.w) / K, fy / K, (fx - s.x0) / K, (fy + s.h) / K)) return;
   g.save(); g.translate(fx / K, 0); g.scale(-1, 1);
   if (alpha !== undefined) g.globalAlpha *= alpha;
   g.drawImage(s.cv, s.x0 / K, fy / K, s.w / K, s.h / K);
@@ -143,7 +145,9 @@ L.blitFlip = function (s, ax, ay, alpha) {
 /* doğrudan ince dikdörtgen: (ax,ay) sanat pikseli çapa + (fx,fy) ince piksel kayma */
 L.fr = function (ax, ay, fx, fy, fw, fh, c) {
   var H = G(), g = H.ctx, K = H.K;
-  g.fillStyle = c; g.fillRect((Math.round(ax * K) + fx) / K, (Math.round(ay * K) + fy) / K, fw / K, fh / K);
+  var x = (Math.round(ax * K) + fx) / K, y = (Math.round(ay * K) + fy) / K;
+  if (H.out(x, y, x + fw / K, y + fh / K)) return;
+  g.fillStyle = c; g.fillRect(x, y, fw / K, fh / K);
 };
 
 /* ---------------- izometri (Buf içinde, ince piksel) ---------------- */

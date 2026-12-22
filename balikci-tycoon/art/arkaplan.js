@@ -72,6 +72,7 @@ Ras.prototype.sprite = function () {
 function put(s, fx, fy, a) {
   if (!s) return;
   var H = G(), g = H.ctx, K = H.K;
+  if (H.out(fx / K, fy / K, (fx + s.w) / K, (fy + s.h) / K)) return;   /* v2.29.3: ekran dışı */
   if (a !== undefined && a < 1) {
     if (a <= 0.01) return;
     var ga = g.globalAlpha; g.globalAlpha = ga * a;
