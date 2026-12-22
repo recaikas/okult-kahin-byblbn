@@ -14421,13 +14421,14 @@ function toptanUsed() { toptanDay(); return DEPOT.parti; }
 function toptanLeft() { return Math.max(0, toptanMax() - toptanUsed()); }
 function toptanUnit(k) {                            /* tane başına fiyat (ondalıklı) */
   var it = keyItem(k);
+  if (!FISH[it.f]) return 0;                        /* bozuk kayıt: tanımadığı mal ekranı düşürmesin */
   var base = it.k === 'fish' ? FISH[it.f].val * TOPTAN_RAW : prodValue(it.k, it.f) * TOPTAN_COLD;
   return base * toptanKur() * (DEPOT.lvl >= 5 ? TOPTAN_RAMPA : 1);
 }
 function toptanKeys() {
   var out = [], k;
-  for (k in DEPOT.raw) if (DEPOT.raw[k] > 0) out.push(k);
-  for (k in DEPOT.cold) if (DEPOT.cold[k] > 0) out.push(k);
+  for (k in DEPOT.raw) if (DEPOT.raw[k] > 0 && FISH[keyItem(k).f]) out.push(k);
+  for (k in DEPOT.cold) if (DEPOT.cold[k] > 0 && FISH[keyItem(k).f]) out.push(k);
   return out;
 }
 function toptanSell(k) {                            /* bir parti (en çok 10 adet); satılan para ya da 0 */
@@ -14468,7 +14469,7 @@ function depoH() {
   h += '<div class="nday">' + T('dpCrew') + '</div>';
   if (!cr.length) return h + '<div class="empty">' + T('dpNoCrew') + '</div>';
   cr.forEach(function (w, i) {
-    h += '<div class="crow dpw" style="cursor:default"><canvas data-w="' + i + '" width="40" height="46"></canvas><div class="nm">' + escH(w.name) + ' <small class="in">' + NM(ROLES[w.role].n) + emekLvTag(w) + '</small><small>' + escH(depoDoing(w)) + '</small></div>' +
+    h += '<div class="crow dpw" style="cursor:default"><canvas data-w="' + i + '" width="26" height="33"></canvas><div class="nm">' + escH(w.name) + ' <small class="in">' + NM(ROLES[w.role].n) + emekLvTag(w) + '</small><small>' + escH(depoDoing(w)) + '</small></div>' +
       '<div class="pr"><small>' + T('dpDay', { n: wToday(w) }) + '</small><small>' + T('dpTot', { n: fmtN(w.tot || 0) }) + '</small></div></div>';
   });
   return h;
