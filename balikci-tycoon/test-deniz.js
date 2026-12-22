@@ -95,7 +95,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     /* kaptana bırakılan sefer yakıtı kasadan öder */
     BT.workers.length = 0; const s = BT.S.boat.s; s.xp = 1e5; s.auto = 1; BT.S.cash = 1e5; BT.day.t = 10; const k0 = BT.S.cash; let k = 0; while (!BT.S.boat.sea && k++ < 200) BT.sea.tick(0.05); o.auto = [BT.S.boat.sea, k0 - BT.S.cash]; s.auto = 0; BT.S.boat.sea = 0; return o;
   });
-  ok(F.mul > 1.09 && F.mul < 1.12 && F.dur < 0.9, 'tayfa katkısı ' + JSON.stringify([F.mul, F.dur])); ok(F.gece[1] > 1.05, 'gece kuşu ' + F.gece); ok(F.fuel === 60, 'yakıt ' + F.fuel); ok(!F.tek[0] && F.tek[1] === 1 && F.birak, 'tek tayfa ' + F.tek);
+  ok(F.mul > 1.24 && F.mul < 1.27 && F.dur < 0.9, 'tayfa katkısı ' + JSON.stringify([F.mul, F.dur])); ok(F.gece[1] > 1.02, 'gece kuşu ' + F.gece); ok(F.fuel === 60, 'yakıt ' + F.fuel); ok(!F.tek[0] && F.tek[1] === 1 && F.birak, 'tek tayfa ' + F.tek);
   ok(F.go && F.at[0] === 1 && F.at[1] < -20 && !F.at[2] && F.no === false && F.still[0] === 1 && F.still[1] < -20 && F.sv === 2, 'denizde ' + JSON.stringify(F)); ok(F.back[0] === 0 && F.back[1] && F.back[2] < 0.7 && F.back[3] && F.back[4], 'dönüş ' + F.back); ok(!F.tired[0] && F.tired[1], 'yorgun tayfa çıktı');
   ok(F.load[0] === 1 && F.load[1] === 1 && F.load[3] === 1 && F.load2[0] === 0 && F.load2[1], 'kayıtta tayfa ' + JSON.stringify([F.load, F.load2])); ok(F.auto[0] === 1 && F.auto[1] > 0, 'kaptan yakıtı ödemedi ' + F.auto);
   console.log(JSON.stringify({ ham: A.ham, mul: A.mul, y: [A.y0, A.y1, A.y2], good: A.good.slice(0, 5), mid: A.mid.slice(0, 5), dumb: A.dumb.slice(0, 4), auto: A.auto }));

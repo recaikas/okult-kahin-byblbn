@@ -14471,10 +14471,10 @@ function seaLoad(x) {
 /* ---------- tayfa: ekipten biri tekneyle çıkar ----------
    Denizdeyken limandaki işi durur; karşılığında huyuna göre sefere katkı verir. w.tf = tayfa seçildi, w.at = şu an denizde. */
 var TF_FX = {
-  caliskan: { n: 0.1 }, sakin: { rope: 0.3 }, erken: { seg: 0 }, gece: { seg: 2 }, guclu: { n: 0.15 }, cabuk: { xp: 1.5 }, kanaat: { fu: 0.6 },
+  caliskan: { n: 0.15 }, sakin: { rope: 0.3 }, erken: { seg: 0 }, gece: { seg: 2 }, guclu: { n: 0.2 }, cabuk: { xp: 1.5 }, kanaat: { fu: 0.6 },
   turkucu: { mo: 0.03 }, kedici: { pet: 12 }, dalgin: { rare: 2 }, cayci: { tire: 0 }, pratik: { t: 0.88 }
 };
-var TF_CFG = { n: 0.1, lv: 0.04, seg: 0.18, tire: 0.24, min: 0.15, xp: 0.1, mo: 0.03 };
+var TF_CFG = { n: 0.25, lv: 0.06, seg: 0.25, tire: 0.24, min: 0.15, xp: 0.1, mo: 0.03 };
 function tfOn() { return seaOn() && ekOn(); }
 function tfW() { if (tfOn()) for (var i = 0; i < workers.length; i++) if (workers[i].tf && ekHas(workers[i])) return workers[i]; return null; }
 function tfFx(seg) {                                               /* katkı: seçili tayfa yorgunsa kalır, sefer yalnız kaptanla */
