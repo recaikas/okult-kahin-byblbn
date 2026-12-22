@@ -24,6 +24,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
     const out = [];
     if (vis('dayScr')) { out.push('day:' + document.getElementById('dayTitle').textContent); document.getElementById('dayGo').click(); }
     if (vis('prepScr')) { out.push('prep'); document.getElementById('prepGo').click(); }
+    if (vis('askScr')) { const m = document.getElementById('askMsg').textContent; out.push('soru:' + m.slice(0, 40)); document.getElementById(/vergi/i.test(m) ? 'askYes' : 'askNo').click(); }   /* vergi uyarısı: devam; görüş isteği: sonra */
     if (vis('stallScr')) { out.push('stall'); document.getElementById('stallRows').querySelectorAll('.sw.off').forEach(b => b.click()); document.getElementById('stallGo').click(); }
     return out;
   });

@@ -162,7 +162,7 @@ var STR = {
     zoneFull: 'Bu bölgenin kadrosu dolu', zoneOf: '{n} bölgesi',
     stallSwitch: 'AÇIK TEZGÂHLAR', stallSwitchD: '{a}/{b} tezgâh açık — aç/kapat',
     stallManage: 'AÇ / KAPAT', stallTitle: 'TEZGÂHLAR',
-    fame: 'Tezgâhın ünü', fame0: 'Yeni tezgâh', fame1: 'Tanınan', fame2: 'Sevilen', fame3: 'Ünlü', fame4: 'Efsane', fameG1: 'flamalar', fameG2: 'kendi renginde tente', fameG3: 'pirinç levha ve fenerler', fameG4: 'altın direkler', fameN: '{n} satış sonra: {d}', fameMax: 'Koyda bu tezgâhı bilmeyen yok.', fameUp: '★ {n} tezgâhı artık {d}!', stLast: 'Son gelenler',
+    fame: 'Tezgâhın ünü', fame0: 'Yeni tezgâh', fame1: 'Tanınan', fame2: 'Sevilen', fame3: 'Ünlü', fame4: 'Efsane', fameG1: 'flamalar', fameG2: 'kendi renginde tente', fameG3: 'pirinç levha ve fenerler', fameG4: 'altın direkler', fameN: '{n} satış sonra: {d}', fameMax: 'Koyda bu tezgâhı bilmeyen yok.', fameUp: '★ {n} tezgâhı artık {d}!', stLast: 'Son gelenler', stSay: 'Bugün ne dediler', stFb0: '{n} memnun', stFb1: '{n} pahalı buldu', stFb2: '{n} çok bekledi',
     stToday: 'Bugün', stNetPM: 'Net', stAllToday: 'Tüm tezgâhlar bugün', stTag: 'Fiyat etiketi', stTag0: 'HESAPLI', stTag1: 'NORMAL', stTag2: 'PAHALI', stTagD0: 'Fiyat −{p}, müşteri +{c}, sabır +{s}', stTagD1: 'Olağan fiyat, olağan kalabalık', stTagD2: 'Fiyat +{p}, müşteri −{c}, sabır −{s}',
     stTipUp: 'Mal az, kuyruk uzun: PAHALI etiketi aynı balıktan daha çok kazandırır.', stTipDn: 'Mal bol, kuyruk kısa: HESAPLI etiketi rafı eritir.', stTipOk: 'Etiket tezgâhın hâline uygun.', stTapHint: 'Ayrıntı için tezgâha dokun. Oklar: bugün düne göre, hız bir önceki yarım dakikaya göre.', stQueue: 'kuyruk {n}', stRate: 'Gelir hızı', stExp: 'Gider', stExpD: 'bölge maaşından pay', stSales: 'Satış', stFume: '{n} füme', stLost: 'Kaçan müşteri', stAvg: 'Ortalama sepet', stItems: '{n} ürün', stTop: 'En çok gelen', stSpecials: 'Özel müşteriler', stTotal: 'Toplam gelir', stTotN: '{n} satış', stNow: 'Şu an', stVsY: 'dün {v}',
     newStallLbl: 'YENİ', newStallHint: 'Yeni tezgâh hazır — sağ üstteki 🐟 düğmesinden aç',
@@ -375,7 +375,7 @@ var STR = {
     zoneFull: "This zone's crew is full", zoneOf: '{n} zone',
     stallSwitch: 'OPEN STALLS', stallSwitchD: '{a}/{b} stalls open — switch on/off',
     stallManage: 'ON / OFF', stallTitle: 'STALLS',
-    fame: 'Stall fame', fame0: 'New stall', fame1: 'Known', fame2: 'Loved', fame3: 'Famous', fame4: 'Legendary', fameG1: 'pennants', fameG2: 'an awning in its own color', fameG3: 'a brass plate and lanterns', fameG4: 'golden poles', fameN: '{n} sales to go: {d}', fameMax: 'Everyone in the cove knows this stall.', fameUp: '★ The {n} stall is now {d}!', stLast: 'Latest customers',
+    fame: 'Stall fame', fame0: 'New stall', fame1: 'Known', fame2: 'Loved', fame3: 'Famous', fame4: 'Legendary', fameG1: 'pennants', fameG2: 'an awning in its own color', fameG3: 'a brass plate and lanterns', fameG4: 'golden poles', fameN: '{n} sales to go: {d}', fameMax: 'Everyone in the cove knows this stall.', fameUp: '★ The {n} stall is now {d}!', stLast: 'Latest customers', stSay: 'What they said today', stFb0: '{n} happy', stFb1: '{n} found it pricey', stFb2: '{n} waited too long',
     stToday: 'Today', stNetPM: 'Net', stAllToday: 'All stalls today', stTag: 'Price tag', stTag0: 'CHEAP', stTag1: 'NORMAL', stTag2: 'PRICEY', stTagD0: 'Price −{p}, customers +{c}, patience +{s}', stTagD1: 'Usual price, usual crowd', stTagD2: 'Price +{p}, customers −{c}, patience −{s}',
     stTipUp: 'Low stock, long queue: a PRICEY tag earns more from the same fish.', stTipDn: 'Plenty of stock, short queue: a CHEAP tag clears the shelf.', stTipOk: 'The tag suits the stall right now.', stTapHint: 'Tap a stall for details. Arrows: today vs yesterday, rate vs the previous half minute.', stQueue: 'queue {n}', stRate: 'Income rate', stExp: 'Expense', stExpD: 'share of zone wages', stSales: 'Sales', stFume: '{n} smoked', stLost: 'Lost customers', stAvg: 'Average basket', stItems: '{n} items', stTop: 'Most frequent', stSpecials: 'Special customers', stTotal: 'Total income', stTotN: '{n} sales', stNow: 'Right now', stVsY: 'yesterday {v}',
     newStallLbl: 'NEW', newStallHint: 'New stall ready — open it from the 🐟 button, top right',
@@ -5297,7 +5297,7 @@ function updateCustomers(dt) {
       if (cu.pat <= 0) {
         cu.state = 'leave'; cu.happyLeave = false; cu.leaveT = 0; cu.c.slots[cu.slot] = null; shiftQueue(cu.c);
         if (specBad(cu)) continue;                    /* v2.9: kısmi teslimle ödeyip gitti — kaçan sayılmaz */
-        S.lost++; noteDayLost(); stallLost(cu.c); mxLost();
+        S.lost++; noteDayLost(); stallLost(cu.c, cu); mxLost();
         var pen = cu.type.pen || 0;
         if (pen) { S.rep = Math.max(0, S.rep - pen); addFloat(cu.x, cu.y - 0.6, '-' + pen + '*', '#ff8a7a'); }
         else addFloat(cu.x, cu.y - 0.6, ':(', '#ff8a7a');
@@ -6807,6 +6807,7 @@ function drawCustomer(cu) {
   if (cu.spec) drawSpecialTag(cu);
   if (cu.state === 'leave') {                                    /* mutlu ayrılış */
     if ((cu.leaveT = (cu.leaveT || 0) + FDT) < 1.2) drawEmote(cu.x, cu.y, 34, cu.happyLeave === false ? 'angry' : 'love');
+    if (cu.say && cu.leaveT < SAY_DUR) uiLabel(cu.x, cu.y, 52, '“' + sayTxt(cu.say, perOf(cu) ? perOf(cu).c.id : '') + '”', cu.happyLeave === false ? '#ffb0a0' : '#f4e9d2', clamp((SAY_DUR - cu.leaveT) * 4, 0, 1));
     return;
   }
   if (cu.state !== 'wait') return;
@@ -10146,6 +10147,48 @@ function fameH(c, st) {
   var k = stallFame(c), a = k ? STFAME[k - 1] : 0, b = STFAME[k], w = b ? clamp((st.totN - a) / (b - a), 0, 1) * 100 : 100;
   return '<div class="fame"><small>' + T('fame') + '</small><b>' + T('fame' + k) + '</b><span class="pips">' + [1, 2, 3, 4].map(function (i) { return '<i class="' + (i <= k ? 'on' : '') + '"></i>'; }).join('') + '</span><u><i style="width:' + w.toFixed(0) + '%"></i></u><em>' + (b ? T('fameN', { n: fmtN(b - st.totN), d: T('fameG' + (k + 1)) }) : T('fameMax')) + '</em></div>';
 }
+/* v2.29.3 — GİDERKEN SÖZ: sıradan müşteri siparişini alınca fiyata, beklemeye, ürüne ve tezgâhın ününe göre kısa bir söz söyler (hepsi değil, yakındaki
+   birkaçı); yolcu önce kendi dilinde teşekkür eder. Günün sayımı (S.stallSt[k].fb: memnun, pahalı, bekleme) ve son sözler (lc) tezgâh ekranında durur.
+   Yalnız geri bildirimdir: kazanca, sabra dokunmaz. window.HK_SAY_OFF kapatır. */
+var THX = { tr: 'Sağ ol', az: 'Çox sağ ol', ge: 'Madloba', ru: 'Spasibo', ua: 'Dyakuyu', bg: 'Blagodarya', gr: 'Efharisto', ba: 'Hvala', de: 'Danke', fr: 'Merci', it: 'Grazie', es: 'Gracias', gb: 'Cheers', nl: 'Dank je', se: 'Tack', pl: 'Dziekuje', us: 'Thanks', ca: 'Thank you', mx: 'Gracias', br: 'Valeu', ar: 'Gracias', eg: 'Shukran', ma: 'Shukran', ng: 'Na gode', ke: 'Asante', za: 'Ngiyabonga', sa: 'Shukran', ir: 'Mamnun', pk: 'Shukriya', 'in': 'Dhanyavaad', cn: 'Xie xie', jp: 'Arigato', kz: 'Raqmet' };
+var SAYS = {
+  u: { tr: ['Fiyatı güzelmiş.', 'Bu fiyata yarın yine gelirim.', 'Cebimi yakmadı.'], en: ['Good price.', 'For that price I\'ll be back tomorrow.', 'Easy on my wallet.'] },
+  p: { tr: ['Biraz tuzluymuş.', 'Pahalı ama aldık.', 'Fiyatı bir kez daha düşün.'], en: ['A bit pricey.', 'Expensive, but I took it.', 'You may want to rethink the price.'] },
+  b: { tr: ['Çok bekledim.', 'Sıra bir türlü gelmedi.', 'Buraya bir el daha lazım.'], en: ['That was a long wait.', 'The line barely moved.', 'You need another pair of hands.'] },
+  h: { tr: ['Elin çabukmuş.', 'Hiç beklemedim.', 'Vapura rahat yetişirim.'], en: ['That was quick.', 'No wait at all.', 'I\'ll catch my ferry easily.'] },
+  t: { tr: ['Balık taptaze.', 'Akşama ızgarası var.', 'Denizin kokusu üstünde.'], en: ['So fresh!', 'It\'s going on the grill tonight.', 'It still smells of the sea.'] },
+  d: { tr: ['İsi tam kararında.', 'Füme kokusu yola kadar geliyor.', 'Bunu eve de götürürüm.'], en: ['Smoked just right.', 'I smelled it from the road.', 'I\'m taking this home too.'] },
+  y: { tr: ['Güveç dumanı üstünde.', 'Ellerine sağlık.', 'Tencerenin dibini bile sıyırırım.'], en: ['Still steaming hot.', 'My compliments to the cook.', 'I could scrape the pot clean.'] },
+  n: { tr: ['Namınızı duyup geldim.', 'Dedikleri kadar varmış.', 'Herkes bu tezgâhı anlatıyor.'], en: ['I came because of your name.', 'As good as they say.', 'Everyone talks about this stall.'] },
+  k: { tr: ['Bekleyemem, gidiyorum.', 'Yarın erken gelirim artık.', 'Sıra bana gelmedi.'], en: ['I can\'t wait any longer.', 'I\'ll come earlier next time.', 'My turn never came.'] }
+};
+var SAY_DUR = 2.6, sayBusy = [];
+function sayTxt(code, per) {                          /* 'u1' → söz; yolcuysa başına kendi dilinde teşekkür */
+  var g = SAYS[String(code).charAt(0)], v = g && (NM(g) || [])[+String(code).charAt(1)]; if (!v) return '';
+  return (per && THX[per] && code.charAt(0) !== 'k' ? THX[per] + '! ' : '') + v;
+}
+function sayPick(c, cu) {
+  var m = cu.mood === undefined ? 1 : cu.mood, tg = stallTag(c), k = cu.ord && cu.ord.k, r = Math.random();
+  if (m < 0.4) return 'b';
+  if (tg === 2 && r < 0.45 + (1 - m) * 0.5) return 'p';
+  if (tg === 0 && r < 0.5) return 'u';
+  if (m > 0.88 && r < 0.4) return 'h';
+  if (stallFame(c) >= 3 && r > 0.7) return 'n';
+  return cu.ord && (cu.ord.dm || isDish(c.fish)) ? 'y' : k === 'fume' ? 'd' : 't';
+}
+function sayStart(cu, code) {                          /* aynı anda en çok iki söz, oyuncunun yakınında */
+  if (window.HK_SAY_OFF || cu.flee || cu.ferry && code.charAt(0) === 'k') return;
+  sayBusy = sayBusy.filter(function (q) { return q.state === 'leave' && (q.leaveT || 0) < SAY_DUR && customers.indexOf(q) >= 0; });
+  if (sayBusy.length >= 2 || dist2(player.x, player.y, cu.x, cu.y) > 90 || Math.random() > (code.charAt(0) === 'k' ? 0.9 : 0.4)) return;
+  cu.say = code; sayBusy.push(cu);
+}
+function sayNote(c, cu) {
+  if (!cu || cu.spec || cu.story) return;
+  var g = sayPick(c, cu), v = Math.random() * 3 | 0, st = stSt(c); if (st.lc && st.lc[0] === g + v) v = (v + 1) % 3;      /* aynı söz üst üste gelmez */
+  var code = g + v, fb = st.fb || (st.fb = [0, 0, 0]);
+  fb[g === 'p' ? 1 : g === 'b' ? 2 : 0]++;
+  cu.sayC = code; sayStart(cu, code);
+}
 /* son gelenler: yolcuysa ülke.kılık, koylu ya da özel müşteriyse tip kimliği */
 function lastId(cu) { return cu.spec ? 's:' + cu.spec : cu.per && perOf(cu) ? perOf(cu).id : cu.type ? cu.type.id : ''; }
 function lastWho(id) {
@@ -10154,8 +10197,11 @@ function lastWho(id) {
   var t = custById(id); return t ? { n: NM(t.n), o: custOutfit({ type: t, tone: 1, hair: 0, face: 1, hs: 0, ht: 2 }) } : null;
 }
 function lastH(st) {
-  var L = (st.last || []).map(lastWho).filter(Boolean); if (!L.length) return '';
-  return '<div class="lastc"><small>' + T('stLast') + '</small><span>' + L.map(function (q) { return '<figure><canvas width="40" height="46"></canvas><figcaption>' + escH(q.n) + '</figcaption></figure>'; }).join('') + '</span></div>';
+  var L = (st.last || []).map(lastWho).filter(Boolean), fb = st.fb || [0, 0, 0], tot = fb[0] + fb[1] + fb[2], h = '', say = []; if (!L.length) return '';
+  (st.last || []).forEach(function (id, i) { var c = st.lc && st.lc[i], w; if (c && say.length < 2 && (w = lastWho(id))) say.push('<q>' + escH(sayTxt(c, id.indexOf('.') > 0 ? id.split('.')[0] : '')) + '</q> <i>' + escH(w.n) + '</i>'); });
+  if (tot) h = '<small>' + T('stSay') + '</small><u class="fb">' + [0, 1, 2].map(function (i) { return fb[i] ? '<i class="fb' + i + '" style="flex:' + fb[i] + '"></i>' : ''; }).join('') + '</u><em>' + [0, 1, 2].map(function (i) { return fb[i] ? '<b class="fb' + i + '">' + T('stFb' + i, { n: fb[i] }) + '</b>' : ''; }).filter(Boolean).join(' · ') + '</em>';
+  return '<div class="lastc"><small>' + T('stLast') + '</small><span>' + L.map(function (q) { return '<figure><canvas width="40" height="46"></canvas><figcaption>' + escH(q.n) + '</figcaption></figure>'; }).join('') + '</span>' +
+    (say.length ? '<div class="says">' + say.map(function (q) { return '<p>' + q + '</p>'; }).join('') + '</div>' : '') + h + '</div>';
 }
 function lastDraw(root, st) { var L = (st.last || []).map(lastWho).filter(Boolean); Array.prototype.forEach.call(root.querySelectorAll('.lastc canvas'), function (cv, i) { if (L[i]) custPortrait(cv, L[i].o); }); }
 function stallSale(c, cu, pay) {
@@ -10163,11 +10209,11 @@ function stallSale(c, cu, pay) {
   var f0 = stallFame(c);
   var st = stSt(c), id = cu && cu.spec ? 'spec' : (cu && cu.type ? cu.type.id : '?');
   st.inc += pay; st.n++; st.items += cu && cu.ord ? cu.ord.need : 0; if (cu && cu.ord && cu.ord.k === 'fume') st.fume++;
-  st.tot += pay; st.totN++; if (cu && (id !== '?' || cu.per)) { var li = lastId(cu); if (li) st.last = [li].concat(st.last || []).slice(0, 5); } st.acc += pay; st.by[id] = (st.by[id] || 0) + 1;
+  st.tot += pay; st.totN++; if (cu && (id !== '?' || cu.per)) { var li = lastId(cu); sayNote(c, cu); if (li) { st.last = [li].concat(st.last || []).slice(0, 5); st.lc = [cu.sayC || ''].concat(st.lc || []).slice(0, 5); } } st.acc += pay; st.by[id] = (st.by[id] || 0) + 1;
   var f1 = stallFame(c);
   if (f1 > f0 && c.fish) { toast(T('fameUp', { n: NM(FISH[c.fish].n), d: T('fame' + f1) })); sfx.star(); for (var q = 0; q < 6; q++) addPuff(c.x + rnd(-0.6, 0.8), c.y + rnd(-1, 1), pick(['#ffc94a', '#f4f0e6', '#7ee29a'])); }
 }
-function stallLost(c) { if (c && c.key) stSt(c).lost++; }
+function stallLost(c, cu) { if (!c || !c.key) return; var st = stSt(c); st.lost++; if (cu && !cu.spec && !cu.story) { (st.fb || (st.fb = [0, 0, 0]))[2]++; sayStart(cu, 'k' + (Math.random() * 3 | 0)); } }
 function stallTick(dt) {
   var m = S.stallSt; if (!m) return;
   for (var k in m) {
@@ -10180,7 +10226,7 @@ function stallTick(dt) {
 }
 function stallNewDay() {
   var m = S.stallSt; if (!m) return;
-  for (var k in m) { var st = m[k]; st.y = { inc: st.inc, n: st.n, lost: st.lost, fume: st.fume }; st.inc = st.n = st.items = st.fume = st.lost = 0; st.by = {}; }
+  for (var k in m) { var st = m[k]; st.y = { inc: st.inc, n: st.n, lost: st.lost, fume: st.fume }; st.inc = st.n = st.items = st.fume = st.lost = 0; st.by = {}; st.fb = [0, 0, 0]; }
 }
 function stallLoad(d) {
   var o = {}; if (!d || typeof d !== 'object') return o;
@@ -10191,7 +10237,11 @@ function stallLoad(d) {
     ['inc', 'n', 'items', 'fume', 'lost', 'tot', 'totN', 'rate', 'prev', 'acc', 't'].forEach(function (f) { st[f] = num(x[f]); });
     st.t = Math.min(st.t, STALL_WIN);
     if (x.tag === 0 || x.tag === 2) st.tag = x.tag;
-    if (Array.isArray(x.last)) st.last = x.last.filter(function (q) { return typeof q === 'string' && /^(s:)?[a-z0-9_]+(\.[a-z0-9_]+)?$/i.test(q); }).slice(0, 5);
+    if (Array.isArray(x.last)) {
+      var lc = Array.isArray(x.lc) ? x.lc : []; st.last = []; st.lc = [];
+      x.last.forEach(function (q, i) { if (st.last.length < 5 && typeof q === 'string' && /^(s:)?[a-z0-9_]+(\.[a-z0-9_]+)?$/i.test(q)) { st.last.push(q); st.lc.push(typeof lc[i] === 'string' && /^[a-z][0-2]$/.test(lc[i]) ? lc[i] : ''); } });
+    }
+    if (Array.isArray(x.fb)) st.fb = [0, 1, 2].map(function (i) { return num(x.fb[i], 1e6) | 0; });
     if (x.by && typeof x.by === 'object') for (var b in x.by) if (/^[a-z0-9_?]+$/.test(b)) st.by[b] = num(x.by[b], 1e7) | 0;
     if (x.y && typeof x.y === 'object') st.y = { inc: num(x.y.inc), n: num(x.y.n), lost: num(x.y.lost), fume: num(x.y.fume) };
     o[k] = st;
@@ -22821,7 +22871,7 @@ window.BT = {
   zoneChain: function (z) { return zoneChain(z); }, setZoneAuto: function (z, on) { setZoneAuto(z, on); }, reassignWorkers: function () { reassignWorkers(); }, player: player, spots: spots, tables: tables, smoker: smoker, counters: counters,
   pads: PADS, areas: AREAS, slots: SLOTS, project: project, decor: DECOR, workers: workers,
   help: function () { return { seen: Object.keys(S.help || {}), open: !el.helpScr.classList.contains('hidden'), title: el.helpT.textContent, keys: Object.keys(HELP) }; },
-  updateCounter: updateCounter, fame: function (k) { return stallFame(counterByKey(k)); }, pace: ctrPace, stallTag: function (k, t) { var c = counterByKey(k); if (c && t !== undefined) setTag(c, t); return c ? stallTag(c) : null; }, tagTip: function (k) { return tagTip(counterByKey(k)); }, stallSt: function (k) { var c = counterByKey(k); return c ? stSt(c) : null; }, stallExpPM: function (k) { var c = counterByKey(k); return c ? stallExpPM(c) : 0; }, stallTick: stallTick, stallNewDay: stallNewDay,
+  updateCounter: updateCounter, fame: function (k) { return stallFame(counterByKey(k)); }, pace: ctrPace, stallTag: function (k, t) { var c = counterByKey(k); if (c && t !== undefined) setTag(c, t); return c ? stallTag(c) : null; }, tagTip: function (k) { return tagTip(counterByKey(k)); }, say: { S: SAYS, thx: THX, txt: sayTxt }, stallSt: function (k) { var c = counterByKey(k); return c ? stSt(c) : null; }, stallExpPM: function (k) { var c = counterByKey(k); return c ? stallExpPM(c) : 0; }, stallTick: stallTick, stallNewDay: stallNewDay,
   terms: function () { return { ok: termsOK, consent: consent, hidden: hiddenRuns.slice() }; }, setTerms: function (v) { consent = v ? 1 : -1; termsOK = !!v; }, openReport: openReport, doReport: doReport, hideRun: hideRun,
   roleBlock: roleBlock, roleCount: roleCount,
   mx: function () { return { cfg: SPEC_CFG, st: S.mx, horonT: horonT, liveT: liveT, force: S.specForce, insp: day.insp, mxRep: day.mxRep || 0 }; }, mxInspect: mxInspect, mxNewDay: mxNewDay, custDrain: custDrain, specArrive: specArrive,
