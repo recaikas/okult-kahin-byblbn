@@ -6077,6 +6077,7 @@ var ICONS = {
   ses2: ['............','.....kk..y..','....kwk...y.','.kkkwwk.y.y.','.kwwwwk..y.y','.kwwwwk..y.y','.kwwwwk..y.y','.kkkwwk.y.y.','....kwk...y.','.....kk..y..','............','............'],
   tas: ['............','............','....kkkk....','..kkssssk...','.ksswwsssk..','.kswwssssikk','kssssssssiik','ksssssssiiik','kssisssiiiik','.kiiiiiiiik.','..kkkkkkkk..','............'],
   kamera: ['............','............','..kk........','.kiik.......','.kkkkkkkk.kk','kwwwwwwwkkkk','kwkkkwwwkkkk','kwktkwwwkkkk','kwkkkwrwk.kk','kkkkkkkkk...','..k...k.....','.k.....k....'],
+  uyku:   ['............','.....kkkkkk.','.....kyyyyk.','.....kkkyyk.','......kyyk..','.kkkkkyykkk.','.kwwwkyyyyk.','.kkwwkkkkkk.','.kwwkk......','.kwwwwk.....','.kkkkkk.....','............'],
   fener:  ['....kkkk....','...kyyyyk...','...kwwwwk...','..kkkkkkkk..','..kwwrrwwk..','..kwwrrwwk..','..kwwrrwwk..','.kkwwrrwwkk.','.kssssssssk.','.kkkkkkkkkk.','............','............']
 };
 /* HTML panelleri için: ikonu data-URL'e çevir (bir kez üretilir, önbelleğe alınır) */
@@ -9825,7 +9826,11 @@ function rollCash(dt) {
   return HUDC.v;
 }
 /* v2.29: üst şerit her karede eşitlenir; değer değişmediyse sayfaya hiç dokunma (telefonda boşuna yeniden yerleşim/boyama olmasın) */
-function hst(e, t) { t = '' + t; if (e.textContent !== t) e.textContent = t; }
+function hst(e, t) {                                    /* v2.31: emoji varsa çizim simgeyle basar */
+  t = '' + t; if (e._hs === t && e._ht === e.textContent) return;
+  var h = escH(t), p = PX(h); if (p !== h) e.innerHTML = p; else if (e.textContent !== t) e.textContent = t;
+  e._hs = t; e._ht = e.textContent;
+}
 function hcl(e, c, on) { on = !!on; if (e.classList.contains(c) !== on) e.classList.toggle(c, on); }
 function hwd(e, w) { if (e._w !== w) { e._w = w; e.style.width = w + '%'; } }
 function syncHUD(dt) {
@@ -12825,7 +12830,7 @@ function openConsent(then) {
   el.cnsYes.textContent = T('cnsYes'); el.cnsNo.textContent = T('cnsNo');
   el.cnsPriv.textContent = T('privBtn'); el.cnsTerms.textContent = T('cnsTermsBtn');
   el.cnsState.textContent = consent === 1 ? T('cnsNowOn') : consent === -1 ? T('cnsNowOff') : '';
-  el.consentScr.classList.remove('hidden'); syncPause(); sfx.tap();
+  pixSweep(el.consentScr); el.consentScr.classList.remove('hidden'); syncPause(); sfx.tap();
 }
 function closeConsent(v) {
   var was = consent; consent = v; termsOK = v === 1; savePref();
@@ -14499,7 +14504,7 @@ function tfGo(w) { if (w) { addPuff(w.x, w.y, '#d7f0ff'); tfHide(w); } }
 function tfBack() {
   workers.forEach(function (w) {
     if (!w.at) return; tfShow(w); if (!ekHas(w)) return; ekInit(w);
-    var h = TF_FX[ekHuy(w).id] || {}, H = ekHuy(w), L = T('tfBack');
+    var h = TF_FX[ekHuy(w).id] || {}, H = ekHuy(w), L = T('ekSefer');
     w.en = Math.max(0, w.en - TF_CFG.tire * (H.ti || 1) * (h.tire === undefined ? 1 : h.tire)); if (w.mo < 0.85) w.mo += TF_CFG.mo;
     if (wLv(w) < 3) w.xp = Math.min(1, w.xp + TF_CFG.xp * (H.xp || 1));
     if (h.mo) workers.forEach(function (o) { if (ekHas(o) && ekInit(o).mo < 0.85) o.mo = Math.min(0.85, o.mo + h.mo); });
@@ -14723,10 +14728,10 @@ Object.assign(STR.tr, { seaOut: '⛵ Tekne yola çıktı: {g} ({d} sn)', seaT: '
   hlT: '{g}: ağ doldu', hlD: 'Basılı tutup çek. Balık asılınca bırak, ip kopmasın.', hlHold: 'BASILI TUT', hlWait: 'BIRAK!', hlA: 'Ağ', hlB: 'İp', hlOK: 'TAMAM', hlR2: 'Tertemiz çektin! Av %40 fazla.', hlR1: 'Ağ teknede! Av %25 fazla.', hlR0: 'İp koptu, balığın bir kısmı kaçtı. Av %15 az.', hlRn: 'Kolların yoruldu, gerisini tayfa çekti.' });
 Object.assign(STR.tr, { tfT: 'Tayfa', tfNobody: 'Kimse', tfD: 'Ekipten birini yanına al: av artar, ama dönene kadar limandaki işi durur.', tfN: '{p} fazla balık', tfAway: 'Dönene kadar {r} yok', tfTired: '{n} çok yorgun, bu sefere çıkamaz.', tfSea: 'Tekne denizde, tayfa dönünce değişir.', tfTag: 'Denizde',
   tfE_sakin: 'ipi daha sağlam tutar', tfE_erken: 'sabah çok daha fazla', tfE_gece: 'akşam çok daha fazla', tfE_cabuk: 'kaptanlık daha hızlı artar', tfE_kanaat: 'yakıt %40 ucuzlar', tfE_turkucu: 'dönünce bütün ekibin keyfi artar', tfE_kedici: 'limandaki hayvanlara balık getirir', tfE_dalgin: 'nadir balık şansı iki katı', tfE_cayci: 'denizde hiç yorulmaz', tfE_pratik: 'sefer kısalır', tfE_caliskan: 'çok çalışır, çok yorulur', tfE_guclu: 'ağı tek başına toplar',
-  tfBack: ['Deniz iyi geldi, reis.', 'Ağlar doluydu, kollarım koptu!', 'Kaptan hiç susmadı, güldük.', 'Yunus gördüm, yemin ederim.'], ekL_deniz: ['Denizdeyim, dönünce konuşuruz.'] });
+  ekSefer: ['Deniz iyi geldi, reis.', 'Ağlar doluydu, kollarım koptu!', 'Kaptan hiç susmadı, güldük.', 'Yunus gördüm, yemin ederim.'], ekL_deniz: ['Denizdeyim, dönünce konuşuruz.'] });
 Object.assign(STR.en, { tfT: 'Deckhand', tfNobody: 'No one', tfD: 'Take someone from the crew: more fish, but their harbor work stops until they return.', tfN: '{p} more fish', tfAway: 'No {r} on duty until the boat returns', tfTired: '{n} is too tired for this trip.', tfSea: 'The boat is at sea. Change the deckhand when it returns.', tfTag: 'At sea',
   tfE_sakin: 'keeps the rope steadier', tfE_erken: 'far more in the morning', tfE_gece: 'far more in the evening', tfE_cabuk: 'captain skill grows faster', tfE_kanaat: 'fuel costs 40% less', tfE_turkucu: 'cheers up the whole crew on return', tfE_kedici: 'brings fish for the harbor pets', tfE_dalgin: 'twice the chance of rare fish', tfE_cayci: 'never tires at sea', tfE_pratik: 'shorter trips', tfE_caliskan: 'works hard, tires hard', tfE_guclu: 'pulls the net alone',
-  tfBack: ['The sea did me good, boss.', 'The nets were full, my arms gave out!', 'The captain never stopped talking.', 'I saw a dolphin, I swear.'], ekL_deniz: ["I'm at sea, let's talk when I'm back."] });
+  ekSefer: ['The sea did me good, boss.', 'The nets were full, my arms gave out!', 'The captain never stopped talking.', 'I saw a dolphin, I swear.'], ekL_deniz: ["I'm at sea, let's talk when I'm back."] });
 Object.assign(STR.en, { seaOut: '⛵ The boat set out: {g} ({d} s)', seaT: '🗺️ SEA MAP', seaOpenC: 'Sea Map', seaOpenD: 'Pick the grounds, the hour and the gear. Rest a place that runs low.', seaOpenB: 'OPEN', seaCap: 'Captain level {l}', seaCapS: 'Captain {l}', seaR1: 'New captain', seaR2: 'Seasoned skipper', seaR3: 'Old sea dog', seaTrips: '{n} trips',
   seaLock: 'Opens at captain level {l}', seaAt: 'Boat out at {g}', seaGoing: 'on the way out', seaBack: 'heading home', seaFull: 'the net is full', seaHaul: 'HAUL IT YOURSELF', seaDepth: '{d} meters', seaStock: 'Fish', seaS_bol: 'Plenty', seaS_orta: 'Enough', seaS_az: 'Low', seaS_yok: 'Let it rest', seaOff: 'wrong hour',
   seaSeg0: 'The net goes in this morning.', seaSeg1: 'The net goes in at midday.', seaSeg2: 'The net goes in this evening.', seaGood: 'Perfect timing!', seaBad: 'Few fish bite here at this hour.', seaGear: 'Gear', seaG_uz: 'Gill net', seaG_par: 'Longline', seaG_gir: 'Purse seine', seaGd_uz: 'balanced', seaGd_par: 'few but big', seaGd_gir: 'many, tires the spot', seaGlk: 'Needs {n}', seaGot: '🎣 {n} is on board',
@@ -18427,7 +18432,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#introLang button'), fun
 });
 ICONS.gazete = ['............', '.kkkkkkkkkk.', '.kcccccccck.', '.kckkkkkkck.', '.kcccccccck.', '.kcssscnnck.', '.kcssscccck.', '.kcssscnnck.', '.kccccccmmk.', '.kcnnnnnmmk.', '.kkkkkkkkkk.', '............'];
 EMO_MAP['📰'] = 'gazete'; _emoRe = null;
-Object.assign(EMO_MAP, {'🐬': 'yunus', '🎉': 'konfeti', '🎊': 'konfeti', '🗑️': 'cop', '🗑': 'cop', '✨': 'parilti', '🍳': 'tava', '🟢': 'yesil', '🔴': 'kirmizi', '🎲': 'zar', '🎓': 'kep', '🌊': 'dalga', '🚩': 'bayrak', '🪵': 'odun', '🥯': 'simit', '✅': 'ok', '⏰': 'sure', '⏱': 'sure', '🎻': 'saz', '📝': 'tomar', '✍': 'tomar', '🏢': 'bina', '😾': 'kedi', '🛒': 'kufe', '🌤️': 'gun', '🧱': 'bina', '🏮': 'fener', '👥': 'hamal', '📂': 'kasa', '💪': 'hamal', '🧐': 'fotr', '🪨': 'tas', '🎥': 'kamera', '😞': 'uyari', '😱': 'uyari', '💦': 'yagmur', '☂️': 'semsiye', '♨️': 'ates', '🎮': 'zar', '✋': 'el', '🤲': 'el', '🌶': 'biber', '🫒': 'zeytin', '🍇': 'uzum', '🐦': 'kanarya', '🪴': 'saksi', '🏯': 'kosk', '🏖': 'semsiye', '🚪': 'kapi', '🥗': 'salata', '🧽': 'sunger', '🔇': 'ses0', '🔉': 'ses1', '🔊': 'ses2'}); _emoRe = null;   /* v2.31: kalan telefon emojileri de çizim simge */
+Object.assign(EMO_MAP, {'🐬': 'yunus', '🎉': 'konfeti', '🎊': 'konfeti', '🗑️': 'cop', '🗑': 'cop', '✨': 'parilti', '🍳': 'tava', '🟢': 'yesil', '🔴': 'kirmizi', '🎲': 'zar', '🎓': 'kep', '🌊': 'dalga', '🚩': 'bayrak', '🪵': 'odun', '🥯': 'simit', '✅': 'ok', '⏰': 'sure', '⏱': 'sure', '🎻': 'saz', '📝': 'tomar', '✍': 'tomar', '🏢': 'bina', '😾': 'kedi', '🛒': 'kufe', '🌤️': 'gun', '🧱': 'bina', '🏮': 'fener', '👥': 'hamal', '📂': 'kasa', '💪': 'hamal', '🧐': 'fotr', '🪨': 'tas', '🎥': 'kamera', '😞': 'uyari', '😱': 'uyari', '💦': 'yagmur', '☂️': 'semsiye', '♨️': 'ates', '🎮': 'zar', '💤': 'uyku', '✋': 'el', '🤲': 'el', '🌶': 'biber', '🫒': 'zeytin', '🍇': 'uzum', '🐦': 'kanarya', '🪴': 'saksi', '🏯': 'kosk', '🏖': 'semsiye', '🚪': 'kapi', '🥗': 'salata', '🧽': 'sunger', '🔇': 'ses0', '🔉': 'ses1', '🔊': 'ses2'}); _emoRe = null;   /* v2.31: kalan telefon emojileri de çizim simge */
 
 /* v1.3.2 — yerleşim denetimi: tam gelişmiş limanda her nesnenin kapladığı alan (en büyük hâliyle).
    Aynı "own" değerine sahip parçalar birbirine ait (ör. tezgâh + tepsisi) ve çakışma sayılmaz. */
