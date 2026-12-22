@@ -717,7 +717,7 @@ cvs.addEventListener('pointerdown', function (e) {
   if (ARR.on) { arrDown(e); return; }               /* v2.17: düzenleme modunda joystick yok: süs sürükle / kamerayı kaydır */
   petTapStart(e);                                   /* v2.18-deneme: hayvana dokun → sev */
   tarifTapStart(e);                                 /* v2.18-deneme: ocağa dokun → Tarif Defteri */
-  adTapStart(e); lokTapStart(e);                    /* v2.18-deneme: İlan Bürosu'na dokun → panel (v2.19: lokanta tabelası/menü tahtası) */
+  adTapStart(e); seaTapStart(e); lokTapStart(e);                    /* v2.18-deneme: İlan Bürosu'na dokun → panel (v2.19: lokanta tabelası/menü tahtası) */
   if (inputMode !== 'touch') { inputMode = 'touch'; if (el.coach) el.coach.dataset.k = ''; }
   stick.active = true; stick.id = e.pointerId; stick.bx = e.clientX; stick.by = e.clientY; stick.dx = 0; stick.dy = 0;
 });
@@ -729,7 +729,7 @@ cvs.addEventListener('pointermove', function (e) {
   stick.dx = L > 6 ? dx / Rr : 0; stick.dy = L > 6 ? dy / Rr : 0;
 });
 function stickEnd(e) { if (!e || e.pointerId === stick.id) { stick.active = false; stick.id = -1; stick.dx = 0; stick.dy = 0; } }
-cvs.addEventListener('pointerup', function (e) { if (ARR.on) arrUp(e, false); else { petTapEnd(e); tarifTapEnd(e); adTapEnd(e); lokTapEnd(e); } stickEnd(e); });   /* v2.18-deneme: ocağa dokunma */
+cvs.addEventListener('pointerup', function (e) { if (ARR.on) arrUp(e, false); else { petTapEnd(e); tarifTapEnd(e); adTapEnd(e); seaTapEnd(e); lokTapEnd(e); } stickEnd(e); });   /* v2.18-deneme: ocağa dokunma */
 cvs.addEventListener('pointercancel', function (e) { if (ARR.on) arrUp(e, true); stickEnd(e); });
 cvs.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
@@ -4261,7 +4261,7 @@ function anyOverlay() {
   if (el.helpScr && !el.helpScr.classList.contains('hidden')) return true;   /* v2.7: ilk kez ipucu */
   return !el.settingsScreen.classList.contains('hidden') || !el.menuScreen.classList.contains('hidden') || !el.privScr.classList.contains('hidden') ||
     !el.dayScr.classList.contains('hidden') || !el.prepScr.classList.contains('hidden') ||
-    !el.stallScr.classList.contains('hidden') || !el.boardScr.classList.contains('hidden') || !el.halScr.classList.contains('hidden') || !el.adScr.classList.contains('hidden') || lokPanelOpen() || lokEvOpen() ||
+    !el.stallScr.classList.contains('hidden') || !el.boardScr.classList.contains('hidden') || !el.halScr.classList.contains('hidden') || !el.adScr.classList.contains('hidden') || seaPanelOpen() || haulOpen() || lokPanelOpen() || lokEvOpen() ||
     !el.chScr.classList.contains('hidden') || !el.chEnd.classList.contains('hidden') || !el.endScr.classList.contains('hidden');
 }
 function syncPause() {
@@ -9681,6 +9681,7 @@ function applyLang() {
   el.heroDice.textContent = T('heroRandom'); el.heroGo.textContent = T('heroGo'); el.heroBack.textContent = T('back');
   if (!el.heroScr.classList.contains('hidden')) renderHeroRows();
   el.halClose.textContent = T('close'); if (!el.halScr.classList.contains('hidden')) renderHal();
+  if (seaPanelOpen()) renderSea();
   el.adClose.textContent = T('close'); if (!el.adScr.classList.contains('hidden')) renderAdPanel();
   if (typeof lokPanelOpen === 'function' && lokPanelOpen()) renderLokPanel();   /* v2.19-deneme */
   el.loadBtn.textContent = T('loadGame'); el.slotBack.textContent = T('back'); el.nameBack.textContent = T('back');
@@ -9806,7 +9807,7 @@ function syncHUD(dt) {
   } else hcl(el.eventChip, 'hidden', 1);
   var adT = adChipText();                                            /* v2.18-deneme: HUD "📣 N gün" rozeti */
   if (el.adChip.textContent !== adT) hst(el.adChip, adT);
-  hcl(el.adChip, 'hidden', !adT);
+  hcl(el.adChip, 'hidden', !adT); seaHud();
   var gOn = S.tut < tutN() && !window.HK_GUIDE_OFF, gHi = gOn && S.tut <= 1 && (S.play || 0) < 6;
   guideTick(dt, gOn, gHi ? -2 : S.tut);           /* v2.29: konuşan hamsi rehber */
   if (S.tut < tutN()) {
@@ -11365,6 +11366,8 @@ function backAction() {
   if (!el.boardScr.classList.contains('hidden')) { closeBoard(); return true; }
   if (!el.halScr.classList.contains('hidden')) { closeHal(); return true; }
   if (!el.adScr.classList.contains('hidden')) { closeAdPanel(); return true; }
+  if (haulOpen()) { closeHaul(); return true; }
+  if (seaPanelOpen()) { closeSea(); return true; }
   if (lokEvOpen()) { lokResAnswer(false); return true; }   /* v2.19-deneme: rezervasyon kartı = reddet */
   if (lokPanelOpen()) { closeLokPanel(); return true; }
   if (!el.menuScreen.classList.contains('hidden')) { el.closeMenu.click(); return true; }
@@ -14145,11 +14148,12 @@ function boatBuy() {
   toast(T(q.lv === 1 ? 'boatGot' : 'boatUp', { n: T('boatN' + q.lv) }));
   BOAT.x = d.x; BOAT.y = d.y;
 }
-function boatGo(k) {
+function boatGo(k, gi) {
   var tr = boatTrip(k); if (!tr || boatWhy(tr)) { sfx.bad(); return false; }
   var q = S.boat; q.sea = 1; q.k = k; q.tot = boatDur(tr); q.t = q.tot; q.st = 0;
+  if (seaOn()) { var sq = seaQ(); if (gi === undefined) gi = sq.sel[k]; if (gi === undefined || SEA_G[gi].k !== k || !seaOpen(gi)) gi = { yakin: 0, acik: 2, uzak: 4 }[k]; sq.g = gi; sq.sel[k] = gi; sq.h = 0; sq.hm = 1; sq.ht = 0; sq.seg = undefined; }   /* v2.31: Deniz Haritası */
   var d = boatDock(); BOAT.x = d.x; BOAT.y = d.y;
-  sfx.sw(true); toast(T('boatOut', { s: T('boatT_' + k), d: q.tot }));
+  sfx.sw(true); toast(seaOn() ? T('seaOut', { g: NM(SEA_G[seaQ().g].n), d: q.tot }) : T('boatOut', { s: T('boatT_' + k), d: q.tot }));
   return true;
 }
 /* av: seferin balıklarından açık hatlı olanlar (yoksa hepsi Hal'e) */
@@ -14160,7 +14164,7 @@ function boatCatch(q) {
   return out;
 }
 function boatLand() {
-  var q = S.boat, got = boatCatch(q), cash = 0, parts = [], d = boatDock();
+  var q = S.boat, got = seaOn() ? seaCatch(q) : boatCatch(q), cash = 0, parts = [], d = boatDock();
   Object.keys(got).forEach(function (f) {
     var nn = got[f], net = lineLive(f) ? boatNetFor(f) : null, put = 0;
     while (net && put < nn && net.stock.length < areaStock(net.z)) { net.stock.push({ k: 'fish', f: f }); put++; S.caught++; }   /* ağın boş yerine */
@@ -14174,12 +14178,14 @@ function boatLand() {
   if (q.n === 1) { var fn = 0; Object.keys(got).forEach(function (f) { fn += got[f] | 0; }); gzMark('tekne', { n: fn }); }   /* v2.28: ilk sefer özel sayısı */
   toast(T(cash > 0 ? 'boatBackHal' : 'boatBack', { c: parts.join(', '), v: money(cash) }));
   sfx.coin(); BOAT.catchN = 2.5;
+  if (seaOn()) seaAfter(q, got);
   save();
 }
 function boatTick(dt) {
   if (!boatOwned()) return;
   var q = S.boat, d = boatDock();
   BOAT.f += dt * 9; if (BOAT.catchN > 0) BOAT.catchN -= dt;
+  seaTick(dt);
   if (!q.sea) { BOAT.x = d.x; BOAT.y = d.y; return; }
   if (day.phase === 'play') q.t = Math.max(0, q.t - dt);
   var tr = boatTrip(q.k);
@@ -14212,13 +14218,15 @@ function boatLabel() {
   if (!q.sea) uiLabel(d.x, d.y, 34, '⛵ ' + T('boatReady'), '#ffe9a8');
   else if (boatVisible()) uiLabel(BOAT.x, BOAT.y, 34, '⛵ ' + (q.t < BOAT_GO_T ? T('boatComing') : T('boatT_' + q.k)), '#d7f0ff');
 }
-function boatSave() { var q = S.boat; return q && q.lv ? [q.lv, q.sea ? 1 : 0, q.k || '', Math.round(q.t || 0), Math.round(q.tot || 0), q.st ? 1 : 0, q.n | 0] : null; }
+function boatSave() { var q = S.boat; return q && q.lv ? [q.lv, q.sea ? 1 : 0, q.k || '', Math.round(q.t || 0), Math.round(q.tot || 0), q.st ? 1 : 0, q.n | 0, seaSave()] : null; }
 function boatLoad(a) {
   S.boat = null;
   if (!Array.isArray(a) || !(a[0] > 0)) return;
   var tr = boatTrip(a[2]);
   S.boat = { lv: clamp(parseInt(a[0], 10) || 1, 1, 3), sea: a[1] && tr ? 1 : 0, k: tr ? a[2] : '', t: numIn(a[3], 0, 3600, false), tot: numIn(a[4], 0, 3600, false), st: a[5] ? 1 : 0, n: numIn(a[6], 0, 1e6, true) };
   if (S.boat.sea && S.boat.tot < S.boat.t) S.boat.tot = S.boat.t;
+  S.boat.s = seaLoad(a[7]);                              /* v2.31: eski kayıtta yok → harita baştan, tekne aynen */
+  if (S.boat.sea && SEA_G[S.boat.s.g].k !== S.boat.k) S.boat.s.g = { yakin: 0, acik: 2, uzak: 4 }[S.boat.k];
 }
 /* YAPI › Meydan kartları */
 function boatCards(out) {
@@ -14229,6 +14237,7 @@ function boatCards(out) {
     cost: upCost(nx.c), blocked: lvNow < nx.l || (q && q.sea), why: q && q.sea ? T('boatAway') : T('needLv', { l: nx.l }),
     buyTxt: lv ? T('upgrade') : T('build'), go: boatBuy });
   if (!lv) return;
+  if (seaOn()) out.push({ id: 'mbmap', ic: '🗺️', t: T('seaOpenC'), s: T('seaOpenD'), pick: T('seaOpenB'), go: function () { closeBar(); openSea(); } });   /* v2.31 */
   if (q.sea) {
     out.push({ id: 'mbsea', ic: '⛵', t: T('boatT_' + q.k) + ' • ' + T('boatLeft', { s: Math.ceil(q.t) }), s: q.st ? T('boatStormS') : T('boatSeaD'), cost: 0, owned: true });
     return;
@@ -14236,6 +14245,7 @@ function boatCards(out) {
   BOAT_TRIPS.forEach(function (tr) {
     var why = boatWhy(tr), fs = tr.fish.map(function (f) { return NM(FISH[f].n); }).join(' / ');
     var c = BOAT_LV[lv - 1].cap, a = Math.round(tr.n[0] * c), b = Math.round(tr.n[1] * c);
+    if (seaOn()) { var gi = seaQ().sel[tr.k], rg = seaRange(gi, seaQ().gr, seaMidSeg(gi)); a = rg[0]; b = rg[1]; fs = NM(SEA_G[gi].n); }   /* v2.31 */
     out.push({ id: 'mb' + tr.k, ic: tr.ic, t: T('boatT_' + tr.k) + ' • ' + boatDur(tr) + ' sn',
       s: T('boatTripD', { a: a, b: b, f: fs }) + (tr.storm ? ' • ' + T('boatRisk') : ''),
       cost: tr.fuel, blocked: !!why, why: why, buyTxt: T('boatGoBtn'), go: function () { boatGo(tr.k); } });
@@ -14263,6 +14273,354 @@ Object.assign(STR.en, {
   boatLeft: '{s} s', boatAway: 'The boat is at sea', boatNeed: 'Buy a boat first', boatStormNo: 'Gale outside, the boat can\'t leave', boatDayNo: 'No trips while the day is closing',
   boatReady: 'READY TO SAIL', boatComing: 'returning'
 });
+
+/* =========================================================
+   v2.31 — DENİZ HARİTASI (Sefer Teknesi'nin derinleşmesi)
+   Sefer artık "git, dön" değil: nerede, hangi saatte, hangi takımla avlanacağın avı değiştirir.
+   • 6 av yeri. Her yerin balığı, derinliği ve bir "balık bolluğu" (0..1) var. Avlandıkça azalır, dinlenince geri gelir
+     (lojistik büyüme: dy = r·y·(1 − y)). Hep aynı yere giden tekne az balıkla döner.
+   • Saat: her balığın sevdiği saatler var (sabah / öğle / akşam); yanlış saatte o balık seyrekleşir.
+   • Takım: uzatma ağı, paraketa (az ama iri ve değerli, yeri yormaz), gırgır (çok balık, yeri çabuk tüketir).
+   • Kaptanlık: her sefer tecrübe kazandırır; yeni av yerleri ve "Kaptana bırak" (tekne kendi çıkar) seviyeyle açılır.
+   • Ağ çekme: sefer ortasında "AĞ DOLDU" düğmesi çıkar. İstersen ağı kendin çekersin (basılı tut, gerilince bırak);
+     dokunmazsan tayfa çeker, hiçbir şey kaybolmaz.
+   • Rekor defteri: her balığın en irisi santimiyle yazılır.
+   Balık seçimi (saat/takım ağırlıkları), boy dağılımı, tecrübe eğrisi ve ağ çekme gerilimi TIDELINE'dan (BridgeMind, 2026, MIT)
+   uyarlandı; bolluk ve avlanma baskısı fishery-dynamics-model'in (Daniel Deng, 2026, MIT) lojistik modelinden. Metinleri licenses/ içinde.
+   Kayıt: boat[7]. Test: window.HK_SEA_OFF = 1 → eski sefer hesabı.
+   ========================================================= */
+var SEA_G = [
+  { id: 'koy', k: 'yakin', lv: 1, x: 126, y: 60, d: 12, rz: 0, t: [['hamsi', 62], ['uskumru', 38]], n: { tr: 'Koy Ağzı', en: 'Cove Mouth' }, s: { tr: 'Sakin su, hamsi sürüleri', en: 'Calm water, anchovy shoals' } },
+  { id: 'kaya', k: 'yakin', lv: 2, x: 118, y: 92, d: 25, rz: 1, t: [['uskumru', 46], ['levrek', 30], ['hamsi', 24]], n: { tr: 'Taşlık', en: 'The Rocks' }, s: { tr: 'Kayaların arasında levrek saklanır', en: 'Sea bass hide between the rocks' } },
+  { id: 'kum', k: 'acik', lv: 1, x: 88, y: 40, d: 55, rz: 1, t: [['palamut', 52], ['uskumru', 32], ['levrek', 16]], n: { tr: 'Kum Bankı', en: 'Sand Bank' }, s: { tr: 'Palamut akını buradan geçer', en: 'The bonito run passes here' } },
+  { id: 'aki', k: 'acik', lv: 3, x: 72, y: 78, d: 80, rz: 2, t: [['levrek', 48], ['palamut', 30], ['somon', 22]], n: { tr: 'Akıntı Burnu', en: 'Current Point' }, s: { tr: 'Akıntı sert, balık iri', en: 'Strong current, bigger fish' } },
+  { id: 'der', k: 'uzak', lv: 1, x: 44, y: 54, d: 180, rz: 3, t: [['ton', 42], ['levrek', 32], ['palamut', 26]], n: { tr: 'Derin Çukur', en: 'Deep Trench' }, s: { tr: 'Orkinosların yolu', en: 'Where the tuna travel' } },
+  { id: 'sog', k: 'uzak', lv: 4, x: 28, y: 22, d: 240, rz: 0, t: [['somon', 58], ['ton', 24], ['levrek', 18]], n: { tr: 'Soğuk Sular', en: 'Cold Waters' }, s: { tr: 'Somon sürüleri, masal gibi balıklar', en: 'Salmon shoals and fish out of tales' } }
+];
+var SEA_H = { hamsi: [0, 2], uskumru: [0, 1], palamut: [1, 2], levrek: [0, 2], somon: [0], ton: [1, 2] };   /* sevdiği saat dilimi: 0 sabah, 1 öğle, 2 akşam */
+var SEA_CM = { hamsi: [9, 19, 0.016], uskumru: [18, 46, 0.35], palamut: [28, 68, 1.6], levrek: [24, 92, 2.4], somon: [48, 124, 7], ton: [80, 270, 95] };   /* en küçük, en iri (cm), orta boyun kilosu */
+var SEA_FT = { hamsi: 0.62, uskumru: 0.7, palamut: 0.95, levrek: 1.05, somon: 1.15, ton: 1.35 };   /* ağ çekerken asılma gücü */
+var SEA_GEAR = [
+  { id: 'uz', c: 0, lv: 1, n: 1, p: 1, big: 1.8, rare: 1, b: {} },
+  { id: 'par', c: 2500, lv: 1, n: 0.8, p: 0.4, big: 1.0, rare: 2, b: { levrek: 2.2, somon: 2.2, ton: 2.4, hamsi: 0.4 } },
+  { id: 'gir', c: 9000, lv: 3, n: 1.5, p: 2.1, big: 2.2, rare: 0.7, b: { hamsi: 1.5, palamut: 1.5, uskumru: 1.2, ton: 0.6 } }
+];
+var SEA_CFG = { grow: 2.4, take: 0.24, min: 0.06, off: 0.32, season: 1.5, xpBase: 70, xpPow: 1.4, max: 8, autoLv: 3, rare: 0.1, win: 28 };
+var SEAUI = { g: -1, dep: 0 };
+function seaOn() { return !window.HK_SEA_OFF && boatOwned(); }
+function seaNew() { return { y: SEA_G.map(function () { return 1; }), gr: 0, own: [1, 0, 0], xp: 0, rec: {}, g: 0, sel: { yakin: 0, acik: 2, uzak: 4 }, h: 0, ht: 0, hm: 1, auto: 0, n: 0 }; }
+function seaQ() { var q = S.boat; if (!q) return null; if (!q.s) q.s = seaNew(); return q.s; }
+function seaXpNeed(l) { return Math.round(SEA_CFG.xpBase * Math.pow(l, SEA_CFG.xpPow)); }
+function seaCap(xp) { var l = 1, x = xp === undefined ? (S.boat && S.boat.s ? S.boat.s.xp : 0) : xp; while (l < SEA_CFG.max && x >= seaXpNeed(l)) { x -= seaXpNeed(l); l++; } return { l: l, x: x, n: seaXpNeed(l) }; }
+function seaGi(id) { for (var i = 0; i < SEA_G.length; i++) if (SEA_G[i].id === id) return i; return -1; }
+function seaOpen(i) { return seaCap().l >= SEA_G[i].lv; }
+function seaSeg(f) { if (f === undefined) f = day.t / DAY_LEN; return f < 0.34 ? 0 : f < 0.7 ? 1 : 2; }
+/* bir av yerinde şu an hangi balık ne kadar çıkar: taban × saat × takım × mevsim */
+function seaWeights(i, gr, seg) {
+  var g = SEA_G[i], G = SEA_GEAR[gr], se = season(), sf = se ? { kis: 'hamsi', ilk: 'uskumru', son: 'palamut' }[se.id] : null, tot = 0, base = 0;
+  var o = g.t.map(function (e) {
+    var f = e[0], w = e[1] * (SEA_H[f].indexOf(seg) < 0 ? SEA_CFG.off : 1);
+    base += e[1]; tot += w;                                        /* takım balığı seçer, sayıyı ayrıca belirler */
+    w *= (G.b[f] || 1) * (f === sf ? SEA_CFG.season : 1);
+    return { f: f, w: w, ok: SEA_H[f].indexOf(seg) >= 0 };
+  }), all = 0;
+  o.forEach(function (q) { all += q.w; }); o.forEach(function (q) { q.p = q.w / all; });
+  o.sort(function (a, b) { return b.p - a.p; });
+  o.time = tot / base;
+  return o;
+}
+/* av tahmini: bolluk × saat × takım × kaptan */
+function seaMul(i, gr, seg) {
+  var s = seaQ(), y = s.y[i];
+  return (0.35 + 0.9 * y) * (0.72 + 0.38 * seaWeights(i, gr, seg).time) * SEA_GEAR[gr].n * (1 + 0.02 * (seaCap().l - 1));
+}
+function seaRange(i, gr, seg) {
+  var tr = boatTrip(SEA_G[i].k), c = BOAT_LV[clamp(S.boat.lv, 1, 3) - 1].cap, m = seaMul(i, gr, seg);
+  return [Math.max(1, Math.round(tr.n[0] * c * m)), Math.max(1, Math.round(tr.n[1] * c * m))];
+}
+function seaMidSeg(i) { return seaSeg((day.t + boatDur(boatTrip(SEA_G[i].k)) * 0.45) / DAY_LEN); }   /* ağ atılacağı saat */
+function seaWorth(i) {                                              /* seferin saniyelik net getirisi (kaptanın seçimi için) */
+  var s = seaQ(), seg = seaMidSeg(i), r = seaRange(i, s.gr, seg), v = 0, tr = boatTrip(SEA_G[i].k);
+  seaWeights(i, s.gr, seg).forEach(function (q) { v += q.p * prodValue('fileto', q.f) * (lineLive(q.f) ? 1 : BOAT_HAL); });
+  return (v * (r[0] + r[1]) / 2 - tr.fuel) / boatDur(tr);
+}
+function seaPick(p) { var r = Math.random(), i; for (i = 0; i < p.length; i++) { r -= p[i].p; if (r <= 0) return p[i].f; } return p[0].f; }
+function seaCatch(q) {
+  var s = seaQ(), i = s.g, tr = boatTrip(q.k), seg = s.seg === undefined ? seaSeg() : s.seg, out = {}, P = seaWeights(i, s.gr, seg), k;
+  var base = irnd(tr.n[0], tr.n[1]) * BOAT_LV[clamp(q.lv, 1, 3) - 1].cap * (q.st ? 0.5 : 1);
+  var n = Math.max(1, Math.round(base * seaMul(i, s.gr, seg) * s.hm));
+  for (k = 0; k < n; k++) { var f = seaPick(P); out[f] = (out[f] || 0) + 1; }
+  s.y[i] = Math.max(SEA_CFG.min, s.y[i] - SEA_CFG.take * SEA_GEAR[s.gr].p * (q.st ? 0.5 : 1));
+  return out;
+}
+/* dönüş: tecrübe, en iri balık, nadir balık */
+function seaAfter(q, got) {
+  var s = seaQ(), n = 0, ks = Object.keys(got), l0 = seaCap().l, d = boatDock(), best = null;
+  ks.forEach(function (f) { n += got[f]; });
+  s.n++; s.xp += Math.round(n * 0.6 * (s.hm > 1 ? 1.25 : 1)); var c = seaCap();
+  ks.forEach(function (f) {
+    var C = SEA_CM[f], u = 0, i, t = Math.min(5, Math.ceil(got[f] / 8)); if (!C) return;
+    for (i = 0; i < t; i++) u = Math.max(u, Math.pow(Math.random(), SEA_GEAR[s.gr].big));    /* iri balık seyrek */
+    var cm = Math.round((C[0] + (C[1] - C[0]) * u) * 10) / 10, old = s.rec[f] || 0;
+    if (cm > old) { s.rec[f] = cm; if (old && (!best || prodValue('fileto', f) > prodValue('fileto', best.f))) best = { f: f, cm: cm }; }
+  });
+  if (best) {
+    var v = djNice(prodValue('fileto', best.f) * 10); S.cash += v; earn(v); noteDayIncome(v); S.rep += 2;
+    setTimeout(function () { toast(T('seaRec', { f: NM(FISH[best.f].n), c: numF(best.cm), k: seaKg(best.f, best.cm), v: money(v) })); sfx.star(); }, 2600);
+  }
+  if (!window.HK_RARE_OFF && Math.random() < SEA_CFG.rare * SEA_GEAR[s.gr].rare * (s.hm > 1 ? 1.5 : 1)) {
+    var rz = SEA_G[s.g].rz, cand = RARE.filter(function (r) { return r.z === rz || (r.z === -1 && SEA_G[s.g].id === 'sog'); });
+    if (cand.length) setTimeout(function () { rareGot(pick(cand), d.x, d.y); }, 1200);
+  }
+  if (c.l > l0) {
+    var nw = SEA_G.filter(function (g) { return g.lv === c.l; }).map(function (g) { return NM(g.n); });
+    notify(T('seaLv', { l: c.l }) + (nw.length ? ' ' + T('seaLvG', { g: nw.join(', ') }) : '') + (c.l === SEA_CFG.autoLv ? ' ' + T('seaLvA') : ''), 'high'); sfx.levelUp();
+  }
+  s.h = 0; s.hm = 1; s.ht = 0; s.seg = undefined;
+}
+function numF(v) { return lang === 'tr' ? String(v).replace('.', ',') : String(v); }
+function seaKg(f, cm) { var C = SEA_CM[f], v = C[2] * Math.pow(cm / ((C[0] + C[1]) / 2), 2.9); return v < 1 ? Math.max(1, Math.round(v * 1000)) + ' g' : numF(v < 10 ? Math.round(v * 10) / 10 : Math.round(v)) + ' kg'; }
+function seaTick(dt) {
+  if (!seaOn() || day.phase !== 'play') return;
+  var s = seaQ(), q = S.boat, i, k = SEA_CFG.grow * dt / DAY_LEN;
+  for (i = 0; i < s.y.length; i++) if (!(q.sea && s.g === i)) s.y[i] = Math.min(1, s.y[i] + k * s.y[i] * (1.02 - s.y[i]));
+  if (q.sea) {
+    if (s.seg === undefined && q.t <= q.tot * 0.55) s.seg = seaSeg();
+    if (!s.h && !q.st && q.t <= q.tot * 0.55 && q.t > BOAT_GO_T + 4) { s.h = 1; s.ht = SEA_CFG.win; sfx.splash(); }
+    if (s.h === 1) { s.ht -= dt; if (s.ht <= 0 || q.st || q.t <= BOAT_GO_T) s.h = 2; }
+    SEAUI.dep = 0;
+  } else if (s.auto && seaCap().l >= SEA_CFG.autoLv) {              /* Kaptana bırak */
+    SEAUI.dep += dt;
+    if (SEAUI.dep > 6 && day.t < DAY_LEN - 30) {
+      SEAUI.dep = 0; var b = seaBest(); if (b >= 0 && S.cash > boatTrip(SEA_G[b].k).fuel * 4) boatGo(SEA_G[b].k, b);
+    }
+  }
+}
+function seaBest(any) {
+  var b = -1, bv = 0;
+  SEA_G.forEach(function (g, i) { if (!seaOpen(i) || (!any && boatWhy(boatTrip(g.k)))) return; var v = seaWorth(i); if (v > bv) { bv = v; b = i; } });
+  return b;
+}
+function seaSave() {
+  var s = S.boat && S.boat.s; if (!s) return null;
+  return { y: s.y.map(function (v) { return Math.round(v * 1000) / 1000; }), gr: s.gr, own: s.own, xp: s.xp, rec: s.rec, g: s.g, sel: s.sel, h: s.h, ht: Math.round(s.ht), hm: s.hm, auto: s.auto, n: s.n };
+}
+function seaLoad(x) {
+  var s = seaNew(), N = function (v, a, b, d) { v = +v; return isFinite(v) ? clamp(v, a, b) : d; };
+  if (x && typeof x === 'object') {
+    if (Array.isArray(x.y)) s.y = s.y.map(function (v, i) { return N(x.y[i], SEA_CFG.min, 1, 1); });
+    if (Array.isArray(x.own)) s.own = [1, x.own[1] ? 1 : 0, x.own[2] ? 1 : 0];
+    s.gr = N(x.gr, 0, 2, 0) | 0; if (!s.own[s.gr]) s.gr = 0;
+    s.xp = Math.round(N(x.xp, 0, 1e6, 0)); s.n = Math.round(N(x.n, 0, 1e6, 0));
+    s.g = N(x.g, 0, SEA_G.length - 1, 0) | 0;
+    if (x.rec && typeof x.rec === 'object') Object.keys(SEA_CM).forEach(function (f) { var v = N(x.rec[f], 0, SEA_CM[f][1], 0); if (v >= SEA_CM[f][0]) s.rec[f] = v; });
+    if (x.sel && typeof x.sel === 'object') Object.keys(s.sel).forEach(function (k) { var v = N(x.sel[k], 0, SEA_G.length - 1, -1) | 0; if (v >= 0 && SEA_G[v].k === k) s.sel[k] = v; });
+    s.h = N(x.h, 0, 2, 0) | 0; s.ht = N(x.ht, 0, SEA_CFG.win, 0); s.hm = N(x.hm, 0.5, 1.5, 1); s.auto = x.auto ? 1 : 0;
+  }
+  return s;
+}
+/* ---------- panel ---------- */
+function seaScr() { return document.getElementById('seaScr'); }
+function seaPanelOpen() { var e = seaScr(); return !!e && !e.classList.contains('hidden'); }
+function openSea(i) {
+  if (!seaOn()) return false;
+  var s = seaQ(); if (i !== undefined) SEAUI.g = i; else if (S.boat.sea) SEAUI.g = s.g; else { var b = seaBest(); if (b < 0) b = seaBest(true); SEAUI.g = b >= 0 ? b : 0; }
+  renderSea(); seaScr().classList.remove('hidden'); syncPause(); sfx.tap(); return true;
+}
+function closeSea() { seaScr().classList.add('hidden'); syncPause(); }
+function seaStock(y) { return y > 0.75 ? ['bol', '#5fd37a'] : y > 0.45 ? ['orta', '#ffc94a'] : y > 0.2 ? ['az', '#ff9a4a'] : ['yok', '#ff6a5a']; }
+function renderSea() {
+  var s = seaQ(), q = S.boat, c = seaCap(), i = SEAUI.g, g = SEA_G[i], tr = boatTrip(g.k), seg = seaMidSeg(i), P = seaWeights(i, s.gr, seg), r = seaRange(i, s.gr, seg), op = seaOpen(i), why = op ? boatWhy(tr) : T('seaLock', { l: g.lv }), st = seaStock(s.y[i]);
+  document.getElementById('seaTitle').textContent = T('seaT');
+  document.getElementById('seaClose').textContent = T('close');
+  var h = '<div class="sect"><div><b>' + T('seaCap', { l: c.l }) + '</b><small>' + T(c.l < 3 ? 'seaR1' : c.l < 6 ? 'seaR2' : 'seaR3') + ' • ' + T('seaTrips', { n: s.n }) + '</small></div><div class="sexp"><u><i style="width:' + (c.l >= SEA_CFG.max ? 100 : Math.round(c.x / c.n * 100)) + '%"></i></u><small>' + (c.l >= SEA_CFG.max ? T('maxLv') : c.x + ' / ' + c.n) + '</small></div></div>';
+  h += '<div class="nmap sea"><canvas width="176" height="112"></canvas>' + SEA_G.map(function (a, k) {
+    var o = seaOpen(k), z = seaStock(s.y[k]);
+    return '<button data-sg="' + k + '" class="' + (k === i ? 'on' : '') + (o ? '' : ' lk') + '" style="left:' + (a.x / 176 * 100) + '%;top:' + ((a.y + 5) / 112 * 100) + '%"><b>' + NM(a.n) + '</b><small>' + (o ? '<u><i style="width:' + Math.round(s.y[k] * 100) + '%;background:' + z[1] + '"></i></u>' : T('seaCapS', { l: a.lv })) + '</small></button>';
+  }).join('') + '</div>';
+  if (q.sea) {
+    h += '<div class="ntc on"><div class="ntch"><div><b>' + T('seaAt', { g: NM(SEA_G[s.g].n) }) + '</b><small>' + T('boatLeft', { s: Math.ceil(q.t) }) + ' • ' + (q.st ? T('boatStormS') : s.h === 1 ? T('seaFull') : s.h ? T('seaBack') : T('seaGoing')) + '</small></div></div>' +
+      (s.h === 1 ? '<div class="nt2"><button class="go2" data-sh="1">' + T('seaHaul') + '</button></div>' : '') + '</div>';
+  }
+  h += '<div class="ntc' + (q.sea ? '' : ' on') + '"><div class="seh"><b>' + NM(g.n) + '</b><small>' + T('seaDepth', { d: g.d }) + ' • ' + T('boatT_' + g.k) + '</small></div><p class="ntp">' + NM(g.s) + '</p>';
+  h += '<div class="ntb"><span>' + T('seaStock') + '</span><u><i style="width:' + Math.round(s.y[i] * 100) + '%;background:' + st[1] + '"></i></u><span style="color:' + st[1] + '">' + T('seaS_' + st[0]) + '</span></div>';
+  h += '<div class="sefs">' + P.map(function (e) { return '<div class="' + (e.ok ? '' : 'no') + '">' + FICO(e.f) + '<span>' + NM(FISH[e.f].n) + '<small>' + (e.ok ? pct(Math.round(e.p * 100)) : T('seaOff')) + '</small></span></div>'; }).join('') + '</div>';
+  h += '<small class="seg">' + T('seaSeg' + seg) + (P.time > 0.85 ? ' ' + T('seaGood') : P.time > 0.6 ? '' : ' ' + T('seaBad')) + '</small>';
+  h += '<small class="ntl">' + T('seaGear') + '</small><div class="ofch seg3">' + SEA_GEAR.map(function (G, k) {
+    var lk = q.lv < G.lv; return '<button data-sr="' + k + '" class="' + (s.gr === k ? 'on' : '') + (lk || (!s.own[k] && S.cash < G.c) ? ' off' : '') + '"' + (q.sea ? ' disabled' : '') + '>' + T('seaG_' + G.id) + '<small>' + (s.own[k] ? T('seaGd_' + G.id) : lk ? T('seaGlk', { n: T('boatN' + G.lv) }) : money(G.c)) + '</small></button>';
+  }).join('') + '</div>';
+  if (!q.sea) h += '<div class="nt2"><button class="go2' + (why || S.cash < tr.fuel ? ' off' : '') + '" data-go="1">' + (why ? why : T('boatGoBtn') + '<small>' + T('seaEst', { a: r[0], b: r[1], s: boatDur(tr), v: money(tr.fuel) }) + '</small>') + '</button></div>';
+  h += '</div>';
+  h += '<div class="ntc sea2" data-sa="1"><div><b>' + T('seaAuto') + '</b><small>' + (c.l < SEA_CFG.autoLv ? T('seaCapS', { l: SEA_CFG.autoLv }) + ' • ' : '') + T('seaAutoD') + '</small></div><i class="sw3' + (s.auto && c.l >= SEA_CFG.autoLv ? ' on' : '') + '"></i></div>';
+  var rk = Object.keys(SEA_CM);
+  h += '<div class="nday">' + T('seaRecT') + '</div><div class="serk">' + rk.map(function (f) { var v = s.rec[f]; return '<div class="' + (v ? '' : 'no') + '"><canvas width="44" height="18" data-f="' + f + '" data-u="' + (v ? (v - SEA_CM[f][0]) / (SEA_CM[f][1] - SEA_CM[f][0]) : -1) + '"></canvas><b>' + (v ? numF(v) + ' cm' : '?') + '</b><small>' + NM(FISH[f].n) + (v ? ' • ' + seaKg(f, v) : '') + '</small></div>'; }).join('') + '</div>';
+  var body = document.getElementById('seaBody'); body.innerHTML = PX(h);
+  seaDrawMap(body.querySelector('.sea canvas'));
+  Array.prototype.forEach.call(body.querySelectorAll('.serk canvas'), function (cv) { var u = +cv.dataset.u, C = cv.getContext('2d'), w = u < 0 ? 26 : Math.round(20 + 22 * u); seaFish(C, 22, 9, w, cv.dataset.f, u < 0); });
+  function on(sel, fn) { Array.prototype.forEach.call(body.querySelectorAll(sel), function (b) { b.onclick = function () { fn(b); }; }); }
+  on('[data-sg]', function (b) { sfx.tap(); SEAUI.g = +b.dataset.sg; renderSea(); });
+  on('[data-sr]', function (b) { seaGear(+b.dataset.sr); renderSea(); });
+  on('[data-go]', function () { if (S.cash < tr.fuel) { toast(T('noMoney')); sfx.bad(); return; } if (why) { sfx.bad(); return; } S.cash -= tr.fuel; if (boatGo(g.k, i)) { closeSea(); save(); } else S.cash += tr.fuel; });
+  on('[data-sh]', function () { closeSea(); openHaul(); });
+  on('[data-sa]', function () { if (c.l < SEA_CFG.autoLv) { toast(T('seaLock', { l: SEA_CFG.autoLv })); sfx.bad(); return; } s.auto = s.auto ? 0 : 1; SEAUI.dep = 0; sfx.sw(!!s.auto); save(); renderSea(); });
+}
+function seaGear(k) {
+  var s = seaQ(), G = SEA_GEAR[k]; if (!G || S.boat.sea) return false;
+  if (!s.own[k]) {
+    if (S.boat.lv < G.lv) { toast(T('seaGlk', { n: T('boatN' + G.lv) })); sfx.bad(); return false; }
+    if (S.cash < G.c) { toast(T('noMoney')); sfx.bad(); return false; }
+    S.cash -= G.c; s.own[k] = 1; sfx.star(); toast(T('seaGot', { n: T('seaG_' + G.id) }));
+  } else sfx.tap();
+  s.gr = k; save(); return true;
+}
+/* yandan balık: gövde, karın, kuyruk, göz; sil = yalnız gölge */
+function seaFish(g, cx, cy, w, f, sil, fl) {
+  var F = FISH[f], hh = Math.max(2, Math.round(w * ({ hamsi: 0.11, uskumru: 0.14, palamut: 0.2, levrek: 0.2, somon: 0.2, ton: 0.25 }[f] || 0.18))), x, y, a = sil ? '#0c1b28' : F.col, b = sil ? '#0c1b28' : F.bel;
+  function P(X, Y, W, H, c) { g.fillStyle = c; g.fillRect(Math.round(cx + (fl ? -X - W : X)), Math.round(cy + Y), W, H); }
+  var hw = w / 2, L = Math.round(w * 0.82);
+  for (x = 0; x < L; x++) { var u = x / (L - 1), t = Math.max(1, Math.round(hh * Math.pow(Math.sin(Math.PI * (0.06 + u * 0.88)), 0.75))); for (y = -t; y < t; y++) P(hw - x - 1, y, 1, 1, y < -t * 0.1 ? a : b); if (!sil && x % 4 === 1 && u > 0.25 && u < 0.85 && (f === 'uskumru' || f === 'palamut')) P(hw - x - 1, -t, 1, Math.max(1, Math.round(t * 0.7)), 'rgba(20,40,60,.45)'); }
+  var tw = Math.max(2, Math.round(w * 0.18)); for (x = 0; x < tw; x++) { var s = Math.round(1 + x * hh / tw); P(-hw + tw - x - 1, -s, 1, s, a); P(-hw + tw - x - 1, 0, 1, s, a); }
+  P(-1, -hh - 1, Math.max(2, Math.round(w * 0.14)), 1, a); if (!sil) { P(hw - 4, -Math.max(1, Math.round(hh * 0.4)), 2, 2, '#ffffff'); P(hw - 3, -Math.max(1, Math.round(hh * 0.4)), 1, 1, '#101820'); }
+}
+/* harita: deniz tabanı bir kez çizilir; balık gölgeleri bolluğa, tekne sefere göre */
+var SEA_MAP = null;
+function seaMap() {
+  if (SEA_MAP) return SEA_MAP;
+  var W = 176, H = 112, c = document.createElement('canvas'), g, x, y, i; c.width = W; c.height = H; g = c.getContext('2d');
+  function P(X, Y, w, h, col) { g.fillStyle = col; g.fillRect(X, Y, w, h); }
+  function coast(Y) { return 154 + Math.sin(Y * 0.07) * 5 + Math.sin(Y * 0.21 + 1) * 2 - Math.max(0, 24 - Y) * 0.7 + (Y > 50 && Y < 70 ? 9 * Math.sin((Y - 50) / 20 * Math.PI) : 0); }
+  for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+    var k = coast(y) - x + Math.sin(x * 0.09 + y * 0.05) * 5, col = k < -3 ? '#6d9a4a' : k < 0 ? '#e2cd94' : k < 5 ? '#8fd6d8' : k < 22 ? '#49a5bb' : k < 48 ? '#2f86a6' : k < 84 ? '#22698c' : k < 120 ? '#1a5273' : '#143f5e';
+    if (k >= 5 && (Math.abs(k - 22) < 0.6 || Math.abs(k - 48) < 0.6 || Math.abs(k - 84) < 0.6 || Math.abs(k - 120) < 0.6)) col = 'rgba(190,230,240,.28)';
+    if (k > 6 && (x * 5 + y * 11) % 47 < 2 && y % 6 === 0) col = 'rgba(220,244,250,.32)';
+    if (k < -3 && (x * 7 + y * 13) % 19 === 0) col = '#7fae58';
+    if (col.charAt(0) === 'r') P(x, y, 1, 1, k < 22 ? '#49a5bb' : k < 48 ? '#2f86a6' : k < 84 ? '#22698c' : k < 120 ? '#1a5273' : '#143f5e');
+    P(x, y, 1, 1, col);
+  }
+  for (i = 0; i < 26; i++) { x = 164 + (i * 37 % 11); y = (i * 29) % 108; if (y < 46 || y > 74) { P(x, y, 3, 3, '#3f7038'); P(x + 1, y + 3, 1, 1, '#4a2f1c'); P(x, y, 1, 1, '#5a9048'); } }
+  P(152, 57, 14, 3, '#8a5a33'); P(152, 60, 14, 1, '#5d3c1c'); P(165, 50, 7, 6, '#f4ecd8'); P(164, 48, 9, 2, '#c8442f'); P(167, 60, 6, 5, '#e8dcc0'); P(166, 58, 8, 2, '#c8442f');    /* iskele, evler */
+  P(147, 68, 7, 2, '#7d8a90'); P(147, 60, 2, 8, '#f4f4ee'); P(147, 62, 2, 2, '#c8442f'); P(146, 58, 4, 2, '#ffd24a');                                                    /* fener */
+  [[112, 84], [120, 82], [126, 88], [110, 90], [129, 96]].forEach(function (r) { P(r[0], r[1], 5, 3, '#5f6d76'); P(r[0], r[1], 4, 1, '#94a4ac'); P(r[0] - 1, r[1] + 3, 7, 1, '#bfe6ea'); });   /* taşlık */
+  for (i = 0; i < 60; i++) { x = 74 + (i * 53 % 30); y = 34 + (i * 31 % 12); P(x, y, 1, 1, '#d8c890'); }                                                                       /* kum bankı */
+  for (i = 0; i < 6; i++) { P(60 + i * 5, 70 + (i % 3) * 5, 4, 1, 'rgba(200,238,246,.5)'); P(63 + i * 5, 71 + (i % 3) * 5, 1, 1, 'rgba(200,238,246,.5)'); }                        /* akıntı */
+  P(36, 46, 18, 14, 'rgba(6,20,36,.35)'); P(39, 48, 12, 10, 'rgba(6,20,36,.35)');                                                                                              /* çukur */
+  [[14, 14], [40, 12], [20, 32]].forEach(function (r) { P(r[0], r[1], 6, 2, '#e8f6fb'); P(r[0] + 1, r[1] - 2, 3, 2, '#ffffff'); P(r[0] + 1, r[1] + 2, 4, 1, '#8fc4d8'); });               /* buz */
+  P(8, 88, 1, 17, '#cfe6ee'); P(0, 96, 17, 1, '#cfe6ee'); P(7, 87, 3, 3, '#ff8a6a'); P(6, 94, 5, 5, '#143f5e'); P(7, 95, 3, 3, '#cfe6ee');                                             /* pusula */
+  SEA_MAP = c; return c;
+}
+function seaDrawMap(cv) {
+  if (!cv) return; var g = cv.getContext('2d'), s = seaQ(), q = S.boat, seg = seaSeg(), i, k; g.imageSmoothingEnabled = false; g.drawImage(seaMap(), 0, 0);
+  SEA_G.forEach(function (a, i) {
+    var n = seaOpen(i) ? Math.round(1 + s.y[i] * 8) : 0;
+    for (k = 0; k < n; k++) { var fx = a.x - 12 + (k * 17 + i * 5) % 25, fy = a.y - 11 + (k * 7 + i * 3) % 13; g.fillStyle = 'rgba(8,26,40,.75)'; g.fillRect(fx, fy, 4, 2); g.fillRect(fx - 2, fy - 1, 1, 1); g.fillRect(fx - 1, fy, 1, 1); g.fillRect(fx - 2, fy + 2, 1, 1); g.fillStyle = 'rgba(210,236,246,.8)'; g.fillRect(fx + 1, fy, 2, 1); }
+    if (i === SEAUI.g) { g.strokeStyle = '#ffc94a'; g.lineWidth = 1; g.strokeRect(a.x - 15.5, a.y - 14.5, 31, 18); }
+  });
+  var t = SEA_G[q.sea ? s.g : SEAUI.g], X = 151, Y = 57, f = 0;
+  g.fillStyle = 'rgba(255,240,190,.75)'; for (k = 0; k < 14; k++) if (k % 2) { g.fillRect(Math.round(X + (t.x - X) * k / 14), Math.round(Y + (t.y - 6 - Y) * k / 14), 2, 1); }
+  if (q.sea) { f = 1 - q.t / Math.max(1, q.tot); f = f < 0.4 ? f / 0.4 : f < 0.6 ? 1 : (1 - f) / 0.4; }
+  var bx = Math.round(X + (t.x - X) * f) - 5, by = Math.round(Y + (t.y - 6 - Y) * f) - 4;
+  g.fillStyle = '#0f1c28'; g.fillRect(bx - 1, by + 2, 13, 5); g.fillStyle = '#e07444'; g.fillRect(bx, by + 3, 11, 1); g.fillStyle = '#2a8fc0'; g.fillRect(bx + 1, by + 4, 9, 2); g.fillStyle = '#ede4cf'; g.fillRect(bx + 2, by, 4, 3); g.fillStyle = '#6a4424'; g.fillRect(bx + 7, by - 4, 1, 7); g.fillStyle = '#c8442f'; g.fillRect(bx + 8, by - 4, 3, 2); g.fillStyle = 'rgba(232,246,251,.8)'; g.fillRect(bx - 1, by + 7, 13, 1);
+  if (seg !== 1) { g.fillStyle = seg === 0 ? 'rgba(255,196,120,.13)' : 'rgba(60,20,70,.24)'; g.fillRect(0, 0, 176, 112); }
+}
+
+/* ---------- ağı kendin çek ----------
+   Gerilim / ilerleme / asılma döngüsü TIDELINE reelMinigame.js'ten uyarlandı (MIT): çekerken gerilim artar, bırakınca düşer;
+   balık arada bir asılır (önce haber verir), asılırken çekersen ip hızla gerilir. 100 olursa ip kopar. */
+var HAUL = { on: 0, raf: 0 };
+var HAUL_C = { reel: 13.5, esc: 4.6, gain: 26, rec: 24, surge: 3.4, rest: 6, tel: 0.8, dur: [1.0, 1.7], every: [3.4, 5.8], ten: 14, pr: 10, max: 45, grace: 3 };
+function haulFish() { var s = seaQ(), P = seaWeights(s.g, s.gr, s.seg === undefined ? seaSeg() : s.seg); return P[0].f; }
+function haulOpen() { return !!HAUL.on; }
+function openHaul() {
+  var s = seaOn() && S.boat.sea ? seaQ() : null; if (!s || s.h !== 1) return false;
+  var f = haulFish(); s.h = 2;
+  HAUL = { on: 1, f: f, t: 0, ten: HAUL_C.ten, pr: HAUL_C.pr, top: 0, reel: false, sg: 0, sgT: rnd(HAUL_C.every[0], HAUL_C.every[1]) * 0.8, end: 0, str: SEA_FT[f] || 0.8, line: 1 + 0.15 * (S.boat.lv - 1) + 0.03 * (seaCap().l - 1), raf: 0, sp: 0, snd: 0 };
+  document.getElementById('haulT').textContent = T('hlT', { g: NM(SEA_G[s.g].n) }); document.getElementById('haulP').textContent = T('hlD');
+  document.querySelector('#haulScr .hl1').textContent = T('hlA'); document.querySelector('#haulScr .hl2').textContent = T('hlB');
+  document.getElementById('haulBtn').textContent = T('hlHold'); document.getElementById('haulBtn').classList.remove('end');
+  document.getElementById('haulScr').classList.remove('hidden'); syncPause(); haulDraw();
+  var last = 0; function fr(ts) { if (!HAUL.on) return; var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; if (!HAUL.man) haulTick(dt); haulDraw(); HAUL.raf = requestAnimationFrame(fr); }
+  HAUL.raf = requestAnimationFrame(fr); return true;
+}
+function haulTick(dt) {
+  var H = HAUL, C = HAUL_C; if (!H.on || H.end) return;
+  H.t += dt; var tired = H.t > 11, str = H.str * (tired ? 0.72 : 1);
+  H.sgT -= dt;
+  if (H.sgT <= 0) { if (H.sg === 0) { H.sg = 1; H.sgT = C.tel; sfx.splash(); } else if (H.sg === 1) { H.sg = 2; H.sgT = rnd(C.dur[0], C.dur[1]); HAP.pick && HAP.pick(); } else { H.sg = 0; H.sgT = rnd(C.every[0], C.every[1]) * (tired ? 1.5 : 1); } }
+  var su = H.sg === 2;
+  if (H.reel) { H.ten += dt * C.gain * str * (su ? C.surge : 1) / H.line; H.pr += dt * C.reel * (su ? 0.55 : 1) / (0.75 + 0.35 * H.str); H.snd -= dt; if (H.snd <= 0) { H.snd = 0.22; sfx.drop(); } }
+  else { H.ten -= dt * C.rec * (su ? 0.45 : 1); if (su) H.ten += dt * C.rest * str / H.line; if (H.t > C.grace) H.pr -= dt * C.esc * str * (su ? 1.5 : 0.8); }
+  H.top = Math.max(H.top, H.ten);
+  if (H.ten >= 100) return haulEnd(0);
+  H.ten = clamp(H.ten, 0, 100); H.pr = clamp(H.pr, 0, 100);
+  if (H.pr >= 100) haulEnd(H.top < 80 ? 2 : 1); else if (H.t > C.max) haulEnd(-1);
+}
+function haulEnd(r) {
+  var s = seaQ(), H = HAUL; H.end = 1; H.r = r; H.reel = false;
+  s.hm = r === 2 ? 1.4 : r === 1 ? 1.25 : r === 0 ? 0.85 : 1;
+  if (r > 0) { sfx.star(); HAP.buy(); } else sfx.bad();
+  document.getElementById('haulP').textContent = T(r === 2 ? 'hlR2' : r === 1 ? 'hlR1' : r === 0 ? 'hlR0' : 'hlRn');
+  var b = document.getElementById('haulBtn'); b.textContent = T('hlOK'); b.classList.add('end'); H.endT = Date.now(); save();
+}
+function closeHaul() {
+  if (!HAUL.on) return; if (HAUL.raf) cancelAnimationFrame(HAUL.raf); HAUL.on = 0;   /* yarıda bırakırsa tayfa çeker: ne ceza ne ödül */
+  document.getElementById('haulScr').classList.add('hidden'); syncPause();
+}
+function haulDraw() {
+  var cv = document.getElementById('haulCv'), g = cv.getContext('2d'), H = HAUL, t = H.t, W = 176, HH = 132, seg = seaSeg(), i, x, y; g.imageSmoothingEnabled = false;
+  function P(X, Y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(X), Math.round(Y), Math.round(w), Math.round(h)); }
+  var sky = [['#f6c98a', '#f3ddb0'], ['#8fd0ec', '#c4e8f2'], ['#e8825a', '#f2b878']][seg]; P(0, 0, W, 20, sky[0]); P(0, 20, W, 14, sky[1]);
+  P(seg === 1 ? 140 : seg ? 24 : 150, seg === 1 ? 6 : 16, 9, 9, seg === 1 ? '#fff6c8' : '#fff0b0'); P(0, 30, 60, 4, '#7d9fb0'); P(10, 27, 24, 3, '#7d9fb0');
+  ['#3a9cbc', '#2f86a6', '#256f92', '#1c597a', '#154662', '#0f3650'].forEach(function (c, k) { P(0, 34 + k * 17, W, 17, c); });
+  for (i = 0; i < 12; i++) P((i * 31 + t * 4) % W, 37 + (i * 23) % 90, 6, 1, 'rgba(210,240,248,.14)');
+  for (i = 0; i < 22; i++) P(i * 8 + Math.sin(t * 2 + i) * 2, 33 + Math.sin(t * 2.4 + i * 0.9), 6, 1, '#cfeef6');
+  var tilt = H.sg === 2 ? Math.sin(t * 22) * 1.5 : Math.sin(t * 1.6), bx = 58, by = 14 + tilt;
+  P(bx, by + 14, 60, 2, '#e07444'); P(bx + 2, by + 16, 56, 3, '#2a8fc0'); P(bx + 5, by + 19, 50, 3, '#1f6f9c'); P(bx + 9, by + 22, 42, 2, '#8a4528'); P(bx + 6, by + 1, 15, 13, '#ede4cf'); P(bx + 5, by - 1, 17, 2, '#8a5a32'); P(bx + 9, by + 4, 4, 4, '#4a6a80'); P(bx + 15, by + 4, 4, 4, '#4a6a80');
+  P(bx + 44, by + 2, 10, 8, '#4f6040'); P(bx + 44, by + 2, 10, 1, '#8aa064'); P(bx + 45 + (H.reel ? Math.floor(t * 12) % 8 : 2), by + 3, 1, 6, '#d9c8a0'); P(bx + 58, by - 4, 2, 18, '#6a4424'); P(bx + 58, by - 4, 9, 2, '#6a4424');   /* makara, bumba */
+  P(bx + 32, by + 2, 5, 5, '#e8b088'); P(bx + 31, by, 7, 2, '#22303c'); P(bx + 31, by + 7, 7, 7, '#c8442f'); P(bx + (H.reel ? 37 : 36), by + 8, 7, 2, '#c8442f');                                                                                                   /* reis */
+  var nx = bx + 66 + Math.sin(t * 0.9) * 4 + (H.sg === 2 ? Math.sin(t * 17) * 4 : 0), ny = 118 - H.pr * 0.72 - (H.end && H.r > 0 ? 8 : 0), hot = H.ten > 80 ? '#ff5a4a' : H.ten > 55 ? '#ffc94a' : '#e8dcc0';
+  if (!(H.end && H.r === 0)) for (y = by - 2; y < ny - 8; y++) P(bx + 66 + (nx - bx - 66) * (y - by) / Math.max(1, ny - by) + (H.ten > 70 ? Math.sin(y + t * 40) * 0.8 : Math.sin(y * 0.12 + t) * (1 - H.ten / 100) * 2), y, 1, 1, hot);
+  for (y = 0; y < 24; y++) { var w = y < 5 ? 2 + y * 3.4 : 19 - Math.pow((y - 5) / 19, 3) * 13; P(nx - w, ny - 10 + y, w * 2, 1, 'rgba(12,40,58,.45)'); for (x = -Math.round(w); x <= w; x++) if ((x + 40 + y) % 5 === 0 || (x + 40 - y + 40) % 5 === 0 || x === -Math.round(w)) P(nx + x, ny - 10 + y, 1, 1, 'rgba(236,226,196,.8)'); }
+  [[-8, -2], [7, 1], [-3, 6], [9, 8], [-10, 9]].forEach(function (o, i) { if (H.f === 'ton' && i > 2) return; seaFish(g, nx + o[0] + Math.sin(t * 5 + i * 2) * 1.5, ny + o[1] - 3 + Math.sin(t * 6 + i) * 1.2, H.f === 'ton' ? 20 : H.f === 'hamsi' ? 10 : 14, H.f, 0, i % 2); });
+  if (H.sg === 1 && !H.end) { P(nx - 1, ny - 26, 3, 8, '#ff5a4a'); P(nx - 1, ny - 16, 3, 3, '#ff5a4a'); }
+  if (H.sg === 2) for (i = 0; i < 6; i++) P(nx - 14 + i * 5, ny - 12 - (t * 30 + i * 7) % 12, 2, 2, '#dff4fa');
+  document.getElementById('haulA').style.width = H.pr + '%'; var tb = document.getElementById('haulB'); tb.style.width = H.ten + '%'; tb.style.background = H.ten > 80 ? '#ff5a4a' : H.ten > 55 ? '#ffc94a' : '#5fd37a';
+  var hb = document.getElementById('haulBtn'); hb.classList.toggle('wait', H.sg === 2 && !H.end); if (!H.end) { var tx = T(H.sg === 2 ? 'hlWait' : 'hlHold'); if (hb.textContent !== tx) hb.textContent = tx; }
+}
+(function () {
+  var b = document.getElementById('haulBtn'); if (!b) return;
+  function dn(e) { e.preventDefault(); if (!HAUL.on) return; if (HAUL.end) { if (Date.now() - HAUL.endT > 450) closeHaul(); return; } HAUL.reel = true; }
+  function up() { if (HAUL.on) HAUL.reel = false; }
+  b.addEventListener('pointerdown', dn); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { b.addEventListener(k, up); }); window.addEventListener('blur', up);
+  b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('keydown', function (e) { if (HAUL.on && (e.code === 'Space' || e.code === 'Enter')) { if (!e.repeat) dn(e); e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('keyup', function (e) { if (HAUL.on && (e.code === 'Space' || e.code === 'Enter')) up(); }, true);
+  document.getElementById('seaClose').onclick = closeSea;
+  document.getElementById('seaChip').onclick = function () { sfx.tap(); if (!openHaul()) openSea(); };
+})();
+function seaHud() {                                                /* "AĞ DOLDU" düğmesi: yalnız teklif açıkken */
+  var c = document.getElementById('seaChip'); if (!c) return;
+  var on = seaOn() && S.boat.sea && S.boat.s && S.boat.s.h === 1 && day.phase === 'play' && !barTab && !CHS.on;
+  c.classList.toggle('hidden', !on); if (on) { var tx = T('seaChip', { s: Math.ceil(S.boat.s.ht) }); if (c.textContent !== tx) c.textContent = tx; }
+}
+/* tekneye dokun → harita */
+var seaTap0 = null;
+function seaTapStart(e) { seaTap0 = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() }; }
+function seaTapEnd(e) {
+  var t = seaTap0; seaTap0 = null;
+  if (!t || t.id !== e.pointerId || paused || !S.started || !seaOn() || !boatVisible() || Date.now() - t.t > 450 || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return;
+  var v = arrVirt(e.clientX, e.clientY), sx = pX(BOAT.x, BOAT.y) + camOX, sy = pY(BOAT.x, BOAT.y, 0) + camOY;
+  if (Math.abs(v.x - sx) < Math.max(24, 34 / v.k) && v.y > sy - Math.max(44, 60 / v.k) && v.y < sy + 10) openSea();
+}
+Object.assign(STR.tr, { seaOut: '⛵ Tekne yola çıktı: {g} ({d} sn)', seaT: '🗺️ DENİZ HARİTASI', seaOpenC: 'Deniz Haritası', seaOpenD: 'Av yerini, saati ve takımı seç. Balığı azalan yeri dinlendir.', seaOpenB: 'AÇ', seaCap: 'Kaptanlık {l}', seaCapS: 'Kaptanlık {l}', seaR1: 'Acemi kaptan', seaR2: 'Usta reis', seaR3: 'Deniz kurdu', seaTrips: '{n} sefer',
+  seaLock: 'Kaptanlık {l} olunca açılır', seaAt: 'Tekne {g} yolunda', seaGoing: 'av yerine gidiyor', seaBack: 'dönüyor', seaFull: 'ağ doldu', seaHaul: 'AĞI KENDİN ÇEK', seaDepth: '{d} metre', seaStock: 'Balık', seaS_bol: 'Bol', seaS_orta: 'Yeterli', seaS_az: 'Azaldı', seaS_yok: 'Dinlendir', seaOff: 'saati değil',
+  seaSeg0: 'Ağ sabah atılacak.', seaSeg1: 'Ağ öğlen atılacak.', seaSeg2: 'Ağ akşam atılacak.', seaGood: 'Tam saati!', seaBad: 'Buranın balığı bu saatte az çıkar.', seaGear: 'Takım', seaG_uz: 'Uzatma ağı', seaG_par: 'Paraketa', seaG_gir: 'Gırgır ağı', seaGd_uz: 'dengeli', seaGd_par: 'az ama iri', seaGd_gir: 'çok, yeri yorar', seaGlk: '{n} ister', seaGot: '🎣 {n} artık teknede',
+  seaEst: '{a}–{b} balık • {s} sn • yakıt {v}', seaAuto: 'Kaptana bırak', seaAutoD: 'Tekne en kazançlı yere kendi gider, yakıtı kasadan alır.', seaRecT: 'EN İRİLER', seaRec: '🏆 Rekor! {c} cm {f} ({k}) • +{v}', seaLv: '⚓ Kaptanlık {l} oldu!', seaLvG: 'Yeni av yeri: {g}.', seaLvA: 'Artık seferi kaptana bırakabilirsin.', seaChip: '🎣 AĞ DOLDU, ÇEK! {s}',
+  hlT: '{g}: ağ doldu', hlD: 'Basılı tutup çek. Balık asılınca bırak, ip kopmasın.', hlHold: 'BASILI TUT', hlWait: 'BIRAK!', hlA: 'Ağ', hlB: 'İp', hlOK: 'TAMAM', hlR2: 'Tertemiz çektin! Av %40 fazla.', hlR1: 'Ağ teknede! Av %25 fazla.', hlR0: 'İp koptu, balığın bir kısmı kaçtı. Av %15 az.', hlRn: 'Kolların yoruldu, gerisini tayfa çekti.' });
+Object.assign(STR.en, { seaOut: '⛵ The boat set out: {g} ({d} s)', seaT: '🗺️ SEA MAP', seaOpenC: 'Sea Map', seaOpenD: 'Pick the grounds, the hour and the gear. Rest a place that runs low.', seaOpenB: 'OPEN', seaCap: 'Captain level {l}', seaCapS: 'Captain {l}', seaR1: 'New captain', seaR2: 'Seasoned skipper', seaR3: 'Old sea dog', seaTrips: '{n} trips',
+  seaLock: 'Opens at captain level {l}', seaAt: 'Boat out at {g}', seaGoing: 'on the way out', seaBack: 'heading home', seaFull: 'the net is full', seaHaul: 'HAUL IT YOURSELF', seaDepth: '{d} meters', seaStock: 'Fish', seaS_bol: 'Plenty', seaS_orta: 'Enough', seaS_az: 'Low', seaS_yok: 'Let it rest', seaOff: 'wrong hour',
+  seaSeg0: 'The net goes in this morning.', seaSeg1: 'The net goes in at midday.', seaSeg2: 'The net goes in this evening.', seaGood: 'Perfect timing!', seaBad: 'Few fish bite here at this hour.', seaGear: 'Gear', seaG_uz: 'Gill net', seaG_par: 'Longline', seaG_gir: 'Purse seine', seaGd_uz: 'balanced', seaGd_par: 'few but big', seaGd_gir: 'many, tires the spot', seaGlk: 'Needs {n}', seaGot: '🎣 {n} is on board',
+  seaEst: '{a}–{b} fish • {s} s • fuel {v}', seaAuto: 'Leave it to the captain', seaAutoD: 'The boat goes to the best grounds by itself and takes the fuel money.', seaRecT: 'BIGGEST CATCHES', seaRec: '🏆 Record! {c} cm {f} ({k}) • +{v}', seaLv: '⚓ Captain level {l}!', seaLvG: 'New grounds: {g}.', seaLvA: 'You can now leave trips to the captain.', seaChip: '🎣 NET IS FULL, HAUL! {s}',
+  hlT: '{g}: the net is full', hlD: 'Hold to haul. Let go when the fish pull, or the rope snaps.', hlHold: 'HOLD', hlWait: 'LET GO!', hlA: 'Net', hlB: 'Rope', hlOK: 'OK', hlR2: 'Perfect haul! 40% more fish.', hlR1: 'Net on board! 25% more fish.', hlR0: 'The rope snapped and some fish got away. 15% fewer.', hlRn: 'Your arms gave out, the crew hauled the rest.' });
 
 /* v2.27 — OYUN HIZI: GÜN kutusuna dokununca ×1 → ×2 → ×3 (ilk 21 günün bekleme süresi için; gece notu C1).
    Vergi memuru, Bölüm sonu sahnesi, lodos ve gün kapanışı sırasında ×1'e döner; kaydedilmez. */
@@ -24081,6 +24439,7 @@ Object.assign(window.BT, {
   boat: { buy: boatBuy, go: boatGo, land: boatLand, tick: boatTick, cards: function () { var o = []; boatCards(o); return o; }, why: function (k) { return boatWhy(boatTrip(k)); },   /* v2.27: Sefer Teknesi (test) */
     st: function () { return S.boat ? JSON.parse(JSON.stringify(S.boat)) : null; }, set: function (o) { Object.assign(S.boat, o); }, pos: function () { return { x: BOAT.x, y: BOAT.y, vis: boatVisible() }; },
     save: boatSave, load: boatLoad, net: function (f) { var n = boatNetFor(f); return n ? { f: n.f || null, z: n.z, n: n.stock.length } : null; }, LV: BOAT_LV, TRIPS: BOAT_TRIPS, GO: BOAT_GO_T },
+  sea: { q: seaQ, G: SEA_G, GEAR: SEA_GEAR, CFG: SEA_CFG, cap: seaCap, w: seaWeights, mul: seaMul, range: seaRange, tick: seaTick, best: seaBest, gear: seaGear, open: openSea, close: closeSea, render: renderSea, save: seaSave, load: seaLoad, kg: seaKg, haul: function () { return HAUL; }, haulOpen: openHaul, haulTick: haulTick, haulClose: closeHaul },   /* v2.31: Deniz Haritası (test) */
   spd: { get: function () { return SPD; }, eff: gameSpeed, cycle: cycleSpeed, set: function (n) { SPD = n; updateSpeedChip(); } },   /* v2.27: oyun hızı (test) */
   rainHot: RAIN_HOT,
   ferry: { call: function (n) { return ferryCall(n); }, pop: ferryPop, stalls: function () { return ferryStalls().map(function (c) { return c.key; }); }, obj: ferryObj, S: FERRY_S, E: FERRY_E, dy: FERRY_Y, pier: FPIER, wp: FERRY_WP, pos: { x: FERRY_X, y: FERRY_Y, hb: FERRY_HB, hl: FERRY_HL },

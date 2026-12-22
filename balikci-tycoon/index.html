@@ -134,6 +134,18 @@
   #dayChip.spd{border-color:#ffc94a;box-shadow:0 0 0 1px #ffc94a inset}
   #dayChip:active{transform:translateY(1px)}
 
+  /* v2.31: Deniz Haritası ve ağ çekme */
+  #seaBody{max-height:66vh;overflow-y:auto;text-align:left}
+  .sect{display:flex;gap:12px;align-items:center;margin-bottom:6px}.sect>div{flex:1;min-width:0}.sect b{display:block;font-size:14px;color:var(--gold);font-weight:400}.sect small,.seh small{display:block;font-size:11px;color:var(--ink2)}.sexp u{display:block;height:9px;background:var(--n0a1a27);text-decoration:none}.sexp i{display:block;height:100%;background:var(--gold)}.sexp small{text-align:right}
+  .nmap.sea button{padding:2px 4px 3px;min-height:24px}.nmap.sea u{display:block;height:4px;background:#0a1a27;margin-top:2px;text-decoration:none}.nmap.sea u i{display:block;height:100%}
+  #seaBody .seh b{font-size:14px;color:#fff6e6;font-weight:400}#seaBody .seg{display:block;font-size:11.5px;color:#ffc94a;margin-top:5px}
+  .sefs{display:flex;gap:5px;margin-top:6px}.sefs>div{flex:1;min-width:0;display:flex;gap:5px;align-items:center;background:var(--n0f2231);padding:5px;font-size:11px;line-height:1.2}.sefs .no{opacity:.55}.sefs small{display:block;color:#7ee29a;font-size:10.5px}.sefs .no small{color:var(--ink2)}
+  .seg3 button{flex:1 1 0!important;min-height:44px}.seg3 small{display:block;font-size:10px;opacity:.85;line-height:1.2}.seg3 .off{opacity:.6}#seaBody .nt2 .go2 small{display:block;font-size:11px;font-weight:400}
+  .sea2{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:40px}.sea2>div{flex:1}.sea2 b{font-size:13px;color:#fff6e6;font-weight:400}.sea2 small{display:block;font-size:11px;color:var(--ink2);line-height:1.4}.sw3{flex:0 0 38px;height:20px;border:2px solid #7f97a8;position:relative;box-sizing:border-box}.sw3::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:12px;background:#7f97a8}.sw3.on{border-color:#5fd37a;background:#17532a}.sw3.on::after{left:18px;background:#5fd37a}
+  .serk{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.serk>div{background:#17384e;border:2px solid var(--edge);padding:4px 3px;text-align:center;font-size:12px;line-height:1.25}.serk canvas{width:88px;max-width:100%;image-rendering:pixelated;display:block;margin:0 auto 2px}.serk b{display:block;font-weight:400;color:#ffc94a}.serk small{display:block;font-size:10px;color:var(--ink2)}.serk .no b{color:#7f97a8}
+  #haulCv{width:100%;image-rendering:pixelated;display:block;border:3px solid var(--edge);box-sizing:border-box}.hlb{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px}.hlb span{flex:0 0 30px;text-align:left}.hlb u{flex:1;height:12px;background:var(--n0a1a27);text-decoration:none}.hlb i{display:block;height:100%;background:#5fb8ff;width:0}#haulP{min-height:34px;margin:7px 0}
+  #haulBtn{width:100%;min-height:76px;font:inherit;font-size:19px;letter-spacing:1px;background:var(--green);color:#062f14;border:3px solid #17532a;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#haulBtn:active{transform:translateY(2px);filter:brightness(1.1)}#haulBtn.wait{background:#e5533d;color:#fff;border-color:#7a1f14}#haulBtn.end{min-height:48px;background:var(--gold);color:#3a2401;border-color:#7a5406}
+  #seaChip{position:fixed;left:6px;top:calc(110px + env(safe-area-inset-top,0px));z-index:5;font:inherit;font-size:12.5px;background:#1f6f9c;color:#fff;border:2px solid #0a2a3e;box-shadow:0 0 0 2px #ffc94a;padding:0 10px;min-height:40px;cursor:pointer;white-space:nowrap}
   /* v2.18-deneme: İlan Bürosu — HUD rozeti "📣 N gün" + panel satırları */
   #adChip{position:fixed;left:6px;top:calc(84px + env(safe-area-inset-top,0px));z-index:5;pointer-events:none;
     background:#3d2410;border:2px solid #160b03;color:#ffd9a0;padding:2px 7px;font-size:11px;white-space:nowrap}
@@ -1128,6 +1140,7 @@
 </div>
 
 <div id="adChip" class="hidden"></div>
+<button id="seaChip" class="hidden"></button>
 <div id="objective" class="hidden"><canvas id="objFish" class="hidden" width="24" height="10"></canvas><span class="lbl" id="objLbl">HEDEF</span><span id="objText">—</span></div>
 <div id="queueHint" class="hidden"></div>
 <div id="toast"></div>
@@ -1411,6 +1424,25 @@
     <p id="halSub">—</p>
     <div id="halRows"></div>
     <button class="go" id="halClose">KAPAT</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="seaScr">
+  <div class="card">
+    <h2 id="seaTitle">DENİZ HARİTASI</h2>
+    <div id="seaBody"></div>
+    <button class="go" id="seaClose">KAPAT</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="haulScr">
+  <div class="card">
+    <h2 id="haulT">AĞ DOLDU</h2>
+    <canvas id="haulCv" width="176" height="132"></canvas>
+    <div class="hlb"><span class="hl1"></span><u><i id="haulA"></i></u></div>
+    <div class="hlb"><span class="hl2"></span><u><i id="haulB"></i></u></div>
+    <p id="haulP"></p>
+    <button id="haulBtn">BASILI TUT</button>
   </div>
 </div>
 
