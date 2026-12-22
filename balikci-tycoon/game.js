@@ -8833,6 +8833,68 @@ function drawCtrPal(x, y, co, n, al, z) {
   for (var k = 0; k < n; k++) crate(x - 0.11 + (k % 2) * 0.22, y - 0.08 + (k % 4 > 1 ? 0.18 : 0), z + 2 + Math.floor(k / 4) * 4, k % 2 ? '#c9a15e' : '#a8793e');
   var sx = R(pX(x - 0.24, y + 0.2)), sy = R(pY(x - 0.24, y + 0.2, z)); px(sx, sy - 9, 1, 9, '#4a2f1c'); px(sx - 3, sy - 15, 7, 7, '#0a1a27'); px(sx - 2, sy - 14, 5, 5, col); ctx.globalAlpha = g0;
 }
+/* ---------- v2.31: GÜVERCİNLER — yolda ve meydanda yem arayan iki küme. Oyuncu ya da müşteri yaklaşınca havalanıp boş bir köşeye konar;
+   akşam, yağmurda ve fırtınada yuvaya çekilir. Kendi sayı üreteci var (oyunun rastgeleliğini bozmaz). window.HK_PIG_OFF = 1 kapatır. ---------- */
+var PIG_YER = [[18.6, 4.3], [22.6, 4.7], [27.2, 4.4], [12.2, 9.4], [12.5, 16.4], [12.9, 3.6], [16.8, 5.4]], PIG = { f: null, r: 7 };
+function pigR() { PIG.r = (PIG.r * 16807) % 2147483647; return PIG.r / 2147483647; }
+function pigKur() {
+  PIG.f = [6, 4].map(function (n, k) {
+    var c = { s: k ? 3 : 0, up: 0, cd: 0, q: [] };
+    for (var i = 0; i < n; i++) { var y = pigYer(c.s); c.q.push({ x: y[0], y: y[1], ox: y[0], oy: y[1], tx: y[0], ty: y[1], t: pigR() * 2, a: 0, f: pigR() < 0.5 ? 1 : -1, c: Math.floor(pigR() * 3), d: 0 }); }
+    return c;
+  });
+}
+function pigYer(s) { var a = pigR() * 6.283, r = 0.25 + pigR() * 0.75; return [PIG_YER[s][0] + Math.cos(a) * r, PIG_YER[s][1] + Math.sin(a) * r * 0.8]; }
+function pigEvde() { return day.phase === 'closing' || day.phase === 'summary' || (day.phase === 'play' && day.t > DAY_LEN * 0.88) || WX.vis > 0.3; }
+function pigKac(c) {                                                                /* bütün küme havalanır, başka köşeye konar */
+  var i, n = PIG_YER.length, s = c.s, o = PIG.f[0] === c ? PIG.f[1].s : PIG.f[0].s;
+  for (i = 0; i < 9; i++) { s = Math.floor(pigR() * n) % n; if (s !== c.s && s !== o && !pigTehdit(PIG_YER[s][0], PIG_YER[s][1], 2.2)) break; }
+  if (s === o) s = c.s;
+  c.s = s; c.up = 1; c.t = 0;
+  c.q.forEach(function (b, k) { var y = pigYer(s); b.ox = b.x; b.oy = b.y; b.tx = y[0]; b.ty = y[1]; b.d = k * 0.06 + pigR() * 0.12; b.v = 2.1 + pigR() * 0.7; b.h = 34 + pigR() * 22; b.f = pX(b.tx, b.ty) >= pX(b.x, b.y) ? 1 : -1; });
+}
+function pigTehdit(x, y, r) {
+  if (dist2(player.x, player.y, x, y) < r * r) return true;
+  for (var i = 0; i < customers.length; i++) if (dist2(customers[i].x, customers[i].y, x, y) < r * r * 0.45) return true;
+  return false;
+}
+function pushPigeons(push) {
+  if (window.HK_PIG_OFF || !S.started) return;
+  if (!PIG.f) pigKur();
+  var ev = pigEvde(), dt = paused ? 0 : FDT;
+  PIG.f.forEach(function (c) {
+    if (c.ev && !ev) { c.ev = 0; pigKac(c); }                                        /* sabah yuvadan dönüş */
+    if (!c.up && !c.ev) {
+      if (ev) { pigKac(c); c.ev = 1; c.q.forEach(function (b) { b.tx = b.x - 9; b.ty = b.y - 13; b.h = 60; b.f = 1; }); }
+      else if ((c.cd -= dt) <= 0) { c.cd = 0.25; if (pigTehdit(PIG_YER[c.s][0], PIG_YER[c.s][1], 1.7)) pigKac(c); }
+    }
+    if (c.up) {
+      c.t += dt; var son = 1;
+      c.q.forEach(function (b) {
+        var k = clamp((c.t - b.d) / b.v, 0, 1); if (k < 1) son = 0;
+        if (c.ev && k > 0.98) return;
+        var e = k * k * (3 - 2 * k), x = lerp(b.ox, b.tx, e), y = lerp(b.oy, b.ty, e), z = Math.sin(Math.min(1, k * 1.02) * Math.PI) * b.h; b.x = x; b.y = y;
+        push(x + y + 3, function () { drawPigeon(x, y, z, b.f, b.c, k > 0 ? 3 + (Math.floor((gameT + b.d * 9) * 13) % 3) : 0); });
+      });
+      if (son) { c.up = 0; if (c.ev) c.up = 0; }
+      return;
+    }
+    if (c.ev) return;
+    c.q.forEach(function (b) {
+      b.t -= dt;
+      if (b.t <= 0) { b.t = 0.7 + pigR() * 2.4; b.a = pigR() < 0.62 ? 1 : 2; if (b.a === 2) { var y = pigYer(c.s); b.tx = lerp(b.x, y[0], 0.45); b.ty = lerp(b.y, y[1], 0.45); b.f = pX(b.tx, b.ty) >= pX(b.x, b.y) ? 1 : -1; } }
+      var fr = 0;
+      if (b.a === 2) { var dx = b.tx - b.x, dy = b.ty - b.y, m = Math.hypot(dx, dy); if (m > 0.03) { b.x += dx / m * Math.min(m, dt * 0.45); b.y += dy / m * Math.min(m, dt * 0.45); fr = Math.floor(gameT * 7 + b.c) & 1 ? 2 : 0; } }
+      else if (b.a === 1) fr = Math.floor(gameT * 5 + b.d * 9 + b.c) % 3 === 0 ? 0 : 1;
+      push(b.x + b.y, function () { drawPigeon(b.x, b.y, 0, b.f, b.c, fr); });
+    });
+  });
+}
+/* kare: 0 duruş, 1 yem gagalama, 2 adım, 3-5 uçuş */
+function drawPigeon(x, y, z, f, c, fr) {
+  var sx = R(pX(x, y)), sy = R(pY(x, y, z)), g = ['#8f9aa8', '#b9a08a', '#e8e6e0'][c];
+  px(sx - 2, sy - 3, 4, 2, g); px(sx + (f > 0 ? 2 : -3), sy - (fr === 1 ? 2 : 4), 1, 1, shade(g, -30)); if (fr > 2) px(sx - 1, sy - (fr === 4 ? 1 : 5), 2, 2, shade(g, 20));
+}
 /* ofisin önündeki borsa tahtası: endeksin son 8 günü, artıda yeşil, ekside kırmızı */
 function borsaPts() { var L = (M && M.ih || []).slice(-8), a = Math.min.apply(0, L), b = Math.max.apply(0, L); return L.map(function (v) { return b > a ? Math.round((v - a) / (b - a) * 5) : 2; }); }
 function borsaUp() { var L = M && M.ih || []; return L.length < 2 || L[L.length - 1] >= L[L.length - 2]; }
@@ -9172,6 +9234,7 @@ function render() {
     push(d.x + d.y, function () { if (d.pet) drawPetHouse(d); else if (d.gift) drawGiftDecor(d); else drawDecor(d); });   /* v2.18-deneme: hayvan evi */
   })(DECOR[i]);
   pushMeydan(push);
+  pushPigeons(push);
   pushInsaat(push);                                 /* v2.18-deneme: inşaat iskeleleri */
   drawRoadLamps(push);
   if (S.started && FINE && window.HKA && HKA.viraFlama && season() && season().id === 'son' && (day.n - 1) % SEASON_LEN === 0)   /* v2.29.3: sezon açılışı süsü */
@@ -22687,7 +22750,7 @@ function hookLok(name, f0) {
   drawTray = hook('drawTray', drawTray);
   drawHalCounter = hook('drawHalCounter', drawHalCounter);
   drawBin = hook('drawBin', drawBin);
-  drawCtrPal = hook('drawCtrPal', drawCtrPal); drawCtrTruck = hook('drawCtrTruck', drawCtrTruck); drawBorsaTahta = hook('drawBorsaTahta', drawBorsaTahta);     /* v2.29.3 */
+  drawCtrPal = hook('drawCtrPal', drawCtrPal); drawCtrTruck = hook('drawCtrTruck', drawCtrTruck); drawBorsaTahta = hook('drawBorsaTahta', drawBorsaTahta); drawPigeon = hook('drawPigeon', drawPigeon);     /* v2.29.3 */
   drawSafe = hook('drawSafe', drawSafe);
   drawNetBox = hook('drawNetBox', drawNetBox);       /* v2.18-deneme: Emekçi Mod ağ sandığı */
   drawEmekFx = hook('drawEmekFx', drawEmekFx);

@@ -1228,6 +1228,33 @@ function gullSpr(ph) {
     b.outline(0.35, '#4a5a66');
   });
 }
+/* v2.31 — güvercin: üç renk (kurşuni, kızıl, beyaz), boynu yanar döner. Kare: 0 duruş, 1 gagalama, 2 adım, 3-5 uçuş */
+var PIG_C = [['#8a97a6', '#6b7786', '#b4bfca', '#3f8f7a', '#4a5360'], ['#b48f74', '#8f6d55', '#d3b49c', '#a05a7a', '#6a4d3a'], ['#eceae4', '#cfccc2', '#ffffff', '#b9c9d6', '#a8a498']];
+function pigSpr(c, fr, sag) {
+  return L.sprite('pig|' + c + fr + (sag ? 'r' : 'l') + '|' + G().K, function (b) {
+    var q = PIG_C[c], s = sag ? 1 : -1;
+    function p(x, y, w, col) { for (var i = 0; i < w; i++) b.set(s * (x + i), y, col); }
+    if (fr < 3) {
+      var eg = fr === 1 ? 2 : 0, k = fr === 1 ? 3 : 0;
+      p(-3, -2, 6, q[1]); p(-4, -3, 7, q[0]); p(-5, -4, 8, q[0]); p(-4, -5, 6, q[2]);
+      p(-7, -4, 3, q[4]); p(-6, -3, 2, q[1]); p(-4, -4, 3, q[1]); p(-3, -3, 1, q[4]);                 /* kuyruk + kanat bandı */
+      p(2, -5 + (eg ? 1 : 0), 2, q[3]); p(2, -6 + k, 3, q[3]); p(3, -7 + k + (eg ? 1 : 0), 3, q[0]); p(3, -8 + k + (eg ? 2 : 0), 2, q[2]);
+      b.set(s * 4, -7 + k + (eg ? 1 : 0), '#1c1c1c'); b.set(s * (fr === 1 ? 5 : 6), -6 + k + (eg ? 1 : 0), '#e0b090');
+    } else {
+      p(-4, -4, 8, q[0]); p(-3, -5, 6, q[2]); p(-3, -3, 5, q[1]); p(-7, -4, 3, q[4]); p(4, -5, 2, q[3]); p(5, -6, 2, q[0]); b.set(s * 6, -6, '#1c1c1c'); b.set(s * 7, -5, '#e0b090');
+      var up = fr === 3 ? -1 : fr === 5 ? 1 : 0, i;
+      for (i = 0; i < 6; i++) { p(-2 - (i >> 1), -5 + (up || 0) * i, 4 - (i >> 1), i > 3 ? q[4] : q[2]); if (!up) break; }
+      if (!up) { p(-6, -6, 9, q[2]); p(-8, -6, 3, q[4]); }
+    }
+    b.outline(0.5);
+    if (fr < 3) { b.set(-s, -1, '#c4553d'); b.set(s * (fr === 2 ? 2 : 1), -1, '#c4553d'); b.set(-s * (fr === 2 ? 2 : 1), 0, '#d9705a'); b.set(s, 0, '#d9705a'); }
+  });
+}
+HKA.drawPigeon = function (x, y, z, f, c, fr) {
+  var sx = R(pX(x, y)), sy = R(pY(x, y, z));
+  if (z < 26) L.fr(sx, R(pY(x, y, 0)), -4, 0, 8, 2, 'rgba(30,22,12,' + (z > 1 ? 0.12 : 0.22) + ')');
+  L.blit(pigSpr(c, fr, f > 0), sx, sy);
+};
 HKA.drawGull = function (g) {
   var sx = R(pX(g.x, g.y)), sy = R(pY(g.x, g.y, 46 + Math.sin(g.f * 0.5) * 3));
   L.blit(gullSpr(Math.floor(g.f * 1.4) & 3), sx, sy);
@@ -2301,9 +2328,14 @@ function whallStatic(b, o, pc) {
   for (kk = 1; kk < VN; kk++) vl(b, rx1, vy[kk], 20, vz[kk], '#4a5663');
   for (kk = 0; kk < VN; kk++) roofPlane(b, [[rx0, vy[kk], vz[kk]], [rx1, vy[kk], vz[kk]], [rx1, vy[kk + 1], vz[kk + 1]], [rx0, vy[kk + 1], vz[kk + 1]]], shd('#7a838a', kk < VN / 2 ? -14 + kk * 4 : 10 - (kk - VN / 2) * 5), null, 0);
   for (kk = 1; kk < 8; kk++) { var rxk = rx0 + (rx1 - rx0) * kk / 8; for (var q2 = 0; q2 < VN; q2++) line(b, fx(rxk, vy[q2]), fy(rxk, vy[q2], vz[q2]), fx(rxk, vy[q2 + 1]), fy(rxk, vy[q2 + 1], vz[q2 + 1]), '#59626a'); }
-  wall(b, x + 0.7, y + o.h, x + 1.7, y + o.h, 13, 18, '#1f4e7a');
-  var hx2 = R(fx(x + 1.2, y + o.h)), hy2 = R(fy(x + 1.2, y + o.h, 17));
-  b.rect(hx2 - 8, hy2, 14, 6, '#ffffff'); b.rect(hx2 + 6, hy2 - 2, 4, 10, '#ffffff'); b.rect(hx2 - 6, hy2 + 2, 2, 2, '#1f4e7a'); b.rect(hx2 - 10, hy2 + 2, 2, 2, '#ffffff');
+  /* v2.31: asma levha: lacivert zemin, eğime oturan balık */
+  wall(b, x + 0.55, y + o.h, x + 1.75, y + o.h, 11, 19, '#c9952f'); wall(b, x + 0.6, y + o.h, x + 1.7, y + o.h, 11.7, 18.3, '#1f4e7a');
+  vl(b, x + 0.7, y + o.h, 19, 21, '#2c343c'); vl(b, x + 1.6, y + o.h, 19, 21, '#2c343c');
+  for (k = 0; k < 19; k++) {
+    var hq = k / 18, hx2 = R(fx(x + 0.74, y + o.h)) + k, hy2 = R(fy(x + 0.74, y + o.h, 15)) + (k >> 1), hh2 = hq < 0.74 ? R(Math.sin(hq / 0.74 * Math.PI) * 4.2) : R((hq - 0.7) * 13);
+    b.rect(hx2, hy2 - hh2, 1, hh2 * 2 + 1, '#f4f8fa'); if (hh2 > 1) b.set(hx2, hy2 + hh2, '#a9c0d0');
+    if (k === 3) b.set(hx2, hy2 - 1, '#1f4e7a'); if (k === 6) b.rect(hx2, hy2 - 2, 1, 5, '#a9c0d0');
+  }
   if (pc) {
     var dx = o.door.x - o.x, dy = o.door.y - o.y;
     box(b, dx + 0.35, dy - 0.35, 0.6, 0.45, 0, 2, '#b8895a', '#7a4e2a', '#9a6a3d');
