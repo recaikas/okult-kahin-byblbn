@@ -88,7 +88,7 @@ var STR = {
     envUp1: '🌿 Liman canlanıyor: yol çakıl oldu, ağaçlar yeşeriyor', envUp2: '🪨 Yol arnavut kaldırımı oldu, sahil toparlandı',
     envUp3: '🌺 Liman pırıl pırıl: çiçekler açtı, yola fenerler dikildi',
     specComing: 'Özel bir müşteri geliyor...', parComing: 'Tanıdık bir yüz geliyor… ya da öyle sanıyorsun!', daySpec: 'Özel müşteriler',
-    custTitle: '📖 MÜŞTERİ DEFTERİ', custSub: 'Koya gelen herkes. Görmediğin kara gölge, adını söylemeyen ?????. Siparişini bitir, adını öğren.', custStory: 'HİKÂYE', custSpec: 'ÖZEL', custTypes: 'TİPLER', custAll: 'MÜŞTERİ', custAllSub: '{a} koylu tipi ve {l} yolcu kılığı. Yolcu kartına dokun, hangi ülkelerden geldiğini gör.', custCn: '{n}/{m} ülke', custHi: '“{h}!” diye selam verdi.', custMore: 'DAHA GÖSTER ({n})', custTap: 'Bir karta dokun.', custNever: 'Henüz koya gelmedi.', custNoName: 'Adını henüz söylemedi. Siparişini tamamla, kendini tanıtsın. Mesleği, konuşmasını bitirince belli olur.', custVisits: 'Kaç kez geldi: {n}', custServed: 'Servis edilen: {n}', custTypeD: 'Sipariş {a}–{b} · sabır {p} sn · fiyat ×{m}', custStoryD: 'Dipteki Söz hikâyesinin bir parçası.', custNewName: '📖 Deftere yazıldı: {n}',
+    custTitle: '📖 MÜŞTERİ DEFTERİ', custSub: 'Koya gelen herkes. Görmediğin kara gölge, adını söylemeyen ?????. Siparişini bitir, adını öğren.', custStory: 'HİKÂYE', custSpec: 'ÖZEL', custTypes: 'TİPLER', custAll: 'MÜŞTERİ', custAllSub: '{a} koylu tipi ve {l} yolcu kılığı. Yolcu kartına dokun, hangi ülkelerden geldiğini gör.', perHi: '{h}! Ben {n}', custCn: '{n}/{m} ülke', custHi: '“{h}!” diye selam verdi.', custMore: 'DAHA GÖSTER ({n})', custTap: 'Bir karta dokun.', custNever: 'Henüz koya gelmedi.', custNoName: 'Adını henüz söylemedi. Siparişini tamamla, kendini tanıtsın. Mesleği, konuşmasını bitirince belli olur.', custVisits: 'Kaç kez geldi: {n}', custServed: 'Servis edilen: {n}', custTypeD: 'Sipariş {a}–{b} · sabır {p} sn · fiyat ×{m}', custStoryD: 'Dipteki Söz hikâyesinin bir parçası.', custNewName: '📖 Deftere yazıldı: {n}',
     termsAsk: 'Skor tablosu herkese açıktır. İşletme ve karakter adının görünmesi için Topluluk Kuralları\'nı kabul etmelisin: küfür, nefret, taciz, kişisel bilgi ve reklam yok. Uygunsuz adlar bildirilebilir ve kaldırılır.', termsAccept: 'KABUL EDİYORUM', termsLater: 'ŞİMDİ DEĞİL', termsThanks: 'Teşekkürler! Adın skor tablosunda.', termsChk: 'Topluluk Kuralları\'nı ve Kullanım Koşulları\'nı kabul ediyorum', termsLink: 'Oku', repMenu: 'Bu oyuncu için seçenekler', repTitle: 'Bu ad hakkında', repSub: 'Uygunsuz bir ad mı gördün? Bildir; inceleyip kaldırırız. Gizlersen bu cihazda bir daha görmezsin.', repBtn: '🚩 BİLDİR VE GİZLE', repHide: '🚫 YALNIZ GİZLE', repThanks: 'Bildirdin, teşekkürler. İnceleyeceğiz.', repLimit: 'Bugün çok bildirim gönderdin; satır gizlendi.', repOffline: 'Bildirim gönderilemedi (bağlantı yok); satır bu cihazda gizlendi.', repHidN: '{n} oyuncu gizli · göster', termsBtn: '📜 Topluluk Kuralları', lineIng: '{d} malzemesi (tezgâhta satılmaz, mutfağa gider)', mxCreditF: 'veresiye', mxCredit: 'Muhtar veresiye aldı: yarın sabah {v} ödeyecek', mxCreditPay: 'Muhtar borcunu ödedi: +{v}', mxHoron: '🎻 Horon başladı! 15 sn kimse sabırsızlanmıyor', mxLive: '🎥 Canlı yayın! 30 sn: her satış itibar, kaçan müşteri kayıp', mxFcast: '⚓ Kaptan: "Yarın {e} var, hazırlıklı ol." Yarın ağlar biraz daha hızlı dolar', mxReviewUp: '📝 Sedef Hanım beğendi: yarın daha çok müşteri gelecek', mxStrict: '🧐 Bay Hesapçı şikâyet etti', mxSouv: '🧳 Mehmet Amca bir hatıra bıraktı: {n}', mxSouvCash: '🧳 Mehmet Amca döviz bıraktı: +{v}', dayInsp: 'Gizli müfettiş', inspGood: 'Temiz rapor (kaçan %{r}): +{v}', inspBad: 'Olumsuz rapor (kaçan %{r}): −{v} ceza', helpGot: 'ANLADIM', helpReset: '💡 Sekme ipuçlarını yeniden göster', helpResetD: 'İpuçları sıfırlandı: her sekme ilk açılışta yeniden anlatılacak',
     storyName: 'Dipteki Söz', storyNext: 'Sıradaki: Gün {d} · {t} — bir koy sakini tezgâhına gelecek', storyFin: 'Hikâye tamamlandı. Unvan: Dipteki Sözün Bekçisi', storyBer: 'Bereket Ölçeri', storyBerD: 'ağ verimi {p}%', storyBuffs: 'Kalıcı etkiler', storyFaces: 'Koyun yüzleri', storyDone: '✦ Dipteki Söz tamamlandı: Dipteki Sözün Bekçisi',
     perBook: 'Yolcu Defteri: dünyadan müşteriler', perBookD: 'Dünyanın dört bir yanından yolcular uğrar; tezgâha varınca kendi dilinde selam verirler', rareBook: 'Nadir Balık Defteri', rareBookD: 'Ağlardan arada bir nadir balık çıkar; mevsiminde iki kat sık', rareHint: 'Henüz görülmedi · {a} ağlarında', rareFirst: '★ Nadir balık: {n}! Deftere işlendi ({c}/{t}) · +{v}', rareAgain: '★ Yine {n}! +{v}', albMet: 'Tanıştığın özel müşteriler', albLeft: 'Henüz tanışmadığın {n} kişi daha var — her gün 2 özel müşteri gelir.', albNone: 'Henüz kimseyle tanışmadın. Her gün 2 özel müşteri gelir.', albFav: 'Sevdiği',
@@ -305,7 +305,7 @@ var STR = {
     envUp1: '🌿 The harbor comes alive: gravel road, trees turning green', envUp2: '🪨 The road is cobbled now, the shore tidied up',
     envUp3: '🌺 The harbor shines: flowers bloom, lamps line the road',
     specComing: 'A special customer is coming...', parComing: 'A familiar face is coming… or so you think!', daySpec: 'Special customers',
-    custTitle: '📖 CUSTOMER BOOK', custSub: 'Everyone who visits the cove. Unseen are shadows; those who haven\'t told their name are ?????. Finish their order to learn it.', custStory: 'STORY', custSpec: 'SPECIAL', custTypes: 'TYPES', custAll: 'GUESTS', custAllSub: '{a} local types and {l} traveler outfits. Tap a traveler to see which countries have visited.', custCn: '{n}/{m} countries', custHi: 'Greeted you with “{h}!”', custMore: 'SHOW MORE ({n})', custTap: 'Tap a card.', custNever: 'Hasn\'t visited the cove yet.', custNoName: 'Hasn\'t told you their name yet. Complete their order and they\'ll introduce themselves. Their job shows once they finish talking.', custVisits: 'Visits: {n}', custServed: 'Served: {n}', custTypeD: 'Order {a}–{b} · patience {p}s · price ×{m}', custStoryD: 'Part of The Promise Below.', custNewName: '📖 Added to the book: {n}',
+    custTitle: '📖 CUSTOMER BOOK', custSub: 'Everyone who visits the cove. Unseen are shadows; those who haven\'t told their name are ?????. Finish their order to learn it.', custStory: 'STORY', custSpec: 'SPECIAL', custTypes: 'TYPES', custAll: 'GUESTS', custAllSub: '{a} local types and {l} traveler outfits. Tap a traveler to see which countries have visited.', perHi: '{h}! I\'m {n}', custCn: '{n}/{m} countries', custHi: 'Greeted you with “{h}!”', custMore: 'SHOW MORE ({n})', custTap: 'Tap a card.', custNever: 'Hasn\'t visited the cove yet.', custNoName: 'Hasn\'t told you their name yet. Complete their order and they\'ll introduce themselves. Their job shows once they finish talking.', custVisits: 'Visits: {n}', custServed: 'Served: {n}', custTypeD: 'Order {a}–{b} · patience {p}s · price ×{m}', custStoryD: 'Part of The Promise Below.', custNewName: '📖 Added to the book: {n}',
     termsAsk: 'The leaderboard is public. To show your business and character names you must accept the Community Rules: no profanity, hate, harassment, personal information or advertising. Inappropriate names can be reported and are removed.', termsAccept: 'I ACCEPT', termsLater: 'NOT NOW', termsThanks: 'Thanks! Your name is on the leaderboard.', termsChk: 'I accept the Community Rules and Terms of Use', termsLink: 'Read', repMenu: 'Options for this player', repTitle: 'About this name', repSub: 'Saw an inappropriate name? Report it and we will review and remove it. Hide it and you will not see it on this device again.', repBtn: '🚩 REPORT AND HIDE', repHide: '🚫 JUST HIDE', repThanks: 'Reported, thank you. We will review it.', repLimit: 'You sent many reports today; the row is hidden.', repOffline: 'Could not send the report (offline); the row is hidden on this device.', repHidN: '{n} players hidden · show', termsBtn: '📜 Community Rules', lineIng: 'ingredient for {d} (not sold at a stall, goes to the kitchen)', mxCreditF: 'on credit', mxCredit: 'The headman bought on credit: he\'ll pay {v} tomorrow morning', mxCreditPay: 'The headman paid his debt: +{v}', mxHoron: '🎻 Horon time! For 15 s nobody gets impatient', mxLive: '🎥 Live broadcast! 30 s: each sale earns reputation, each lost customer costs', mxFcast: '⚓ The captain: "Tomorrow brings {e}, be ready." Nets fill a little faster tomorrow', mxReviewUp: '📝 Critic Sedef liked it: more customers tomorrow', mxStrict: '🧐 Mr. Tally filed a complaint', mxSouv: '🧳 Uncle Mehmet left a keepsake: {n}', mxSouvCash: '🧳 Uncle Mehmet left some foreign cash: +{v}', dayInsp: 'Secret inspector', inspGood: 'Clean report ({r}% lost): +{v}', inspBad: 'Bad report ({r}% lost): −{v} fine', helpGot: 'GOT IT', helpReset: '💡 Show tab tips again', helpResetD: 'Tips reset: each tab will explain itself again on first open',
     storyName: 'The Promise Below', storyNext: 'Next: Day {d} · {t} — someone from the cove will visit your stall', storyFin: 'Story complete. Title: Keeper of the Promise Below', storyBer: 'Bounty Gauge', storyBerD: 'net yield {p}%', storyBuffs: 'Permanent effects', storyFaces: 'Faces of the cove', storyDone: '✦ The Promise Below complete: Keeper of the Promise Below',
     perBook: 'Traveler Log: guests from around the world', perBookD: 'Travelers from all over the world drop by and greet you in their own language at the stall', rareBook: 'Rare Fish Log', rareBookD: 'Nets now and then bring up a rare fish; twice as often in its season', rareHint: 'Not seen yet · in {a} nets', rareFirst: '★ Rare fish: {n}! Logged ({c}/{t}) · +{v}', rareAgain: '★ Another {n}! +{v}', albMet: 'Special customers you\'ve met', albLeft: '{n} more to meet — 2 special customers visit every day.', albNone: 'You haven\'t met anyone yet. 2 special customers visit every day.', albFav: 'Loves',
@@ -615,7 +615,8 @@ function renderUI() {
     } else {
       uctx.font = uiFont(q.sz);
       uctx.lineWidth = 3; uctx.strokeStyle = q.o || 'rgba(10,26,39,.92)'; uctx.lineJoin = 'round';
-      var tx = Math.round(textAt(uctx, q.s, cx));
+      var tw = textW(uctx, q.s), tx = Math.round(textAt(uctx, q.s, cx));
+      if (cx > 0 && cx < VW && tw < VW - 8) tx = Math.round(clamp(tx, 4, VW - tw - 4));   /* v2.29.3: sahibi ekrandaysa yazı kenardan taşmasın (Merhaba! Ben ...) */
       uctx.strokeText(q.s, tx, cy);
       uctx.fillStyle = q.c || '#f4e9d2';
       uctx.fillText(q.s, tx, cy);
@@ -6283,6 +6284,28 @@ var CUST_GEN = [
   { id: 'avcihan', n: { tr: 'Avcı Kadın', en: 'Huntress' }, qty: [2, 5], pat: 75, mult: 1.20, rep: 1, lvl: 2, tag: 'any',
     fit: function (v) { return { beanie: v.c, vest: '#4a5a2e', hairStyle: 3, bag: true, boot: '#3a2a1a', pants: '#3a4026' }; } }
 ];
+/* v2.29.3 — her renk eşi ayrı bir kişi: kendi adı ve eşyası (sıra: s, m, k). null: ana kıyafetteki parçayı kaldırır */
+var CUST_ALT = {
+  amca: [{ tr: 'Bastonlu Amca', en: 'Old Man with Cane', x: {} }, { tr: 'Oltalı Amca', en: 'Old Angler', x: { sirt: 'olta', cap: null } }, { tr: 'Papyonlu Amca', en: 'Dapper Old Man', x: { bowtie: '#c8102e', cap: null } }],
+  nine: [{ tr: 'Bastonlu Teyze', en: 'Old Lady with Cane', x: {} }, { tr: 'Çiçekli Teyze', en: 'Flower Auntie', x: { el: 'cicek', glasses: null } }, { tr: 'Fileli Teyze', en: 'Shopping-Bag Auntie', x: { bigBag: '#8a5a2a', cane: null } }],
+  takimbey: [{ tr: 'Takım Elbiseli Bey', en: 'Suited Gentleman', x: {} }, { tr: 'Telefonlu Müdür', en: 'Manager on the Phone', x: { phone: true, glasses: true } }, { tr: 'Papyonlu Bey', en: 'Gentleman in Bow Tie', x: { tie: null, bowtie: '#8e1b1b', must: true } }],
+  takimhan: [{ tr: 'Şapkalı Hanım', en: 'Lady in a Hat', x: {} }, { tr: 'Avukat Hanım', en: 'Lady Lawyer', x: { fedora: null, bag: null, briefcase: true, glasses: true, hairStyle: 6 } }, { tr: 'Gözlüklü Diva', en: 'Diva in Shades', x: { shades: true, el: 'cicek', elC: '#c8102e' } }],
+  gangbey: [{ tr: 'Gangster', en: 'Gangster', x: {} }, { tr: 'Pipolu Gangster', en: 'Gangster with Pipe', x: { pipe: true, shades: null } }, { tr: 'Kemancı Gangster', en: 'Violinist Gangster', x: { on: 'keman', chain: null } }],
+  ganghan: [{ tr: 'Gangster Kadın', en: 'Gangster Lady', x: {} }, { tr: 'Dövüşçü Abla', en: 'Fighter Lady', x: { headband: '#c8102e', shades: null, chain: null, hammer: null, sash: '#c8102e' } }, { tr: 'Kara Gözlüklü Abla', en: 'Lady in Dark Shades', x: { hairStyle: 6, phone: true } }],
+  mafbey: [{ tr: 'Mafya Babası', en: 'Mafia Boss', x: {} }, { tr: 'Papağanlı Baba', en: 'Boss with a Parrot', x: { bird: '#e0503a', pipe: null } }, { tr: 'Güllü Baba', en: 'Boss with a Rose', x: { el: 'cicek', elC: '#c8102e', pipe: null } }],
+  mafhan: [{ tr: 'Mafya Hanımı', en: 'Mafia Madam', x: {} }, { tr: 'Konak Hanımı', en: 'Lady of the Mansion', x: { shades: null, chain: null, glasses: true, bag: true } }, { tr: 'Pelerinli Hanım', en: 'Lady in a Cape', x: { cape: '#6a1a2a' } }],
+  hizmetci: [{ tr: 'Konak Yardımcısı', en: 'Housekeeper', x: {} }, { tr: 'Konak Aşçısı', en: 'Mansion Cook', x: { headband: null, chefHat: true } }, { tr: 'Kâhya Kadın', en: 'Head Housekeeper', x: { bigBag: null, tray: true, glasses: true } }],
+  hippibey: [{ tr: 'Hippi', en: 'Hippie', x: {} }, { tr: 'Davullu Hippi', en: 'Drumming Hippie', x: { guitar: null, on: 'davul', elC: '#e8762b' } }, { tr: 'Barış Gezgini', en: 'Peace Wanderer', x: { guitar: null, bag: true, el: 'cicek', glasses: null } }],
+  hippihan: [{ tr: 'Hippi Kız', en: 'Hippie Girl', x: {} }, { tr: 'Çiçekli Kız', en: 'Flower Girl', x: { el: 'cicek', glasses: null, bag: null } }, { tr: 'Kemanlı Hippi', en: 'Hippie with Violin', x: { on: 'keman', bag: null } }],
+  esmerbey: [{ tr: 'Zincirli Delikanlı', en: 'Street-Style Guy', x: {} }, { tr: 'Kulaklıklı Delikanlı', en: 'Guy in Headphones', x: { cap: null, bas: 'kulaklik', elC: '#e8762b', hairStyle: 0 } }, { tr: 'Sokak Dansçısı', en: 'Street Dancer', x: { cap: null, headband: '#e8762b', chain: null } }],
+  esmerhan: [{ tr: 'Şık Hanım', en: 'Elegant Lady', x: {} }, { tr: 'Tasarımcı Hanım', en: 'Lady Designer', x: { bag: null, notebook: true, glasses: true, hairStyle: 6 } }, { tr: 'Caz Şarkıcısı', en: 'Jazz Singer', x: { bag: null, mic: true, chain: true } }],
+  sarisinbey: [{ tr: 'Sarışın Delikanlı', en: 'Blond Guy', x: {} }, { tr: 'Rockçı Delikanlı', en: 'Rocker', x: { guitar: '#c8102e', chain: true } }, { tr: 'Kaykaylı Delikanlı', en: 'Skater Guy', x: { kol: 'kaykay', elC: '#e8762b' } }],
+  sarisinhan: [{ tr: 'Sarışın Hanım', en: 'Blonde Lady', x: {} }, { tr: 'Dondurmalı Hanım', en: 'Lady with Ice Cream', x: { bag: null, el: 'dondurma' } }, { tr: 'Kitaplı Hanım', en: 'Lady with a Book', x: { bag: null, el: 'kitap', elC: '#8e1b1b', glasses: true } }],
+  tulumbey: [{ tr: 'Tulumlu Balıkçı', en: 'Fisherman in Oilskins', x: {} }, { tr: 'Oltacı Reis', en: 'Rod Skipper', x: { sirt: 'olta' } }, { tr: 'Pipolu Reis', en: 'Skipper with Pipe', x: { pipe: true, sunHat: null, cap: '#0f1a26' } }],
+  tulumhan: [{ tr: 'Balıkçı Kadın', en: 'Fisherwoman', x: {} }, { tr: 'Kadın Reis', en: 'Lady Skipper', x: { sunHat: null, cap: '#f4f0e6', stripes: '#f4f0e6' } }, { tr: 'Oltalı Kadın', en: 'Lady Angler', x: { sirt: 'olta' } }],
+  avcibey: [{ tr: 'Avcı', en: 'Hunter', x: {} }, { tr: 'Dağcı', en: 'Mountaineer', x: { cap: null, bas: 'kask', elC: '#c8102e' } }, { tr: 'İz Sürücü', en: 'Tracker', x: { cap: null, fedora: '#4a3a2a', bigBag: null, notebook: true } }],
+  avcihan: [{ tr: 'Avcı Kadın', en: 'Huntress', x: {} }, { tr: 'Kuş Gözlemcisi', en: 'Birdwatcher', x: { bird: '#3a7ac8', glasses: true } }, { tr: 'Doğa Rehberi', en: 'Nature Guide', x: { beanie: null, sunHat: '#c9a15e', notebook: true, bag: true } }]
+};
 /* taraftarlar: yalnız forma renkleri (kulüp adı ya da arması yok) */
 var CUST_FANS = [
   { id: 'fan_bm', n: { tr: 'Bordo-Mavi Taraftar', en: 'Claret & Blue Fan' }, coat: '#7a1f2e', coat2: '#5aa0d8', fit: { beanie: '#5aa0d8', pants: '#1f2a3a' } },
@@ -6293,10 +6316,11 @@ var CUST_FANS = [
 ];
 (function () {
   CUST_GEN.forEach(function (g) {
-    CUST_VAR.forEach(function (v) {
-      var id = g.id + '_' + v.k;
-      CUST.push({ id: id, n: { tr: g.n.tr + ' (' + v.tr + ')', en: g.n.en + ' (' + v.en + ')' }, coat: v.c, coat2: v.c2, qty: g.qty, pat: g.pat, mult: g.mult, rep: g.rep, lvl: g.lvl, tag: g.tag, w: 1 / 3, slow: g.slow, note: g.note });
+    CUST_VAR.forEach(function (v, vi) {
+      var id = g.id + '_' + v.k, A = CUST_ALT[g.id][vi], k;
+      CUST.push({ id: id, n: { tr: A.tr, en: A.en }, coat: v.c, coat2: v.c2, qty: g.qty, pat: g.pat, mult: g.mult, rep: g.rep, lvl: g.lvl, tag: g.tag, w: 1 / 3, slow: g.slow, note: g.note });
       CUST_FIT[id] = g.fit(v);
+      for (k in A.x) CUST_FIT[id][k] = A.x[k];
     });
   });
   CUST_FANS.forEach(function (f) {
@@ -6317,39 +6341,72 @@ function pickCust(pool) {
    bağlı değildir (herkes her ülkeden olabilir). Dizi ve internet tiplemeleri özgün, genel kostümlerdir; gerçek kişi ya da
    tanınır karakter çizilmez. Görülenler ALBÜM'deki Yolcu Defteri'ne işlenir (kayıt: per). window.HK_PER_OFF = 1 kapatır. */
 var PER_C = [
-  { id: 'tr', n: { tr: 'Türkiye', en: 'Türkiye' }, c: ['#c8102e', '#f4f0e6'], hi: 'Merhaba' },
-  { id: 'az', n: { tr: 'Azerbaycan', en: 'Azerbaijan' }, c: ['#0092bc', '#3f9c35'], hi: 'Salam' },
-  { id: 'ge', n: { tr: 'Gürcistan', en: 'Georgia' }, c: ['#e8e4dc', '#c8102e'], hi: 'Gamarjoba' },
-  { id: 'ru', n: { tr: 'Rusya', en: 'Russia' }, c: ['#1c3f94', '#d52b1e'], hi: 'Privet' },
-  { id: 'ua', n: { tr: 'Ukrayna', en: 'Ukraine' }, c: ['#0057b7', '#ffd700'], hi: 'Pryvit' },
-  { id: 'bg', n: { tr: 'Bulgaristan', en: 'Bulgaria' }, c: ['#00966e', '#d62612'], hi: 'Zdravei' },
-  { id: 'gr', n: { tr: 'Yunanistan', en: 'Greece' }, c: ['#0d5eaf', '#f4f0e6'], hi: 'Yassou' },
-  { id: 'ba', n: { tr: 'Bosna-Hersek', en: 'Bosnia' }, c: ['#002395', '#fecb00'], hi: 'Zdravo' },
-  { id: 'de', n: { tr: 'Almanya', en: 'Germany' }, c: ['#2a2a2a', '#dd0000'], hi: 'Hallo' },
-  { id: 'fr', n: { tr: 'Fransa', en: 'France' }, c: ['#0055a4', '#ef4135'], hi: 'Bonjour' },
-  { id: 'it', n: { tr: 'İtalya', en: 'Italy' }, c: ['#009246', '#ce2b37'], hi: 'Ciao' },
-  { id: 'es', n: { tr: 'İspanya', en: 'Spain' }, c: ['#aa151b', '#f1bf00'], hi: 'Hola' },
-  { id: 'gb', n: { tr: 'İngiltere', en: 'UK' }, c: ['#012169', '#c8102e'], hi: 'Hello' },
-  { id: 'nl', n: { tr: 'Hollanda', en: 'Netherlands' }, c: ['#ae1c28', '#21468b'], hi: 'Hallo' },
-  { id: 'se', n: { tr: 'İsveç', en: 'Sweden' }, c: ['#006aa7', '#fecc00'], hi: 'Hej' },
-  { id: 'pl', n: { tr: 'Polonya', en: 'Poland' }, c: ['#dc143c', '#f4f0e6'], hi: 'Czesc' },
-  { id: 'us', n: { tr: 'ABD', en: 'USA' }, c: ['#3c3b6e', '#b22234'], hi: 'Hi' },
-  { id: 'ca', n: { tr: 'Kanada', en: 'Canada' }, c: ['#d80621', '#f4f0e6'], hi: 'Hello' },
-  { id: 'mx', n: { tr: 'Meksika', en: 'Mexico' }, c: ['#006847', '#ce1126'], hi: 'Hola' },
-  { id: 'br', n: { tr: 'Brezilya', en: 'Brazil' }, c: ['#009c3b', '#ffdf00'], hi: 'Olá' },
-  { id: 'ar', n: { tr: 'Arjantin', en: 'Argentina' }, c: ['#74acdf', '#f6b40e'], hi: 'Hola' },
-  { id: 'eg', n: { tr: 'Mısır', en: 'Egypt' }, c: ['#ce1126', '#2a2a2a'], hi: 'Ahlan' },
-  { id: 'ma', n: { tr: 'Fas', en: 'Morocco' }, c: ['#c1272d', '#006233'], hi: 'Salam' },
-  { id: 'ng', n: { tr: 'Nijerya', en: 'Nigeria' }, c: ['#008751', '#f4f0e6'], hi: 'Sannu' },
-  { id: 'ke', n: { tr: 'Kenya', en: 'Kenya' }, c: ['#2a2a2a', '#bb0000'], hi: 'Jambo' },
-  { id: 'za', n: { tr: 'Güney Afrika', en: 'South Africa' }, c: ['#007a4d', '#ffb612'], hi: 'Sawubona' },
-  { id: 'sa', n: { tr: 'Suudi Arabistan', en: 'Saudi Arabia' }, c: ['#006c35', '#f4f0e6'], hi: 'Marhaba' },
-  { id: 'ir', n: { tr: 'İran', en: 'Iran' }, c: ['#239f40', '#da0000'], hi: 'Salam' },
-  { id: 'pk', n: { tr: 'Pakistan', en: 'Pakistan' }, c: ['#01411c', '#f4f0e6'], hi: 'Salaam' },
-  { id: 'in', n: { tr: 'Hindistan', en: 'India' }, c: ['#ff9933', '#138808'], hi: 'Namaste' },
-  { id: 'cn', n: { tr: 'Çin', en: 'China' }, c: ['#de2910', '#ffde00'], hi: 'Ni hao' },
-  { id: 'jp', n: { tr: 'Japonya', en: 'Japan' }, c: ['#f4f0e6', '#bc002d'], hi: 'Konnichiwa' },
-  { id: 'kz', n: { tr: 'Kazakistan', en: 'Kazakhstan' }, c: ['#00afca', '#fec50c'], hi: 'Sälem' }
+  { id: 'tr', n: { tr: 'Türkiye', en: 'Türkiye' }, c: ['#c8102e', '#f4f0e6'], hi: 'Merhaba',
+    nm: 'Emre,Hasan,Kemal,Murat,Serkan,Yusuf,Orhan,Tolga,Cemal,Barış,Fikret,Umut,Selim,Rasim,Onur,Halil,Volkan,Nihat,Bora,İlyas,Sinan,Tuncay,Erol,Metin;Ayşe,Zeynep,Elif,Hatice,Derya,Gülsüm,Melek,Sevda,Nazlı,Filiz,Emine,Burcu,Songül,Yasemin,Hülya,Ceren,Neriman,Şükran,Defne,Asuman' },
+  { id: 'az', n: { tr: 'Azerbaycan', en: 'Azerbaijan' }, c: ['#0092bc', '#3f9c35'], hi: 'Salam',
+    nm: 'Elçin|Elchin,Rüfet|Rufat,Vüqar|Vugar,Tofiq|Tofig,Rəşad,Anar,Kamran,Fuad,Samir,Elnur,Orxan|Orkhan,Ramiz,Fərid|Farid,Tural,Nazim,Azər|Azer,Cavid|Javid,Emin,Rövşən|Rovshan,Zaur,Natiq|Natig,Vasif,Mübariz|Mubariz,Ceyhun|Jeyhun;Aygün|Aygun,Leyla,Nərgiz|Nargiz,Günel|Gunel,Sevinc|Sevinj,Aysel,Lalə|Lala,Ülviyyə|Ulviyya,Gülnar|Gulnar,Könül|Konul,Fidan,Aytən|Ayten,Səbinə|Sabina,Turan,Zəhra|Zahra,Nigar,Xatirə|Khatira,Pərvanə|Parvana,Xəyalə|Khayala,Mələk|Malak' },
+  { id: 'ge', n: { tr: 'Gürcistan', en: 'Georgia' }, c: ['#e8e4dc', '#c8102e'], hi: 'Gamarjoba',
+    nm: 'Giorgi,Levan,Zurab,Vahtang|Vakhtang,Davit,Tornike,Nika,Şota|Shota,Irakli,Gela,Otar,Temur,Beka,Luka,Saba,Avtandil,Merab,Kaha|Kakha,Mamuka,Goça|Gocha,Rezo,Badri,Lado,Zaza;Nino,Tamar,Ketevan,Nana,Mariam,Salome,Natia,Eka,Lela,Maka,Nato,Tea,Manana,Hatuna|Khatuna,Teona,Marina,İa|Ia,Sofiko,Lika,Medea' },
+  { id: 'ru', n: { tr: 'Rusya', en: 'Russia' }, c: ['#1c3f94', '#d52b1e'], hi: 'Privet',
+    nm: 'Yuriy|Yuri,Dmitriy|Dmitri,Sergey|Sergei,Aleksey|Alexei,İvan|Ivan,Nikolay|Nikolai,Oleg,Pavel,Mihail|Mikhail,Boris,Andrey|Andrei,Konstantin,Maksim|Maxim,Gleb,Anton,İgor|Igor,Viktor,Artyom,Stepan,Fyodor,Kirill,Roman,Vadim,Denis;Nataşa|Natasha,Olga,Svetlana,Tatyana,Katya,Marina,İrina|Irina,Yelena,Anastasya|Anastasia,Lyudmila,Galina,Vera,Nadya,Daşa|Dasha,Polina,Oksana,Larisa,Zoya,Maşa|Masha,Raisa' },
+  { id: 'ua', n: { tr: 'Ukrayna', en: 'Ukraine' }, c: ['#0057b7', '#ffd700'], hi: 'Pryvit',
+    nm: 'Oleksandr,Bohdan,Taras,Mikola|Mykola,Ostap,Andriy,Vasil|Vasyl,Yaroslav,Petro,Dmitro|Dmytro,Serhiy,Pavlo,Danilo|Danylo,Oleh,Roman,Yuriy,İhor|Ihor,Nazar,Stepan,Maksim|Maksym,Marko,Orest,Timofiy|Tymofiy,Levko;Oksana,Olena,Yulya|Yulia,Natalya|Nataliya,Kateryna,Sofiya,Halina|Halyna,Lesya,Solomiya,Daryna,İryna|Iryna,Mariçka|Marichka,Hanna,Zlata,Nadiya,Lyubov,Bohdana,Tetyana,Myroslava,Uliana' },
+  { id: 'bg', n: { tr: 'Bulgaristan', en: 'Bulgaria' }, c: ['#00966e', '#d62612'], hi: 'Zdravei',
+    nm: 'İvan|Ivan,Georgi,Dimitar,Todor,Hristo,Stoyan,Petar,Nikolay,Boyan,Krasimir,Plamen,Vasil,Asen,Kiril,Emil,Rumen,Lyubomir,Ognyan,Mladen,Yordan,Kalin,Stefan,Borislav,Zahari;Elena,Mariya,İvanka|Ivanka,Desislava,Yordanka,Radka,Petya,Kalina,Snejana|Snezhana,Daniela,Tsvetelina,Rositsa,Milena,Nevena,Vesela,Zornitsa,Lilyana,Ralitsa,Bilyana,Stanka' },
+  { id: 'gr', n: { tr: 'Yunanistan', en: 'Greece' }, c: ['#0d5eaf', '#f4f0e6'], hi: 'Yassou',
+    nm: 'Yannis,Yorgos,Dimitris,Kostas,Nikos,Vasilis,Panagiotis,Stavros,Spyros,Thanasis,Hristos|Christos,Manolis,Takis,Petros,Lefteris,Aris,Mihalis|Michalis,Stelios,Alekos,Fotis,Babis,Ilias,Pavlos,Andreas;Eleni,Maria,Katerina,Vasiliki,Sofia,Angeliki,Dimitra,Ioanna,Despina,Anastasia,Fotini,Zoe,Hrisa|Chrysa,Stavroula,Kalliope,Evangelia,Irini,Theodora,Marika,Daphne' },
+  { id: 'ba', n: { tr: 'Bosna-Hersek', en: 'Bosnia' }, c: ['#002395', '#fecb00'], hi: 'Zdravo',
+    nm: 'Amir,Emir,Adnan,Damir,Mirza,Kenan,Haris,Senad,Nermin,Edin,Goran,Dragan,Zoran,Jasmin,Fikret,Samir,Vedran,İgor|Igor,Muris,Tarik,Nedim,Marko,Alen,Bojan;Amina,Lejla,Selma,Emina,Merima,Azra,Jasna,Sanja,Aida,Mirela,Fatima,Ivana,Senada,Lamija,Vesna,Belma,Dženana,Marija,Hana,Zlata' },
+  { id: 'de', n: { tr: 'Almanya', en: 'Germany' }, c: ['#2a2a2a', '#dd0000'], hi: 'Hallo',
+    nm: 'Hans,Klaus,Jürgen,Stefan,Lukas,Matthias,Uwe,Dieter,Wolfgang,Felix,Karl,Jens,Tobias,Heinz,Markus,Bernd,Florian,Günter,Moritz,Rolf,Niklas,Ulrich,Holger,Friedrich;Anna,Greta,Heike,Sabine,Ursula,Petra,Claudia,Lena,Monika,Birgit,Katrin,Johanna,Ingrid,Renate,Frieda,Susanne,Mia,Helga,Martina,Silke' },
+  { id: 'fr', n: { tr: 'Fransa', en: 'France' }, c: ['#0055a4', '#ef4135'], hi: 'Bonjour',
+    nm: 'Pierre,Luc,Jean,Marcel,Antoine,Hugo,Julien,Étienne,Gaston,Olivier,Mathieu,Laurent,Rémi,Philippe,Théo,Bernard,Fabien,Maxime,Gérard,Yves,Bastien,Alain,Nicolas,Lucien;Camille,Élodie,Chloé,Marie,Sylvie,Manon,Juliette,Colette,Margaux,Claire,Nathalie,Amélie,Brigitte,Léa,Hélène,Océane,Simone,Pauline,Odette,Inès' },
+  { id: 'it', n: { tr: 'İtalya', en: 'Italy' }, c: ['#009246', '#ce2b37'], hi: 'Ciao',
+    nm: 'Marco,Luca,Giuseppe,Paolo,Matteo,Antonio,Franco,Alessandro,Stefano,Enzo,Roberto,Davide,Gino,Salvatore,Nicola,Pietro,Lorenzo,Bruno,Vittorio,Dario,Carlo,Tommaso,Fabio,Raffaele;Giulia,Francesca,Chiara,Lucia,Rosa,Martina,Elena,Paola,Silvia,Carla,Bianca,Valentina,Teresa,Ilaria,Concetta,Serena,Marta,Ornella,Federica,Giovanna' },
+  { id: 'es', n: { tr: 'İspanya', en: 'Spain' }, c: ['#aa151b', '#f1bf00'], hi: 'Hola',
+    nm: 'Pablo,Javier,Carlos,Diego,Miguel,Álvaro,Manuel,Sergio,Andrés,Rubén,Paco,Iker,Joaquín,Raúl,Gonzalo,Tomás,Ignacio,Jorge,Lucas,Emilio,Ramón,Víctor,Alberto,Esteban;Carmen,Lucía,Pilar,Marta,Elena,Rocío,Isabel,Ana,Dolores,Cristina,Nuria,Paloma,Inés,Beatriz,Alba,Consuelo,Sara,Mercedes,Irene,Raquel' },
+  { id: 'gb', n: { tr: 'İngiltere', en: 'UK' }, c: ['#012169', '#c8102e'], hi: 'Hello',
+    nm: 'Oliver,Harry,George,Thomas,Jack,William,Arthur,Henry,Colin,Nigel,Graham,Simon,Alfie,Edward,Barry,Callum,Trevor,Hamish,Gareth,Stuart,Leonard,Neville,Rupert,Duncan;Emily,Charlotte,Olivia,Alice,Grace,Margaret,Hannah,Lucy,Dorothy,Imogen,Fiona,Beatrice,Poppy,Maureen,Bronwyn,Eleanor,Gemma,Harriet,Edith,Rosie' },
+  { id: 'nl', n: { tr: 'Hollanda', en: 'Netherlands' }, c: ['#ae1c28', '#21468b'], hi: 'Hallo',
+    nm: 'Jan,Daan,Pieter,Willem,Bram,Sander,Joost,Kees,Lars,Ruben,Hendrik,Maarten,Gijs,Bas,Thijs,Jeroen,Wouter,Dirk,Koen,Stijn,Floris,Cornelis,Tim,Marijn;Anneke,Sanne,Lotte,Femke,Marieke,Eva,Griet,Saskia,Fleur,Ineke,Willemijn,Tess,Roos,Mieke,Anouk,Hanneke,Noor,Jolanda,Maartje,Liesbeth' },
+  { id: 'se', n: { tr: 'İsveç', en: 'Sweden' }, c: ['#006aa7', '#fecc00'], hi: 'Hej',
+    nm: 'Erik,Lars,Gustav,Nils,Oskar,Axel,Johan,Sven,Magnus,Anders,Björn,Henrik,Emil,Göran,Mattias,Per,Olof,Viktor,Rasmus,Stig,Linus,Fredrik,Torbjörn,Isak;Astrid,Ingrid,Elsa,Maja,Karin,Linnea,Frida,Birgitta,Ebba,Agneta,Saga,Lovisa,Kerstin,Annika,Sigrid,Malin,Wilma,Ulla,Signe,Hedvig' },
+  { id: 'pl', n: { tr: 'Polonya', en: 'Poland' }, c: ['#dc143c', '#f4f0e6'], hi: 'Czesc',
+    nm: 'Jan,Piotr,Krzysztof,Tomasz,Paweł,Marek,Andrzej,Michał,Jakub,Wojciech,Kamil,Stanisław,Zbigniew,Mateusz,Janusz,Łukasz,Grzegorz,Adam,Ryszard,Bartosz,Marcin,Dawid,Czesław,Filip;Anna,Katarzyna,Agnieszka,Zofia,Małgorzata,Ewa,Magdalena,Joanna,Barbara,Hanna,Krystyna,Alicja,Weronika,Jadwiga,Kinga,Beata,Halina,Maja,Dorota,Iwona' },
+  { id: 'us', n: { tr: 'ABD', en: 'USA' }, c: ['#3c3b6e', '#b22234'], hi: 'Hi',
+    nm: 'Tyler,Mike,Jason,Brandon,Walter,Dustin,Kyle,Earl,Marcus,Ethan,Randy,Chuck,Logan,Vernon,Travis,Derek,Hank,Wesley,Austin,Leroy,Curtis,Mason,Roy,Dale;Ashley,Madison,Jessica,Betty,Brianna,Megan,Nancy,Kayla,Donna,Savannah,Courtney,Tiffany,Peggy,Aaliyah,Shannon,Darlene,Haley,Loretta,Brooke,June' },
+  { id: 'ca', n: { tr: 'Kanada', en: 'Canada' }, c: ['#d80621', '#f4f0e6'], hi: 'Hello',
+    nm: 'Liam,Noah,Gordon,Connor,Mathis,Doug,Owen,Gavin,Benoît,Wayne,Ryan,Émile,Scott,Trent,Jacques,Murray,Nathan,Cody,Guillaume,Brent,Keith,Xavier,Ian,Tanner;Emma,Sophie,Chantal,Heather,Avery,Geneviève,Paige,Claire,Mélanie,Brenda,Jasmine,Noémie,Lindsay,Joan,Annick,Kelsey,Maude,Sharon,Aurore,Tara' },
+  { id: 'mx', n: { tr: 'Meksika', en: 'Mexico' }, c: ['#006847', '#ce1126'], hi: 'Hola',
+    nm: 'José,Juan,Luis,Alejandro,Francisco,Eduardo,Ricardo,Héctor,Armando,Chucho,Rodrigo,Efraín,Arturo,Memo,Gerardo,Octavio,Salvador,Rogelio,Ulises,Pancho,Mauricio,Efrén,Martín,Lalo;Guadalupe,María,Rosa,Ximena,Fernanda,Lupita,Alejandra,Verónica,Citlali,Socorro,Daniela,Yolanda,Itzel,Leticia,Renata,Catalina,Esperanza,Marisol,Gabriela,Norma' },
+  { id: 'br', n: { tr: 'Brezilya', en: 'Brazil' }, c: ['#009c3b', '#ffdf00'], hi: 'Olá',
+    nm: 'João,Pedro,Thiago,Rafael,Gustavo,Felipe,Caio,Marcelo,Vinícius,Renato,Antônio,Zeca,Otávio,Leandro,Murilo,Jonas,Edson,Danilo,Sebastião,Igor,Matheus,Chico,Evandro,Breno;Ana,Beatriz,Juliana,Larissa,Camila,Fernanda,Luana,Rosana,Aparecida,Letícia,Tainá,Bruna,Marlene,Isabela,Patrícia,Jussara,Vitória,Débora,Yara,Conceição' },
+  { id: 'ar', n: { tr: 'Arjantin', en: 'Argentina' }, c: ['#74acdf', '#f6b40e'], hi: 'Hola',
+    nm: 'Juan,Martín,Facundo,Nicolás,Santiago,Mateo,Hernán,Osvaldo,Ezequiel,Matías,Joaquín,Rubén,Gastón,Lautaro,Agustín,Ramiro,Néstor,Fabián,Tomás,Horacio,Bruno,Julián,Mariano,Leandro;Valentina,Florencia,Camila,Martina,Rocío,Agustina,Graciela,Sol,Micaela,Silvina,Paula,Milagros,Norma,Julieta,Mirta,Luciana,Delfina,Susana,Candela,Noelia' },
+  { id: 'eg', n: { tr: 'Mısır', en: 'Egypt' }, c: ['#ce1126', '#2a2a2a'], hi: 'Ahlan',
+    nm: 'Mahmud|Mahmoud,Mustafa|Mostafa,Kerim|Karim,Tarık|Tarek,Hossam,Amr,Hişam|Hesham,Şerif|Sherif,Yusuf|Youssef,Samih|Sameh,Vail|Wael,Raci|Ragy,Mina,Bişoy|Bishoy,Eşref|Ashraf,Halid|Khaled,Hatim|Hatem,Tamir|Tamer,Medhat,Seyyid|Sayed,Vahid|Wahid,Nabil,Magdy,Girgis;Mona,Heba,Nadya|Nadia,Dina,Fatma,Yasmin|Yasmine,Şeyma|Shaimaa,Rania,Amal,Marwa,Noha,Salma,Mariam,Aya,Safiye|Safiya,Hanan,İman|Iman,Nevin|Nevine,Demiana,Sawsan' },
+  { id: 'ma', n: { tr: 'Fas', en: 'Morocco' }, c: ['#c1272d', '#006233'], hi: 'Salam',
+    nm: 'Yusuf|Youssef,Hamza,Driss,Raşid|Rachid,Anas,Said,İdris|Idriss,Omar,Hicham,Abdelhak,Zakaria,Mehdi,Soufiane,Brahim,Aziz,Mustapha,Bilal,Jamal,Amin|Amine,Tariq,Badr,Nourdine|Noureddine,Lahcen,Karim;Fatima,Hadice|Khadija,Salma,İmane|Imane,Naima,Samira,Houda,Leyla|Laila,Zineb,Sanaa,Malika,Rajae,Ikram,Hajar,Touria,Asma|Asmae,Ghita,Loubna,Aicha,Siham' },
+  { id: 'ng', n: { tr: 'Nijerya', en: 'Nigeria' }, c: ['#008751', '#f4f0e6'], hi: 'Sannu',
+    nm: 'Chinedu,Emeka,Tunde,İbrahim|Ibrahim,Femi,Obinna,Segun,Sani,Kunle,Ikenna,Musa,Bayo,Uche,Yakubu,Chidi,Gbenga,Aliyu,Dayo,Nnamdi,Kabiru,Wale,Okon,Tobi,Umar;Ngozi,Amaka,Funke,Aisha,Chioma,Folake,Hauwa,Yetunde,Ifeoma,Bukola,Zainab,Adaeze,Temitope,Nneka,Halima,Kemi,Ebere,Ronke,Blessing,Simi' },
+  { id: 'ke', n: { tr: 'Kenya', en: 'Kenya' }, c: ['#2a2a2a', '#bb0000'], hi: 'Jambo',
+    nm: 'Kamau,Otieno,Kiprop,Mwangi,Juma,Brian,Omondi,Kipchirchir,Njoroge,Baraka,Wafula,Kevin,Mutua,Hassan,Odhiambo,Kimani,Peter,Musyoka,Rotich,Daudi,Karanja,Barasa,Dennis,Salim;Wanjiru,Achieng,Njeri,Akinyi,Grace,Chebet,Wambui,Amina,Mercy,Atieno,Nyambura,Faith,Jepkosgei,Mwende,Zawadi,Esther,Wangari,Neema,Nekesa,Rehema' },
+  { id: 'za', n: { tr: 'Güney Afrika', en: 'South Africa' }, c: ['#007a4d', '#ffb612'], hi: 'Sawubona',
+    nm: 'Sipho,Thabo,Pieter,Bongani,Johan,Themba,Lwazi,Kobus,Mandla,Tshepo,Riaan,Sibusiso,Andile,Gift,Willem,Lerato,Mpho,Zane,Vusi,Kagiso,Hennie,Imraan,Lungile,Craig;Nomvula,Thandi,Zanele,Annelie,Lindiwe,Precious,Naledi,Elmarie,Busisiwe,Palesa,Refilwe,Chantelle,Nosipho,Ayanda,Dineo,Fatima,Nandi,Marlize,Khanyi,Zodwa' },
+  { id: 'sa', n: { tr: 'Suudi Arabistan', en: 'Saudi Arabia' }, c: ['#006c35', '#f4f0e6'], hi: 'Marhaba',
+    nm: 'Fahd|Fahad,Halid|Khalid,Turki,Saad,Nasır|Nasser,Faysal|Faisal,Bandar,Mecid|Majid,Sultan,Yasir|Yasser,Seyf|Saif,Abdullah,Mişal|Mishal,Nayif|Naif,Sami,Rayan,Talal,Badr,Hamed|Hamad,Velid|Waleed,Azzam,Salih|Saleh,Ziyad,Mazin|Mazen;Nora|Noura,Sara|Sarah,Rim|Reem,Huda,Lamia,Nuf|Nouf,Abir|Abeer,Hayfa|Haifa,Meha|Maha,Cevahir|Jawaher,Şehd|Shahad,Dalal,Munira|Muneera,Gade|Ghada,Rana,Besme|Basma,Latife|Latifa,Afnan,Hind,Buşra|Bushra' },
+  { id: 'ir', n: { tr: 'İran', en: 'Iran' }, c: ['#239f40', '#da0000'], hi: 'Salam',
+    nm: 'Rıza|Reza,Hüseyin|Hossein,Behram|Bahram,Dariyuş|Dariush,Mehdi,Arash,Saman,Farhad,Keyvan,Omid,Hamid,Siyavuş|Siavash,Kave|Kaveh,Mecid|Majid,Nadir|Nader,Pejman|Pezhman,Behruz|Behrouz,Said|Saeed,Cemşid|Jamshid,Ramin,Mesud|Masoud,Şahin|Shahin,Parviz,Babek|Babak;Şirin|Shirin,Mina,Parisa,Nesrin|Nasrin,Zehra|Zahra,Azade|Azadeh,Laleh,Mahnaz,Nilüfer|Niloufar,Setare|Setareh,Mitra,Yasemen|Yasaman,Roya,Ferişte|Fereshteh,Simin,Bahar,Golnaz,Nahid,Leyla|Leila,Parvane|Parvaneh' },
+  { id: 'pk', n: { tr: 'Pakistan', en: 'Pakistan' }, c: ['#01411c', '#f4f0e6'], hi: 'Salaam',
+    nm: 'Bilal,Usman,Hamza,Asif,İmran|Imran,Kaşif|Kashif,Tarık|Tariq,Faysal|Faisal,Zubair,Nadeem,Waqas,Shoaib,Adil,Rizwan,Kamran,Yasir,Arshad,Junaid,Saleem,Naveed,Fahad,Danish,Iqbal,Sajid;Ayesha,Fatima,Sana,Zainab,Hina,Mehwish,Rabia,Amna,Nadia,Saima,Bushra,Iqra,Maryam|Mariam,Farah,Sidra,Uzma,Nazia,Kiran,Shazia,Rukhsana' },
+  { id: 'in', n: { tr: 'Hindistan', en: 'India' }, c: ['#ff9933', '#138808'], hi: 'Namaste',
+    nm: 'Arjun,Rahul,Vikram,Suresh,Anil,Ravi,Karan,Mohan,Sanjay,Deepak,Rohan,Gurpreet,Harish,Ashok,Naveen,Manoj,Kiran,Imtiaz,Prakash,Aditya,Ganesh,Balwinder,Nikhil,Dinesh;Priya,Anjali,Lakshmi,Meera,Sunita,Kavita,Divya,Pooja,Asha,Radha,Neha,Simran,Geeta,Shreya,Deepika,Usha,Nandini,Aarti,Rekha,Farida' },
+  { id: 'cn', n: { tr: 'Çin', en: 'China' }, c: ['#de2910', '#ffde00'], hi: 'Ni hao',
+    nm: 'Wei,Jun,Lei,Hao,Ming,Tao,Bo,Jian,Peng,Chao,Yang,Bin,Gang,Kai,Long,Feng,Qiang,Zhen,Dong,Rui,Hai,Sheng,Yong,Cheng;Mei,Li,Xiaoyan,Fang,Jing,Lan,Yan,Hua,Xiu,Ting,Min,Na,Yu,Qing,Xue,Hong,Zhilan,Lihua,Ping,Dan' },
+  { id: 'jp', n: { tr: 'Japonya', en: 'Japan' }, c: ['#f4f0e6', '#bc002d'], hi: 'Konnichiwa',
+    nm: 'Kenji,Haruto,Takeshi,Hiroshi,Daiki,Satoshi,Kaito,Ryota,Akira,Naoki,Shinji,Yuto,Kazuo,Makoto,Tetsuya,Isamu,Shota,Goro,Koji,Ren,Masato,Osamu,Jiro,Taro;Yuki,Sakura,Hanako,Aiko,Emi,Naomi,Haruka,Michiko,Rin,Yoko,Kaori,Mei,Sachiko,Ayumi,Chiyo,Nanami,Keiko,Hina,Tomoko,Megumi' },
+  { id: 'kz', n: { tr: 'Kazakistan', en: 'Kazakhstan' }, c: ['#00afca', '#fec50c'], hi: 'Sälem',
+    nm: 'Nurlan,Daniyar,Erlan|Yerlan,Askar,Bolat,Timur,Serik,Arman,Marat,Kayrat|Kairat,Aydos|Aidos,Rustem,Beken,Dauren,Sanjar|Sanzhar,Talgat,Alikhan,Kanat,Yerbol,Abay|Abai,Olcas|Olzhas,Zhandos,Berik,Murat;Aygül|Aigul,Dana,Saule,Aliya,Jibek|Zhibek,Asel,Dinara,Madina,Gülnara|Gulnara,Kamila,Aynur|Ainur,Togjan|Togzhan,Sholpan,Bayan,Aida,Jansaya|Zhansaya,Karlygash,Meruyert,Raushan,Anel' }
 ];
 /* f(c1, c2): kıyafete eklenecek parçalar; coat/coat2 verilmezse bayrak renkleri kullanılır */
 var PER_L = [
@@ -6368,26 +6425,26 @@ var PER_L = [
   { id: 'denizci', n: { tr: 'Denizci', en: 'Sailor' }, f: function (a, b) { return { cap: '#0f2a3d', stripes: '#f4f0e6', coat: '#1f3f66', coat2: '#173352' }; } },
   { id: 'doktor', n: { tr: 'Doktor', en: 'Doctor' }, f: function (a, b) { return { glasses: true, tie: a, bag: true, coat: '#eef0f2', coat2: '#d8dce0' }; } },
   { id: 'yazar', n: { tr: 'Yazar', en: 'Writer' }, f: function (a, b) { return { notebook: true, glasses: true, beanie: a, vest: '#4a4038' }; } },
-  { id: 'aile', n: { tr: 'Aile Annesi', en: 'Busy Parent' }, f: function (a, b) { return { bigBag: '#6b4a2a', skirt: a, hairStyle: 6 }; } },
+  { id: 'aile', n: { tr: 'Telaşlı Anne', en: 'Busy Mum' }, f: function (a, b) { return { bigBag: '#6b4a2a', skirt: a, hairStyle: 6 }; } },
   /* inanç kıyafetleri (saygılı, sade) */
-  { id: 'basortu', n: { tr: 'Başörtülü', en: 'With Headscarf' }, f: function (a, b) { return { scarf: a, bag: true, skirt: b }; } },
-  { id: 'takke', n: { tr: 'Takkeli', en: 'With Prayer Cap' }, f: function (a, b) { return { beanie: '#f4f0e6', beard: true }; } },
-  { id: 'sarik', n: { tr: 'Sarıklı', en: 'With Turban' }, f: function (a, b) { return { turban: a, beard: true }; } },
+  { id: 'basortu', n: { tr: 'Başörtülü Hanım', en: 'Lady in a Headscarf' }, f: function (a, b) { return { scarf: a, bag: true, skirt: b }; } },
+  { id: 'takke', n: { tr: 'Takkeli Bey', en: 'Man in a Prayer Cap' }, f: function (a, b) { return { beanie: '#f4f0e6', beard: true }; } },
+  { id: 'sarik', n: { tr: 'Sarıklı Bey', en: 'Man in a Turban' }, f: function (a, b) { return { turban: a, beard: true }; } },
   { id: 'rahibe', n: { tr: 'Rahibe', en: 'Nun' }, f: function (a, b) { return { scarf: '#1a1a1e', coat: '#26262c', coat2: '#1a1a1e', skirt: '#1a1a1e' }; } },
   { id: 'papaz', n: { tr: 'Papaz', en: 'Priest' }, f: function (a, b) { return { coat: '#1a1a1e', coat2: '#26262c', bowtie: '#f4f0e6', beard: true, pants: '#1a1a1e' }; } },
   { id: 'kesis', n: { tr: 'Keşiş', en: 'Monk' }, f: function (a, b) { return { coat: '#d9781e', coat2: '#b8601a', sash: '#a8501a', hairStyle: 4, pants: '#b8601a' }; } },
   { id: 'fesli', n: { tr: 'Fesli Beyefendi', en: 'Gentleman in a Fez' }, f: function (a, b) { return { fez: '#b8202a', vest: a, must: true }; } },
   /* dizi ve internet tiplemeleri (özgün kostümler) */
-  { id: 'dedektif', n: { tr: 'Pardösülü Dedektif', en: 'Trench-Coat Detective' }, f: function (a, b) { return { fedora: '#4a4038', pipe: true, notebook: true, coat: '#a89060', coat2: '#8a7448' }; } },
+  { id: 'dedektif', n: { tr: 'Pardösülü Dedektif', en: 'Trench Coat Detective' }, f: function (a, b) { return { fedora: '#4a4038', pipe: true, notebook: true, coat: '#a89060', coat2: '#8a7448' }; } },
   { id: 'aga', n: { tr: 'Köy Ağası', en: 'Village Squire' }, f: function (a, b) { return { thickMust: true, belly: 1, cap: '#2a2018', sash: a }; } },
   { id: 'sair', n: { tr: 'Romantik Şair', en: 'Romantic Poet' }, f: function (a, b) { return { notebook: true, hairStyle: 2, bowtie: a, vest: '#2a2a30', must: true }; } },
-  { id: 'profesor', n: { tr: 'Dalgın Profesör', en: 'Absent-Minded Professor' }, f: function (a, b) { return { glasses: true, bowtie: a, hairStyle: 4, hairC: '#d8d8d2' }; } },
-  { id: 'havali', n: { tr: 'Havalı Gözlüklü', en: 'Cool Shades' }, f: function (a, b) { return { shades: true, chain: true, cap: a }; } },
+  { id: 'profesor', n: { tr: 'Dalgın Profesör', en: 'Absent-Minded Prof' }, f: function (a, b) { return { glasses: true, bowtie: a, hairStyle: 4, hairC: '#d8d8d2' }; } },
+  { id: 'havali', n: { tr: 'Havalı Genç', en: 'Cool Dude' }, f: function (a, b) { return { shades: true, chain: true, cap: a }; } },
   { id: 'selfie', n: { tr: 'Selfie Meraklısı', en: 'Selfie Lover' }, f: function (a, b) { return { phone: true, shades: true, hairStyle: 3 }; } },
-  { id: 'korsan', n: { tr: 'Korsan Kostümlü', en: 'Pirate Costume' }, f: function (a, b) { return { eyepatch: true, sword: '#9aa4ae', headband: a, beard: true }; } },
-  { id: 'kahraman', n: { tr: 'Pelerinli Kahraman Kostümlü', en: 'Caped Hero Costume' }, f: function (a, b) { return { cape: b === '#c8102e' || b === '#b22234' ? '#3a5a3a' : b, headband: a }; } },
+  { id: 'korsan', n: { tr: 'Korsan', en: 'Pirate' }, f: function (a, b) { return { eyepatch: true, sword: '#9aa4ae', headband: a, beard: true }; } },
+  { id: 'kahraman', n: { tr: 'Pelerinli Kahraman', en: 'Caped Hero' }, f: function (a, b) { return { cape: b === '#c8102e' || b === '#b22234' ? '#3a5a3a' : b, headband: a }; } },
   { id: 'sihirbaz', n: { tr: 'Sokak Sihirbazı', en: 'Street Magician' }, f: function (a, b) { return { tophat: '#1a1a22', cape: a, bowtie: b }; } },
-  { id: 'sunucu', n: { tr: 'Yarışma Sunucusu', en: 'Game-Show Host' }, f: function (a, b) { return { mic: true, tie: a, coat: b === '#f4f0e6' ? '#3a3a5a' : b }; } },
+  { id: 'sunucu', n: { tr: 'Yarışma Sunucusu', en: 'Game Show Host' }, f: function (a, b) { return { mic: true, tie: a, coat: b === '#f4f0e6' ? '#3a3a5a' : b }; } },
   /* v2.29.1: yeni çizimli kılıklar (eşyalar art/karakter.js: sirt, on, el, kol, bas, burun) */
   { id: 'balon', n: { tr: 'Balon Tutkunu', en: 'Balloon Fan' }, f: function (a, b) { return { el: 'balon', elC: b, hairStyle: 3 }; } },
   { id: 'sorf', n: { tr: 'Sörfçü', en: 'Surfer' }, f: function (a, b) { return { sirt: 'surf', elC: b, hairStyle: 1, hairC: '#d8b060', shades: true }; } },
@@ -6395,27 +6452,27 @@ var PER_L = [
   { id: 'cicekci', n: { tr: 'Çiçekçi', en: 'Florist' }, f: function (a, b) { return { el: 'cicek', apron: '#4a7a4a', hairStyle: 6 }; } },
   { id: 'kaykay', n: { tr: 'Kaykaycı', en: 'Skateboarder' }, f: function (a, b) { return { kol: 'kaykay', elC: b, beanie: a, chain: true }; } },
   { id: 'topcu', n: { tr: 'Mahalle Topçusu', en: 'Street Footballer' }, f: function (a, b) { return { kol: 'top', stripes: b, headband: '#f4f0e6', boot: '#f4f0e6' }; } },
-  { id: 'dondurma', n: { tr: 'Dondurma Sever', en: 'Ice Cream Lover' }, f: function (a, b) { return { el: 'dondurma', sunHat: b, skirt: a }; } },
+  { id: 'dondurma', n: { tr: 'Dondurmasever', en: 'Ice Cream Lover' }, f: function (a, b) { return { el: 'dondurma', sunHat: b, skirt: a }; } },
   { id: 'kitap', n: { tr: 'Kitap Kurdu', en: 'Bookworm' }, f: function (a, b) { return { el: 'kitap', elC: b, glasses: true, hairStyle: 6, knit: b }; } },
   { id: 'bebek', n: { tr: 'Bebekli Baba', en: 'Dad with Baby' }, f: function (a, b) { return { on: 'bebek', elC: b, beard: true }; } },
   { id: 'valiz', n: { tr: 'Valizli Turist', en: 'Tourist with Suitcase' }, f: function (a, b) { return { sirt: 'valiz', elC: b, sunHat: '#f0ece0', shades: true }; } },
   { id: 'olta', n: { tr: 'Olta Meraklısı', en: 'Angler' }, f: function (a, b) { return { sirt: 'olta', cap: b, vest: '#4a5a2e', must: true }; } },
   { id: 'dj', n: { tr: 'DJ', en: 'DJ' }, f: function (a, b) { return { bas: 'kulaklik', elC: b, shades: true, chain: true, hairStyle: 0 }; } },
   { id: 'insaat', n: { tr: 'İnşaat Ustası', en: 'Builder' }, f: function (a, b) { return { bas: 'kask', elC: '#f0b81e', vest: '#e87a1e', hammer: '#9aa4ae', hairStyle: 0 }; } },
-  { id: 'kelebek', n: { tr: 'Kelebek Kostümlü', en: 'Butterfly Costume' }, f: function (a, b) { return { sirt: 'kanat', elC: b, headband: a, hairStyle: 2, skirt: a }; } },
-  { id: 'viking', n: { tr: 'Viking Kostümlü', en: 'Viking Costume' }, f: function (a, b) { return { bas: 'viking', beard: true, cape: '#6a4a2e', hairStyle: 0 }; } },
+  { id: 'kelebek', n: { tr: 'Kelebek Kanatlı', en: 'Butterfly Wings' }, f: function (a, b) { return { sirt: 'kanat', elC: b, headband: a, hairStyle: 2, skirt: a }; } },
+  { id: 'viking', n: { tr: 'Viking', en: 'Viking' }, f: function (a, b) { return { bas: 'viking', beard: true, cape: '#6a4a2e', hairStyle: 0 }; } },
   { id: 'davul', n: { tr: 'Davulcu', en: 'Drummer' }, f: function (a, b) { return { on: 'davul', elC: b, must: true, vest: '#2a2a30', cap: '#2a2018' }; } },
   { id: 'akordeon', n: { tr: 'Akordeoncu', en: 'Accordionist' }, f: function (a, b) { return { on: 'akordeon', elC: b, fedora: '#4a3a2a', must: true }; } },
   { id: 'keman', n: { tr: 'Kemancı', en: 'Violinist' }, f: function (a, b) { return { on: 'keman', bowtie: b, hairStyle: 2 }; } },
   { id: 'simit', n: { tr: 'Simitçi', en: 'Simit Seller' }, f: function (a, b) { return { bas: 'simit', apron: '#f4f0e6', must: true, hairStyle: 0 }; } },
   { id: 'dalis', n: { tr: 'Dalış Meraklısı', en: 'Snorkeler' }, f: function (a, b) { return { bas: 'snorkel', elC: b, hairStyle: 0, boot: b }; } },
   { id: 'kedi', n: { tr: 'Kedi Kulaklı', en: 'Cat Ears' }, f: function (a, b) { return { bas: 'kedi', elC: b, hairStyle: 2, skirt: a }; } },
-  { id: 'kral', n: { tr: 'Kral Kostümlü', en: 'King Costume' }, f: function (a, b) { return { crown: '#e0b040', cape: b, beard: true, hairStyle: 1 }; } },
+  { id: 'kral', n: { tr: 'Taçlı Kral', en: 'Crowned King' }, f: function (a, b) { return { crown: '#e0b040', cape: b, beard: true, hairStyle: 1 }; } },
   { id: 'palyaco', n: { tr: 'Palyaço', en: 'Clown' }, f: function (a, b) { return { burun: 1, hairC: '#e8702a', hairStyle: 5, bowtie: b }; } },
   { id: 'postaci', n: { tr: 'Postacı', en: 'Mail Carrier' }, f: function (a, b) { return { el: 'mektup', cap: a, bag: true }; } },
   { id: 'cayci', n: { tr: 'Çaycı', en: 'Tea Server' }, f: function (a, b) { return { tray: true, vest: '#2a2a30', must: true }; } },
   { id: 'papagan', n: { tr: 'Papağanlı Gezgin', en: 'Traveler with Parrot' }, f: function (a, b) { return { bird: '#3aa84a', sunHat: '#c9a15e', bag: true }; } },
-  { id: 'astronot', n: { tr: 'Astronot Kostümlü', en: 'Astronaut Costume' }, f: function (a, b) { return { bas: 'fanus', coat: '#eef2f6', coat2: a, stripes: b, pants: '#d8dee4', boot: '#8a949c', hairStyle: 0 }; } },
+  { id: 'astronot', n: { tr: 'Astronot', en: 'Astronaut' }, f: function (a, b) { return { bas: 'fanus', coat: '#eef2f6', coat2: a, stripes: b, pants: '#d8dee4', boot: '#8a949c', hairStyle: 0 }; } },
   { id: 'coban', n: { tr: 'Çoban', en: 'Shepherd' }, f: function (a, b) { return { kufe: true, cane: '#8a6a3a', vest: '#e8dcc0', beanie: '#5a4a3a', beard: true }; } }
 ];
 function perOf(cu) {
@@ -6470,6 +6527,38 @@ function perFit(pq, face) {
   if (!o.tall && !o.short) { if ((h >> 7) % 5 === 0) o.tall = 1; else if ((h >> 7) % 5 === 1) o.short = 1; }
   return o;
 }
+/* v2.29.3 — KİŞİ ADI: her yolcunun ülkesine uygun bir ön adı var (PER_C.nm: erkek adları ; kadın adları, "TR|EN" yazılışı ayrıysa).
+   Ad kılığın sırasından çıkar, kayda yazılmaz: aynı yolcunun adı hep aynıdır, aynı ülkede ad ikinci kez gelirse soyadı harfi alır.
+   İnanç kıyafetlerinde ad o inanca uygun seçilir. Yalnız ön ad kullanılır, gerçek kişi adı geçmez. */
+var PER_DIN = {
+  mus: ['tr', 'az', 'ba', 'eg', 'ma', 'ng', 'sa', 'ir', 'pk', 'kz'],
+  takke: 'Yusuf,İdris|Idris,Bilal,Hamza,Süleyman|Suleyman,İbrahim|Ibrahim,Halil|Khalil,Salih|Saleh,İlyas|Ilyas,Osman,Yunus,Kerim|Karim,İshak|Ishaq',
+  sarik: 'Rahim,Habib,Harun,Şakir|Shakir,Latif,Nur,Hakim,Rauf,Munir,Selim|Salim,Nasir,Sadık|Sadiq,Cabir|Jabir',
+  basortu: 'Emine|Amina,Hatice|Khadija,Safiye|Safiya,Zehra|Zahra,Meryem|Maryam,Halime|Halima,Esma|Asma,Selma|Salma,Sümeyye|Sumayya,Rukiye|Ruqayya,Nur|Noor,Hafsa,Şirin|Shirin',
+  kesis: 'Tenzin,Sonam,Ananda,Lobsang,Dorje,Pema,Karma,Jampa,Bodhi,Sumana,Rinchen,Norbu',
+  rahibe: { tr: 'Mari', az: 'Nina', ba: 'Marija', eg: 'Demiana', ma: 'Thérèse', ng: 'Blessing', sa: 'Maryana', ir: 'Anahit', pk: 'Agnes', kz: 'Vera', 'in': 'Agnes' },
+  papaz: { tr: 'Kirkor', az: 'Nikolay|Nikolai', ba: 'Marko', eg: 'Girgis', ma: 'Vincent', ng: 'Emeka', sa: 'Yuhanna|Youhanna', ir: 'Vartan', pk: 'Joseph', kz: 'Pyotr', 'in': 'Thomas' }
+}, PER_NM = {};
+function perKadin(l, h) {                                                       /* kılık kadına mı erkeğe mi ait; ikisine de uyuyorsa yolcudan yolcuya değişir */
+  if (l.k === undefined) { var o = l.f('#111111', '#222222'); l.k = o.beard || o.must || o.thickMust || l.id === 'papaz' || l.id === 'bebek' ? 0 : o.skirt || o.scarf || o.hairStyle === 6 || o.hairStyle === 3 ? 1 : 2; }
+  return l.k === 2 ? (h >> 4) % 3 > 0 : !!l.k;
+}
+function perName(pq) {
+  if (PER_NM[pq.c.id]) return PER_NM[pq.c.id][pq.l.id];
+  var o = PER_NM[pq.c.id] = {}, c = pq.c, g = c.nm.split(';').map(function (x) { return x.split(','); }), n = [0, 0], off = perHash(c.id), mus = PER_DIN.mus.indexOf(c.id) >= 0, seen = {};
+  PER_L.forEach(function (l) {
+    var k = l.id, h = perHash(c.id + '.' + k), sx = perKadin(l, h) ? 1 : 0, r = '', d = PER_DIN[k];
+    if (d && typeof d === 'object') r = d[c.id] || '';
+    else if (d && (k === 'kesis' ? !/^(cn|jp|in)$/.test(c.id) : !mus)) { d = d.split(','); r = d[h % d.length]; }
+    if (!r) { var L = g[sx]; r = L[(n[sx]++ + off) % L.length]; }
+    r = r.split('|'); var tr = r[0], en = r[1] || r[0], sf = '', q = 0;
+    while (seen[tr + sf]) sf = ' ' + 'KBSMDTRLAEGHNPVY'.charAt((h + q++) % 16) + '.';
+    seen[tr + sf] = 1; o[k] = { tr: tr + sf, en: en + sf };
+  });
+  return o[pq.l.id];
+}
+/* sipariş bandı: yolcuysa adı, özel müşteriyse (öğrenildiyse) adı, değilse tip adı */
+function custWho(cu) { var pq = perOf(cu); return pq ? NM(perName(pq)).toUpperCase() : UP(NM(cu.type.n)); }
 function perCount() { var q = perQ(), n = 0, k; for (k in q) n++; return n; }
 function perLooks() { var o = {}, q = perQ(), k, p2; for (k in q) { p2 = k.split('.'); (o[p2[1]] = o[p2[1]] || []).push(p2[0]); } return o; }   /* kılık → gelen ülkeler (eskiden yeniye) */
 function perLookN() { return Object.keys(perLooks()).length; }
@@ -6585,7 +6674,7 @@ function drawCustomer(cu) {
   }
   if (cu.state !== 'wait') return;
   var pqH = perOf(cu);                               /* v2.29: dünyadan yolcu tezgâha varınca kendi dilinde selam verir */
-  if (pqH && (cu.hiT = (cu.hiT || 0) + FDT) < 2.4) { if (cu.hiP !== pqH.id) { cu.hiP = pqH.id; perMet(cu); } uiText(cu.x, cu.y, 44, pqH.c.hi + '!', '#ffffff', 10, 1, -8, -6); }
+  if (pqH && (cu.hiT = (cu.hiT || 0) + FDT) < 2.4) { if (cu.hiP !== pqH.id) { cu.hiP = pqH.id; perMet(cu); } uiText(cu.x, cu.y, 44, T('perHi', { h: pqH.c.hi, n: NM(perName(pqH)) }), '#ffffff', 10, 1, -8, -6); }
 
   var sx = R(pX(cu.x, cu.y)), sy = R(pY(cu.x, cu.y, 0));
   var bx = sx + 14, by = sy - 30;
@@ -9066,7 +9155,7 @@ function syncHUD(dt) {
     var djH = o && o.pat < 26 ? null : djHud();
     if (o && o.pat < 26) {
       hcl(el.objective, 'hidden', 0); hcl(el.objective, 'dj', 0);
-      hst(el.objLbl, T('orderOf', { n: UP(NM(o.type.n)) }));
+      hst(el.objLbl, T('orderOf', { n: custWho(o) }));
       hst(el.objText, prodName(o.ord.k, o.ord.f) + ' x' + (o.ord.need - o.ord.got) + ' - ' + Math.ceil(o.pat) + 's');
     } else if (djH) {                                  /* v2.28: Günün İşleri — sıradaki işin ilerlemesi */
       hcl(el.objective, 'hidden', 0); hcl(el.objective, 'dj', 1);
@@ -15777,8 +15866,8 @@ function custPanel(card, e) {
   var got = perLooks()[e.look] || [], L = PER_C.filter(function (c) { return got.indexOf(c.id) >= 0; }).concat(PER_C.filter(function (c) { return got.indexOf(c.id) < 0; }));
   var d = document.createElement('div'); d.className = 'ccpan';
   d.innerHTML = '<div class="uhd"><b>' + escH(e.n) + '</b><span>' + got.length + '/' + PER_C.length + '</span><i>✕</i></div><div class="ugr">' + L.map(function (c) {
-    var g = got.indexOf(c.id) >= 0;
-    return '<div class="uc' + (g ? '' : ' no') + '" data-h="' + (g ? escH(NM(c.n) + ' · ' + T('custHi', { h: c.hi })) : '') + '"><canvas width="40" height="46"></canvas><small>' + escH(NM(c.n)) + '</small></div>';
+    var g = got.indexOf(c.id) >= 0, ad = NM(perName({ c: c, l: e.pq.l }));
+    return '<div class="uc' + (g ? '' : ' no') + '" data-h="' + (g ? escH(ad + ' · ' + NM(c.n) + ' · ' + T('custHi', { h: c.hi })) : '') + '"><canvas width="40" height="46"></canvas><b>' + (g ? escH(ad) : '???') + '</b><small>' + escH(NM(c.n)) + '</small></div>';
   }).join('') + '</div><div class="uhi">' + T('custTap') + '</div>';
   card.classList.add('open'); card.after(d);
   var cv = d.querySelectorAll('canvas');
@@ -22389,7 +22478,7 @@ window.addEventListener('online', function () { if (netOn()) fbFlush(); });   /*
 window.BT = {
   noLig: noLig,   /* v2.29 (test) */
   hap: function () { return HAP; },   /* v2.29 (test) */
-  per: { C: PER_C, L: PER_L, of: perOf, q: perQ, count: perCount, total: perTotal, assign: perAssign, met: perMet },   /* v2.29 (test) */
+  per: { C: PER_C, L: PER_L, of: perOf, q: perQ, count: perCount, total: perTotal, name: perName, assign: perAssign, met: perMet },   /* v2.29 (test) */
   rare: { LIST: RARE, got: function (id) { var r = RARE.filter(function (q) { return q.id === id; })[0]; return r ? rareGot(r) : null; }, q: rareQ, found: rareFound, tryAt: rareTry },   /* v2.29 (test) */
   season: { at: seasonAt, now: function () { return season(); }, mul: seasonNetMul, cust: seasonCustMul, ban: seasonBan, vira: viraBismillah, LIST: SEASONS },   /* v2.29 (test) */
   combo: { st: function () { return COMBO; }, serve: comboServe, mul: comboMul, lost: noteDayLost },   /* v2.28 (test) */

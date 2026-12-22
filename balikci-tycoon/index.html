@@ -323,8 +323,8 @@
   #custGrid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px;margin-bottom:8px}
   .cc{position:relative;background:var(--n0f2231);border:2px solid var(--n2a4a5e);padding:3px 2px 4px;text-align:center;cursor:pointer;min-width:0}
   .cc canvas{display:block;margin:0 auto;width:60px;height:69px;image-rendering:pixelated}
-  .cc b{display:block;font-size:10px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cc small{display:block;font-size:9px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cc b{display:flex;align-items:center;justify-content:center;min-height:22px;font-size:10px;line-height:1.1;color:var(--gold);overflow-wrap:break-word}
+  .cc small{display:block;font-size:9px;line-height:1.15;color:var(--ink2);overflow-wrap:anywhere}
   .cc i{position:absolute;top:2px;right:3px;font-style:normal;font-size:9px;color:#9fd3b0}
   .cc.unk b{color:#9fe3ff}
   .cc.open{border-color:var(--gold);background:var(--n2a4a5e)}
@@ -332,7 +332,7 @@
   .uhd{display:flex;align-items:center;gap:8px;min-height:32px;font-size:13px} .uhd b{color:var(--gold);flex:1} .uhd span{color:#9fd3b0} .uhd i{font-style:normal;padding:4px 6px;color:var(--ink2)}
   .ugr{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:4px}
   .uc{text-align:center;min-width:0;padding:2px 0;background:rgba(255,255,255,.04)} .uc canvas{display:block;margin:0 auto;width:48px;height:55px;image-rendering:pixelated}
-  .uc small{display:block;font-size:9px;line-height:1.15;min-height:21px;color:var(--ink);overflow-wrap:anywhere} .uc.no{background:var(--n0a1822)} .uc.no small{color:var(--n4a5e6c)}
+  .uc small{display:block;font-size:9px;line-height:1.15;min-height:21px;color:var(--ink2);overflow-wrap:anywhere} .uc b{display:block;font-size:10px;line-height:1.15;color:var(--gold);overflow-wrap:anywhere} .uc.no b{color:var(--n4a5e6c)} .uc.no{background:var(--n0a1822)} .uc.no small{color:var(--n4a5e6c)}
   .uhi{font-size:11px;color:var(--ink2);padding:6px 2px 2px;min-height:20px}
   .ccmore{grid-column:1/-1;min-height:40px;font:inherit;font-size:12px;background:var(--n2a4a5e);color:var(--gold);border:2px solid var(--edge);cursor:pointer}
   .cc.no{background:var(--n0a1822);border-color:var(--n1c3242)}
