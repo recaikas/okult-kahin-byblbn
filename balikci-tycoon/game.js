@@ -8765,7 +8765,7 @@ function drawSeason() {
   }
 }
 /* v2.31: ton çarpılarak (multiply) basılır: koyular sislenmez, gece net kalır. Renkler 0-255; k = tonun gücü */
-var TINT = { safak: [255, 222, 196], aksam: [206, 158, 184], gece: [130, 142, 204] };
+var TINT = { safak: [255, 222, 196], aksam: [208, 168, 194], gece: [130, 142, 204] };
 function dayTint() {
   var p = clamp(day.t / DAY_LEN, 0, 1), a = 0, c = TINT.safak, b;
   if (day.phase === 'intro') p = 0;

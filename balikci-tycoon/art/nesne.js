@@ -995,7 +995,7 @@ HKA.drawCounter = function (c) {
   var sw2 = Math.sin(T() * G().ANIM.waveFps) * 0.8;
   L.blit(scaleSpr(sw2 > 0.35 ? 2 : sw2 < -0.35 ? 0 : 1), sx, sy);
   if (/^b\d$/.test(c.key)) gf('drawStallSign')(c);
-  if (LITK > 0.03) lit(c.x, c.y, 17, gf('stallFame')(c) >= 3 ? 20 : 14, gf('stallFame')(c) >= 3 ? 0.9 : 0.5);
+  if (LITK > 0.03) lit(c.x + 0.2, c.y, 16, gf('stallFame')(c) >= 3 ? 22 : 18, gf('stallFame')(c) >= 3 ? 0.95 : 0.75);
   gf('drawStack')(c.x, c.y, gf('shelfItems')(c), 12, 3.2);
   var NM = gf('NM'), FISH = G().FISH, Tt = gf('T');
   gf('labelAt')(c.x, c.y - 1.5, 46, (c.fish ? NM(FISH[c.fish].n) : Tt('stStall')) + ' ' + gf('shelfN')(c) + '/' + gf('counterMax')(c), '#ffd9a8', '' + gf('shelfN')(c));
