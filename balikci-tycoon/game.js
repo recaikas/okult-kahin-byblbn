@@ -223,7 +223,7 @@ var STR = {
     sellLock: 'Aynı pazar gününde satılamaz', sold: 'Satış: +{v}',
     threshold: '{n}: %{p} ortaklık!', subsidiary: '{n} bağlı ortaklık oldu', privBought: '{n} satın alındı',
     tabMarket: 'PİYASA', tabCo: 'ŞİRKET', tabCtr: 'KONTRAT', tabPort: 'PORTFÖY', tabNews: 'HABER', tabHold: 'HOLDİNG',
-    ctrPaceS: 'Kalanı depoda hazır', ctrPace0: 'Henüz mal gelmedi', ctrPaceOk: 'Bu hızla yetişir, {t} sonra biter', ctrPaceNo: 'Bu hızla {n} ürün eksik kalır', ctrRec: '{a} teslim, {b} kaçan', ctrRec0: 'ilk antlaşma', idxD: 'Son {n} gün', pfPL: 'Kâr / zarar', pfDiv: 'Sıradaki temettü', pfDivD: '{n} gün sonra', dToday: 'Bugün', dYest: 'Dün', dAgo: '{n} gün önce',
+    pfNone: 'Henüz hissen yok. PİYASA sekmesinden bir şirkete dokun, ŞİRKET sekmesinde AL düğmeleri var.', ctrPaceS: 'Kalanı depoda hazır', ctrPace0: 'Henüz mal gelmedi', ctrPaceOk: 'Bu hızla yetişir, {t} sonra biter', ctrPaceNo: 'Bu hızla {n} ürün eksik kalır', ctrRec: '{a} teslim, {b} kaçan', ctrRec0: 'ilk antlaşma', idxD: 'Son {n} gün', pfPL: 'Kâr / zarar', pfDiv: 'Sıradaki temettü', pfDivD: '{n} gün sonra', dToday: 'Bugün', dYest: 'Dün', dAgo: '{n} gün önce',
     idx: 'Liman 12', day: 'Borsa günü', health: 'Sağlık', growth: 'Büyüme', risk: 'Risk',
     rel: 'İlişki', own: 'Pay', floatSh: 'Serbest', price: 'Fiyat', buyB: 'AL', sellB: 'SAT',
     accept: 'KABUL ET', commission: 'komisyon', takeover: 'DEVRAL', boardT: 'YÖNETİM KURULU',
@@ -433,7 +433,7 @@ var STR = {
     sellLock: 'Cannot sell on the same market day', sold: 'Sold: +{v}',
     threshold: '{n}: {p}% stake!', subsidiary: '{n} is now a subsidiary', privBought: '{n} acquired',
     tabMarket: 'MARKET', tabCo: 'COMPANY', tabCtr: 'CONTRACT', tabPort: 'PORTFOLIO', tabNews: 'NEWS', tabHold: 'HOLDING',
-    ctrPaceS: 'The rest is ready in the depot', ctrPace0: 'No goods delivered yet', ctrPaceOk: 'On pace, done in {t}', ctrPaceNo: 'At this pace {n} will be missing', ctrRec: '{a} delivered, {b} missed', ctrRec0: 'first deal', idxD: 'Last {n} days', pfPL: 'Profit / loss', pfDiv: 'Next dividend', pfDivD: 'in {n} days', dToday: 'Today', dYest: 'Yesterday', dAgo: '{n} days ago',
+    pfNone: 'No shares yet. Tap a company in the MARKET tab; the BUY buttons are in the COMPANY tab.', ctrPaceS: 'The rest is ready in the depot', ctrPace0: 'No goods delivered yet', ctrPaceOk: 'On pace, done in {t}', ctrPaceNo: 'At this pace {n} will be missing', ctrRec: '{a} delivered, {b} missed', ctrRec0: 'first deal', idxD: 'Last {n} days', pfPL: 'Profit / loss', pfDiv: 'Next dividend', pfDivD: 'in {n} days', dToday: 'Today', dYest: 'Yesterday', dAgo: '{n} days ago',
     idx: 'Port 12', day: 'Market Day', health: 'Health', growth: 'Growth', risk: 'Risk',
     rel: 'Relation', own: 'Stake', floatSh: 'Float', price: 'Price', buyB: 'BUY', sellB: 'SELL',
     accept: 'ACCEPT', commission: 'fee', takeover: 'TAKEOVER', boardT: 'BOARD',
@@ -10480,7 +10480,7 @@ function lastH(st, f) {
   var L = (st.last || []).map(lastWho).filter(Boolean), fb = st.fb || [0, 0, 0], tot = fb[0] + fb[1] + fb[2], h = '', say = []; if (!L.length) return '';
   (st.last || []).forEach(function (id, i) { var c = st.lc && st.lc[i], w; if (c && say.length < 2 && (w = lastWho(id))) say.push('<q>' + escH(sayTxt(c, id.indexOf('.') > 0 ? id.split('.')[0] : '', f)) + '</q> <i>' + escH(w.n) + '</i>'); });
   if (tot) h = '<small>' + T('stSay') + '</small><u class="fb">' + [0, 1, 2].map(function (i) { return fb[i] ? '<i class="fb' + i + '" style="flex:' + fb[i] + '"></i>' : ''; }).join('') + '</u><em>' + [0, 1, 2].map(function (i) { return fb[i] ? '<b class="fb' + i + '">' + T('stFb' + i, { n: fb[i] }) + '</b>' : ''; }).filter(Boolean).join(' · ') + '</em>';
-  return '<div class="lastc"><small>' + T('stLast') + '</small><span>' + L.map(function (q) { return '<figure><canvas width="40" height="46"></canvas><figcaption>' + escH(q.n) + '</figcaption></figure>'; }).join('') + '</span>' +
+  return '<div class="lastc"><small>' + T('stLast') + '</small><span>' + L.map(function (q) { return '<figure><canvas width="30" height="39"></canvas><figcaption>' + escH(q.n) + '</figcaption></figure>'; }).join('') + '</span>' +
     (say.length ? '<div class="says">' + say.map(function (q) { return '<p>' + q + '</p>'; }).join('') + '</div>' : '') + h + '</div>';
 }
 function lastDraw(root, st) { var L = (st.last || []).map(lastWho).filter(Boolean); Array.prototype.forEach.call(root.querySelectorAll('.lastc canvas'), function (cv, i) { if (L[i]) custPortrait(cv, L[i].o); }); }
@@ -10607,7 +10607,7 @@ function renderTab() {
     if (!workers.length) h += '<div class="empty">' + T('mNoStaff') + '</div>';
     for (i = 0; i < workers.length; i++) {
       var w = workers[i], Rl = ROLES[w.role];
-      h += row(Rl.icon, w.name + ' - ' + NM(Rl.n) + emekLvTag(w),
+      h += row(workerFace(w) || Rl.icon, w.name + ' - ' + NM(Rl.n) + emekLvTag(w),
         (w.zone >= 0 ? NM(AREAS[w.zone].n) : Rl.lok ? T('lkName') : DEPOT_ROLES.indexOf(w.role) >= 0 ? T('depotName') : T('harborWide')) + (w.stall ? ' • ' + stallLabel(w.stall) : '') + ' • ' + roleDesc(w.role),
         money(workerWage(w)) + perMin(), T('carry') + ' ' + carryW(w) + '/' + capOf(w));
       h += emekLvBtn(w, i);                          /* v2.18-deneme: USTALAŞTIR */
@@ -10636,7 +10636,7 @@ function renderTab() {
     var met = SPECIALS.filter(function (q) { return S.met.indexOf(q.id) >= 0; });
     h += row('⭐', T('albMet'), met.length ? '' : T('albNone'), met.length + '/' + SPECIALS.length);
     met.forEach(function (q) {
-      h += row('★', escH(specName(q)) + ' · ' + escH(specJob(q)), escH(q.trait ? NM(q.trait) : NM(q.hi)), '', T('albFav') + ': ' + NM(FISH[q.fav].n));
+      h += row(facePic('s' + q.id, specOutfit(q, 1)) || '★', escH(specName(q)) + ' · ' + escH(specJob(q)), escH(q.trait ? NM(q.trait) : NM(q.hi)), '', T('albFav') + ': ' + NM(FISH[q.fav].n));
     });
     if (met.length && met.length < SPECIALS.length) h += '<div class="empty">' + T('albLeft', { n: SPECIALS.length - met.length }) + '</div>';
     if (!window.HK_PER_OFF) {                      /* v2.29: Yolcu Defteri */
@@ -11906,7 +11906,7 @@ function renderOffice() {
         '<div class="nm">' + NM(d.n) + '<small>' + c.own + ' • ' + T('price') + ' ' + money(avg) + ' • ' + pct(Math.round(ownPct(c) * 1000) / 10) + '</small></div>' +
         '<div class="pr">' + money(val) + '<small class="' + chgCls(pl) + '">' + fmtPct(pl) + '</small></div></div>';
     }
-    if (!tot) h += '<div class="empty">' + T('empty') + '</div>';
+    if (!tot) h += '<div class="empty">' + T('pfNone') + '</div>';
     if (tot) {
       var plA = tot - inv, dv = 0; h += '<div class="pbarc">';
       for (i = 0; i < M.co.length; i++) { c = M.co[i]; if (!c.own) continue; h += '<i style="width:' + (c.own * c.price / tot * 100).toFixed(1) + '%;background:' + cdef(c.id).col + '"></i>';
@@ -16411,6 +16411,22 @@ function helpClose() {
 var custTab = window.HK_PER_OFF ? 'spec' : 'type';   /* v2.29.1: defter müşteri sekmesiyle açılır */
 function numMap(d) { var o = {}; if (d && typeof d === 'object') for (var k in d) if (/^[a-z0-9_]+$/.test(k) && isFinite(+d[k])) o[k] = Math.max(0, Math.min(1e7, +d[k] | 0)); return o; }
 function custNew() { S.custNewF = true; }
+/* v2.31: listelerde yüz resmi (baş ve omuz); kişi başına bir kez çizilir, sonra hazır resimdir */
+var FACES = {}, FACEN = 0;
+function facePic(key, o) {
+  key += '|' + FK;
+  if (!FACES[key]) {
+    var c = document.createElement('canvas'), old = ctx, oldK = curK, u = '';
+    c.width = 18 * FK; c.height = 17 * FK; ctx = c.getContext('2d'); curK = FK; ctx.setTransform(FK, 0, 0, FK, 9 * FK, 27 * FK);
+    try { drawPerson({ x: 0, y: 0, z: 0, vx: 0, vy: 0, bob: 0, act: 0, carry: [] }, o); u = c.toDataURL(); } catch (e) { }
+    ctx = old; curK = oldK;
+    if (!u) return '';
+    if (++FACEN > 160) { FACES = {}; FACEN = 0; }
+    FACES[key] = u;
+  }
+  return '<img class="yuz" alt="" src="' + FACES[key] + '">';
+}
+function workerFace(w) { var o = workerOutfit(w); o.face = 1; return facePic('w' + w._wg, o); }
 function custPortrait(cv, o, sil) {
   var g = cv.getContext('2d'), old = ctx, oldK = curK, k = FK;
   if (!cv.dataset.k) { cv.dataset.k = k; cv.width *= k; cv.height *= k; }   /* v2.13: ince modda portre de ince */
