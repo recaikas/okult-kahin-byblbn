@@ -123,7 +123,8 @@
     #eventChip{position:fixed;right:4px;top:calc(84px + env(safe-area-inset-top,0px));z-index:5}
     #queueHint{top:calc(122px + env(safe-area-inset-top,0px))}
   }
-  @media (max-width:400px){ #dayChip.sim #dayIcon{display:none} }
+  @media (max-width:400px){ #dayChip.sim #dayIcon{display:none}
+    .hud{gap:2px} .hud .chip{padding:2px 3px} .hud .chip .ci{width:13px;height:13px} .hud .chip .bar{display:none} .hud .btn{min-width:30px;padding:0} }   /* v2.29.3: 360 px'te altı haneli para kesiliyordu */
   /* hiçbir şey ekranı yana taşırmasın */
   .hud{max-width:100vw;overflow:hidden}
   .hud .chip{flex-shrink:1}
@@ -206,7 +207,7 @@
     font-size:9.5px;line-height:1.1;padding:4px 2px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
   .zonetabs button i{font-style:normal;font-size:15px;line-height:1}
   .zonetabs button .pxi{width:16px;height:16px;vertical-align:0;flex:none}
-  .zonetabs button span{text-align:center;overflow-wrap:anywhere}
+  .zonetabs button span{text-align:center} .zonetabs button{flex:1 0 auto;max-width:112px}   /* v2.29.3: beş bölgede ad harften bölünüyordu ("Smokehous e") */
   .zonetabs button.on{background:var(--gold);color:#3a2401;border-color:#7a5406}
   .dpcards{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;
     scroll-snap-type:x proximity}
@@ -327,9 +328,9 @@
   .ctabs .tab{flex:1;font:inherit;font-size:11px;padding:6px 2px;background:var(--n0f2231);color:var(--ink2);border:2px solid var(--edge);cursor:pointer}
   .ctabs .tab.on{background:var(--n2a4a5e);color:var(--gold)}
   .ctabs .tab small{opacity:.8}
-  #custGrid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px;margin-bottom:8px}
+  #custGrid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:5px;margin-bottom:8px}
   .cc{position:relative;background:var(--n0f2231);border:2px solid var(--n2a4a5e);padding:3px 2px 4px;text-align:center;cursor:pointer;min-width:0}
-  .cc canvas{display:block;margin:0 auto;width:60px;height:69px;image-rendering:pixelated}
+  .cc canvas{display:block;margin:0 auto;width:80px;height:92px;image-rendering:pixelated}
   .cc b{display:flex;align-items:center;justify-content:center;min-height:22px;font-size:10px;line-height:1.1;color:var(--gold);overflow-wrap:break-word}
   .cc small{display:block;font-size:9px;line-height:1.15;color:var(--ink2);overflow-wrap:anywhere}
   .cc i{position:absolute;top:2px;right:3px;font-style:normal;font-size:9px;color:#9fd3b0}
@@ -570,6 +571,7 @@
     background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated;
     image-rendering:crisp-edges;flex:0 0 auto}
   .row .ic .pxi{width:22px;height:22px;vertical-align:-5px}
+  .fic{width:32px;height:24px;image-rendering:pixelated;vertical-align:-6px} .row .ic .fic{margin:0 -4px} .trow .ic .fic{margin:0 0 0 -9px} .tfBtn .fic,.ctrc .fic{width:24px;height:18px;vertical-align:-4px}
   .dcard .ic .pxi{width:24px;height:24px}
   .chip .pxi{width:15px;height:15px;vertical-align:-3px}
   .dtab .pxi{width:20px;height:20px}

@@ -130,7 +130,7 @@ var STR = {
     mStaffCap: 'Personel limiti', mTotalWage: 'Toplam maaş',
     mWeight: 'ağırlık', mCut: 'kesim', mYield: 'fileto', mSmoked: 'füme',
     mLoop: 'Döngü', mLoopE: 'Ağ → kesim → tezgâh → kasa',
-    mSmokeE: 'Fileto → fümehane → 2.4× değer',
+    mSmokeE: 'Fileto → fümehane → 2,4× değer',
     mRepE: 'Sipariş tamamla; VIP/Şef kaçarsa itibar düşer',
     mInvestE: 'Yapı noktası, bölge seviyesi ve büyük projeye para yatır',
     mCtrl: 'Kontrol',
@@ -5218,7 +5218,7 @@ function finishOrder(c, cu) {
   S.served++; S.rep += Math.max(1, Math.round(cu.type.rep * (1 + servEff('rep') + 0.05 * storyBuff('bekci')))) + mgrEff(c.z, 'rep');
   var fp = queueSlotPos(c, cu.slot);
   addFloat(fp.x, fp.y - 0.5, pay > 0 ? '+' + money(pay) : T('mxCreditF'), '#ffe27a');
-  addFloat(fp.x + 0.6, fp.y - 1.1, '+' + cu.type.rep + '*', '#ffd76a');
+  addFloat(fp.x + 0.6, fp.y - 1.1, '+' + cu.type.rep + '★', '#ffd76a');
   if (COMBO.n >= 3) { addFloat(fp.x - 0.5, fp.y - 1.7, T('comboF', { n: COMBO.n }), COMBO.n >= 8 ? '#ff9a3c' : '#ffc94a'); if (COMBO.n === 5 || COMBO.n === 10 || COMBO.n === 20) { sfx.star(); toast(T('comboT', { n: COMBO.n, p: Math.round((comboMul() - 1) * 100) })); } }
   tarifPaidFx(fp.x, fp.y - 0.5, cu.ord);           /* v2.18-deneme: satılan yemekte para uçuşunun yanında güveç */
   sfxFrom({ x: c.x, y: c.y }, function () { sfx.coin(); }); checkRepLevel();
@@ -5299,7 +5299,7 @@ function updateCustomers(dt) {
         if (specBad(cu)) continue;                    /* v2.9: kısmi teslimle ödeyip gitti — kaçan sayılmaz */
         S.lost++; noteDayLost(); stallLost(cu.c, cu); mxLost();
         var pen = cu.type.pen || 0;
-        if (pen) { S.rep = Math.max(0, S.rep - pen); addFloat(cu.x, cu.y - 0.6, '-' + pen + '*', '#ff8a7a'); }
+        if (pen) { S.rep = Math.max(0, S.rep - pen); addFloat(cu.x, cu.y - 0.6, '-' + pen + '★', '#ff8a7a'); }
         else addFloat(cu.x, cu.y - 0.6, ':(', '#ff8a7a');
         sfx.bad();
       }
@@ -5881,6 +5881,16 @@ function PX(html) {
   return String(html).replace(_emoRe, function (m) { return ICO(EMO_MAP[m]); });
 }
 
+/* v2.29.3 — BALIK SİMGESİ: listelerde her balık kendi çizimiyle (eskiden hepsi aynı beyaz balıktı) */
+var FICOS = {};
+function FICO(f) {
+  if (!FISH[f] || FISH[f].dish) return FISH[f] ? FISH[f].ic : '';
+  if (!FICOS[f + FK]) {
+    var c = document.createElement('canvas'), old = ctx, oldK = curK; c.width = 16 * FK; c.height = 12 * FK; ctx = c.getContext('2d'); curK = FK; ctx.setTransform(FK, 0, 0, FK, 0, 0);
+    try { drawFishItem(8, 6, f); FICOS[f + FK] = c.toDataURL(); } catch (e) { } ctx = old; curK = oldK;
+  }
+  return FICOS[f + FK] ? '<img class="fic" alt="" src="' + FICOS[f + FK] + '">' : FISH[f].ic;
+}
 /* HTML'deki .ci ikonlarını pixel çizimlerle boyar */
 function paintIcons() {
   Array.prototype.forEach.call(document.querySelectorAll('.ci'), function (n) {
@@ -10128,7 +10138,7 @@ function renderPrep() {
     var c = list[i2], n = shelfN(c), mx = counterMax(c), cn = crateN(c);
     var pctv = Math.round(n / Math.max(1, mx) * 100);
     var col = pctv >= 60 ? 'p2' : pctv >= 25 ? 'p1' : 'p0';
-    h += '<div class="trow"><div class="ic">' + FISH[c.fish].ic + '</div>' +
+    h += '<div class="trow"><div class="ic">' + FICO(c.fish) + '</div>' +
       '<div class="nm">' + NM(FISH[c.fish].n) + '<small>' + NM(AREAS[c.z].n) + '</small></div>' +
       '<div class="stp"><span class="tv">' + n + '/' + mx + (hasCrate(c) ? ' + ' + cn + '/' + mx + ' ' + T('kFume') : '') + '</span>' +
       '<span class="pz ' + col + '">' + pct(pctv) + '</span></div></div>';
@@ -10157,7 +10167,7 @@ function renderStallScreen() {
     var c = list[i], first = isFirstStall(c), st = stSt(c), ex = stallExpPM(c), net = (c.open ? st.rate : 0) - ex;
     var yeni = !first && !c.seen && !c.open;
     sumT += st.inc; sumY += st.y ? st.y.inc : 0; sumNet += net;
-    h += '<div class="trow srow' + (yeni ? ' newish' : '') + (stallOpenK === c.key ? ' open' : '') + '" data-d="' + c.key + '"><div class="ic">' + FISH[c.fish].ic + '</div>' +
+    h += '<div class="trow srow' + (yeni ? ' newish' : '') + (stallOpenK === c.key ? ' open' : '') + '" data-d="' + c.key + '"><div class="ic">' + FICO(c.fish) + '</div>' +
       '<div class="nm">' + NM(FISH[c.fish].n) + (yeni ? ' <b style="color:var(--gold)">•</b>' : '') +
       '<small>' + NM(AREAS[c.z].n) + ' • ' + T('nowStock', { n: c.buffer.length }) + ' • ' + T('stQueue', { n: stallQueue(c) }) + '</small>' +
       '<small class="sl">' + T('stToday') + ' <b>' + money(st.inc) + '</b> ' + trendH(st.inc, st.y ? st.y.inc : null) +
@@ -10358,7 +10368,7 @@ function stallDetailH(c) {
     cell(T('stSales'), st.n + (st.fume ? ' <small>(' + T('stFume', { n: st.fume }) + ')</small>' : ''), y ? T('stVsY', { v: y.n }) : '') +
     cell(T('stLost'), st.lost, y ? T('stVsY', { v: y.lost }) : '') +
     cell(T('stAvg'), money(avg), T('stItems', { n: st.items })) +
-    cell(T('stTotal'), money(st.tot), T('stTotN', { n: st.totN })) +
+    cell(T('stTotal'), money(st.tot), st.totN === 1 && lang === 'en' ? '1 sale' : T('stTotN', { n: st.totN })) +
     cell(T('stNow'), T('nowStock', { n: c.buffer.length }), T('stQueue', { n: stallQueue(c) })) + lastH(st) + tagH(c) +
     '</div>';
 }
@@ -10377,13 +10387,13 @@ function renderTab() {
   var h = '', i;
   if (curTab === 'liman') {
     var lvl = repLevel(), nxt = lvl < REP_LEVELS.length ? REP_LEVELS[lvl] : null;
-    h += row('⭐', repTitle(), nxt ? (T('mNext') + ': ' + NM(nxt.t) + ' - ' + nxt.need) : T('mMax'), S.rep + '*');
+    h += row('⭐', repTitle(), nxt ? (T('mNext') + ': ' + NM(nxt.t) + ' - ' + nxt.need) : T('mMax'), S.rep + '★');
     if (levelCap() < REP_LEVELS.length) h += row('🔝', T('lvCap'), T('mCap', { n: openAreaCount(), l: levelCap() }), repCapped() ? '⚠' : '');
     h += row('💰', T('money'), T('mWage') + ': ' + money(wageTotal()) + perMin(), money(S.cash));
     for (i = 0; i < AREAS.length; i++) {
       var a = AREAS[i];
       h += row(a.locked ? '🔒' : '🏝️', NM(a.n),
-        a.locked ? (money(emekCost(a.cost)) + ' + ' + a.rep + '*') : (a.lok ? T('level') + lokQ().lv + '/' + LOK_MAXLV : T('level') + a.lvl + '/' + MAXLV),
+        a.locked ? (money(emekCost(a.cost)) + ' + ' + a.rep + '★') : (a.lok ? T('level') + lokQ().lv + '/' + LOK_MAXLV : T('level') + a.lvl + '/' + MAXLV),
         a.locked ? lockTag() : (a.lok ? '' : a.lvl < MAXLV ? money(emekCost(a.up[a.lvl])) : T('done')));
     }
     h += row('🌿', T('envRow'), envStage() < ENV_UPS.length ? T('envNext', { n: NM(ENV_UPS[envStage()].n), l: ENV_UPS[envStage()].lv }) : T('done'),
@@ -10433,8 +10443,8 @@ function renderTab() {
       var why = L.ing ? (lineLive(L.f) ? T('lineIng', { d: NM(FISH[L.ing].n) }) : T('lineLocked', { s: NM(AREAS[spots[L.src].z].n) }))
         : !canSell(L.f) ? T('lineLocked', { s: stk ? stallName(stk) : NM(AREAS[spots[L.src].z].n) })
         : (!canProduce(L.f) ? T('lineLocked', { s: NM(AREAS[spots[L.src].z].n) }) : T('lineOpen'));
-      h += row(open ? '🐟' : '🔒', (i + 1) + '. ' + NM(F.n) + (open ? '' : ' 🔒'),
-        why + ' • ' + T('mWeight') + ' ' + F.w + ' • ' + T('mCut') + ' ' + F.cut.toFixed(2) + 's • ' + F.out + ' ' + T('mYield'),
+      h += row(open ? FICO(L.f) : '🔒', (i + 1) + '. ' + NM(F.n) + (open ? '' : ' 🔒'),
+        why + ' • ' + T('mWeight') + ' ' + F.w + (F.dish ? '' : ' • ' + T('mCut') + ' ' + (lang === 'en' ? F.cut.toFixed(2) + 's' : F.cut.toFixed(2).replace('.', ',') + ' sn') + ' • ' + F.out + ' ' + (F.out === 1 && lang === 'en' ? 'fillet' : T('mYield'))),   /* v2.29.3: güvecin kesimi olmaz */
         open ? money(prodValue('fileto', L.f)) : '—',
         open && canProcess('fume', L.f) ? T('mSmoked') + ' ' + money(prodValue('fume', L.f)) : '');
     }
@@ -13369,7 +13379,7 @@ function renderHal() {
   for (var i = 0; i < list.length; i++) {
     var k = list[i], it = keyItem(k), n = DEPOT.shelf[k] || 0, m = halMul(k);
     var trend = m > 1.1 ? '<span class="up">▲</span>' : m < 0.9 ? '<span class="dn">▼</span>' : '<span class="fl">•</span>';
-    h += '<div class="trow"><div class="ic">' + FISH[it.f].ic + '</div>' +
+    h += '<div class="trow"><div class="ic">' + FICO(it.f) + '</div>' +
       '<div class="nm">' + prodName(it.k, it.f) + ' ' + trend +
       '<small>' + T('halRow', { n: n, s: money(halSell(k)), b: money(halBuy(k)) }) + '</small></div>' +
       '<div class="stp"><button class="hb" data-a="sell" data-k="' + k + '" data-n="5"' + (n ? '' : ' disabled') + '>' + T('halSell5') + '</button>' +
@@ -14308,7 +14318,7 @@ function toptanHtml() {
     var k = ks[i], it = keyItem(k), n = depotStoreOf(k)[k], b = Math.min(TOPTAN_BATCH, n), tot = Math.max(1, Math.round(toptanUnit(k) * b));
     var kind = it.k === 'fish' ? 'tpRaw' : 'tpCold';
     if (kind !== lastKind) { h += '<div class="note"><b>' + T(kind) + '</b></div>'; lastKind = kind; }
-    h += '<div class="ctrc"><b>' + FISH[it.f].ic + ' ' + (it.k === 'fish' ? NM(FISH[it.f].n) : prodName(it.k, it.f)) + '</b>' +
+    h += '<div class="ctrc"><b>' + FICO(it.f) + ' ' + (it.k === 'fish' ? NM(FISH[it.f].n) : prodName(it.k, it.f)) + '</b>' +
       '<small>' + T('tpRow', { n: n, u: fmtDec1(toptanUnit(k)) }) + '</small>' +
       '<button class="go2" data-tp="' + k + '"' + (toptanLeft() > 0 ? '' : ' disabled') + '>' + T('tpBatch', { n: b, v: money(tot) }) + '</button></div>';
   }
@@ -15660,7 +15670,7 @@ function mxRep(n, x, y) {
   if (!n) return;
   if (n > 0) { n = Math.min(n, SPEC_CFG.repDayCap - (day.mxRep || 0)); if (n <= 0) return; day.mxRep = (day.mxRep || 0) + n; }
   S.rep = Math.max(0, S.rep + n);
-  if (x !== undefined) addFloat(x, y - 1.1, (n > 0 ? '+' : '') + n + '*', n > 0 ? '#ffd76a' : '#ff8a7a');
+  if (x !== undefined) addFloat(x, y - 1.1, (n > 0 ? '+' : '') + n + '★', n > 0 ? '#ffd76a' : '#ff8a7a');
   if (n > 0) checkRepLevel();
 }
 function specHiLine(cu, sp) { return cu.recMood > 0 && sp.hi2 ? sp.hi2 : cu.recMood < 0 && sp.hi3 ? sp.hi3 : sp.hi; }
@@ -17520,7 +17530,7 @@ function achGlobal() {
 function achRewardText(r) {
   var o = [];
   if (r && r.cash) o.push('+' + money(r.cash));
-  if (r && r.rep) o.push('+' + r.rep + '*');
+  if (r && r.rep) o.push('+' + r.rep + '★');
   return o.join(' ');
 }
 var achQ = [], achBusyT = 0, achHideTo = 0;
@@ -19823,7 +19833,7 @@ function tarifTabHTML(tab, arts) {
     var fl = tarifTryFish();
     if (tf.fish && fl.indexOf(tf.fish) < 0) tf.fish = null;
     h += '<div class="tfLbl">' + escH(T('tfFish')) + '</div><div class="tfGrid">';
-    fl.forEach(function (f) { h += '<button class="tfBtn' + (tf.fish === f ? ' on' : '') + '" data-tf="' + f + '">' + FISH[f].ic + ' ' + escH(NM(FISH[f].n)) + '</button>'; });
+    fl.forEach(function (f) { h += '<button class="tfBtn' + (tf.fish === f ? ' on' : '') + '" data-tf="' + f + '">' + FICO(f) + ' ' + escH(NM(FISH[f].n)) + '</button>'; });
     h += '</div><div class="tfLbl">' + escH(T('tfIng')) + '</div><div class="tfGrid">';
     TARIF_ING.forEach(function (g) {
       var n = tarifStock(g.id);                         /* v2.22: g nesne (eskiden hep ×0 gösteriyordu) */
@@ -20870,7 +20880,7 @@ function lokLeave(g, angry, why) {                        /* grup kalkar */
     q.ls++; S.lost++;
     var pen = why === 'queue' ? 1 : L.pen;
     S.rep = Math.max(0, S.rep - pen);
-    var m0 = g.mem[0]; addFloat(m0.x, m0.y - 0.8, '-' + pen + '*', '#ff8a7a');
+    var m0 = g.mem[0]; addFloat(m0.x, m0.y - 0.8, '-' + pen + '★', '#ff8a7a');
     toast(T('lkLeft', { g: NM(L.t) })); sfx.bad();
   }
 }
