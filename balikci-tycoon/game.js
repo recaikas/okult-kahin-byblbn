@@ -6075,6 +6075,8 @@ var ICONS = {
   ses0: ['............','.....kk.....','....kwk.....','.kkkwwk.r..r','.kwwwwk..rr.','.kwwwwk..rr.','.kwwwwk.r..r','.kkkwwk.....','....kwk.....','.....kk.....','............','............'],
   ses1: ['............','.....kk.....','....kwk.....','.kkkwwk.....','.kwwwwk..y..','.kwwwwk..y..','.kwwwwk..y..','.kkkwwk.....','....kwk.....','.....kk.....','............','............'],
   ses2: ['............','.....kk..y..','....kwk...y.','.kkkwwk.y.y.','.kwwwwk..y.y','.kwwwwk..y.y','.kwwwwk..y.y','.kkkwwk.y.y.','....kwk...y.','.....kk..y..','............','............'],
+  tas: ['............','............','....kkkk....','..kkssssk...','.ksswwsssk..','.kswwssssikk','kssssssssiik','ksssssssiiik','kssisssiiiik','.kiiiiiiiik.','..kkkkkkkk..','............'],
+  kamera: ['............','............','..kk........','.kiik.......','.kkkkkkkk.kk','kwwwwwwwkkkk','kwkkkwwwkkkk','kwktkwwwkkkk','kwkkkwrwk.kk','kkkkkkkkk...','..k...k.....','.k.....k....'],
   fener:  ['....kkkk....','...kyyyyk...','...kwwwwk...','..kkkkkkkk..','..kwwrrwwk..','..kwwrrwwk..','..kwwrrwwk..','.kkwwrrwwkk.','.kssssssssk.','.kkkkkkkkkk.','............','............']
 };
 /* HTML panelleri için: ikonu data-URL'e çevir (bir kez üretilir, önbelleğe alınır) */
@@ -18425,7 +18427,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#introLang button'), fun
 });
 ICONS.gazete = ['............', '.kkkkkkkkkk.', '.kcccccccck.', '.kckkkkkkck.', '.kcccccccck.', '.kcssscnnck.', '.kcssscccck.', '.kcssscnnck.', '.kccccccmmk.', '.kcnnnnnmmk.', '.kkkkkkkkkk.', '............'];
 EMO_MAP['📰'] = 'gazete'; _emoRe = null;
-Object.assign(EMO_MAP, {'🐬': 'yunus', '🎉': 'konfeti', '🎊': 'konfeti', '🗑️': 'cop', '🗑': 'cop', '✨': 'parilti', '🍳': 'tava', '🟢': 'yesil', '🔴': 'kirmizi', '🎲': 'zar', '🎓': 'kep', '🌊': 'dalga', '🚩': 'bayrak', '🪵': 'odun', '🥯': 'simit', '✅': 'ok', '⏰': 'sure', '⏱': 'sure', '🎻': 'saz', '📝': 'tomar', '✍': 'tomar', '🏢': 'bina', '😾': 'kedi', '🛒': 'kufe', '🌤️': 'gun', '🧱': 'bina', '🏮': 'fener', '👥': 'hamal', '📂': 'kasa', '💪': 'hamal', '🧐': 'fotr', '✋': 'el', '🤲': 'el', '🌶': 'biber', '🫒': 'zeytin', '🍇': 'uzum', '🐦': 'kanarya', '🪴': 'saksi', '🏯': 'kosk', '🏖': 'semsiye', '🚪': 'kapi', '🥗': 'salata', '🧽': 'sunger', '🔇': 'ses0', '🔉': 'ses1', '🔊': 'ses2'}); _emoRe = null;   /* v2.31: kalan telefon emojileri de çizim simge */
+Object.assign(EMO_MAP, {'🐬': 'yunus', '🎉': 'konfeti', '🎊': 'konfeti', '🗑️': 'cop', '🗑': 'cop', '✨': 'parilti', '🍳': 'tava', '🟢': 'yesil', '🔴': 'kirmizi', '🎲': 'zar', '🎓': 'kep', '🌊': 'dalga', '🚩': 'bayrak', '🪵': 'odun', '🥯': 'simit', '✅': 'ok', '⏰': 'sure', '⏱': 'sure', '🎻': 'saz', '📝': 'tomar', '✍': 'tomar', '🏢': 'bina', '😾': 'kedi', '🛒': 'kufe', '🌤️': 'gun', '🧱': 'bina', '🏮': 'fener', '👥': 'hamal', '📂': 'kasa', '💪': 'hamal', '🧐': 'fotr', '🪨': 'tas', '🎥': 'kamera', '😞': 'uyari', '😱': 'uyari', '💦': 'yagmur', '☂️': 'semsiye', '♨️': 'ates', '🎮': 'zar', '✋': 'el', '🤲': 'el', '🌶': 'biber', '🫒': 'zeytin', '🍇': 'uzum', '🐦': 'kanarya', '🪴': 'saksi', '🏯': 'kosk', '🏖': 'semsiye', '🚪': 'kapi', '🥗': 'salata', '🧽': 'sunger', '🔇': 'ses0', '🔉': 'ses1', '🔊': 'ses2'}); _emoRe = null;   /* v2.31: kalan telefon emojileri de çizim simge */
 
 /* v1.3.2 — yerleşim denetimi: tam gelişmiş limanda her nesnenin kapladığı alan (en büyük hâliyle).
    Aynı "own" değerine sahip parçalar birbirine ait (ör. tezgâh + tepsisi) ve çakışma sayılmaz. */
