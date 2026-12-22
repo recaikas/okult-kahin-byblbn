@@ -134,6 +134,16 @@
   #dayChip.spd{border-color:#ffc94a;box-shadow:0 0 0 1px #ffc94a inset}
   #dayChip:active{transform:translateY(1px)}
 
+  /* v2.31: Ekip paneli */
+  #ekBody{max-height:66vh;overflow-y:auto;text-align:left}
+  .ekb{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2);line-height:1.5}.ekb span{flex:0 0 46px}.ekb u{flex:1;height:7px;background:var(--n0a1a27);text-decoration:none}.ekb i{display:block;height:100%}
+  .ekst{background:var(--pnl2);border:3px solid var(--edge);padding:7px 9px;margin-bottom:6px}.ekst small{display:block;font-size:11px;color:var(--ink2);margin-top:3px}
+  .ekc{background:#1c3850;border:3px solid var(--edge);padding:6px 8px;margin-bottom:5px;cursor:pointer}.ekc.on{border-color:#ffc94a}.ekc.rq{border-color:#ff9a4a}
+  .ekh{display:flex;align-items:center;gap:9px}.ekf img{width:36px;height:34px;image-rendering:pixelated;display:block}.ekn{flex:1;min-width:0}.ekn b{display:block;font-size:13px;color:#fff6e6;font-weight:400;line-height:1.2}.ekn small{display:block;font-size:10.5px;color:var(--ink2);line-height:1.3}.ekn em{font-style:normal;font-size:11px;color:#ffc94a}.ekm{flex:0 0 42%}
+  .card .ekq{text-align:left;margin:7px 0 0;font-size:12.5px;line-height:1.4;color:#fff6e6}.ekd{display:block;font-size:11px;color:#ffc94a;margin:4px 0}.ekr{display:flex;gap:8px;font-size:11.5px;color:var(--ink2);margin-top:4px;flex-wrap:wrap}.ekr b{color:#fff6e6;font-weight:400}.ekr .up{color:#7ee29a}.ekr .dn{color:#ff9a7a}
+  .ekbt{display:flex;gap:6px;margin-top:7px}.ekbt button{flex:1;min-height:42px;font:inherit;font-size:12px;line-height:1.2;background:var(--pnl2);border:3px solid #4a7a94;color:var(--ink);cursor:pointer;padding:3px 4px}.ekbt .g{background:var(--green);border-color:#17532a;color:#062f14}.ekbt .off{filter:grayscale(.7) brightness(.75)}.ekbt small{display:block;font-size:10.5px}
+  .ekap{display:block;margin-top:3px;padding:5px 6px;background:rgba(0,0,0,.28);color:#ffc94a;cursor:pointer}.ekap u{text-decoration:none;color:#fff6e6}.ekap i{display:block;font-style:normal;font-size:10px;color:var(--ink2);margin-top:1px}.ekap em{font-style:normal;float:right;color:#9fd8ff;font-size:14px;line-height:1}
+  .dtab.ekrq{position:relative}.dtab.ekrq::after{content:'!';position:absolute;top:-6px;right:4px;width:16px;height:16px;line-height:16px;background:#e5533d;color:#fff;font-size:12px;text-align:center}
   /* v2.31: Deniz Haritası ve ağ çekme */
   #seaBody{max-height:66vh;overflow-y:auto;text-align:left}
   .sect{display:flex;gap:12px;align-items:center;margin-bottom:6px}.sect>div{flex:1;min-width:0}.sect b{display:block;font-size:14px;color:var(--gold);font-weight:400}.sect small,.seh small{display:block;font-size:11px;color:var(--ink2)}.sexp u{display:block;height:9px;background:var(--n0a1a27);text-decoration:none}.sexp i{display:block;height:100%;background:var(--gold)}.sexp small{text-align:right}
@@ -1424,6 +1434,14 @@
     <p id="halSub">—</p>
     <div id="halRows"></div>
     <button class="go" id="halClose">KAPAT</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="ekipScr">
+  <div class="card">
+    <h2 id="ekT">EKİP</h2>
+    <div id="ekBody"></div>
+    <button class="go" id="ekClose">KAPAT</button>
   </div>
 </div>
 

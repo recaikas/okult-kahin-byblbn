@@ -26,6 +26,18 @@ yayımlanmalıdır (biz yalnızca Google Fonts'un standart alt kümelerini kulla
 
 *OFL note: the font may be bundled with software, but not sold on its own; the license text must travel with the font.*
 
+### Kod uyarlamaları / adapted code (oyunun kendisiyle dağıtılır)
+
+Bu projelerin yalnız hesap mantığı kendi kodumuza uyarlandı; görsel, ses ya da metin alınmadı. Lisans metinleri `licenses/` klasöründe,
+oyunla birlikte dağıtılır.
+
+| Proje | Lisans | Telif | Oyunda nerede | Lisans dosyası |
+|---|---|---|---|---|
+| CorsixTH (https://github.com/CorsixTH/CorsixTH) | MIT | Copyright (c) 2009-2026 Peter "Corsix" Cawley et al. | `game.js` "EKİP" | `licenses/corsixth-MIT.txt` |
+| TIDELINE (https://github.com/bridge-mind/tideline) | MIT | Copyright (c) 2026 BridgeMind | `game.js` "DENİZ HARİTASI", "ağı kendin çek" | `licenses/tideline-MIT.txt` |
+| fishery-dynamics-model (https://github.com/Daniel-24-life/fishery-dynamics-model) | MIT | Copyright (c) 2026 Daniel Deng | `game.js` "DENİZ HARİTASI" (balık bolluğu) | `licenses/fishery-dynamics-model-MIT.txt` |
+| Stock-Market-Simulation (https://github.com/Jackson-Wozniak/Stock-Market-Simulation) | MIT | Copyright (c) 2023 Jackson Wozniak | `game.js` "GÜN İÇİ BORSA" | `licenses/stock-market-simulation-MIT.txt` |
+
 ## 2. Yalnız mobil uygulama (iOS + Android kabuğu / native shell)
 
 | Bileşen / Component | Sürüm (lock) | Lisans | Telif / Copyright |

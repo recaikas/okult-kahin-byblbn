@@ -717,7 +717,7 @@ cvs.addEventListener('pointerdown', function (e) {
   if (ARR.on) { arrDown(e); return; }               /* v2.17: düzenleme modunda joystick yok: süs sürükle / kamerayı kaydır */
   petTapStart(e);                                   /* v2.18-deneme: hayvana dokun → sev */
   tarifTapStart(e);                                 /* v2.18-deneme: ocağa dokun → Tarif Defteri */
-  adTapStart(e); seaTapStart(e); lokTapStart(e);                    /* v2.18-deneme: İlan Bürosu'na dokun → panel (v2.19: lokanta tabelası/menü tahtası) */
+  adTapStart(e); seaTapStart(e); ekTapStart(e); lokTapStart(e);                    /* v2.18-deneme: İlan Bürosu'na dokun → panel (v2.19: lokanta tabelası/menü tahtası) */
   if (inputMode !== 'touch') { inputMode = 'touch'; if (el.coach) el.coach.dataset.k = ''; }
   stick.active = true; stick.id = e.pointerId; stick.bx = e.clientX; stick.by = e.clientY; stick.dx = 0; stick.dy = 0;
 });
@@ -729,7 +729,7 @@ cvs.addEventListener('pointermove', function (e) {
   stick.dx = L > 6 ? dx / Rr : 0; stick.dy = L > 6 ? dy / Rr : 0;
 });
 function stickEnd(e) { if (!e || e.pointerId === stick.id) { stick.active = false; stick.id = -1; stick.dx = 0; stick.dy = 0; } }
-cvs.addEventListener('pointerup', function (e) { if (ARR.on) arrUp(e, false); else { petTapEnd(e); tarifTapEnd(e); adTapEnd(e); seaTapEnd(e); lokTapEnd(e); } stickEnd(e); });   /* v2.18-deneme: ocağa dokunma */
+cvs.addEventListener('pointerup', function (e) { if (ARR.on) arrUp(e, false); else { petTapEnd(e); tarifTapEnd(e); adTapEnd(e); seaTapEnd(e); lokTapEnd(e); ekTapEnd(e); } stickEnd(e); });   /* v2.18-deneme: ocağa dokunma */
 cvs.addEventListener('pointercancel', function (e) { if (ARR.on) arrUp(e, true); stickEnd(e); });
 cvs.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
@@ -3038,6 +3038,7 @@ function endDay() {
   };
   if (NET.on && NET.dn === day.n) day.last.net = [NET.trips, NET.cash];   /* v2.31 */
   day.last.dj = djDayEnd();                        /* v2.28: Günün İşleri (sakin gün işi gün sonunda biter) */
+  ekDayEnd();                                      /* v2.31: Ekip: keyif ve dinlenme */
   day.last.pet = petDayEnd();                      /* v2.18-deneme: hayvanların mama ücreti */
   day.last.rent = rentDayEnd();                    /* v2.24-deneme: dükkân kirası (kapalı olsa da) */
   day.last.opex = opexDayEnd(day.last.inc);        /* v2.25: işletme gideri (ciro payı) */
@@ -3055,6 +3056,7 @@ function endDay() {
 /* kart kapatılınca: yeni güne geç (pazar günüyse hazırlık ekranı) */
 function beginNextDay(skipPrep) {
   day.n++;
+  ekMorning();                                     /* v2.31: zam isteği */
   stallNewDay();
   mxNewDay();                                      /* v2.9: veresiye ödemesi, günlük sayaçlar */                                   /* v2.6: bugünkü tezgâh rakamları "dün" olur */
   if ([2, 3, 5, 7, 10, 14, 21, 30].indexOf(day.n) >= 0) progEv('gun' + day.n);
@@ -3906,7 +3908,7 @@ function buildSave() {
     day: [day.n, Math.round(day.t), day.market ? 1 : 0, day.feat || '', (day.spec || []).join(','), day.sp || 0, day.normals || 0, day.phase === 'summary' ? 1 : 0, day.sp3 || 0],
     dst: { inc: Math.round(day.st.inc || 0), served: day.st.served | 0, lost: day.st.lost | 0, fish: day.st.fish | 0, by: day.st.by || {}, out: day.st.out || {}, spec: (day.st.spec || []).slice(0, 40), wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0), fume: day.st.fume | 0, boat: day.st.boat | 0 },   /* v2.21: gün istatistiği (v2.28: füme + sefer) */
     stalls: counters.map(function (c) { return [c.key, c.open ? 1 : 0]; }),
-    workers: workers.filter(function (w) { return !ROLES[w.role].lok; }).map(function (w) { return [w.role, w.zone === undefined ? 0 : w.zone, Math.max(1, w.lv | 0), w.name, w.tone | 0, w.hairI | 0, Math.round(w.tot || 0)]; }),   /* v2.18-deneme: usta seviyesi (yoksa 1) */
+    workers: workers.filter(function (w) { return !ROLES[w.role].lok; }).map(function (w) { return [w.role, w.zone === undefined ? 0 : w.zone, Math.max(1, w.lv | 0), w.name, w.tone | 0, w.hairI | 0, Math.round(w.tot || 0), ekSaveW(w)]; }), ek: ekSave(),   /* v2.18-deneme: usta seviyesi (yoksa 1) */
     emek: S.emek === 0 ? 0 : 1, eg: S.emekGift ? 1 : 0, nb: emekBoxSave(), pet: petSave(),   /* v2.18-deneme: hayvanlar */
     tarif: tarifSave(),                               /* v2.18-deneme: Tarif Defteri + Güveç Ocağı */
     lok: lokSave(),                                   /* v2.19-deneme: Sahil Lokantası */
@@ -4112,6 +4114,7 @@ function loadFrom(d) {
     perLoad(d.per);                                   /* v2.29: Yolcu Defteri */
     boatLoad(d.boat);                                 /* v2.27: Sefer Teknesi */
     emekLoading = d.emek !== undefined;               /* v2.18-deneme: bu daldaki kayıt mod kapalıyken açılsa da emek kadrosu düşmesin */
+    ekLoad(d.ek);
     if (d.workers) d.workers.forEach(function (r) {
       /* v2.1: [rol, bölge]; eski kayıtlarda düz rol dizisi vardı. Kaldırılmış roller atlanır,
          kilitli/dolmuş bölgeye kayıtlı çalışan uygun bir bölgeye kaydırılır. */
@@ -4123,6 +4126,7 @@ function loadFrom(d) {
         if (WNAMES.indexOf(r[3]) >= 0) hw.name = r[3];
         if (r.length > 5) { hw.tone = clamp(parseInt(r[4], 10) || 0, 0, 3); hw.hairI = clamp(parseInt(r[5], 10) || 0, 0, 3); }
         hw.tot = clamp(+r[6] || 0, 0, 1e9);
+        ekLoadW(hw, r[7]);                        /* v2.31: Ekip; eski kayıtta yok → huyu adından gelir, dinç başlar */
       };
       if (ROLES[role].zone === false) { kim(hire(role, true, -1)); return; }
       if (isNaN(z) || !zoneOpen(z) || zoneFree(z) <= 0) {
@@ -4261,7 +4265,7 @@ function anyOverlay() {
   if (el.helpScr && !el.helpScr.classList.contains('hidden')) return true;   /* v2.7: ilk kez ipucu */
   return !el.settingsScreen.classList.contains('hidden') || !el.menuScreen.classList.contains('hidden') || !el.privScr.classList.contains('hidden') ||
     !el.dayScr.classList.contains('hidden') || !el.prepScr.classList.contains('hidden') ||
-    !el.stallScr.classList.contains('hidden') || !el.boardScr.classList.contains('hidden') || !el.halScr.classList.contains('hidden') || !el.adScr.classList.contains('hidden') || seaPanelOpen() || haulOpen() || lokPanelOpen() || lokEvOpen() ||
+    !el.stallScr.classList.contains('hidden') || !el.boardScr.classList.contains('hidden') || !el.halScr.classList.contains('hidden') || !el.adScr.classList.contains('hidden') || ekPanelOpen() || seaPanelOpen() || haulOpen() || lokPanelOpen() || lokEvOpen() ||
     !el.chScr.classList.contains('hidden') || !el.chEnd.classList.contains('hidden') || !el.endScr.classList.contains('hidden');
 }
 function syncPause() {
@@ -4296,7 +4300,7 @@ function saveAndQuit() {
 /* =========================================================
    TAŞIMA / ETKİLEŞİM
    ========================================================= */
-function capOf(a) { return a.isPlayer ? capacity() : a.capX || Math.round(ROLES[a.role].cap * wLvMul(a)); }   /* v2.18-deneme: usta yükü */
+function capOf(a) { return a.isPlayer ? capacity() : a.capX || Math.round(ROLES[a.role].cap * wLvMul(a) * ekCap(a)); }   /* v2.18-deneme: usta yükü */
 function fits(a, it) { return carryW(a) + itemW(it) <= capOf(a); }
 function popCarry(a, test) { for (var i = a.carry.length - 1; i >= 0; i--) if (test(a.carry[i])) return a.carry.splice(i, 1)[0]; return null; }
 function hasCarry(a, test) { for (var i = 0; i < a.carry.length; i++) if (test(a.carry[i])) return true; return false; }
@@ -4889,7 +4893,8 @@ function updateWorkers(dt) {
   for (var i = 0; i < workers.length; i++) {
     var w = workers[i], R2 = ROLES[w.role];
     if (!R2) { workers.splice(i--, 1); continue; }
-    var sp = R2.speed * mul * (w.zone >= 0 && zoneAuto(w.zone) ? 1.2 : 1) * (1 + mgrEff(wMgrZ(w), 'wspeed')) * wLvMul(w) * areaWorkMul(w.zone);   /* v2.24: bölge Sv başına +%10 */
+    var sp = R2.speed * mul * (w.zone >= 0 && zoneAuto(w.zone) ? 1.2 : 1) * (1 + mgrEff(wMgrZ(w), 'wspeed')) * wLvMul(w) * areaWorkMul(w.zone) * ekMul(w);   /* v2.24: bölge Sv başına +%10 */
+    if (ekStep(w, sp, dt)) { workerWatch(w, dt); continue; }   /* v2.31: çay molası */
     if (w.role === 'hamal') { if (emek()) aiHamalE(w, sp, dt); else aiHamal(w, sp, dt); }   /* v2.18-deneme: Emekçi Mod'da "bittikçe yenile" */
     else if (w.role === 'tezgahtar') { if (emek()) aiVendorE(w, sp, dt); else aiTezgahtar(w, sp, dt); }
     else if (w.role === 'balikci') { if (emek()) aiBalikci(w, sp, dt); else aiHamal(w, sp, dt); }   /* mod kapalıysa hamal gibi taşır */
@@ -5986,6 +5991,9 @@ var ICONS = {
   kalp: ['............', '..kkk..kkk..', '.krrrkkrrrk.', 'krwwrrrrrrrk', 'krwrrrrrrrrk', 'krrrrrrrrrrk', '.krrrrrrrrk.', '..krrrrrrk..', '...krrrrk...', '....krrk....', '.....kk.....', '............'],
   evler: ['...kk.......', '..krrk..kk..', '.krrrrkkook.', 'krrrrrrkoook', 'kkkkkkkkkkkk', '.kcccckkwwwk', '.kckkckkwkwk', '.kckkckkwwwk', '.kckkckkwkwk', '.kckkckkwwwk', '.kkkkkkkkkkk', '............'],
   ok_ust: ['............', '.kkkkkkkkkk.', '.kggggggggk.', '.kkkkkkkkkk.', '.....kk.....', '....kggk....', '...kggggk...', '..kggggggk..', '.kkkkggkkkk.', '....kggk....', '....kggk....', '....kkkk....'],
+  harita: ['............', 'kkkk....kkkk', 'kcckkkkkkcck', 'kcckbbbckgck', 'kbbkbbbckggk', 'kbrkrbbckggk', 'kbbkbrbckcgk', 'kbbkbbrckrck', 'kbbkbbbckrrk', 'kbbkkkkkkcck', 'kkkk....kkkk', '............'],
+  capa: ['.....kk.....', '....kwwk....', '....kwwk....', '..kkkwwkkk..', '..kwwwwwwk..', '..kkkwwkkk..', '....kwwk....', '.kk.kwwk.kk.', 'kwwkkwwkkwwk', '.kwwwwwwwwk.', '..kkwwwwkk..', '....kkkk....'],
+  soz: ['............', '..kkkkkkkk..', '.kwwwwwwwwk.', 'kwwwwwwwwwwk', 'kwkkwkkwkkwk', 'kwkkwkkwkkwk', 'kwwwwwwwwwwk', '.kwwwwwwwwk.', '..kkkwwkkk..', '....kwk.....', '....kk......', '............'],
   /* --- balıklar --- */
   hamsi:  ['............','............','.....kkk....','...kkfffk...','.kkffffffkkk','kfffffffffdk','.kkffffffkkk','...kkfffk...','.....kkk....','............','............','............'],
   uskumru:['............','......kk....','....kkffkk..','..kkffffffk.','.kffffbbfffk','kffffffffdkk','.kffffbbffk.','..kkffffkk..','....kkkk....','............','............','............'],
@@ -6068,7 +6076,7 @@ var EMO_MAP = {
   '🧾': 'pazar', '👟': 'yukselt', '📦': 'kufe', '🏆': 'kupa', '🚶': 'hamal',
   '🏚️': 'bina', '🏚': 'bina', '🫖': 'cayb', '📣': 'hal', '🗿': 'proje', '🕹️': 'yukselt', '🕹': 'yukselt',
   '🎣': 'levrek', '🍣': 'somon', '🐠': 'uskumru', '🐡': 'palamut', '🐋': 'ton', '🐟': 'hamsi',
-  '🔥': 'ates', '👷': 'hamal', '💸': 'para', '✔': 'ok', '↔️': 'yapi', '↔': 'yapi', '💾': 'kasa',
+  '🗺️': 'harita', '🗺': 'harita', '⚓': 'capa', '💬': 'soz', '🔥': 'ates', '👷': 'hamal', '💸': 'para', '✔': 'ok', '↔️': 'yapi', '↔': 'yapi', '💾': 'kasa',
   '🌅': 'gun', '☀️': 'gun', '☀': 'gun', '🌇': 'gun', '🎪': 'pazar', '⏸': 'sure',
   '🤝': 'koop', '🔔': 'mezat', '🕸️': 'ag', '🕸': 'ag', '⚖️': 'kantar', '⚖': 'kantar', '⛵': 'cekek',
   '🧿': 'nazar', '⛲': 'cesme', '🧶': 'kilim', '🗼': 'fener',
@@ -6486,14 +6494,14 @@ function crewTea(w) {
   return w._dur > 7 && (w._dur + wHash(w) % 9) % 17 < 10;
 }
 function crewDraw(w) {
-  var o = workerOutfit(w), tea = crewTea(w);
+  var o = workerOutfit(w), tea = crewTea(w) || w.br > 0 && w._bx !== undefined && dist2(w.x, w.y, w._bx, w._by) < 0.25;
   if (tea) {
     if (w._to !== o) { var k, c = {}; for (k in o) c[k] = o[k]; c.el = 'cay'; w._tc = fitSabit(c); w._to = o; }
     w._tc.face = o.face; o = w._tc;
   }
   drawPersonAt(w, o);
   if (tea && window.HKA && HKA.perAnim && curK > 1 && yardScale(w.x, w.y) >= 0.999 && !goPt(w.x, w.y, 40, 80, 10)) HKA.perAnim(w, 'buhar', o.face > 0 ? 1 : -1, o.tall, o.short);
-  drawRoleTag(w);
+  drawRoleTag(w); ekDrawFx(w, o);
 }
 function workerFit(w) {
   var f = WORK_FIT[w.role] || WORK_FIT.hamal, o = {}, k;
@@ -9464,7 +9472,7 @@ function render() {
 
   drawShoal(); drawWaves();
   for (var b = 0; b < boats.length; b++) if (b || !boatOwned()) drawBoat(boats[b]);
-  drawMyBoat(); boatLabel();                        /* v2.27: oyuncunun teknesi ilk süs teknesinin yerinde */
+  ekSayDraw(); drawMyBoat(); boatLabel();                        /* v2.27: oyuncunun teknesi ilk süs teknesinin yerinde */
   drawLand();
   drawMainBridgeScene();   /* v2.24: anakara köprüsü */
   drawRoad();
@@ -9681,7 +9689,7 @@ function applyLang() {
   el.heroDice.textContent = T('heroRandom'); el.heroGo.textContent = T('heroGo'); el.heroBack.textContent = T('back');
   if (!el.heroScr.classList.contains('hidden')) renderHeroRows();
   el.halClose.textContent = T('close'); if (!el.halScr.classList.contains('hidden')) renderHal();
-  if (seaPanelOpen()) renderSea();
+  if (seaPanelOpen()) renderSea(); if (ekPanelOpen()) renderEkip();
   el.adClose.textContent = T('close'); if (!el.adScr.classList.contains('hidden')) renderAdPanel();
   if (typeof lokPanelOpen === 'function' && lokPanelOpen()) renderLokPanel();   /* v2.19-deneme */
   el.loadBtn.textContent = T('loadGame'); el.slotBack.textContent = T('back'); el.nameBack.textContent = T('back');
@@ -9870,13 +9878,15 @@ function zoneRoleCards(out, zn, after) {
     var full = zoneFree(zn) <= 0, rb = roleBlock(zn, r), have = roleCount(zn, r);
     var h2 = emekHamal2(zn, r);                   /* v2.18-deneme: ikinci hamal ancak bölge Sv3 */
     out.push({ id: 'zr' + r + zn, ic: ROLES[r].icon, t: NM(ROLES[r].n) + (have ? ' ×' + have : ''),
-      s: roleDesc(r) + ' • ' + money(roleWage(r)) + perMin(),
+      s: roleDesc(r) + ' • ' + money(roleWage(r)) + perMin() + (full || rb || h2 ? '' : ekCardLine(r, zn)),
       cost: hireCost(r, zn), blocked: full || !!rb || h2, why: full ? T('zoneFull') : h2 ? T('em_hamal2') : T('roleOrder', { m: rb }),
       go: function () {
         /* v2.10: eski karta hızlı ikinci dokunuş kuralı atlamasın — alım anında yeniden denetle */
         if (emekHamal2(zn, r)) { sfx.bad(); toast(T('em_hamal2')); if (after) after(); renderBar(); return; }
         if (zoneFree(zn) <= 0 || roleBlock(zn, r)) { sfx.bad(); toast(zoneFree(zn) <= 0 ? T('zoneFull') : T('roleOrder', { m: roleBlock(zn, r) })); if (after) after(); renderBar(); return; }
-        hire(r, false, zn); if (after) after(); save(); renderBar(); } });   /* v2.25: alımdan sonra aynı bölge sayfasında kal */
+        var ca = ekOn() ? ekCand(r, zn) : null, nw = hire(r, !!ca, zn);
+        if (ca) { ekHire(nw, ca); toast(T('hiredZ', { i: ROLES[r].icon, n: nw.name, z: NM(AREAS[zn].n) })); }   /* v2.31: seçilen aday */
+        if (after) after(); save(); renderBar(); } });   /* v2.25: alımdan sonra aynı bölge sayfasında kal */
   })(zrl[i]);
 }
 function lokRoleCards(out, after) {
@@ -10076,6 +10086,7 @@ function barList() {
       petBarCard(out);                                                 /* v2.18-deneme: HAYVANLAR kartı */
     } else {
       if (zoneOpen(ss)) { zoneAutoCards(out, ss); zoneRoleCards(out, ss); }
+      if (ekOn() && zoneStaff(ss)) out.splice(ekWish() ? 0 : Math.min(1, out.length), 0, { id: 'ekip', ic: '👷', t: T('ekCard') + (ekWish() ? ' 💬' : ''), s: T('ekCardD'), pick: T('ekOpen'), go: function () { closeBar(); openEkip(); } });   /* v2.31: Ekip */
       zonePetCard(out, ss);                                            /* v2.24: bölgede yalnız o bölgenin hayvanları */
     }
     if (!out.length) out.push({ empty: T('emptyStaff') });
@@ -10351,6 +10362,7 @@ function renderBar() {
     };
   });
   petBind(el.dpCards, renderBar);                  /* v2.18-deneme */
+  Array.prototype.forEach.call(el.dpCards.querySelectorAll('[data-ap]'), function (b) { b.onclick = function (e) { e.stopPropagation(); sfx.tap(); ekS().ap++; renderBar(); }; });   /* v2.31: başka aday */
 }
 function renderProjPanel() {
   var extra = '';
@@ -11368,6 +11380,7 @@ function backAction() {
   if (!el.adScr.classList.contains('hidden')) { closeAdPanel(); return true; }
   if (haulOpen()) { closeHaul(); return true; }
   if (seaPanelOpen()) { closeSea(); return true; }
+  if (ekPanelOpen()) { closeEkip(); return true; }
   if (lokEvOpen()) { lokResAnswer(false); return true; }   /* v2.19-deneme: rezervasyon kartı = reddet */
   if (lokPanelOpen()) { closeLokPanel(); return true; }
   if (!el.menuScreen.classList.contains('hidden')) { el.closeMenu.click(); return true; }
@@ -14431,7 +14444,7 @@ function closeSea() { seaScr().classList.add('hidden'); syncPause(); }
 function seaStock(y) { return y > 0.75 ? ['bol', '#5fd37a'] : y > 0.45 ? ['orta', '#ffc94a'] : y > 0.2 ? ['az', '#ff9a4a'] : ['yok', '#ff6a5a']; }
 function renderSea() {
   var s = seaQ(), q = S.boat, c = seaCap(), i = SEAUI.g, g = SEA_G[i], tr = boatTrip(g.k), seg = seaMidSeg(i), P = seaWeights(i, s.gr, seg), r = seaRange(i, s.gr, seg), op = seaOpen(i), why = op ? boatWhy(tr) : T('seaLock', { l: g.lv }), st = seaStock(s.y[i]);
-  document.getElementById('seaTitle').textContent = T('seaT');
+  document.getElementById('seaTitle').innerHTML = PX(T('seaT'));
   document.getElementById('seaClose').textContent = T('close');
   var h = '<div class="sect"><div><b>' + T('seaCap', { l: c.l }) + '</b><small>' + T(c.l < 3 ? 'seaR1' : c.l < 6 ? 'seaR2' : 'seaR3') + ' • ' + T('seaTrips', { n: s.n }) + '</small></div><div class="sexp"><u><i style="width:' + (c.l >= SEA_CFG.max ? 100 : Math.round(c.x / c.n * 100)) + '%"></i></u><small>' + (c.l >= SEA_CFG.max ? T('maxLv') : c.x + ' / ' + c.n) + '</small></div></div>';
   h += '<div class="nmap sea"><canvas width="176" height="112"></canvas>' + SEA_G.map(function (a, k) {
@@ -14557,7 +14570,7 @@ function haulTick(dt) {
 function haulEnd(r) {
   var s = seaQ(), H = HAUL; H.end = 1; H.r = r; H.reel = false;
   s.hm = r === 2 ? 1.4 : r === 1 ? 1.25 : r === 0 ? 0.85 : 1;
-  if (r > 0) { sfx.star(); HAP.buy(); } else sfx.bad();
+  if (r > 0) { sfx.star(); HAP.buy(); day.st.haul = (day.st.haul | 0) + 1; } else sfx.bad();
   document.getElementById('haulP').textContent = T(r === 2 ? 'hlR2' : r === 1 ? 'hlR1' : r === 0 ? 'hlR0' : 'hlRn');
   var b = document.getElementById('haulBtn'); b.textContent = T('hlOK'); b.classList.add('end'); H.endT = Date.now(); save();
 }
@@ -14680,6 +14693,7 @@ var DJ_POOL = {
   inc:   { g: 'b', ok: function () { return day.n >= 2; }, n: function () { return djNice(djAvgInc() * 1.1); }, cur: function () { return Math.round(day.st.inc || 0); }, money: 1 },
   fume:  { g: 'c', ok: function () { return !AREAS[smoker.z].locked; }, n: function (lv) { return 4 + 2 * Math.min(lv, 8); }, cur: function () { return day.st.fume | 0; } },
   boat:  { g: 'c', ok: function () { return boatOwned(); }, n: function () { return 2; }, cur: function () { return day.st.boat | 0; } },
+  haul:  { g: 'c', ok: function () { return seaOn(); }, n: function () { return 1; }, cur: function () { return day.st.haul | 0; } },   /* v2.31: ağı kendin çek */
   spec:  { g: 'c', ok: function () { return !!(day.spec && day.spec.length); }, n: function () { return 2; }, cur: function () { return (day.st.spec || []).length; } },
   calm:  { g: 'c', ok: function () { return true; }, n: function () { return 1; }, cur: function () { return 0; }, end: 1 }
 };
@@ -14750,10 +14764,10 @@ function djLoad(a) {
 Object.assign(STR.tr, { dolphLbl: '🐬 HİKÂYE', dolphGo: 'Yunus iskelenin batı kıyısında bekliyor, yanına git', dolphGoN: 'Yunus iskelenin kuzey ucunda bekliyor, yanına git' });
 Object.assign(STR.en, { dolphLbl: '🐬 STORY', dolphGo: 'A dolphin waits by the west edge of the pier, go to it', dolphGoN: 'A dolphin waits by the north end of the pier, go to it' });
 Object.assign(STR.tr, { djLbl: 'GÜNÜN İŞLERİ {a}/{b}', djDay: 'Günün işleri', djLost: 'kaçan {n}', djOK: '📋 İş tamam: {t} • +{v}', djAll: '🏅 Tam gün! Üç iş de bitti • ikramiye +{v}',
-  dj_serve: '{n} müşteriye hizmet et', dj_fish: 'Tezgâhtan {n} balık sat', dj_inc: 'Bugün {n} ciro yap', dj_fume: '{n} füme sat', dj_boat: 'Tekneyle {n} sefer tamamla',
+  dj_serve: '{n} müşteriye hizmet et', dj_fish: 'Tezgâhtan {n} balık sat', dj_inc: 'Bugün {n} ciro yap', dj_fume: '{n} füme sat', dj_boat: 'Tekneyle {n} sefer tamamla', dj_haul: 'Denizde ağı bir kez kendin çek',
   dj_spec: '{n} özel müşteri ağırla', dj_calm: 'Kimseyi kızgın gönderme' });
 Object.assign(STR.en, { djLbl: "TODAY'S JOBS {a}/{b}", djDay: "Today's jobs", djLost: 'lost {n}', djOK: '📋 Job done: {t} • +{v}', djAll: '🏅 Full day! All three jobs done • bonus +{v}',
-  dj_serve: 'Serve {n} customers', dj_fish: 'Sell {n} fish at the stalls', dj_inc: 'Make {n} in sales today', dj_fume: 'Sell {n} smoked fish', dj_boat: 'Finish {n} boat trips',
+  dj_serve: 'Serve {n} customers', dj_fish: 'Sell {n} fish at the stalls', dj_inc: 'Make {n} in sales today', dj_fume: 'Sell {n} smoked fish', dj_boat: 'Finish {n} boat trips', dj_haul: 'Haul the net yourself once',
   dj_spec: 'Host {n} special customers', dj_calm: 'Send nobody away angry' });
 
 function meydanCards(out) {
@@ -19188,7 +19202,7 @@ function roleWage(r) { return emek() && EMEK_ROLE[r] ? EMEK_ROLE[r].wage : ROLES
 function roleDesc(r) { return NM(emek() && EMEK_DESC[r] ? EMEK_DESC[r] : ROLES[r].d); }
 function wLv(w) { return clamp((w && w.lv) | 0, 1, 3); }
 function wLvMul(w) { return emek() && w && !w.isPlayer ? USTA_MUL[wLv(w) - 1] : 1; }
-function workerWage(w) { return roleWage(w.role) * (emek() ? USTA_WAGE[wLv(w) - 1] : 1); }
+function workerWage(w) { return roleWage(w.role) * (emek() ? USTA_WAGE[wLv(w) - 1] : 1) * ekWage(w); }
 function emekCost(v) { return emek() ? Math.round(v * EMEK_PRICE) : v; }
 function TE(k, p) { return T(emek() && STR.tr[k + 'E'] !== undefined ? k + 'E' : k, p); }
 function emekHamal2(z, r) { return emek() && r === 'hamal' && roleCount(z, 'hamal') >= 1 && AREAS[z].lvl < 3; }
@@ -19414,7 +19428,7 @@ function mgrAt(o) { var a = mgrAct[o.z]; return !!(a && a.fill && a.fill.o === o
 function emekCutMul(t) {
   var m = 0, by = '', w = filetocuAt(t);
   if (emReach('t' + tables.indexOf(t), t.x, t.y, 1.6)) { m = knifeMul(); by = 'p'; }
-  if (w) { var wm = wLvMul(w) * workerSpeedMul(); if (wm > m) { m = wm; by = 'w'; } }
+  if (w) { var wm = wLvMul(w) * workerSpeedMul() * ekMul(w); if (wm > m) { m = wm; by = 'w'; } }
   if (!m && mgrAt(t)) { m = EMEK_MGR; by = 'm'; }
   emekMark(t, by, t.cur ? clamp(t.t / FISH[t.cur.f].cut, 0, 1) : 0);
   return m;
@@ -19423,7 +19437,7 @@ function emekCutMul(t) {
 function emekSellMul(c) {
   var m = 0, by = '', v = vendorAt(c);
   if (emReach('c' + counters.indexOf(c), c.x, c.y, 1.8)) { m = voiceMul(); by = 'p'; }
-  if (v) { var vm = wLvMul(v) * workerSpeedMul(); if (vm > m) { m = vm; by = 'w'; } }
+  if (v) { var vm = wLvMul(v) * workerSpeedMul() * ekMul(v); if (vm > m) { m = vm; by = 'w'; } }
   if (!m && mgrAt(c)) { m = EMEK_MGR; by = 'm'; }
   c._att = m > 0;
   emekMark(c, by, c.eatT > 0 ? clamp(1 - c.eatT / EMEK_SELL_T, 0, 1) : 1);
@@ -19445,7 +19459,7 @@ function aiBalikci(w, sp, dt) {
   w.net = s;
   var st = netStand(s);
   if (!goTo(w, st.x, st.y, sp, dt, 0.25)) return;
-  netPull(w, s, dt, wLvMul(w) * workerSpeedMul(), 'w');
+  netPull(w, s, dt, wLvMul(w) * workerSpeedMul() * ekMul(w), 'w');
 }
 function aiVendorE(w, sp, dt) {
   var c = counterByKey(w.stall);
@@ -19581,12 +19595,12 @@ function emekMgrStep(a, z, sp, dt) {
 
 /* ---------- usta seviyeleri ---------- */
 function ustaOK(w) { return emek() && w && USTA_ROLES.indexOf(w.role) >= 0 && !(ROLES[w.role] && ROLES[w.role].lok && !LOK_USTA); }   /* v2.21-deneme: lokanta Kalfa/Usta şimdilik rafta (LOK_USTA = 0) */
-function ustaCost(w) { var lv = wLv(w); return lv >= 3 ? 0 : upCost(Math.round(rolePrice(w.role) * (1 + Math.max(0, w.zone | 0) * 0.35) * USTA_COST[lv])); }
+function ustaCost(w) { var lv = wLv(w); return lv >= 3 ? 0 : upCost(Math.round(rolePrice(w.role) * (1 + Math.max(0, w.zone | 0) * 0.35) * USTA_COST[lv] * ekDisc(w))); }
 function emekLvUp(w) {
   if (!ustaOK(w) || wLv(w) >= 3) return false;
   var c = ustaCost(w);
   if (S.cash < c) { toast(T('noMoney')); sfx.bad(); return false; }
-  S.cash -= c; w.lv = wLv(w) + 1;
+  S.cash -= c; w.lv = wLv(w) + 1; if (ekOn()) { ekInit(w); w.xp = 0; w.mo = Math.min(1, w.mo + 0.2); }
   toast(T('em_lvUp', { n: w.name, l: T('em_lv')[w.lv - 1] })); sfx.star();
   addPuff(w.x, w.y, '#ffc94a');
   save();
@@ -19662,6 +19676,222 @@ function emekSet(on) {
 }
 
 
+
+/* =========================================================
+   v2.31 — EKİP (personelin derinleşmesi)
+   Eskiden aynı roldeki herkes birbirinin aynısıydı. Artık her çalışanın huyu, enerjisi, keyfi ve ustalığa giden bir tecrübesi var.
+   • İşe alırken aday seçilir: her role her gün üç aday gelir, huyları ayrı.
+   • Enerji: çalıştıkça düşer. Mola sınırına inince elindeki işi bitirip çay molası verir; gece dinlenir. Yorgun olan yavaşlar.
+   • Keyif: hakkı olan maaşı alamayan, çok yorulan küser; prim, sakin gün, iyi arkadaş keyfi yükseltir. Keyfi kaçan zam ister.
+   • Tecrübe: iş yaptıkça dolar, ustalaşma bedelini düşürür. Yanında Usta varsa daha çabuk öğrenir.
+   Yorgunluk, keyif, hizmet kalitesi (beceri/dinçlik/keyif ağırlıkları), adil maaş ve zam tutarı, usta yanında öğrenme hesapları
+   CorsixTH'nin (Peter "Corsix" Cawley ve katkıcıları, MIT) staff.lua / staff_profile.lua / doctor.lua dosyalarından uyarlandı;
+   lisans metni licenses/corsixth-MIT.txt.
+   Kayıt: workers[i][7] = [huy, enerji, keyif, tecrübe, maaş çarpanı, gün, ret], S.ek. Test: window.HK_EK_OFF = 1 → herkes eskisi gibi.
+   ========================================================= */
+var EK_HUY = [
+  { id: 'caliskan', sp: 0.08, ti: 1.25, n: { tr: 'Çalışkan', en: 'Hard worker' }, d: { tr: 'Hızlı çalışır, çabuk yorulur', en: 'Works fast, tires quickly' } },
+  { id: 'sakin', sp: -0.03, ti: 0.55, n: { tr: 'Sakin', en: 'Easygoing' }, d: { tr: 'Ağırdan alır ama zor yorulur', en: 'Takes it slow, hardly tires' } },
+  { id: 'erken', seg: [0.15, 0, -0.05], n: { tr: 'Erkenci', en: 'Early bird' }, d: { tr: 'Sabahları çok hızlı', en: 'Very fast in the morning' } },
+  { id: 'gece', seg: [-0.05, 0, 0.15], n: { tr: 'Gece kuşu', en: 'Night owl' }, d: { tr: 'Akşama doğru açılır', en: 'Picks up toward evening' } },
+  { id: 'guclu', cap: 0.3, no: ['tezgahtar'], n: { tr: 'Güçlü kuvvetli', en: 'Strong back' }, d: { tr: 'Bir seferde %30 fazla taşır', en: 'Carries 30% more' } },
+  { id: 'cabuk', xp: 2, n: { tr: 'Çabuk öğrenir', en: 'Quick learner' }, d: { tr: 'Ustalığa iki kat hızlı ilerler', en: 'Learns the trade twice as fast' } },
+  { id: 'kanaat', wg: 0.8, n: { tr: 'Kanaatkâr', en: 'Modest' }, d: { tr: 'Beşte bir az maaşa razı', en: 'Happy with a fifth less pay' } },
+  { id: 'turkucu', n: { tr: 'Türkücü', en: 'Folk singer' }, d: { tr: 'Söyledikçe bölgesindekilerin keyfi artar', en: 'Singing cheers up the whole zone' } },
+  { id: 'kedici', n: { tr: 'Kedi dostu', en: 'Cat lover' }, d: { tr: 'Limanda hayvan varsa keyfi hep yerinde', en: 'Always cheerful if the harbor has pets' } },
+  { id: 'dalgin', sp: -0.07, wg: 0.7, xp: 1.5, n: { tr: 'Dalgın', en: 'Daydreamer' }, d: { tr: 'Yavaş ama ucuz, işi çabuk kapar', en: 'Slow but cheap, learns well' } },
+  { id: 'cayci', rest: 1.8, n: { tr: 'Çay tiryakisi', en: 'Tea addict' }, d: { tr: 'Molada çok çabuk toparlanır', en: 'Recovers very fast on a break' } },
+  { id: 'pratik', sp: 0.05, n: { tr: 'Eli yatkın', en: 'Handy' }, d: { tr: 'Her işi biraz daha hızlı yapar', en: 'A little faster at everything' } }
+];
+var EK_POL = { az: 0.12, den: 0.35, cok: 0.55 };
+var EK_CFG = { tire: 0.0030, rest: 0.045, brk: 14, full: 0.92, night: 0.7, very: 0.15, sk: 0.7, re: 0.2, ha: 0.1, norm: 0.885, days: 5, disc: 0.6, ask: 0.32, cool: 2 };
+var EK_ROLE_T = { hamal: 1.12, balikci: 1.05, filetocu: 1.05, tezgahtar: 0.9, kasiyer: 1, asci: 1, depocu: 1, sevkiyat: 1, halhamal: 1.05 };
+var EKUI = { open: -1 };
+function ekOn() { return !window.HK_EK_OFF && emek(); }
+function ekS() { return S.ek || (S.ek = { pol: 'den', ap: 0, apD: 0, cd: 0 }); }
+function ekHas(w) { return !!w && !w.isPlayer && !!ROLES[w.role] && !ROLES[w.role].lok; }
+function ekHash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+function ekRoll(role, rnd01) { var L = EK_HUY.filter(function (h) { return !h.no || h.no.indexOf(role) < 0; }); return EK_HUY.indexOf(L[Math.floor(rnd01 * L.length) % L.length]); }
+function ekInit(w) {                                               /* eski kayıttan gelen ya da yeni alınan çalışan */
+  if (w.en === undefined) { w.en = 1; w.mo = 0.65; w.xp = 0; w.wg = 1; w.gn = 0; w.rf = 0; }
+  if (w.hy === undefined) w.hy = ekRoll(w.role, (ekHash(w.role + w.name + (w.tone | 0) + (w.hairI | 0)) % 997) / 997);
+  return w;
+}
+function ekHuy(w) { return EK_HUY[ekInit(w).hy] || EK_HUY[11]; }
+/* hizmet kalitesi: beceri 0,7 · dinçlik 0,2 · keyif 0,1 (CorsixTH getServiceQuality); norm → ortalama bir çalışan 1 eder */
+function ekMul(w) {
+  if (!ekOn() || !ekHas(w)) return 1;
+  var h = ekHuy(w), q = (EK_CFG.sk + EK_CFG.re * w.en + EK_CFG.ha * w.mo) / EK_CFG.norm;
+  if (w.en < EK_CFG.very) q *= 0.88;
+  return q * (1 + (h.sp || 0) + (h.seg ? h.seg[seaSeg()] : 0) + (wLv(w) < 3 ? 0.06 * w.xp : 0));
+}
+function ekCap(w) { return ekOn() && ekHas(w) ? 1 + (ekHuy(w).cap || 0) : 1; }
+function ekWage(w) { return ekOn() && ekHas(w) ? ekInit(w).wg * (ekHuy(w).wg || 1) : 1; }
+/* hakkı olan maaş: tecrübe ve geçen günle artar (çarpan) */
+function ekFair(w) { ekInit(w); return 1 + 0.1 * w.xp + Math.min(0.5, w.gn * 0.02); }
+function ekRise(w) { return Math.max(w.wg * 1.1, (ekFair(w) + w.wg) / 2) - w.wg; }
+function ekPrim(w) { return Math.round(rolePrice(w.role) * 0.3 * (1 + (wLv(w) - 1) * 0.5) / 10) * 10; }
+function ekDisc(w) { return ekOn() && ekHas(w) ? 1 - EK_CFG.disc * ekInit(w).xp : 1; }
+function ekNear(w, f) { for (var i = 0; i < workers.length; i++) if (workers[i] !== w && workers[i].zone === w.zone && ekHas(workers[i]) && f(workers[i])) return true; return false; }
+/* her kare: yorulma, tecrübe, mola. true dönerse çalışan moladadır, işine bakmaz */
+function ekStep(w, sp, dt) {
+  if (!ekOn() || !ekHas(w) || day.phase !== 'play' || S.tut < tutN()) { if (w.br) w.br = 0; return false; }
+  var h = ekHuy(w);
+  if (w.br > 0) {
+    w.br -= dt; w.en = Math.min(1, w.en + dt * EK_CFG.rest * (h.rest || 1) * (1 + 0.12 * HUT.lvl)); w.mo = Math.min(1, w.mo + dt * 0.002);
+    if (w.br <= 0 || w.en >= EK_CFG.full) { w.br = 0; return false; }
+    w.vx = 0; w.vy = 0; w.mvReq = 0; if (w._bx !== undefined) goTo(w, w._bx, w._by, sp * 0.8, dt, 0.3);
+    return true;
+  }
+  w.en = Math.max(0, w.en - dt * EK_CFG.tire * (h.ti || 1) * (EK_ROLE_T[w.role] || 1) * (1 - 0.05 * HUT.lvl));
+  if (wLv(w) < 3 && w.xp < 1) { w._us = (w._us || 0) - dt; if (w._us <= 0) { w._us = 5; w._um = ekNear(w, function (o) { return wLv(o) >= 3; }) ? 1.5 : 1; } w.xp = Math.min(1, w.xp + dt / (EK_CFG.days * DAY_LEN) * (h.xp || 1) * w._um); }
+  if (w.en < EK_POL[ekS().pol] && !w.carry.length && day.t < DAY_LEN - 12 && !ekNear(w, function (o) { return o.br > 0; })) {
+    w.br = EK_CFG.brk; w.mode = 'load'; w._dur = 9; ekSpot(w); return true;
+  }
+  return false;
+}
+function ekSpot(w) {                                               /* mola yeri: bölgenin kenarında, işin yanında */
+  w._bx = w.x; w._by = w.y;
+  var c = [[0.9, 0.5], [-0.9, 0.6], [0.4, 1.1], [-0.4, -1]], i, x, y;
+  for (i = 0; i < c.length; i++) { x = w.x + c[i][0]; y = w.y + c[i][1]; if (canStand(x, y)) { w._bx = x; w._by = y; return; } }
+}
+/* gün sonu: keyif hesabı (CorsixTH tickDay: maaş farkı, yorgunluk, iyi çevre) ve zam isteği */
+function ekDayEnd() {
+  if (!ekOn()) return;
+  var calm = !(day.st.lost | 0) && (day.st.served | 0) >= 5, pet = petsOn() && petCount() > 0, P = ekS().pol;
+  workers.forEach(function (w) {
+    if (!ekHas(w)) return; ekInit(w); w.gn++; w.pr = 0;
+    var f = ekFair(w), m = (0.62 - w.mo) * 0.15 + clamp(0.5 * (w.wg - f) / f, -0.14, 0.08);
+    if (w.en < 0.25) m -= 0.06; if (calm) m += 0.03; m += 0.008 * HUT.lvl + (P === 'cok' ? 0.03 : P === 'az' ? -0.04 : 0);
+    if (ekHuy(w).id === 'kedici' && pet) m += 0.08;
+    if (ekNear(w, function (o) { return ekHuy(o).id === 'turkucu'; })) m += 0.05;
+    w.mo = clamp(w.mo + m, 0, 1);
+    w.en = Math.min(1, w.en + EK_CFG.night + 0.05 * HUT.lvl); w.br = 0;
+  });
+}
+function ekMorning() {                                              /* en keyifsiz çalışan zam ister; aynı anda tek istek */
+  if (!ekOn()) return;
+  var s = ekS(), b = null;
+  if (s.cd > 0) { s.cd--; return; }
+  workers.forEach(function (w) { if (ekHas(w)) { ekInit(w); if (w.rq) b = 1; } }); if (b) return;
+  workers.forEach(function (w) { if (ekHas(w) && w.mo < EK_CFG.ask && w.wg < 1.6 && (!b || w.mo < b.mo)) b = w; });
+  if (!b) return;
+  b.rq = 1; s.cd = EK_CFG.cool; var ww = b; setTimeout(function () { if (ww.rq) { toast(T('ekAsk', { n: ww.name })); sfx.pick(); } }, 5200); syncEkBadge();
+}
+function ekAnswer(w, a) {
+  if (!w || !w.rq) return false; ekInit(w);
+  if (a === 'zam') { w.wg = Math.round((w.wg + ekRise(w)) * 100) / 100; w.mo = 0.95; w.rf = 0; toast(T('ekZamOk', { n: w.name })); sfx.star(); }
+  else if (a === 'prim') { if (!ekGivePrim(w)) return false; w.rf = 0; }
+  else { w.mo = Math.max(0, w.mo - 0.08); w.rf = (w.rf | 0) + 1; toast(T(w.rf > 1 ? 'ekNo2' : 'ekNo1', { n: w.name })); sfx.bad(); }
+  w.rq = 0; ekS().cd = EK_CFG.cool; syncEkBadge(); save(); return true;
+}
+function ekGivePrim(w) {
+  ekInit(w); var c = ekPrim(w);
+  if (w.pr) { toast(T('ekPrimD', { n: w.name })); return false; }
+  if (S.cash < c) { toast(T('noMoney')); sfx.bad(); return false; }
+  S.cash -= c; w.pr = 1; w.mo = Math.min(1, w.mo + 0.35); addPuff(w.x, w.y, '#ffc94a'); toast(T('ekPrimOk', { n: w.name, v: money(c) })); sfx.coin(); save(); return true;
+}
+/* ---------- adaylar ---------- */
+function ekCands(role, z) {
+  var s = ekS(), use = {}, L, r = seedRnd((day.n * 9173 + ekHash(role) + (z + 2) * 131 + roleCount(z, role) * 17) >>> 0), o = [], seen = {}, h;
+  workers.forEach(function (w) { use[w.name] = 1; }); L = WNAMES.filter(function (n) { return !use[n]; }); if (L.length < 4) L = WNAMES.slice();
+  while (o.length < 3) { h = ekRoll(role, r()); if (seen[h] && r() < 0.9) continue; seen[h] = 1; o.push({ n: L.splice(Math.floor(r() * L.length), 1)[0], hy: h }); }
+  if (s.apD !== day.n) { s.apD = day.n; s.ap = 0; }
+  return o;
+}
+function ekCand(role, z) { var c = ekCands(role, z); return c[ekS().ap % c.length]; }
+function ekCardLine(role, z) {
+  if (!ekOn()) return ''; var c = ekCand(role, z), h = EK_HUY[c.hy];
+  return '<span class="ekap" data-ap="1"><u>' + escH(c.n) + '</u> ' + NM(h.n) + ' <em>⟳</em><i>' + NM(h.d) + '</i></span>';
+}
+function ekHire(w, c) { if (w && c && ekOn()) { w.name = c.n; w.hy = c.hy; ekInit(w); } return w; }
+/* ---------- panel ---------- */
+function ekScr() { return document.getElementById('ekipScr'); }
+function ekPanelOpen() { var e = ekScr(); return !!e && !e.classList.contains('hidden'); }
+function openEkip(i) { if (!ekOn()) return false; EKUI.open = i === undefined ? -1 : i; if (EKUI.open < 0) workers.forEach(function (w, k) { if (w.rq) EKUI.open = k; }); renderEkip(); ekScr().classList.remove('hidden'); syncPause(); sfx.tap(); if (EKUI.open >= 0) { var e = document.querySelector('#ekBody .ekc.on'); if (e) e.scrollIntoView({ block: 'center' }); } return true; }
+function closeEkip() { ekScr().classList.add('hidden'); syncPause(); }
+function ekCol(v) { return v > 0.6 ? '#5fd37a' : v > 0.32 ? '#ffc94a' : '#ff7a5a'; }
+function ekBar(k, v) { return '<div class="ekb"><span>' + T(k) + '</span><u><i style="width:' + Math.round(v * 100) + '%;background:' + (k === 'ekXp' ? '#5fb8ff' : ekCol(v)) + '"></i></u></div>'; }
+function ekSay(w) {
+  ekInit(w); var L = w.rq ? 'ekL_zam' : w.br > 0 ? 'ekL_mola' : w.en < 0.25 ? 'ekL_yor' : w.mo < 0.35 ? 'ekL_kus' : w.mo > 0.75 ? 'ekL_mut' : 'ekL_iyi', a = T(L);
+  return Array.isArray(a) ? a[(ekHash(w.name) + day.n) % a.length] : a;
+}
+function renderEkip() {
+  var n = 0, se = 0, sm = 0, wg = 0, P = ekS().pol, zs = [], h = '';
+  document.getElementById('ekT').innerHTML = PX(T('ekT')); document.getElementById('ekClose').textContent = T('close');
+  workers.forEach(function (w, i) { if (!ekHas(w)) return; ekInit(w); n++; se += w.en; sm += w.mo; wg += workerWage(w); var z = w.zone >= 0 ? w.zone : 99; if (zs.indexOf(z) < 0) zs.push(z); });
+  if (!n) h += '<div class="empty">' + T('ekNone') + '</div>';
+  else h += '<div class="ekst">' + ekBar('ekEn', se / n) + ekBar('ekMo', sm / n) + '<small>' + T('ekSum', { n: n, v: money(wg) + perMin() }) + '</small></div>';
+  h += '<small class="ntl">' + T('ekPolT') + '</small><div class="ofch seg3">' + ['az', 'den', 'cok'].map(function (k) { return '<button data-ekp="' + k + '" class="' + (P === k ? 'on' : '') + '">' + T('ekPol_' + k) + '<small>' + T('ekPolD_' + k) + '</small></button>'; }).join('') + '</div>';
+  zs.sort(function (a, b) { return a - b; }).forEach(function (z) {
+    h += '<div class="nday">' + (z === 99 ? T('depotName') : NM(AREAS[z].n)) + '</div>';
+    workers.forEach(function (w, i) {
+      if (!ekHas(w) || (w.zone >= 0 ? w.zone : 99) !== z) return;
+      var H = ekHuy(w), on = EKUI.open === i, fw = ekFair(w), lo = w.wg < fw - 0.04;
+      h += '<div class="ekc' + (on ? ' on' : '') + (w.rq ? ' rq' : '') + '" data-eki="' + i + '"><div class="ekh"><span class="ekf">' + workerFace(w) + '</span><div class="ekn"><b>' + escH(w.name) + '</b><small>' + NM(ROLES[w.role].n) + emekLvTag(w) + '</small><em>' + NM(H.n) + '</em></div><div class="ekm">' + ekBar('ekEn', w.en) + ekBar('ekMo', w.mo) + '</div></div>';
+      if (w.rq || on) {
+        h += '<p class="ekq">“' + ekSay(w) + '”</p>';
+        if (w.rq) h += '<div class="ekbt"><button data-eka="zam" class="g">' + T('ekZam') + '<small>+' + money(roleWage(w.role) * USTA_WAGE[wLv(w) - 1] * (H.wg || 1) * ekRise(w)) + perMin() + '</small></button><button data-eka="prim"' + (S.cash < ekPrim(w) || w.pr ? ' class="off"' : '') + '>' + T('ekPrim') + '<small>' + money(ekPrim(w)) + '</small></button><button data-eka="yok">' + T('ekNo') + '</button></div>';
+      }
+      if (on) {
+        h += '<small class="ekd">' + NM(H.d) + '</small>';
+        if (ustaOK(w)) h += wLv(w) < 3 ? ekBar('ekXp', w.xp) : '';
+        h += '<div class="ekr"><span>' + T('ekPay') + '</span><b>' + money(workerWage(w)) + perMin() + '</b><span class="' + (lo ? 'dn' : 'up') + '">' + T(lo ? 'ekLow' : 'ekFairT') + '</span></div>';
+        if (!w.rq) h += '<div class="ekbt">' + (ustaOK(w) && wLv(w) < 3 ? '<button data-ekl="1" class="g' + (S.cash < ustaCost(w) ? ' off' : '') + '">' + T('ekUp', { l: T('em_lv')[wLv(w)] }) + '<small>' + money(ustaCost(w)) + '</small></button>' : '') + '<button data-ekg="1"' + (w.pr || S.cash < ekPrim(w) ? ' class="off"' : '') + '>' + T('ekPrim') + '<small>' + (w.pr ? T('ekToday') : money(ekPrim(w))) + '</small></button></div>';
+      }
+      h += '</div>';
+    });
+  });
+  var body = document.getElementById('ekBody'), y = body.scrollTop; body.innerHTML = PX(h); body.scrollTop = y;
+  function on(sel, fn) { Array.prototype.forEach.call(body.querySelectorAll(sel), function (b) { b.onclick = function (e) { e.stopPropagation(); fn(b, workers[+((b.closest('.ekc') || b).dataset.eki)]); renderEkip(); }; }); }
+  on('.ekc', function (b) { sfx.tap(); var i = +b.dataset.eki; EKUI.open = EKUI.open === i ? -1 : i; });
+  on('[data-ekp]', function (b) { sfx.tap(); ekS().pol = b.dataset.ekp; save(); });
+  on('[data-eka]', function (b, w) { ekAnswer(w, b.dataset.eka); });
+  on('[data-ekl]', function (b, w) { emekLvUp(w); });
+  on('[data-ekg]', function (b, w) { ekGivePrim(w); });
+}
+function ekWish() { return ekOn() && workers.some(function (w) { return w.rq; }); }
+function syncEkBadge() { var t = document.querySelector('.dtab[data-t="staff"]'); if (t) t.classList.toggle('ekrq', ekWish()); }
+/* dünyada: yorgun terler, türkücü söyler, zam isteyenin başında para balonu; dokununca konuşur */
+function ekDrawFx(w, o) {
+  if (!ekOn() || !ekHas(w) || w.en === undefined) return;
+  if (window.HKA && HKA.perAnim && curK > 1 && !goPt(w.x, w.y, 40, 80, 10)) {
+    if (w.en < 0.2 && !(w.br > 0)) HKA.perAnim(w, 'damla', o.face > 0 ? 1 : -1, o.tall, o.short);
+    else if (EK_HUY[w.hy] && EK_HUY[w.hy].id === 'turkucu' && (gameT + wHash(w) % 11) % 14 < 5) HKA.perAnim(w, 'nota', o.face > 0 ? 1 : -1, o.tall, o.short);
+  }
+  if (w.rq) { var sx = R(pX(w.x, w.y)) + 9, sy = R(pY(w.x, w.y, 44)) + R(Math.sin(gameT * 3) * 1.5); px(sx - 5, sy - 5, 11, 10, PAL.edge); px(sx - 4, sy - 4, 9, 8, '#fff6e6'); px(sx - 3, sy + 5, 2, 2, PAL.edge); px(sx - 1, sy - 3, 3, 6, PAL.brass); px(sx - 2, sy - 2, 5, 4, PAL.brass); px(sx, sy - 2, 1, 4, '#7a5406'); }
+}
+var ekTap0 = null;
+function ekTapStart(e) { ekTap0 = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() }; }
+function ekTapEnd(e) {
+  var t = ekTap0; ekTap0 = null;
+  if (!t || t.id !== e.pointerId || paused || !S.started || !ekOn() || S.tut < tutN() || anyOverlay() || Date.now() - t.t > 350 || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 9) return;
+  var v = arrVirt(e.clientX, e.clientY), b = null, bd = 1e9;
+  workers.forEach(function (w) { if (!ekHas(w)) return; var dx = v.x - pX(w.x, w.y) - camOX, dy = v.y - pY(w.x, w.y, 0) - camOY + 14, d = Math.hypot(dx, dy * 0.7); if (Math.abs(dx) < Math.max(9, 18 / v.k) && dy > -22 && dy < 18 && d < bd) { bd = d; b = w; } });
+  if (!b) return;
+  if (b.rq) { openEkip(workers.indexOf(b)); return; }
+  sfx.pick(); b.sayS = ekSay(b); b.sayT = 3.2;
+}
+function ekSayDraw() { if (!ekOn()) return; for (var i = 0; i < workers.length; i++) { var w = workers[i]; if (w.sayT > 0) { w.sayT -= FDT; uiLabel(w.x, w.y, 48, w.name + ': ' + w.sayS, '#fff6e6'); } } }
+function ekSaveW(w) { return ekHas(w) && w.en !== undefined ? [w.hy, Math.round(w.en * 100) / 100, Math.round(w.mo * 100) / 100, Math.round(w.xp * 1000) / 1000, w.wg, w.gn | 0, w.rf | 0, w.rq ? 1 : 0] : 0; }
+function ekLoadW(w, a) {
+  if (!w || !ekHas(w)) return; if (!Array.isArray(a)) { w.hy = undefined; w.en = undefined; ekInit(w); return; }
+  var N = function (v, lo, hi, d) { v = +v; return isFinite(v) ? clamp(v, lo, hi) : d; };
+  ekInit(w); if (EK_HUY[a[0]]) w.hy = a[0] | 0; w.en = N(a[1], 0, 1, 1); w.mo = N(a[2], 0, 1, 0.65); w.xp = N(a[3], 0, 1, 0); w.wg = N(a[4], 1, 2, 1); w.gn = N(a[5], 0, 1e5, 0) | 0; w.rf = N(a[6], 0, 99, 0) | 0; w.rq = a[7] ? 1 : 0;
+}
+function ekSave() { return S.ek ? [S.ek.pol, S.ek.cd | 0] : 0; }
+function ekLoad(a) { S.ek = null; var s = ekS(); if (Array.isArray(a)) { if (EK_POL[a[0]]) s.pol = a[0]; s.cd = clamp(a[1] | 0, 0, 9); } }
+(function () { var b = document.getElementById('ekClose'); if (b) b.onclick = closeEkip; })();
+Object.assign(STR.tr, { ekT: '👷 EKİP', ekCard: 'Ekibin', ekCardD: 'Kim yorgun, kim keyifsiz? Mola düzenini seç, prim ver.', ekOpen: 'AÇ', ekEn: 'Enerji', ekMo: 'Keyif', ekXp: 'Tecrübe', ekNone: 'Henüz kimse yok. PERSONEL sekmesinden ilk çalışanını al.', ekSum: '{n} kişi • toplam maaş {v}',
+  ekPolT: 'Çay molası', ekPol_az: 'Az', ekPol_den: 'Dengeli', ekPol_cok: 'Bol', ekPolD_az: 'iş aksamaz, yorulurlar', ekPolD_den: 'yorulunca dinlenir', ekPolD_cok: 'hep dinç, keyifli',
+  ekZam: 'Zam ver', ekPrim: 'Prim ver', ekNo: 'Şimdi olmaz', ekUp: '{l} yap', ekLow: 'hak ettiğinin altında', ekFairT: 'hakkını alıyor', ekToday: 'bugün verdin', ekPay: 'Maaş', ekAsk: '💬 {n} seninle maaşını konuşmak istiyor. PERSONEL sekmesine bak.', ekZamOk: '{n} zammı aldı, keyfi yerinde', ekPrimOk: '{n} primi aldı: {v}', ekPrimD: '{n} bugün primini aldı', ekNo1: '{n} anlayış gösterdi ama biraz bozuldu', ekNo2: '{n} iyice küstü, ağırdan alacak', ekAp: 'aday',
+  ekL_zam: ['Reis, geçim zor. Maaşıma bir bakar mısın?', 'Bunca gündür buradayım, maaşım hiç artmadı.', 'Elim işte ama aklım kirada, reis.'], ekL_mola: ['Bir çay içip geliyorum.', 'İki yudum, hemen dönüyorum.', 'Bel tutuldu, az soluklanayım.'], ekL_yor: ['Kollarım kalkmıyor, reis.', 'Bugün çok koşturduk.', 'Bir çay olsa da içsek.'],
+  ekL_kus: ['İyiyim… işte.', 'Kimse hâlimi sormuyor.', 'Bakarız.'], ekL_mut: ['Bu limanda çalışmak güzel!', 'Bugün işler tıkırında!', 'Böyle ekip zor bulunur.'], ekL_iyi: ['Kolay gelsin reis!', 'İşler yolunda.', 'Balık bol, yüzümüz gülüyor.'] });
+Object.assign(STR.en, { ekT: '👷 YOUR CREW', ekCard: 'Your crew', ekCardD: 'Who is tired, who is unhappy? Set breaks, hand out bonuses.', ekOpen: 'OPEN', ekEn: 'Energy', ekMo: 'Mood', ekXp: 'Skill', ekNone: 'Nobody yet. Hire your first worker in the STAFF tab.', ekSum: '{n} people • total pay {v}',
+  ekPolT: 'Tea breaks', ekPol_az: 'Few', ekPol_den: 'Balanced', ekPol_cok: 'Plenty', ekPolD_az: 'work first, they tire', ekPolD_den: 'rest when tired', ekPolD_cok: 'always fresh, happy',
+  ekZam: 'Raise', ekPrim: 'Bonus', ekNo: 'Not now', ekUp: 'Make {l}', ekLow: 'below fair pay', ekFairT: 'fairly paid', ekToday: 'given today', ekPay: 'Pay', ekAsk: '💬 {n} wants to talk about pay. See the STAFF tab.', ekZamOk: '{n} got a raise and feels great', ekPrimOk: '{n} got a bonus: {v}', ekPrimD: '{n} already got a bonus today', ekNo1: '{n} understands, but is a little hurt', ekNo2: '{n} is upset and will slow down', ekAp: 'applicant',
+  ekL_zam: ['Boss, times are hard. Could you look at my pay?', "All these days here and my pay hasn't moved.", 'My hands are here, my mind is on the rent.'], ekL_mola: ['Just a tea, back in a moment.', 'Two sips and I return.', 'My back is stiff, let me breathe.'], ekL_yor: ["I can't lift my arms, boss.", 'We ran a lot today.', 'A tea would be nice.'],
+  ekL_kus: ["I'm fine… I guess.", 'Nobody asks how I am.', "We'll see."], ekL_mut: ["It's good to work in this harbor!", 'Everything runs smoothly today!', 'A crew like this is hard to find.'], ekL_iyi: ['Good luck today, boss!', 'All going well.', 'Plenty of fish, plenty of smiles.'] });
 
 /* ---------- çizim: ağ sandığı, ⏸ Bekliyor rozeti, çalışma halkası ---------- */
 function emekPushBoxes(push) {
@@ -24442,6 +24672,7 @@ Object.assign(window.BT, {
   sea: { q: seaQ, G: SEA_G, GEAR: SEA_GEAR, CFG: SEA_CFG, cap: seaCap, w: seaWeights, mul: seaMul, range: seaRange, tick: seaTick, best: seaBest, gear: seaGear, open: openSea, close: closeSea, render: renderSea, save: seaSave, load: seaLoad, kg: seaKg, haul: function () { return HAUL; }, haulOpen: openHaul, haulTick: haulTick, haulClose: closeHaul },   /* v2.31: Deniz Haritası (test) */
   spd: { get: function () { return SPD; }, eff: gameSpeed, cycle: cycleSpeed, set: function (n) { SPD = n; updateSpeedChip(); } },   /* v2.27: oyun hızı (test) */
   rainHot: RAIN_HOT,
+  ek: { on: ekOn, S: ekS, HUY: EK_HUY, CFG: EK_CFG, POL: EK_POL, init: ekInit, mul: ekMul, fair: ekFair, rise: ekRise, prim: ekPrim, step: ekStep, dayEnd: ekDayEnd, morning: ekMorning, answer: ekAnswer, give: ekGivePrim, cands: ekCands, cand: ekCand, open: openEkip, close: closeEkip, render: renderEkip, wage: workerWage, cost: ustaCost, cap: capOf, say: ekSay },   /* v2.31: Ekip (test) */
   ferry: { call: function (n) { return ferryCall(n); }, pop: ferryPop, stalls: function () { return ferryStalls().map(function (c) { return c.key; }); }, obj: ferryObj, S: FERRY_S, E: FERRY_E, dy: FERRY_Y, pier: FPIER, wp: FERRY_WP, pos: { x: FERRY_X, y: FERRY_Y, hb: FERRY_HB, hl: FERRY_HL },
     st: function () { var F = FERRY; return { ph: F.ph, t: F.t, off: F.off, gw: F.gw, n: F.n, left: F.left, got: F.got, gone: F.gone, walk: F.walk.length, nextT: F.nextT, calls: F.calls, pax: customers.filter(function (c) { return c.ferry; }).length }; } },
   custTypeFor: custTypeFor

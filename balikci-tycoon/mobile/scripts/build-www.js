@@ -7,7 +7,7 @@ const SRC = path.resolve(__dirname, '..', '..'), OUT = path.resolve(__dirname, '
 const FILES = ['index.html', 'native.js', 'config.js', 'specials.js', 'story.js', 'game.js', 'privacy.html', 'about.html', 'terms.html', 'support.html', 'icon.png'];
 const obfuscate = !process.argv.includes('--no-karart') && process.env.HK_KARART !== '0';
 const { build, printReport } = require(path.join(SRC, 'build-site.js'));
-build({ src: SRC, out: OUT, files: FILES, dirs: ['fonts', 'art' /* v2.13: ince piksel çizimleri */], obfuscate, optional: true }).then(r => {
+build({ src: SRC, out: OUT, files: FILES, dirs: ['fonts', 'licenses', 'art' /* v2.13: ince piksel çizimleri */], obfuscate, optional: true }).then(r => {
   const html = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
   if (/fonts\.googleapis|fonts\.gstatic/.test(html)) throw new Error('index.html hâlâ Google Fonts\'a bağlı — uygulama internetsiz açılmaz');
   if (obfuscate) printReport(r);

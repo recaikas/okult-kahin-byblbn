@@ -18,7 +18,7 @@ const SRC = __dirname;
 /* GitHub Pages'e giden dosyalar (iş akışındaki eski cp listesiyle aynı) */
 const SITE_FILES = ['index.html', 'native.js', 'game.js', 'config.js', 'specials.js', 'story.js', 'story.html', 'privacy.html',
   'about.html', 'panel.html', 'terms.html', 'support.html', 'icon.png'];
-const SITE_DIRS = ['fonts', 'art'];
+const SITE_DIRS = ['fonts', 'art', 'licenses'];
 
 function deps() {
   try { return { terser: require('terser'), JO: require('javascript-obfuscator'), acorn: require('acorn') }; }
