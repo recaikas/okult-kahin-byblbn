@@ -847,9 +847,32 @@ HKA.drawFumeMachine = function (c) {
 };
 
 /* --- PAZAR TEZGÂHI: buz yataklı ahşap tezgâh, müşteriye bakan yüzde kilim etek, 4 direkli çizgili tente + saçak --- */
-function counterSpr(hasFish, closed) {
-  var lang = closed ? G().v('lang') : '';
-  return spr('ctr|' + hasFish + '|' + closed + '|' + lang + '|' + G().K, 0, 0, function (b) {
+/* v2.29.3 — TEZGÂH ÜNÜ (yalnız görüntü): ömürlük satışla tezgâh süslenir. 1 flama ipi, 2 balığın renginde tente, 3 pirinç levha + fenerler + altın saçak,
+   4 altın direkler ve yıldız. Hepsi aynı tezgâh resmine gömülüdür: çizim çağrısı artmaz. */
+var AWN = { hamsi: '#2f6fa8', uskumru: '#2f8a6a', palamut: '#5b62b0', levrek: '#8a5a9e', somon: '#e0763a', ton: '#23507c', guvec: '#b8602a' };
+function fameArt(b, m, fish, X0, Y0, X1, Y1, ax0, ax1, ay0, ay1) {
+  var k, i, FL = ['#ffc94a', '#5aa0d8', '#e5533d', '#7ee29a', '#f4f0e6'];
+  for (k = 0; k <= 60; k++) { var yk = Y0 - 0.1 + (Y1 - Y0 + 0.2) * k / 60, sag = Math.sin(Math.PI * k / 60) * 3; b.set(R(fx(X1 + 0.24, yk)), R(fy(X1 + 0.24, yk, 26 - sag)), '#e8ddc8'); }
+  for (i = 0; i < 6; i++) { var kk = 5 + i * 10, yf = Y0 - 0.1 + (Y1 - Y0 + 0.2) * kk / 60, zf = 26 - Math.sin(Math.PI * kk / 60) * 3, X = R(fx(X1 + 0.24, yf)), Y = R(fy(X1 + 0.24, yf, zf)), c = FL[i % 5];
+    for (var r = 0; r < 5; r++) b.rect(X - 2 + (r >> 1), Y + 1 + r, 5 - (r >> 1) * 2, 1, r ? c : lite(c, 0.2)); }
+  if (m >= 3) {
+    var px3 = R(fx(X1, (Y0 + Y1) / 2)), py3 = R(fy(X1, (Y0 + Y1) / 2, 8));                  /* pirinç levha: balık kabartması */
+    b.rect(px3 - 8, py3 - 1, 17, 10, '#7a5a18'); b.rect(px3 - 7, py3, 15, 8, '#e6be59'); b.rect(px3 - 7, py3, 15, 1, '#fff0a8'); b.rect(px3 - 7, py3 + 7, 15, 1, '#b8902e');
+    b.rect(px3 - 4, py3 + 3, 7, 3, '#7a5a18'); b.rect(px3 - 3, py3 + 2, 5, 5, '#7a5a18'); b.rect(px3 + 3, py3 + 2, 1, 5, '#7a5a18'); b.rect(px3 + 4, py3 + 1, 1, 7, '#7a5a18'); b.set(px3 - 3, py3 + 3, '#fff0a8');
+    for (i = 0; i < 2; i++) { var yl = i ? Y1 + 0.1 : Y0 - 0.1, lx = R(fx(X1 + 0.34, yl)), ly = R(fy(X1 + 0.34, yl, 20));                 /* direk fenerleri */
+      b.rect(lx - 1, ly - 3, 3, 1, '#3a2a1c'); b.rect(lx - 2, ly - 2, 5, 7, '#3a2a1c'); b.rect(lx - 1, ly - 1, 3, 5, '#ffd98f'); b.rect(lx, ly, 1, 3, '#fff6d8'); }
+    for (k = 0; k <= 56; k++) { var yg = ay0 + (ay1 - ay0) * k / 56; b.set(R(fx(ax1, yg)), R(fy(ax1, yg, 31)), k % 4 < 2 ? '#ffd24a' : '#d9a441'); b.set(R(fx(ax0, yg)), R(fy(ax0, yg, 35)), '#ffd24a'); }
+  }
+  if (m >= 4) {
+    for (i = 0; i < 2; i++) { var yp = i ? Y1 + 0.1 : Y0 - 0.1; vl(b, X1 + 0.22, yp, 0, 31, '#d9a441', 2); for (k = 4; k < 31; k += 5) b.set(R(fx(X1 + 0.22, yp)), R(fy(X1 + 0.22, yp, k)), '#fff0a8'); }
+    var stx = R(fx((ax0 + ax1) / 2, (ay0 + ay1) / 2)), sty = R(fy((ax0 + ax1) / 2, (ay0 + ay1) / 2, 34)) - 12;                                        /* tente üstünde altın yıldız */
+    b.rect(stx, sty + 8, 1, 6, '#9a7320');
+    [[0, 1], [0, 1], [-1, 3], [-4, 9], [-3, 7], [-2, 5], [-3, 7], [-3, 2], [2, 2]].forEach(function (q, j) { b.rect(stx + q[0], sty + (j === 8 ? 7 : j), q[1], 1, j < 4 ? '#fff0a8' : '#ffc94a'); });
+  }
+}
+function counterSpr(hasFish, closed, m, fish) {
+  var lang = closed ? G().v('lang') : ''; m = m || 0;
+  return spr('ctr|' + hasFish + '|' + closed + '|' + lang + '|' + m + (m > 1 ? fish : '') + '|' + G().K, 0, 0, function (b) {
     var X0 = -0.58, Y0 = -1.05, Wd = 1.16, Dp = 2.1, X1 = X0 + Wd, Y1 = Y0 + Dp, ZT = 12;
     var ice = function (u, v) {
       if (u < 1.2 || v < 1.2 || u > Wd * 12 - 1.2 || v > Dp * 12 - 1.2) return (u < 0.7 || v < 0.7) ? '#e0b070' : '#a8723e';
@@ -888,15 +911,16 @@ function counterSpr(hasFish, closed) {
       return;
     }
     /* tente: arka yüksek, müşteri tarafı alçak; enine çizgiler */
+    var AW = m > 1 && AWN[fish] || '#cc4430';
     var N = 7, ax0 = X0 - 0.14, ax1 = X1 + 0.3, ay0 = Y0 - 0.16, ay1 = Y1 + 0.16;
     for (var s = 0; s < N; s++) {
-      var a0 = ay0 + (ay1 - ay0) * s / N, a1 = ay0 + (ay1 - ay0) * (s + 1) / N, col = s % 2 ? '#f3e9d0' : '#cc4430';
+      var a0 = ay0 + (ay1 - ay0) * s / N, a1 = ay0 + (ay1 - ay0) * (s + 1) / N, col = s % 2 ? '#f3e9d0' : AW;
       roofPlane(b, [[ax1, a0, 31], [ax1, a1, 31], [ax0, a1, 35], [ax0, a0, 35]], col, null, 0);
     }
     /* saçak: müşteri tarafında dalgalı */
     for (var q = 0; q <= 56; q++) {
       var yq = ay0 + (ay1 - ay0) * q / 56, sIdx = Math.floor(q / 8), sc = Math.abs((q % 8) - 4) / 4, dd = R((1 - sc * sc) * 3);
-      var col2 = sIdx % 2 ? '#e6dbbc' : '#b23a2a', X2 = R(fx(ax1, yq)), Y2 = R(fy(ax1, yq, 31));
+      var col2 = sIdx % 2 ? '#e6dbbc' : m > 1 ? dark(AW, 0.12) : '#b23a2a', X2 = R(fx(ax1, yq)), Y2 = R(fy(ax1, yq, 31));
       for (var j = 1; j <= 2 + dd; j++) b.set(X2, Y2 + j, j >= 2 + dd ? dark(col2, 0.3) : col2);
     }
     vl(b, X1 + 0.22, Y0 - 0.1, 0, 31, poleC, 2); vl(b, X1 + 0.22, Y1 + 0.1, 0, 31, '#5a3a20', 2);   /* ön direkler */
@@ -906,6 +930,7 @@ function counterSpr(hasFish, closed) {
       b.rect(bx - 1, by - 1, 18, 14, '#6f4526'); b.rect(bx, by, 16, 12, '#2e2a26'); b.rect(bx + 1, by + 1, 14, 10, '#3a3631');
       b.rect(bx + 3, by + 3, 9, 1, '#e8ddc8'); b.rect(bx + 3, by + 6, 5, 1, '#e8ddc8'); b.rect(bx + 10, by + 6, 3, 1, '#ffc94a');
     }
+    if (m) fameArt(b, m, fish, X0, Y0, X1, Y1, ax0, ax1, ay0, ay1);
     b.outline(0.55);
   });
 }
@@ -925,7 +950,7 @@ HKA.drawCounter = function (c) {
   var A = gv('AREAS'), smk = gv('smoker');
   if (c.z !== smk.z && gf('fumeMachine')(c.z) && !A[c.z].locked) gf('drawFumeMachine')(c);
   var sx = R(pX(c.x, c.y)), sy = R(pY(c.x, c.y, 12));
-  L.blit(counterSpr(c.fish ? 1 : 0, 0), sx, R(pY(c.x, c.y, 0)));
+  L.blit(counterSpr(c.fish ? 1 : 0, 0, gf('stallFame')(c), c.fish || ''), sx, R(pY(c.x, c.y, 0)));
   var sw2 = Math.sin(T() * G().ANIM.waveFps) * 0.8;
   L.blit(scaleSpr(sw2 > 0.35 ? 2 : sw2 < -0.35 ? 0 : 1), sx, sy);
   if (/^b\d$/.test(c.key)) gf('drawStallSign')(c);

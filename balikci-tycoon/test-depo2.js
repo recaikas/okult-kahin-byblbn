@@ -209,7 +209,7 @@ const SHOT = __dirname + '/screenshots/depo/';
     out.arrow = /[↑↓→]/.test(document.getElementById('ofBody').innerText);
     return out;
   });
-  ok(R.ui.tabs === 7 && /TOPTAN/.test(R.ui.tab) && R.ui.btn && R.ui.gain > 0 && R.ui.after === 2, 'ofis TOPTAN sekmesi ' + JSON.stringify(R.ui));
+  ok(R.ui.tabs === 7 && /DEPO/.test(R.ui.tab) && R.ui.btn && R.ui.gain > 0 && R.ui.after === 2, 'ofis TOPTAN sekmesi ' + JSON.stringify(R.ui));
   ok(/Bugün/.test(R.ui.body) && R.ui.arrow, 'toptan başlığı/ok yok ' + R.ui.body);
   await q(() => { document.getElementById('ofClose').click(); });
 

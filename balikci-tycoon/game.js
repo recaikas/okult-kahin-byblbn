@@ -162,6 +162,7 @@ var STR = {
     zoneFull: 'Bu bölgenin kadrosu dolu', zoneOf: '{n} bölgesi',
     stallSwitch: 'AÇIK TEZGÂHLAR', stallSwitchD: '{a}/{b} tezgâh açık — aç/kapat',
     stallManage: 'AÇ / KAPAT', stallTitle: 'TEZGÂHLAR',
+    fame: 'Tezgâhın ünü', fame0: 'Yeni tezgâh', fame1: 'Tanınan', fame2: 'Sevilen', fame3: 'Ünlü', fame4: 'Efsane', fameG1: 'flamalar', fameG2: 'kendi renginde tente', fameG3: 'pirinç levha ve fenerler', fameG4: 'altın direkler', fameN: '{n} satış sonra: {d}', fameMax: 'Koyda bu tezgâhı bilmeyen yok.', fameUp: '★ {n} tezgâhı artık {d}!', stLast: 'Son gelenler',
     stToday: 'Bugün', stNetPM: 'Net', stAllToday: 'Tüm tezgâhlar bugün', stTag: 'Fiyat etiketi', stTag0: 'HESAPLI', stTag1: 'NORMAL', stTag2: 'PAHALI', stTagD0: 'Fiyat −{p}, müşteri +{c}, sabır +{s}', stTagD1: 'Olağan fiyat, olağan kalabalık', stTagD2: 'Fiyat +{p}, müşteri −{c}, sabır −{s}',
     stTipUp: 'Mal az, kuyruk uzun: PAHALI etiketi aynı balıktan daha çok kazandırır.', stTipDn: 'Mal bol, kuyruk kısa: HESAPLI etiketi rafı eritir.', stTipOk: 'Etiket tezgâhın hâline uygun.', stTapHint: 'Ayrıntı için tezgâha dokun. Oklar: bugün düne göre, hız bir önceki yarım dakikaya göre.', stQueue: 'kuyruk {n}', stRate: 'Gelir hızı', stExp: 'Gider', stExpD: 'bölge maaşından pay', stSales: 'Satış', stFume: '{n} füme', stLost: 'Kaçan müşteri', stAvg: 'Ortalama sepet', stItems: '{n} ürün', stTop: 'En çok gelen', stSpecials: 'Özel müşteriler', stTotal: 'Toplam gelir', stTotN: '{n} satış', stNow: 'Şu an', stVsY: 'dün {v}',
     newStallLbl: 'YENİ', newStallHint: 'Yeni tezgâh hazır — sağ üstteki 🐟 düğmesinden aç',
@@ -213,7 +214,7 @@ var STR = {
     /* borsa / kontrat / holding */
     office: 'TİCARET OFİSİ', officeD: 'Şirketler, kontratlar ve borsa açılır',
     trade: 'TİCARET', license: 'HOLDİNG LİSANSI', licenseD: '%30 üstü kontrol ve devralma açılır',
-    mktClosed: 'Pazar {d} kapandı • Liman 12: {i} (%{c})',
+    mktClosed: 'Borsa {d}. günü kapattı • Liman 12: {i} ({c})',
     corpRaise: '{n}: sermaye artırımı', corpBuy: '{n}: geri alım', corpSplit: '{n}: hisse bölünmesi',
     divPaid: 'Temettü: +{v}', privOffer: 'Yeni işletme satışta!', boardReady: '{n}: yönetim kurulu kararı',
     ctrFull: 'Aktif kontrat limiti ({n})', ctrAccepted: '{n} kontratı kabul edildi',
@@ -222,7 +223,8 @@ var STR = {
     sellLock: 'Aynı pazar gününde satılamaz', sold: 'Satış: +{v}',
     threshold: '{n}: %{p} ortaklık!', subsidiary: '{n} bağlı ortaklık oldu', privBought: '{n} satın alındı',
     tabMarket: 'PİYASA', tabCo: 'ŞİRKET', tabCtr: 'KONTRAT', tabPort: 'PORTFÖY', tabNews: 'HABER', tabHold: 'HOLDİNG',
-    idx: 'Liman 12', day: 'Pazar Günü', health: 'Sağlık', growth: 'Büyüme', risk: 'Risk',
+    ctrPaceS: 'Kalanı depoda hazır', ctrPace0: 'Henüz mal gelmedi', ctrPaceOk: 'Bu hızla yetişir, {t} sonra biter', ctrPaceNo: 'Bu hızla {n} ürün eksik kalır', ctrRec: '{a} teslim, {b} kaçan', ctrRec0: 'ilk antlaşma', idxD: 'Son {n} gün', pfPL: 'Kâr / zarar', pfDiv: 'Sıradaki temettü', pfDivD: '{n} gün sonra', dToday: 'Bugün', dYest: 'Dün', dAgo: '{n} gün önce',
+    idx: 'Liman 12', day: 'Borsa günü', health: 'Sağlık', growth: 'Büyüme', risk: 'Risk',
     rel: 'İlişki', own: 'Pay', floatSh: 'Serbest', price: 'Fiyat', buyB: 'AL', sellB: 'SAT',
     accept: 'KABUL ET', commission: 'komisyon', takeover: 'DEVRAL', boardT: 'YÖNETİM KURULU',
     stStrong: 'Güçlü', stOk: 'Dengeli', stPress: 'Baskı Altında', stRestr: 'Yeniden Yapılanma',
@@ -232,7 +234,7 @@ var STR = {
     noContract: 'Şimdilik kontrat yok', noNews: 'Henüz haber yok', empty: 'Boş',
     deliverAt: 'Ürünleri Ticaret Ofisi\'ne bırak', activeCtr: 'Aktif kontrat',
     holdingV: 'Holding değeri', portV: 'Portföy', subsV: 'Bağlı ortaklık', harborV: 'Liman varlığı',
-    privInc: 'İşletme geliri', perks: 'Aktif perkler', buyPriv: 'SATIN AL', offerLeft: '{n} gün kaldı',
+    privInc: 'İşletme geliri', perks: 'Hisselerin sağladığı avantajlar', buyPriv: 'SATIN AL', offerLeft: '{n} gün kaldı',
     tutMarket: 'Ticaret Ofisi kuruldu! İlk kontratını al.',
     privIncome: 'İşletme geliri: +{v}', creditGift: 'Eğitim kredisi: 10 {n} hissesi',
     newLine: '🎉 Yeni hat açıldı: {n}!', lineLocked: 'Kilitli — {s} gerekli',
@@ -373,6 +375,7 @@ var STR = {
     zoneFull: "This zone's crew is full", zoneOf: '{n} zone',
     stallSwitch: 'OPEN STALLS', stallSwitchD: '{a}/{b} stalls open — switch on/off',
     stallManage: 'ON / OFF', stallTitle: 'STALLS',
+    fame: 'Stall fame', fame0: 'New stall', fame1: 'Known', fame2: 'Loved', fame3: 'Famous', fame4: 'Legendary', fameG1: 'pennants', fameG2: 'an awning in its own color', fameG3: 'a brass plate and lanterns', fameG4: 'golden poles', fameN: '{n} sales to go: {d}', fameMax: 'Everyone in the cove knows this stall.', fameUp: '★ The {n} stall is now {d}!', stLast: 'Latest customers',
     stToday: 'Today', stNetPM: 'Net', stAllToday: 'All stalls today', stTag: 'Price tag', stTag0: 'CHEAP', stTag1: 'NORMAL', stTag2: 'PRICEY', stTagD0: 'Price −{p}, customers +{c}, patience +{s}', stTagD1: 'Usual price, usual crowd', stTagD2: 'Price +{p}, customers −{c}, patience −{s}',
     stTipUp: 'Low stock, long queue: a PRICEY tag earns more from the same fish.', stTipDn: 'Plenty of stock, short queue: a CHEAP tag clears the shelf.', stTipOk: 'The tag suits the stall right now.', stTapHint: 'Tap a stall for details. Arrows: today vs yesterday, rate vs the previous half minute.', stQueue: 'queue {n}', stRate: 'Income rate', stExp: 'Expense', stExpD: 'share of zone wages', stSales: 'Sales', stFume: '{n} smoked', stLost: 'Lost customers', stAvg: 'Average basket', stItems: '{n} items', stTop: 'Most frequent', stSpecials: 'Special customers', stTotal: 'Total income', stTotN: '{n} sales', stNow: 'Right now', stVsY: 'yesterday {v}',
     newStallLbl: 'NEW', newStallHint: 'New stall ready — open it from the 🐟 button, top right',
@@ -421,7 +424,7 @@ var STR = {
     nextStage: 'Next stage',
     office: 'TRADE OFFICE', officeD: 'Unlocks companies, contracts and the market',
     trade: 'TRADE', license: 'HOLDING LICENSE', licenseD: 'Unlocks control above 30% and takeovers',
-    mktClosed: 'Day {d} closed • Port 12: {i} ({c}%)',
+    mktClosed: 'Day {d} closed • Port 12: {i} ({c})',
     corpRaise: '{n}: capital raise', corpBuy: '{n}: buyback', corpSplit: '{n}: share split',
     divPaid: 'Dividend: +{v}', privOffer: 'A business is up for sale!', boardReady: '{n}: board decision',
     ctrFull: 'Active contract limit ({n})', ctrAccepted: '{n} contract accepted',
@@ -430,6 +433,7 @@ var STR = {
     sellLock: 'Cannot sell on the same market day', sold: 'Sold: +{v}',
     threshold: '{n}: {p}% stake!', subsidiary: '{n} is now a subsidiary', privBought: '{n} acquired',
     tabMarket: 'MARKET', tabCo: 'COMPANY', tabCtr: 'CONTRACT', tabPort: 'PORTFOLIO', tabNews: 'NEWS', tabHold: 'HOLDING',
+    ctrPaceS: 'The rest is ready in the depot', ctrPace0: 'No goods delivered yet', ctrPaceOk: 'On pace, done in {t}', ctrPaceNo: 'At this pace {n} will be missing', ctrRec: '{a} delivered, {b} missed', ctrRec0: 'first deal', idxD: 'Last {n} days', pfPL: 'Profit / loss', pfDiv: 'Next dividend', pfDivD: 'in {n} days', dToday: 'Today', dYest: 'Yesterday', dAgo: '{n} days ago',
     idx: 'Port 12', day: 'Market Day', health: 'Health', growth: 'Growth', risk: 'Risk',
     rel: 'Relation', own: 'Stake', floatSh: 'Float', price: 'Price', buyB: 'BUY', sellB: 'SELL',
     accept: 'ACCEPT', commission: 'fee', takeover: 'TAKEOVER', boardT: 'BOARD',
@@ -1777,7 +1781,14 @@ var ROLES = {
   /* v2.18-deneme — Emekçi Mod: Balıkçı ağın başında durur, balıkları tek tek çekip ağ sandığına koyar (yalnız Emekçi Mod'da alınır) */
   balikci:   { id: 'balikci',   n: { tr: 'Balıkçı', en: 'Fisher' },   icon: '🎣', wage: 10, speed: 2.4, cap: 12, price: 300, zone: true, emek: 1, d: { tr: 'Ağı çeker, sandığa koyar', en: 'Hauls the net into the crate' } }
 };
-var WNAMES = ['Hasan', 'Kerim', 'Zeynep', 'Mert', 'Deniz', 'Ayla', 'Tarık', 'Elif', 'Cem', 'Nur', 'Osman', 'Sevgi'];
+/* v2.29.3: personelin adı artık kayıtta durur (eskiden her açılışta değişiyordu), iki çalışan aynı adı almaz, kadın çalışan bıyıklı çizilmez */
+var WN_E = ['Hasan', 'Kerim', 'Mert', 'Tarık', 'Cem', 'Osman', 'Dursun', 'İdris', 'Cafer', 'Hızır', 'Fikri', 'Yaşar', 'Ömer', 'Rasim', 'Tuncay', 'Halil', 'Bekir', 'Şaban', 'Adem', 'Yavuz', 'Sefer', 'Hamdi', 'Bünyamin', 'Metin'];
+var WN_K = ['Zeynep', 'Ayla', 'Elif', 'Nur', 'Sevgi', 'Fadime', 'Gülcan', 'Havva', 'Meliha', 'Sultan', 'Nazife', 'Emine', 'Hacer', 'Döne', 'Songül', 'Pembe'], WNAMES = WN_E.concat(WN_K);
+function wName() { var use = {}, L; workers.forEach(function (w) { use[w.name] = 1; }); L = WNAMES.filter(function (n) { return !use[n]; }); return pick(L.length ? L : WNAMES); }
+function wHash(w) { var h = 7, n = w.name || '', i; for (i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 100003; return h; }
+/* taşıma sayacı (depo ekibi): bugün ve toplam */
+function wCarried(w, n) { if (!w || !w.role) return; if (w.dDay !== day.n) { w.dDay = day.n; w.dn = 0; } w.dn += n; w.tot = (w.tot || 0) + n; }
+function wToday(w) { return w.dDay === day.n ? w.dn | 0 : 0; }
 
 var SERV_LV4 = 4;                                  /* v2.22-deneme: Hizmet Sahası yokken toptancı ve turist itibar Sv4'te gelir (eskiden Mezat / Büfe Sv3 açardı) */
 var CUST = [
@@ -3551,7 +3562,7 @@ function repFromOld(r) {
 function repTitle() { return NM(REP_LEVELS[repLevel() - 1].t); }
 function wageTotal() { var w = 0; for (var i = 0; i < workers.length; i++) w += workerWage(workers[i]) * (1 - mgrEff(wMgrZ(workers[i]), 'wage')); return (w + mgrWages()) * (1 - Math.min(0.5, servEff('wage'))); }
 function upCost(v) { return Math.max(1, Math.round(v * (1 - Math.min(0.45, perkSum('upcost') + servEff('upcost'))))); }
-function pct(n) { return lang === 'tr' ? '%' + n : n + '%'; }
+function pct(n) { return lang === 'tr' ? '%' + String(n).replace('.', ',') : n + '%'; }
 function perMin() { return lang === 'tr' ? '/dk' : '/min'; }
 function money(n) { return '$' + Math.round(n).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US'); }
 /* v2.21: üst bar parası — milyondan sonra kısaltılır (1,33 Mn / 1.33M), 390 px ekranda kutuya sığar */
@@ -3697,7 +3708,7 @@ function buildSave() {
     day: [day.n, Math.round(day.t), day.market ? 1 : 0, day.feat || '', (day.spec || []).join(','), day.sp || 0, day.normals || 0, day.phase === 'summary' ? 1 : 0, day.sp3 || 0],
     dst: { inc: Math.round(day.st.inc || 0), served: day.st.served | 0, lost: day.st.lost | 0, fish: day.st.fish | 0, by: day.st.by || {}, out: day.st.out || {}, spec: (day.st.spec || []).slice(0, 40), wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0), fume: day.st.fume | 0, boat: day.st.boat | 0 },   /* v2.21: gün istatistiği (v2.28: füme + sefer) */
     stalls: counters.map(function (c) { return [c.key, c.open ? 1 : 0]; }),
-    workers: workers.filter(function (w) { return !ROLES[w.role].lok; }).map(function (w) { return (w.lv | 0) > 1 ? [w.role, w.zone === undefined ? 0 : w.zone, w.lv | 0] : [w.role, w.zone === undefined ? 0 : w.zone]; }),   /* v2.18-deneme: usta seviyesi (yoksa 1) */
+    workers: workers.filter(function (w) { return !ROLES[w.role].lok; }).map(function (w) { return [w.role, w.zone === undefined ? 0 : w.zone, Math.max(1, w.lv | 0), w.name, w.tone | 0, w.hairI | 0, Math.round(w.tot || 0)]; }),   /* v2.18-deneme: usta seviyesi (yoksa 1) */
     emek: S.emek === 0 ? 0 : 1, eg: S.emekGift ? 1 : 0, nb: emekBoxSave(), pet: petSave(),   /* v2.18-deneme: hayvanlar */
     tarif: tarifSave(),                               /* v2.18-deneme: Tarif Defteri + Güveç Ocağı */
     lok: lokSave(),                                   /* v2.19-deneme: Sahil Lokantası */
@@ -3909,7 +3920,13 @@ function loadFrom(d) {
       var role = typeof r === 'string' ? r : (r && r[0]);
       if (!ROLES[role]) return;
       var z = typeof r === 'string' ? 0 : parseInt(r[1], 10);
-      if (ROLES[role].zone === false) { hire(role, true, -1); return; }
+      var kim = function (hw) {                    /* v2.29.3: ad, ten, saç ve toplam taşıma */
+        if (!hw || !Array.isArray(r)) return;
+        if (WNAMES.indexOf(r[3]) >= 0) hw.name = r[3];
+        if (r.length > 5) { hw.tone = clamp(parseInt(r[4], 10) || 0, 0, 3); hw.hairI = clamp(parseInt(r[5], 10) || 0, 0, 3); }
+        hw.tot = clamp(+r[6] || 0, 0, 1e9);
+      };
+      if (ROLES[role].zone === false) { kim(hire(role, true, -1)); return; }
       if (isNaN(z) || !zoneOpen(z) || zoneFree(z) <= 0) {
         z = -1;
         for (var q = 0; q < zoneCount(); q++) if (zoneOpen(q) && zoneFree(q) > 0) { z = q; break; }
@@ -3917,6 +3934,7 @@ function loadFrom(d) {
       }
       var hw = hire(role, true, z);
       if (hw && Array.isArray(r)) hw.lv = clamp(parseInt(r[2], 10) || 1, 1, 3);   /* v2.18-deneme: eski kayıtta yok → Çırak */
+      kim(hw);
     });
     emekLoading = false;
     lokLoadWorld();                                 /* v2.19-deneme: lokanta kadrosu + masa üstü ödeme/kirli tabaklar */
@@ -4384,7 +4402,7 @@ function iDropCounter(a, c, dt) {
   return tryTake(a, dt, function () {
     var pickIt = want || any;
     var got = popCarry(a, function (q) { return q === pickIt; });
-    c.buffer.push(got);
+    c.buffer.push(got); if (a.role === 'depocu') wCarried(a, 1);
     fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), c.x, c.y, 13, got, 0.26); sfx.drop(); if (a.isPlayer) HAP.tick();
   });
 }
@@ -4506,7 +4524,7 @@ function hire(role, silent, zone) {
   var home = z >= 0 && spots[z] ? spots[z] : spots[0];
   var w = {
     role: role, zone: z, x: home.x + rnd(0.6, 1.6), y: home.y + rnd(0.8, 1.8), z: 0, vx: 0, vy: 0,
-    carry: [], act: 0, bob: 0, face: 1, table: null, mode: 'load', name: pick(WNAMES)
+    carry: [], act: 0, bob: 0, face: 1, table: null, mode: 'load', name: wName()
   };
   workers.push(w);
   if (role === 'filetocu') assignFiletocu(w);
@@ -6203,6 +6221,11 @@ function workerOutfit(w) {
   o.skin = PAL.skin[(w.tone === undefined ? (w.tone = irnd(0, 3)) : w.tone)];
   o.hair = PAL.hair[(w.hairI === undefined ? (w.hairI = irnd(0, 3)) : w.hairI)];
   o.face = w.face;
+  var h = wHash(w);                                                        /* v2.29.3: rol kıyafeti aynı, yüz ve saç kişiye göre */
+  if (WN_K.indexOf(w.name) >= 0) {
+    o.must = o.beard = false;
+    if (h % 4 === 0 && o.cap && !o.chefHat) { o.scarf = o.coat2; o.scarfDots = '#f4e9d2'; o.cap = null; } else o.hairStyle = [3, 2, 6][h % 3];
+  } else if (!o.beard) { o.must = h % 3 !== 1; o.beard = h % 5 === 1; o.hairStyle = [0, 1, 0, 8][(h >> 2) % 4]; if (h % 7 === 3) o.glasses = true; }
   return o;
 }
 /* Müşteriler: Anadolu kasabası tipleri */
@@ -6611,6 +6634,9 @@ function drawEmote(x, y, z, kind, scale) {
     px(sx - 3, sy + 3, 6, 1, PAL.brass);
     px(sx - 2, sy - 2, 4, 1, PAL.saffron); px(sx - 1, sy - 1, 2, 1, PAL.saffron);
     px(sx - 1, sy, 2, 1, PAL.saffron); px(sx - 2, sy + 1, 4, 2, PAL.saffron);
+  } else if (kind === 'ucuz' || kind === 'pahali') {  /* yüz tepkisi (klasik çizim) */
+    px(sx - 3, sy - 3, 6, 6, kind === 'ucuz' ? '#ffd24a' : '#f0a860'); px(sx - 2, sy - 2, 1, 1, PAL.edge); px(sx + 1, sy - 2, 1, 1, PAL.edge);
+    if (kind === 'ucuz') { px(sx - 2, sy + 1, 4, 1, PAL.madder); px(sx - 3, sy, 1, 1, PAL.madder); px(sx + 2, sy, 1, 1, PAL.madder); } else px(sx - 2, sy + 1, 3, 1, PAL.edge);
   } else if (kind === 'coin') {
     px(sx - 3, sy - 3, 6, 6, PAL.brass);
     px(sx - 2, sy - 2, 4, 4, PAL.brassLite);
@@ -6675,6 +6701,10 @@ function drawCustomer(cu) {
   if (cu.state !== 'wait') return;
   var pqH = perOf(cu);                               /* v2.29: dünyadan yolcu tezgâha varınca kendi dilinde selam verir */
   if (pqH && (cu.hiT = (cu.hiT || 0) + FDT) < 2.4) { if (cu.hiP !== pqH.id) { cu.hiP = pqH.id; perMet(cu); } uiText(cu.x, cu.y, 44, T('perHi', { h: pqH.c.hi, n: NM(perName(pqH)) }), '#ffffff', 10, 1, -8, -6); }
+  if (cu.c && cu.c.fish && !cu.spec && cu.tgT !== -1) {   /* v2.29.3: HESAPLI/PAHALI etiketini görünce kısa yüz tepkisi */
+    var tgq = stallTag(cu.c); cu.tgT = (cu.tgT || 0) + FDT;
+    if (cu.tgT > 4 || tgq === 1) cu.tgT = -1; else if (cu.tgT > (pqH ? 2.5 : 0.6) && cu.tgT < (pqH ? 4 : 2.1)) drawEmote(cu.x, cu.y, 34, tgq ? 'pahali' : 'ucuz');
+  }
 
   var sx = R(pX(cu.x, cu.y)), sy = R(pY(cu.x, cu.y, 0));
   var bx = sx + 14, by = sy - 30;
@@ -9921,6 +9951,7 @@ function renderStallScreen() {
     ' <b class="' + (sumNet >= 0 ? 'up' : 'dn') + '">' + (sumNet < 0 ? '−' : '') + money(Math.abs(sumNet)) + perMin() + '</b></span></div>' +
     '<div class="shint">' + T('stTapHint') + '</div>' + h;
   el.stallRows.innerHTML = PX(h || '<div class="empty">' + T('stallNone') + '</div>');
+  if (stallOpenK && counterByKey(stallOpenK)) lastDraw(el.stallRows, stSt(counterByKey(stallOpenK)));
   Array.prototype.forEach.call(el.stallRows.querySelectorAll('.srow'), function (r) {
     r.onclick = function (ev) { if (ev.target.closest('.sw')) return; sfx.tap(); stallOpenK = stallOpenK === r.dataset.d ? null : r.dataset.d; renderStallScreen(); };
   });
@@ -9977,11 +10008,33 @@ function tagH(c) {
   return '<div class="stag"><small>' + T('stTag') + '</small><span>' + [0, 1, 2].map(function (k) { return '<button class="tg tg' + k + (k === t ? ' on' : '') + '" data-tg="' + k + '">' + T('stTag' + k) + '</button>'; }).join('') + '</span>' +
     '<em>' + T('stTagD' + t, { p: p(g.pay), c: p(g.cust), s: p(g.pat) }) + '</em><em class="' + (tip ? 'dn' : 'up') + '">' + T(tip > 0 ? 'stTipUp' : tip < 0 ? 'stTipDn' : 'stTipOk') + '</em></div>';
 }
+/* v2.29.3 — TEZGÂH ÜNÜ: ömürlük satış sayısından çıkar (st.totN), yeni bir bonus vermez; tezgâhın görünüşü ve adı değişir (art/nesne.js fameArt) */
+var STFAME = [40, 200, 700, 2000];
+function stallFame(c) { var st = c && c.key && S.stallSt && S.stallSt[c.key], n = st ? st.totN : 0, k = 0; if (window.HK_FAME_OFF) return 0; while (k < STFAME.length && n >= STFAME[k]) k++; return k; }
+function fameH(c, st) {
+  var k = stallFame(c), a = k ? STFAME[k - 1] : 0, b = STFAME[k], w = b ? clamp((st.totN - a) / (b - a), 0, 1) * 100 : 100;
+  return '<div class="fame"><small>' + T('fame') + '</small><b>' + T('fame' + k) + '</b><span class="pips">' + [1, 2, 3, 4].map(function (i) { return '<i class="' + (i <= k ? 'on' : '') + '"></i>'; }).join('') + '</span><u><i style="width:' + w.toFixed(0) + '%"></i></u><em>' + (b ? T('fameN', { n: fmtN(b - st.totN), d: T('fameG' + (k + 1)) }) : T('fameMax')) + '</em></div>';
+}
+/* son gelenler: yolcuysa ülke.kılık, koylu ya da özel müşteriyse tip kimliği */
+function lastId(cu) { return cu.spec ? 's:' + cu.spec : cu.per && perOf(cu) ? perOf(cu).id : cu.type ? cu.type.id : ''; }
+function lastWho(id) {
+  if (id.indexOf('s:') === 0) { var sp = specById(id.slice(2)); return sp ? { n: specName(sp), o: specOutfit(sp, 1) } : null; }
+  if (id.indexOf('.') > 0) { var pi = perById(id), pq = pi && perOf({ per: pi }); return pq ? { n: NM(perName(pq)), o: perFit(pq, 1) } : null; }
+  var t = custById(id); return t ? { n: NM(t.n), o: custOutfit({ type: t, tone: 1, hair: 0, face: 1, hs: 0, ht: 2 }) } : null;
+}
+function lastH(st) {
+  var L = (st.last || []).map(lastWho).filter(Boolean); if (!L.length) return '';
+  return '<div class="lastc"><small>' + T('stLast') + '</small><span>' + L.map(function (q) { return '<figure><canvas width="40" height="46"></canvas><figcaption>' + escH(q.n) + '</figcaption></figure>'; }).join('') + '</span></div>';
+}
+function lastDraw(root, st) { var L = (st.last || []).map(lastWho).filter(Boolean); Array.prototype.forEach.call(root.querySelectorAll('.lastc canvas'), function (cv, i) { if (L[i]) custPortrait(cv, L[i].o); }); }
 function stallSale(c, cu, pay) {
   if (!c || !c.key) return;
+  var f0 = stallFame(c);
   var st = stSt(c), id = cu && cu.spec ? 'spec' : (cu && cu.type ? cu.type.id : '?');
   st.inc += pay; st.n++; st.items += cu && cu.ord ? cu.ord.need : 0; if (cu && cu.ord && cu.ord.k === 'fume') st.fume++;
-  st.tot += pay; st.totN++; st.acc += pay; st.by[id] = (st.by[id] || 0) + 1;
+  st.tot += pay; st.totN++; if (cu && (id !== '?' || cu.per)) { var li = lastId(cu); if (li) st.last = [li].concat(st.last || []).slice(0, 5); } st.acc += pay; st.by[id] = (st.by[id] || 0) + 1;
+  var f1 = stallFame(c);
+  if (f1 > f0 && c.fish) { toast(T('fameUp', { n: NM(FISH[c.fish].n), d: T('fame' + f1) })); sfx.star(); for (var q = 0; q < 6; q++) addPuff(c.x + rnd(-0.6, 0.8), c.y + rnd(-1, 1), pick(['#ffc94a', '#f4f0e6', '#7ee29a'])); }
 }
 function stallLost(c) { if (c && c.key) stSt(c).lost++; }
 function stallTick(dt) {
@@ -10007,6 +10060,7 @@ function stallLoad(d) {
     ['inc', 'n', 'items', 'fume', 'lost', 'tot', 'totN', 'rate', 'prev', 'acc', 't'].forEach(function (f) { st[f] = num(x[f]); });
     st.t = Math.min(st.t, STALL_WIN);
     if (x.tag === 0 || x.tag === 2) st.tag = x.tag;
+    if (Array.isArray(x.last)) st.last = x.last.filter(function (q) { return typeof q === 'string' && /^(s:)?[a-z0-9_]+(\.[a-z0-9_]+)?$/i.test(q); }).slice(0, 5);
     if (x.by && typeof x.by === 'object') for (var b in x.by) if (/^[a-z0-9_?]+$/.test(b)) st.by[b] = num(x.by[b], 1e7) | 0;
     if (x.y && typeof x.y === 'object') st.y = { inc: num(x.y.inc), n: num(x.y.n), lost: num(x.y.lost), fume: num(x.y.fume) };
     o[k] = st;
@@ -10026,11 +10080,9 @@ function trendH(a, b) {
   return p === 0 ? '<i>•</i>' : '<i class="' + (p > 0 ? 'up' : 'dn') + '">' + (p > 0 ? '▲' : '▼') + Math.abs(p) + '%</i>';
 }
 function stallDetailH(c) {
-  var st = stSt(c), ex = stallExpPM(c), y = st.y, avg = st.n ? st.inc / st.n : 0, top = null, tn = 0;
-  for (var k in st.by) if (st.by[k] > tn) { tn = st.by[k]; top = k; }
-  var tnm = top === 'spec' ? T('stSpecials') : top && custById(top) ? NM(custById(top).n) : '—';
+  var st = stSt(c), ex = stallExpPM(c), y = st.y, avg = st.n ? st.inc / st.n : 0;
   var cell = function (l, v, sub) { return '<div><small>' + l + '</small><b>' + v + '</b>' + (sub ? '<em>' + sub + '</em>' : '') + '</div>'; };
-  return '<div class="sdet">' +
+  return '<div class="sdet">' + fameH(c, st) +
     cell(T('stToday'), money(st.inc), trendH(st.inc, y ? y.inc : null) + (y ? ' ' + T('stVsY', { v: money(y.inc) }) : '')) +
     cell(T('stRate'), money(c.open ? st.rate : 0) + perMin(), trendH(st.rate, st.prev)) +
     cell(T('stExp'), money(ex) + perMin(), T('stExpD')) +
@@ -10038,9 +10090,8 @@ function stallDetailH(c) {
     cell(T('stSales'), st.n + (st.fume ? ' <small>(' + T('stFume', { n: st.fume }) + ')</small>' : ''), y ? T('stVsY', { v: y.n }) : '') +
     cell(T('stLost'), st.lost, y ? T('stVsY', { v: y.lost }) : '') +
     cell(T('stAvg'), money(avg), T('stItems', { n: st.items })) +
-    cell(T('stTop'), escH(tnm), tn ? '×' + tn : '') +
     cell(T('stTotal'), money(st.tot), T('stTotN', { n: st.totN })) +
-    cell(T('stNow'), T('nowStock', { n: c.buffer.length }), T('stQueue', { n: stallQueue(c) })) + tagH(c) +
+    cell(T('stNow'), T('nowStock', { n: c.buffer.length }), T('stQueue', { n: stallQueue(c) })) + lastH(st) + tagH(c) +
     '</div>';
 }
 
@@ -10739,11 +10790,11 @@ function newMarket() {
       return { id: c.id, price: c.price, prev: c.price, hist: [c.price], health: 58 + (100 - c.risk) * 0.12,
         growth: 50, risk: c.risk, sent: 0, free: Math.round(10000 * c.fl), own: 0, rel: 0, tot: 10000,
         div: 0, status: 'ok', ev: [], lockDay: -1, board: 0, listed: true, resc: 0,
-        inv: 0, divBonus: 0, ser: 0 };   /* v2.29: bunlar burada olmayınca yükleme onları atıyordu (ortalama alış ve yönetim kurulu temettüsü her açılışta sıfırlanırdı) */
+        inv: 0, divBonus: 0, ser: 0, tes: 0, kac: 0 };   /* v2.29: bunlar burada olmayınca yükleme onları atıyordu (ortalama alış ve yönetim kurulu temettüsü her açılışta sıfırlanırdı) */
     }),
     offers: [], active: [], done: 0, failed: 0, divDay: 0,
     office: false, license: false, priv: [], privOffer: null, privDay: 5,
-    boardQ: [], tut: 0, credit: 10, notif: []
+    boardQ: [], tut: 0, credit: 10, notif: [], ih: [1000]
   };
 }
 /* §21: tohum save'de tutulur; kapat-aç ile farklı sonuç üretilmez */
@@ -10845,7 +10896,7 @@ function closeDay() {
     var imp = sr(ev.lo, ev.hi) / 100;
     for (var k = 0; k < target.length; k++) target[k].ev.push({ id: ev.id, imp: imp, left: srand() < 0.4 ? 2 : 1 });
     var tn = target.length === 1 ? NM(cdef(target[0].id).n) : NM(SEC[ev.sec]);
-    todays.push({ d: M.day, t: NM(ev.n), w: tn, imp: imp, big: Math.abs(imp) > 0.11 });
+    todays.push({ d: M.day, t: NM(ev.n), w: tn, imp: imp, big: Math.abs(imp) > 0.11, c: target.map(function (q) { return q.id; }) });
     if (ev.act === 'raise') corpAction(target[0], 'raise');
     if (ev.act === 'buyback') corpAction(target[0], 'buyback');
     if (ev.rescue) target[0].resc = 3;
@@ -10894,6 +10945,7 @@ function closeDay() {
   }
   M.prevIdx = M.idx;
   M.idx = Math.round(M.idx * (capTot / Math.max(1, capPrev)));
+  if (!Array.isArray(M.ih)) M.ih = [M.prevIdx]; M.ih.push(M.idx); if (M.ih.length > 30) M.ih.shift();   /* v2.29.3: endeks grafiği */
   /* temettü (§10) */
   M.divDay++;
   if (M.divDay >= ECON.dividendEvery) {
@@ -10915,7 +10967,7 @@ function closeDay() {
   }
   var dch = M.idx - M.prevIdx;
   if (!document.getElementById('officeScr').classList.contains('hidden')) renderOffice();
-  notify(T('mktClosed', { d: M.day, i: M.idx, c: (dch >= 0 ? '+' : '') + Math.round(dch / Math.max(1, M.prevIdx) * 1000) / 10 }), 'mid');
+  notify(T('mktClosed', { d: M.day, i: M.idx, c: fmtPct(dch / Math.max(1, M.prevIdx) * 100) }), 'mid');
   save();
 }
 function corpAction(c, kind) {
@@ -11027,7 +11079,7 @@ function updateContracts(dt) {
       var c = cst(a.co), ty = ctype(a.ty);
       var miss = clamp(1 - a.got / Math.max(1, a.need), 0, 1), part = Math.round(a.rew * (1 - miss) * 0.5);   /* v2.29: eksik teslim */
       c.rel = clamp(c.rel - (ty.id === 'rush' || ty.id === 'excl' ? 8 : 5) * miss, 0, 100);
-      c.sent -= 0.5 * miss; c.ser = 0;
+      c.sent -= 0.5 * miss; c.ser = 0; c.kac = (c.kac | 0) + 1;
       M.active.splice(i, 1); M.failed++;
       if (part > 0) { S.cash += part; earn(part); }
       notify(T(part > 0 ? 'ctrPart' : 'ctrFailed', { n: NM(cdef(a.co).n), v: money(part) }), 'mid'); sfx.bad(); save();
@@ -11063,7 +11115,7 @@ function iDeliverContract(a, dt) {
   return tryTake(a, dt, function () {
     var ct = contractWants(want);
     var it = popCarry(a, function (q) { return q === want; });
-    ct.got++;
+    ct.got++; if (!a.isPlayer) wCarried(a, 1);
     fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), office.x, office.y, 16, it, 0.26);
     sfx.drop();
     if (ct.got >= ct.need) completeContract(ct);
@@ -11071,7 +11123,7 @@ function iDeliverContract(a, dt) {
 }
 function completeContract(ct) {
   var c = cst(ct.co), d = cdef(ct.co), ty = ctype(ct.ty);
-  var pay = ctrPay(ct); c.ser = Math.min(99, (c.ser | 0) + 1);   /* v2.29: seri + erken teslim */
+  var pay = ctrPay(ct); c.ser = Math.min(99, (c.ser | 0) + 1); c.tes = (c.tes | 0) + 1;   /* v2.29: seri + erken teslim */
   S.cash += pay; earn(pay); noteFishIncome(pay * 0.5);
   c.rel = clamp(c.rel + ct.rel, 0, 100);
   c.sent += 0.2 + (ty.mul - 1) * 0.5;
@@ -11217,7 +11269,7 @@ function ctrRoad(a) { var n = 0; workers.forEach(function (w) { if (w.role === '
 function ctrSerTxt(c) { var n = Math.min(CTR_SER_MAX, c.ser | 0); return n ? ' • ' + T('ctrSer', { n: c.ser | 0, p: n * 3 }) : ''; }
 function mmss(t) { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
 /* v2.29: hisse grafiği — geçmiş çizgisi, altı dolgulu; varsa ortalama alış çizgisi. Yalnız ekran açılınca bir kez çizilir. */
-function stockSvg(hist, w, h, avg, big) {
+function stockSvg(hist, w, h, avg, big, marks) {
   if (!hist || hist.length < 2) return '';
   var mx = Math.max.apply(null, hist), mn = Math.min.apply(null, hist), i, p = [];
   if (avg) { mx = Math.max(mx, avg); mn = Math.min(mn, avg); }
@@ -11227,8 +11279,53 @@ function stockSvg(hist, w, h, avg, big) {
   if (big) { for (i = 1; i < 4; i++) o += '<path d="M0 ' + Math.round(h * i / 4) + 'H' + w + '" stroke="#24465c" stroke-width="1"/>'; o += '<polygon points="2,' + h + ' ' + p.join(' ') + ' ' + (w - 2) + ',' + h + '" fill="' + col + '" fill-opacity=".16"/>'; }
   o += '<polyline points="' + p.join(' ') + '" fill="none" stroke="' + col + '" stroke-width="' + (big ? 2 : 1.6) + '" vector-effect="non-scaling-stroke"/>';
   if (avg) o += '<path d="M0 ' + Y(avg) + 'H' + w + '" stroke="#ffc94a" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>';
+  (marks || []).forEach(function (m) { var x = X(m.k), y = Y(hist[m.k]), d = m.up ? -1 : 1; o += '<path d="M' + x + ' ' + (y + d * 3) + 'l4 ' + d * 7 + 'h-8z" fill="' + (m.up ? '#5fd37a' : '#e5533d') + '" stroke="#0a1a27" stroke-width="1"/>'; });
   return o + '</svg>';
 }
+/* v2.29.3 — ŞİRKET AMBLEMLERİ: 10×10 piksel motif (# beyaz, g altın), zemin şirketin rengi. Bir kez çizilip resme çevrilir. */
+var CO_LOGO = {
+  kuzey: '#..#..#..#.##.##.##..##.##.##.#..#..#..##..#..#..#.##.##.##..##.##.##.#..#..#..#.#.#..#.#...##..##..',
+  mavihat: '..........######....######....######.##.######.#.#######.#############.gg...gg...gg...gg............',
+  buzmar: '....##.....#..##..#...#.##.#.....####...####################...####.....#.##.#...#..##..#.....##....',
+  okyanus: '.............####..#.######.###g#######.#########.#g#######..######.##...####..#..........gggggggggg',
+  tersane: '...####......#..#......####.......##.....########.....##....#...##...###..##..##.########....####...',
+  kiyi: '#.#....##.#.#....##.#.#....##.###....##..#.....##..#......#..#......#..#......#..#......#...........',
+  atlas: '...........########.#..####..##...gg...#####gg#####...gg...##...gg...##........###########..........',
+  marti: '..........##......##.##....##...##..##.....####.......##........gg..............##..##..##..##..##..',
+  derinsu: '....##........##.....#..##..#..#..##..#..########.....##........##....#.#.##.#.#.#.#..#.#...........',
+  makina: '....##.....#.####.#...######...###..###.###....######....###.###..###...######...#.####.#.....##....',
+  ada: '..##.##....#######..#..###..#....#g##......#..#......#........##........##.......######...gggggggggg',
+  mercan: '....#.......#####....#######..#########.#.#.#.#.#.....#.........#...g.....#..ggg....#...g.gggggggggg'
+};
+
+var CO_LG = {};
+function coLogo(id, cls) {
+  if (!CO_LG[id]) {
+    var c = document.createElement('canvas'), g, m = CO_LOGO[id] || '', col = cdef(id).col, i; c.width = c.height = 14; g = c.getContext('2d');
+    g.fillStyle = '#0a1a27'; g.fillRect(1, 0, 12, 14); g.fillRect(0, 1, 14, 12);
+    g.fillStyle = col; g.fillRect(1, 1, 12, 12); g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(1, 1, 12, 1); g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(1, 12, 12, 1);
+    for (i = 0; i < 100; i++) if (m[i] && m[i] !== '.') { g.fillStyle = m[i] === 'g' ? '#ffd24a' : '#fffaf0'; g.fillRect(2 + i % 10, 2 + Math.floor(i / 10), 1, 1); }
+    CO_LG[id] = c.toDataURL();
+  }
+  return '<img class="clg' + (cls ? ' ' + cls : '') + '" alt="" src="' + CO_LG[id] + '">';
+}
+function coNews(id) { return (M.news || []).filter(function (n) { return n.c && n.c.indexOf(id) >= 0; }); }
+/* haber günleri grafikte üçgenle işaretlenir (geçmiş 30 gün; son nokta bugün) */
+function newsMarks(c) { var o = []; coNews(c.id).forEach(function (n) { var k = c.hist.length - 1 - (M.day - n.d); if (k >= 0) o.push({ k: k, up: n.imp >= 0 }); }); return o; }
+function dayAgo(d) { var n = M.day - d; return n <= 0 ? T('dToday') : n === 1 ? T('dYest') : T('dAgo', { n: n }); }
+function newsRow(n, tap) {
+  return '<div class="newsr' + (tap ? ' tap" data-nc="' + tap : '') + '" style="border-color:' + (n.imp >= 0 ? '#5fd37a' : '#e5533d') + '">' + (tap ? coLogo(tap, 'xs') : '') +
+    '<b>' + escH(n.t) + '</b>' + (tap === undefined ? '' : ' — ' + escH(n.w)) + ' <span class="' + chgCls(n.imp * 100) + '">' + fmtPct(n.imp * 100) + '</span>' + (tap === undefined ? '<small>' + dayAgo(n.d) + '</small>' : '') + '</div>';
+}
+/* antlaşma bu hızla yetişir mi: kabulden beri verilen mal ÷ geçen süre */
+function ctrPace(a) {
+  var t = a.dur - a.left, rem = a.need - a.got, st = DEPOT.shelf[a.k + '|' + a.f] | 0;
+  if (rem > 0 && st >= rem) return '<span class="up">' + T('ctrPaceS') + '</span>';
+  if (t < 25 || !a.got) return t < 25 ? '' : '<span class="dn">' + T('ctrPace0') + '</span>';
+  var need = rem * t / a.got; if (need <= a.left) return '<span class="up">' + T('ctrPaceOk', { t: mmss(need) }) + '</span>';
+  return '<span class="dn">' + T('ctrPaceNo', { n: Math.max(1, Math.ceil(rem - a.got * a.left / t)) }) + '</span>';
+}
+function ctrRec(c) { return c.tes || c.kac ? T('ctrRec', { a: c.tes | 0, b: c.kac | 0 }) : T('ctrRec0'); }
 function renderOffice() {
   if (!M) return;
   var body = document.getElementById('ofBody'), h = '';
@@ -11237,12 +11334,12 @@ function renderOffice() {
   var i, c, d;
   if (ofTab === 'market') {
     var ich = M.prevIdx ? ((M.idx - M.prevIdx) / M.prevIdx) * 100 : 0;
-    h += '<div class="crow" style="cursor:default"><div class="nm"><b>' + T('idx') + '</b><small>' + T('day') + ' ' + M.day + '</small></div>' +
+    h += '<div class="crow" style="cursor:default"><div class="nm"><b>' + T('idx') + '</b><small>' + T('idxD', { n: M.ih && M.ih.length > 1 ? M.ih.length : 1 }) + '</small></div>' + (M.ih && M.ih.length > 1 ? stockSvg(M.ih, 56, 22) : '') +
       '<div class="pr">' + M.idx + '<small class="' + chgCls(ich) + '">' + fmtPct(ich) + '</small></div></div>';
     for (i = 0; i < M.co.length; i++) {
       c = M.co[i]; d = cdef(c.id);
       var ch = chgPct(c);
-      h += '<div class="crow" data-c="' + c.id + '"><span class="sq" style="background:' + d.col + '"></span>' +
+      h += '<div class="crow" data-c="' + c.id + '">' + coLogo(d.id) +
         '<div class="nm">' + NM(d.n) + '<small>' + NM(SEC[d.sec]) + (c.own ? ' • ' + T('own') + ' ' + pct(Math.round(ownPct(c) * 1000) / 10) : '') +
         (c.listed ? '' : ' • ' + T('subsV')) + (secWhisper(c) ? ' • ' + (secWhisper(c) > 0 ? '▲' : '▼') : '') + '</small></div>' + stockSvg(c.hist, 56, 22) +
         '<div class="pr">' + money(c.price) + '<small class="' + chgCls(ch) + '">' + fmtPct(ch) + '</small></div></div>';
@@ -11251,14 +11348,16 @@ function renderOffice() {
     if (!ofSel) ofSel = M.co[0].id;
     c = cst(ofSel); d = cdef(ofSel);
     var ch2 = chgPct(c), mx = Math.max.apply(null, c.hist), mn = Math.min.apply(null, c.hist);
-    h += '<div class="crow" style="cursor:default"><span class="sq" style="background:' + d.col + '"></span>' +
+    h += '<div class="crow" style="cursor:default">' + coLogo(d.id) +
       '<div class="nm"><b>' + NM(d.n) + '</b><small>' + NM(SEC[d.sec]) + ' • ' + statusName(c.status) + '</small></div>' +
       '<div class="pr">' + money(c.price) + '<small class="' + chgCls(ch2) + '">' + fmtPct(ch2) + '</small></div></div>';
     var avg0 = c.own && c.inv ? c.inv / c.own : 0, wh = secWhisper(c);
     if (c.hist.length > 1) {
-      h += stockSvg(c.hist, 300, 84, avg0, true) + '<div class="note">' + T('hiLo', { a: money(mn), b: money(mx) }) + (avg0 ? ' • <span style="color:#ffc94a">' + T('avgLine', { v: money(avg0) }) + '</span>' : '') + '</div>';
+      h += stockSvg(c.hist, 300, 84, avg0, true, newsMarks(c)) + '<div class="note">' + T('hiLo', { a: money(mn), b: money(mx) }) + (avg0 ? ' • <span style="color:#ffc94a">' + T('avgLine', { v: money(avg0) }) + '</span>' : '') + '</div>';
     }
     h += '<div class="note' + (wh ? ' wh' + (wh > 0 ? 'U' : 'D') : '') + '">' + (wh ? T(wh > 0 ? 'whisUp' : 'whisDn', { s: NM(SEC[d.sec]) }) : c.rel >= 40 ? '' : T('whisLock')) + '</div>';
+    var cn = coNews(c.id).slice(0, 3);
+    if (cn.length) h += '<div class="cnews">' + cn.map(function (n) { return newsRow(n); }).join('') + '</div>';
     h += '<div class="stat">' +
       '<div>' + T('health') + '<b>' + Math.round(c.health) + '</b><span class="mbar"><i style="width:' + Math.round(c.health) + '%;background:#5fd37a"></i></span></div>' +
       '<div>' + T('growth') + '<b>' + Math.round(c.growth) + '</b><span class="mbar"><i style="width:' + Math.round(c.growth) + '%;background:#ffc94a"></i></span></div>' +
@@ -11294,24 +11393,23 @@ function renderOffice() {
       for (i = 0; i < bq.opts.length; i++) h += '<button data-bd="' + bq.opts[i] + '">' + T('b' + bq.opts[i].charAt(0).toUpperCase() + bq.opts[i].slice(1)) + '</button>';
       h += '</div></div>';
     }
-    h += '<div class="qrow">';
-    for (i = 0; i < M.co.length; i++) h += '<button data-sel="' + M.co[i].id + '" style="min-width:34px;font-size:10px;' +
-      (M.co[i].id === ofSel ? 'border-color:#ffc94a' : '') + '">' + NM(cdef(M.co[i].id).n).slice(0, 4) + '</button>';
+    h += '<div class="lgrow">';                             /* v2.29.3: kesik adlar ("Kuze", "Lima") yerine amblemler */
+    for (i = 0; i < M.co.length; i++) h += '<button data-sel="' + M.co[i].id + '" class="' + (M.co[i].id === ofSel ? 'on' : '') + (M.co[i].own ? ' own' : '') + '" title="' + escH(NM(cdef(M.co[i].id).n)) + '" aria-label="' + escH(NM(cdef(M.co[i].id).n)) + '">' + coLogo(M.co[i].id) + '</button>';
     h += '</div>';
   } else if (ofTab === 'ctr') {
     h += '<div class="note">' + T('deliverAt') + ' • ' + T('activeCtr') + ': ' + M.active.length + '/' + maxActive() + (DEPOT.lvl && !depotRoleStaff('sevkiyat') ? '<br>' + T('ctrNoStaff') : '') + '</div>';
     for (i = 0; i < M.active.length; i++) {
       var a = M.active[i], ad = cdef(a.co);
-      h += '<div class="ctrc"><b>' + NM(ad.n) + ' — ' + NM(ctype(a.ty).n) + '</b>' +
+      h += '<div class="ctrc"><b class="lg">' + coLogo(a.co) + '<span>' + NM(ad.n) + '<em>' + NM(ctype(a.ty).n) + '</em></span></b>' +
         '<small>' + prodName(a.k, a.f) + ' ' + a.got + '/' + a.need + ' • ' + money(ctrPay(a)) + ' • ' + ctrStock(a) + ctrRoad(a) + '</small>' +
         '<div class="pbar2"><i style="width:' + Math.round(a.got / a.need * 100) + '%"></i></div>' +
         '<div class="tbar"><i style="width:' + Math.round(clamp(a.left / a.dur, 0, 1) * 100) + '%" class="' + (a.left >= a.dur * 0.5 ? 'e' : a.left < a.dur * 0.2 ? 'l' : '') + '"></i></div>' +
-        '<small>' + T('ctrDur', { t: mmss(a.left) }) + (a.left >= a.dur * 0.5 ? ' • ' + T('ctrEarly') : '') + ctrSerTxt(cst(a.co)) + '</small></div>';
+        '<small>' + T('ctrDur', { t: mmss(a.left) }) + (a.left >= a.dur * 0.5 ? ' • ' + T('ctrEarly') : '') + ctrSerTxt(cst(a.co)) + '</small>' + (ctrPace(a) ? '<small>' + ctrPace(a) + '</small>' : '') + '</div>';
     }
     if (!M.offers.length) h += '<div class="empty">' + T('noContract') + '</div>';
     for (i = 0; i < M.offers.length; i++) {
       var o = M.offers[i], od = cdef(o.co), oc = cst(o.co);
-      h += '<div class="ctrc"><b>' + NM(od.n) + ' — ' + NM(ctype(o.ty).n) + '</b>' +
+      h += '<div class="ctrc"><b class="lg">' + coLogo(o.co) + '<span>' + NM(od.n) + '<em>' + NM(ctype(o.ty).n) + ' • ' + ctrRec(oc) + '</em></span></b>' +
         '<small>' + prodName(o.k, o.f) + ' x' + o.need + ' • ' + ctrStock(o) + ' • ' + mmss(o.dur) + ' • +' + o.rel + ' ' + T('rel') +
         ' • ' + T('relLv')[relLevel(oc.rel)] + ctrSerTxt(oc) + '</small>' +
         '<div class="crow2"><button class="go2" data-o="' + o.id + '">' + T('accept') + ': ' + money(o.rew * ctrSerMul(oc)) + '</button>' +
@@ -11325,11 +11423,18 @@ function renderOffice() {
       var val = c.own * c.price, avg = c.inv ? c.inv / c.own : c.price;
       tot += val; inv += c.inv || 0;
       var pl = ((c.price - avg) / avg) * 100;
-      h += '<div class="crow" data-c="' + c.id + '"><span class="sq" style="background:' + d.col + '"></span>' +
+      h += '<div class="crow" data-c="' + c.id + '">' + coLogo(d.id) +
         '<div class="nm">' + NM(d.n) + '<small>' + c.own + ' • ' + T('price') + ' ' + money(avg) + ' • ' + pct(Math.round(ownPct(c) * 1000) / 10) + '</small></div>' +
         '<div class="pr">' + money(val) + '<small class="' + chgCls(pl) + '">' + fmtPct(pl) + '</small></div></div>';
     }
     if (!tot) h += '<div class="empty">' + T('empty') + '</div>';
+    if (tot) {
+      var plA = tot - inv, dv = 0; h += '<div class="pbarc">';
+      for (i = 0; i < M.co.length; i++) { c = M.co[i]; if (!c.own) continue; h += '<i style="width:' + (c.own * c.price / tot * 100).toFixed(1) + '%;background:' + cdef(c.id).col + '"></i>';
+        if (c.health >= ECON.dividendHealth && c.status !== 'press' && c.status !== 'restr') dv += Math.round(c.price * shares(c) * 0.15 * cdef(c.id).div * (1 + (c.divBonus || 0)) * ownPct(c)); }
+      h += '</div><div class="stat"><div>' + T('pfPL') + '<b class="' + (plA >= 0 ? 'up' : 'dn') + '">' + (plA < 0 ? '−' : '+') + money(Math.abs(plA)) + '</b><small class="' + (plA >= 0 ? 'up' : 'dn') + '">' + fmtPct(plA / Math.max(1, inv) * 100) + '</small></div>' +
+        '<div>' + T('pfDiv') + '<b>' + money(dv) + '</b><small>' + T('pfDivD', { n: Math.max(1, ECON.dividendEvery - M.divDay) }) + '</small></div></div>';
+    }
     h += '<div class="stat"><div>' + T('portV') + '<b>' + money(tot) + '</b></div>' +
       '<div>' + T('money') + '<b>' + money(S.cash) + '</b></div>' +
       '<div>' + T('privInc') + '<b>' + money(privIncome()) + '</b></div></div>';
@@ -11337,11 +11442,11 @@ function renderOffice() {
     h += toptanHtml();                                                    /* v2.18-deneme: MODÜLER DEPO › TOPTAN */
   } else if (ofTab === 'news') {
     if (!M.news.length) h += '<div class="empty">' + T('noNews') + '</div>';
+    var nd = -1;
     for (i = 0; i < Math.min(M.news.length, 18); i++) {
       var nw = M.news[i];
-      h += '<div class="newsr" style="border-color:' + (nw.imp >= 0 ? '#5fd37a' : '#e5533d') + '">' +
-        '<b>' + nw.t + '</b> — ' + nw.w + ' <span class="' + chgCls(nw.imp * 100) + '">' + fmtPct(nw.imp * 100) + '</span>' +
-        ' <small style="opacity:.6">' + T('day') + ' ' + nw.d + '</small></div>';
+      if (nw.d !== nd) { nd = nw.d; h += '<div class="nday">' + dayAgo(nd) + '</div>'; }
+      h += newsRow(nw, nw.c && nw.c.length === 1 ? nw.c[0] : '');
     }
   } else {
     var tier = holdingTier();
@@ -11365,7 +11470,7 @@ function renderOffice() {
     var subs = M.co.filter(function (q) { return ownPct(q) >= 0.51; });
     for (i = 0; i < subs.length; i++) {
       var sd = cdef(subs[i].id);
-      h += '<div class="crow" style="cursor:default"><span class="sq" style="background:' + sd.col + '"></span>' +
+      h += '<div class="crow" style="cursor:default">' + coLogo(sd.id) +
         '<div class="nm">' + NM(sd.n) + '<small>' + NM(sd.ctrl) + ' • ' + pct(Math.round(ownPct(subs[i]) * 1000) / 10) + '</small></div></div>';
     }
     var pk = [];
@@ -11375,10 +11480,12 @@ function renderOffice() {
     h += '<div class="note">' + T('perks') + ': ' + (pk.length ? pk.join(' • ') : '—') + '</div>';
   }
   body.innerHTML = PX(h);
+  if (ofTab === 'toptan') depoDraw(body);
   /* olaylar */
   Array.prototype.forEach.call(body.querySelectorAll('.crow[data-c]'), function (r) {
     r.onclick = function () { ofSel = r.dataset.c; setOfTab('co'); };
   });
+  Array.prototype.forEach.call(body.querySelectorAll('[data-nc]'), function (b) { b.onclick = function () { sfx.tap(); ofSel = b.dataset.nc; setOfTab('co'); }; });
   Array.prototype.forEach.call(body.querySelectorAll('[data-b]'), function (b) {
     b.onclick = function () {
       var c2 = cst(ofSel), q = b.dataset.b;
@@ -11428,10 +11535,14 @@ Array.prototype.forEach.call(document.querySelectorAll('#ofTabs .tab'), function
   b.onclick = function () { setOfTab(b.dataset.t); };
 });
 document.getElementById('ofClose').onclick = closeOffice;
-document.getElementById('tradeBtn').onclick = openOffice;
+document.getElementById('tradeBtn').onclick = function () { if (tradeDep) { ofTab = 'toptan'; } openOffice(); if (tradeDep) setOfTab('toptan'); };
+var tradeDep = false;                               /* v2.29.3: depo kapısında aynı düğme DEPO sekmesini açar */
 function syncTradeBtn() {
   var btn = document.getElementById('tradeBtn');
   var near = officeBuilt() && dist2(player.x, player.y, office.x, office.y) < 7 && !barTab;
+  var dep = !near && officeBuilt() && DEPOT.lvl > 0 && dist2(player.x, player.y, DEPOT.door.x, DEPOT.door.y) < 3 && !barTab;
+  if (dep !== tradeDep) { tradeDep = dep; document.getElementById('tradeLbl').textContent = T(dep ? 'depotName' : 'trade'); }
+  near = near || dep;
   btn.classList.toggle('hidden', !near);
 }
 /* =========================================================
@@ -12730,7 +12841,7 @@ function iDepotIn(a, dt) {
   if (!hasCarry(a, ok)) return false;
   return tryTake(a, dt, function () {
     var it = popCarry(a, ok); if (!it) return;
-    depotPut(it);
+    depotPut(it); if (!a.isPlayer) wCarried(a, 1);
     fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), DEPOT.x, DEPOT.y, 12, it, 0.24); sfx.drop();
   });
 }
@@ -12976,7 +13087,7 @@ function renderHal() {
     var k = list[i], it = keyItem(k), n = DEPOT.shelf[k] || 0, m = halMul(k);
     var trend = m > 1.1 ? '<span class="up">▲</span>' : m < 0.9 ? '<span class="dn">▼</span>' : '<span class="fl">•</span>';
     h += '<div class="trow"><div class="ic">' + FISH[it.f].ic + '</div>' +
-      '<div class="nm">' + NM(FISH[it.f].n) + ' ' + T(it.k === 'fume' ? 'kFume' : 'kFileto') + ' ' + trend +
+      '<div class="nm">' + prodName(it.k, it.f) + ' ' + trend +
       '<small>' + T('halRow', { n: n, s: money(halSell(k)), b: money(halBuy(k)) }) + '</small></div>' +
       '<div class="stp"><button class="hb" data-a="sell" data-k="' + k + '" data-n="5"' + (n ? '' : ' disabled') + '>' + T('halSell5') + '</button>' +
       '<button class="hb" data-a="sell" data-k="' + k + '" data-n="999"' + (n ? '' : ' disabled') + '>' + T('halSellAll') + '</button>' +
@@ -13706,7 +13817,7 @@ Object.assign(STR.tr, {
   depotD2: 'Ham {r}/{rc} • Soğuk {c}/{cc} → {w}: {e}', depotD2Max: 'Ham {r}/{rc} • Soğuk {c}/{cc} • bütün bölmeler kurulu',
   depotBuilt: '📦 Ham Balık Ambarı kuruldu — fazla balık ve ürün artık rafta', depotUp: '📦 {n} hazır (Depo Sv {l})',
   depotStaffFull: 'Depo kadrosu dolu — yeni bölme ekle', depotStaffFullDp: 'Hamal kadrosu dolu — yeni bölme ekle', depotStaffFullSv: 'Sevkiyat kadrosu dolu',
-  tabToptan: 'TOPTAN', tpTitle: 'Depo toptan satışı', tpHead: 'Bugün {n} toptan: {v} {a}', tpKur: 'Günlük kur ×{k}', tpLeft: 'Bugünkü parti: {a}/{b}',
+  tabToptan: 'DEPO', dpHam: 'Ham balık', dpSoguk: 'Soğuk oda', dpTek: 'Raflar', dpCrew: 'DEPO EKİBİ', dpNoCrew: 'Ekip yok. PERSONEL panelinden Depo Hamalı ve Sevkiyatçı al.', dpDay: 'bugün {n} taşıdı', dpTot: 'toplam {n}', dpIdle: 'kapıda bekliyor', dpRaw: 'ham balığı ambara taşıyor', dpStore: 'fazla malı depoya getiriyor', dpRefill: '{n} tezgâhına mal götürüyor', dpShip: 'antlaşma malını götürüyor', dpPal: 'Hal\'den aldığın malı taşıyor', dpRes: 'Antlaşma için ayrılan: {n}', tpT: 'TOPTAN SATIŞ', tpTitle: 'Depo toptan satışı', tpHead: 'Bugün {n} toptan: {v} {a}', tpKur: 'Günlük kur ×{k}', tpLeft: 'Bugünkü parti: {a}/{b}',
   tpRaw: 'AMBAR • ham balık', tpCold: 'SOĞUK ODA • fileto / füme', tpRow: 'Depoda {n} • tanesi {u}', tpBatch: '{n}\'LUK PARTİ SAT • {v}', tpNone: 'Depoda satılacak mal yok. Depo Hamalı fazla balığı Ambar\'a taşır.',
   tpNoDepot: 'Önce meydana Depo kur', tpNoParty: 'Bugünkü partiler bitti. Yarın yeni kur, yeni parti.', tpSold: '{n} {p} toptan satıldı: +{v}',
   tpRamp: 'Rampa: +%10 fiyat, günde 4 parti', tpNoRamp: 'Sevkiyat Rampası: +%10 fiyat ve günde +1 parti',
@@ -13720,7 +13831,7 @@ Object.assign(STR.en, {
   depotD2: 'Raw {r}/{rc} • Cold {c}/{cc} → {w}: {e}', depotD2Max: 'Raw {r}/{rc} • Cold {c}/{cc} • every wing built',
   depotBuilt: '📦 Raw Fish Store built — surplus fish and goods now sit on shelves', depotUp: '📦 {n} ready (Depot Lv {l})',
   depotStaffFull: 'Depot crew full — add a wing', depotStaffFullDp: 'Porter crew full — add a wing', depotStaffFullSv: 'Dispatch crew full',
-  tabToptan: 'WHOLESALE', tpTitle: 'Depot wholesale', tpHead: 'Today {n} wholesale: {v} {a}', tpKur: 'Daily rate ×{k}', tpLeft: 'Batches today: {a}/{b}',
+  tabToptan: 'DEPOT', dpHam: 'Raw fish', dpSoguk: 'Cold room', dpTek: 'Shelves', dpCrew: 'DEPOT CREW', dpNoCrew: 'No crew yet. Hire a Depot Porter and a Dispatcher from STAFF.', dpDay: 'moved {n} today', dpTot: '{n} in total', dpIdle: 'waiting at the door', dpRaw: 'taking raw fish to the store', dpStore: 'bringing in surplus goods', dpRefill: 'restocking the {n} stall', dpShip: 'delivering contract goods', dpPal: 'bringing in goods from the Hall', dpRes: 'Set aside for deals: {n}', tpT: 'WHOLESALE', tpTitle: 'Depot wholesale', tpHead: 'Today {n} wholesale: {v} {a}', tpKur: 'Daily rate ×{k}', tpLeft: 'Batches today: {a}/{b}',
   tpRaw: 'STORE • raw fish', tpCold: 'COLD ROOM • fillet / smoked', tpRow: 'In depot {n} • each {u}', tpBatch: 'SELL BATCH OF {n} • {v}', tpNone: 'Nothing in the depot to sell. Depot Porters bring surplus fish to the Store.',
   tpNoDepot: 'Build the Depot on the square first', tpNoParty: 'Today\'s batches are done. New rate and batches tomorrow.', tpSold: '{n} {p} sold wholesale: +{v}',
   tpRamp: 'Ramp: +10% price, 4 batches a day', tpNoRamp: 'Shipping Ramp: +10% price and +1 batch a day',
@@ -13848,16 +13959,63 @@ function toptanSell(k) {                            /* bir parti (en çok 10 ade
   DEPOT.parti++;
   S.cash += v; earn(v); noteDayIncome(v); sfx.coin();
   var it = keyItem(k);
-  toast(T('tpSold', { n: n, p: NM(FISH[it.f].n) + ' ' + (it.k === 'fish' ? '' : T(it.k === 'fume' ? 'kFume' : 'kFileto')), v: money(v) }));
+  toast(T('tpSold', { n: n, p: it.k === 'fish' ? NM(FISH[it.f].n) : prodName(it.k, it.f), v: money(v) }));
   save();
   return v;
 }
 function toptanArrow() { return DEPOT.kur > DEPOT.kurPrev + 0.004 ? '↑' : DEPOT.kur < DEPOT.kurPrev - 0.004 ? '↓' : '→'; }
 function fmtDec1(v) { var s = (Math.round(v * 10) / 10).toFixed(1); return '$' + (lang === 'tr' ? s.replace('.', ',') : s); }
 function fmtKur(v) { var s = v.toFixed(2); return lang === 'tr' ? s.replace('.', ',') : s; }
+/* v2.29.3 — DEPO SEKMESİ: raflar (30 göz, dolan göz balığın renginde sandık) ve depo ekibi (yüzü, ne yapıyor, bugün kaç mal taşıdı) */
+var DPN = 30;
+function depoShelf(kind, store, n, cap) {
+  var ks = Object.keys(store).filter(function (k) { return store[k] > 0 && FISH[keyItem(k).f]; }).sort(function (a, b) { return store[b] - store[a]; }), r = 0;
+  if (kind === 'cold') ks.forEach(function (k) { r += Math.min(store[k], ctrReserve(k)); });
+  return '<div class="dprow"><div class="dpt"><b>' + T(kind === 'raw' ? 'dpHam' : DEPOT.lvl === 1 ? 'dpTek' : 'dpSoguk') + '</b><span>' + n + '/' + cap + '</span></div><canvas class="dpc" data-kd="' + kind + '" width="124" height="37"></canvas>' +
+    '<small>' + (ks.length ? ks.map(function (k) { var it = keyItem(k); return '<span><i style="background:' + (it.k === 'fume' ? '#8a4a22' : FISH[it.f].col) + '"></i>' + (it.k === 'fish' ? NM(FISH[it.f].n) : prodName(it.k, it.f)) + ' ' + store[k] + '</span>'; }).join(' ') : T('empty')) + '</small>' +
+    (r ? '<small class="up">' + T('dpRes', { n: r }) + '</small>' : '') + '</div>';
+}
+function depoCrew() { return workers.filter(function (w) { return w.role === 'depocu' || w.role === 'sevkiyat' || w.role === 'halhamal'; }); }
+function depoDoing(w) {
+  if (w.role === 'sevkiyat') return T(w.carry.length ? 'dpShip' : 'dpIdle');
+  if (w.role === 'halhamal') return T(w.carry.length ? 'dpPal' : 'dpIdle');
+  return w.task === 'refill' && w.tc && w.tc.fish ? T('dpRefill', { n: NM(FISH[w.tc.fish].n) }) : T(w.task === 'raw' ? 'dpRaw' : w.task === 'store' ? 'dpStore' : 'dpIdle');
+}
+function depoH() {
+  var h = '', cr = depoCrew(), one = DEPOT.lvl === 1;
+  if (one) h += depoShelf('all', Object.assign({}, DEPOT.raw, DEPOT.cold), depotCount(), depotCap());
+  else h += depoShelf('raw', DEPOT.raw, rawCount(), rawCap()) + depoShelf('cold', DEPOT.cold, coldCount(), coldCap());
+  h += '<div class="nday">' + T('dpCrew') + '</div>';
+  if (!cr.length) return h + '<div class="empty">' + T('dpNoCrew') + '</div>';
+  cr.forEach(function (w, i) {
+    h += '<div class="crow dpw" style="cursor:default"><canvas data-w="' + i + '" width="40" height="46"></canvas><div class="nm">' + escH(w.name) + ' <small class="in">' + NM(ROLES[w.role].n) + emekLvTag(w) + '</small><small>' + escH(depoDoing(w)) + '</small></div>' +
+      '<div class="pr"><small>' + T('dpDay', { n: wToday(w) }) + '</small><small>' + T('dpTot', { n: fmtN(w.tot || 0) }) + '</small></div></div>';
+  });
+  return h;
+}
+function depoDraw(body) {
+  Array.prototype.forEach.call(body.querySelectorAll('.dpc'), function (cv) {
+    var g = cv.getContext('2d'), kd = cv.dataset.kd, st = kd === 'raw' ? DEPOT.raw : kd === 'cold' ? DEPOT.cold : Object.assign({}, DEPOT.raw, DEPOT.cold), cap = kd === 'raw' ? rawCap() : kd === 'cold' ? coldCap() : depotCap(), L = [], i, k, n;
+    Object.keys(st).sort(function (a, b) { return st[b] - st[a]; }).forEach(function (k) { var it = keyItem(k); if (!FISH[it.f] || !(st[k] > 0)) return; for (n = Math.max(1, Math.round(st[k] / Math.max(1, cap) * DPN)); n > 0 && L.length < DPN; n--) L.push(it); });
+    g.fillStyle = kd === 'cold' ? '#16303f' : '#2a1c12'; g.fillRect(0, 0, 124, 37);
+    for (i = 0; i < DPN; i++) {
+      var x = 3 + (i % 10) * 12, y = 2 + (2 - Math.floor(i / 10)) * 12, it2 = L[i];
+      if (it2) {
+        var sm = it2.k === 'fume', c = sm ? '#8a4a22' : FISH[it2.f].col, b = sm ? '#d8a060' : FISH[it2.f].bel;
+        g.fillStyle = '#5d3c1c'; g.fillRect(x, y + 3, 10, 7); g.fillStyle = '#a9743f'; g.fillRect(x, y + 5, 10, 4); g.fillStyle = '#c9975f'; g.fillRect(x, y + 5, 10, 1);
+        g.fillStyle = c; g.fillRect(x + 1, y + 1, 7, 3); g.fillRect(x + 8, y + 1, 1, 1); g.fillRect(x + 8, y + 3, 1, 1); g.fillStyle = b; g.fillRect(x + 2, y + 3, 5, 1); g.fillStyle = '#0a1a27'; g.fillRect(x + 2, y + 2, 1, 1);
+      }
+    }
+    for (i = 0; i < 3; i++) { g.fillStyle = kd === 'cold' ? '#9fc8da' : '#8a5a33'; g.fillRect(1, 12 + i * 12, 122, 1); g.fillStyle = kd === 'cold' ? '#5e86a6' : '#5a3a20'; g.fillRect(1, 13 + i * 12 - (i === 2 ? 1 : 0), 122, 1); }
+    g.fillStyle = kd === 'cold' ? '#5e86a6' : '#5a3a20'; g.fillRect(0, 0, 2, 37); g.fillRect(122, 0, 2, 37);
+  });
+  var cr = depoCrew();
+  Array.prototype.forEach.call(body.querySelectorAll('.dpw canvas'), function (cv) { var w = cr[+cv.dataset.w]; if (w) { var o = workerOutfit(w); o.face = 1; custPortrait(cv, o); } });
+}
 function toptanHtml() {
   var h = '', ks = toptanKeys(), i, first = LINES.length ? LINES[0].f : 'hamsi';
   if (!DEPOT.lvl) return '<div class="empty">' + T('tpNoDepot') + '</div>';
+  h += depoH() + '<div class="nday">' + T('tpT') + '</div>';
   h += '<div class="crow" style="cursor:default"><div class="nm"><b>' + T('tpHead', { n: NM(FISH[first].n).toLowerCase(), v: fmtDec1(toptanUnit('fish|' + first)), a: toptanArrow() }) + '</b>' +
     '<small>' + T('tpKur', { k: fmtKur(toptanKur()) }) + ' • ' + T('tpLeft', { a: toptanLeft(), b: toptanMax() }) + '</small></div></div>';
   h += '<div class="note">' + (DEPOT.lvl >= 5 ? T('tpRamp') : T('tpNoRamp')) + '</div>';
@@ -13867,7 +14025,7 @@ function toptanHtml() {
     var k = ks[i], it = keyItem(k), n = depotStoreOf(k)[k], b = Math.min(TOPTAN_BATCH, n), tot = Math.max(1, Math.round(toptanUnit(k) * b));
     var kind = it.k === 'fish' ? 'tpRaw' : 'tpCold';
     if (kind !== lastKind) { h += '<div class="note"><b>' + T(kind) + '</b></div>'; lastKind = kind; }
-    h += '<div class="ctrc"><b>' + FISH[it.f].ic + ' ' + NM(FISH[it.f].n) + (it.k === 'fish' ? '' : ' ' + T(it.k === 'fume' ? 'kFume' : 'kFileto')) + '</b>' +
+    h += '<div class="ctrc"><b>' + FISH[it.f].ic + ' ' + (it.k === 'fish' ? NM(FISH[it.f].n) : prodName(it.k, it.f)) + '</b>' +
       '<small>' + T('tpRow', { n: n, u: fmtDec1(toptanUnit(k)) }) + '</small>' +
       '<button class="go2" data-tp="' + k + '"' + (toptanLeft() > 0 ? '' : ' disabled') + '>' + T('tpBatch', { n: b, v: money(tot) }) + '</button></div>';
   }
@@ -22504,7 +22662,7 @@ window.BT = {
   zoneChain: function (z) { return zoneChain(z); }, setZoneAuto: function (z, on) { setZoneAuto(z, on); }, reassignWorkers: function () { reassignWorkers(); }, player: player, spots: spots, tables: tables, smoker: smoker, counters: counters,
   pads: PADS, areas: AREAS, slots: SLOTS, project: project, decor: DECOR, workers: workers,
   help: function () { return { seen: Object.keys(S.help || {}), open: !el.helpScr.classList.contains('hidden'), title: el.helpT.textContent, keys: Object.keys(HELP) }; },
-  updateCounter: updateCounter, stallTag: function (k, t) { var c = counterByKey(k); if (c && t !== undefined) setTag(c, t); return c ? stallTag(c) : null; }, tagTip: function (k) { return tagTip(counterByKey(k)); }, stallSt: function (k) { var c = counterByKey(k); return c ? stSt(c) : null; }, stallExpPM: function (k) { var c = counterByKey(k); return c ? stallExpPM(c) : 0; }, stallTick: stallTick, stallNewDay: stallNewDay,
+  updateCounter: updateCounter, fame: function (k) { return stallFame(counterByKey(k)); }, pace: ctrPace, stallTag: function (k, t) { var c = counterByKey(k); if (c && t !== undefined) setTag(c, t); return c ? stallTag(c) : null; }, tagTip: function (k) { return tagTip(counterByKey(k)); }, stallSt: function (k) { var c = counterByKey(k); return c ? stSt(c) : null; }, stallExpPM: function (k) { var c = counterByKey(k); return c ? stallExpPM(c) : 0; }, stallTick: stallTick, stallNewDay: stallNewDay,
   terms: function () { return { ok: termsOK, consent: consent, hidden: hiddenRuns.slice() }; }, setTerms: function (v) { consent = v ? 1 : -1; termsOK = !!v; }, openReport: openReport, doReport: doReport, hideRun: hideRun,
   roleBlock: roleBlock, roleCount: roleCount,
   mx: function () { return { cfg: SPEC_CFG, st: S.mx, horonT: horonT, liveT: liveT, force: S.specForce, insp: day.insp, mxRep: day.mxRep || 0 }; }, mxInspect: mxInspect, mxNewDay: mxNewDay, custDrain: custDrain, specArrive: specArrive,

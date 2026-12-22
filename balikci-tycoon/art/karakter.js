@@ -930,6 +930,11 @@ function buildEmote(kind) {
     r(-2, -1, 4, 1, '#cfe6ee'); r(-3, 0, 6, 1, '#cfe6ee'); r(-4, 1, 8, 2, '#cfe6ee');
     r(-3, -5, 6, 1, sf); r(-2, -4, 4, 1, sf); r(-1, -3, 2, 2, sf); r(-3, 1, 6, 2, sf); r(-1, 0, 2, 1, sf);
     p(-4, -6, '#ffffff'); r(-6, -6, 1, 9, dark(br, 0.2)); r(5, -6, 1, 9, dark(br, 0.2));
+  } else if (kind === 'ucuz' || kind === 'pahali') {      /* v2.29.3: fiyat etiketine tepki — gülen ya da kaşı kalkık yüz */
+    var ok2 = kind === 'ucuz', yz = ok2 ? '#ffd24a' : '#f0a860';
+    b.circ(-1, -2, 7, dark(yz, 0.3)); b.circ(-1, -2, 6, yz); r(-5, -7, 5, 1, lite(yz, 0.5));
+    if (ok2) { r(-5, -4, 2, 2, '#2b1a0c'); r(1, -4, 2, 2, '#2b1a0c'); r(-5, 0, 8, 1, '#2b1a0c'); r(-4, 1, 6, 2, '#a83d2b'); r(-3, 1, 4, 1, '#fff'); }
+    else { r(-5, -6, 3, 1, '#2b1a0c'); r(1, -5, 3, 1, '#2b1a0c'); r(-4, -3, 2, 2, '#2b1a0c'); r(1, -3, 2, 2, '#2b1a0c'); r(-3, 2, 4, 1, '#2b1a0c'); p(1, 1, '#2b1a0c'); r(5, -8, 2, 3, '#8fd0ee'); p(5, -9, '#8fd0ee'); }
   } else if (kind === 'coin') {
     var cb = P.brass || '#c9952f', cl = P.brassLite || '#e6be59';
     b.circ(-1, -2, 6, cb); b.circ(-1, -2, 4, cl); r(-2, -5, 2, 7, cb); p(-3, -5, '#fff2b0'); p(-4, -4, '#fff2b0');

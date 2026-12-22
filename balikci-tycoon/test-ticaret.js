@@ -38,7 +38,7 @@ const { chromium, openGame, sleep } = require('./store/tools/scene');
     if (process.env.SC) await p.screenshot({ path: process.env.SC + '/ticaret-' + t + '.png' }); }
   await p.click('#ofTabs .tab[data-t="ctr"]'); const n0 = await p.evaluate(() => BT.M().offers.length); await p.click('#ofBody .hag'); await sleep(150);
   ui.hagTik = await p.evaluate(n0 => BT.M().offers.length === n0 - 1 || BT.M().offers.some(o => o.hag), n0);
-  ok(ui.market.svg === 12 && ui.co.svg === 1 && ui.ctr.hag >= 1 && ui.ctr.tbar === 2 && ui.hagTik, 'arayüz ' + JSON.stringify(ui));
+  ok(ui.market.svg === 13 && ui.co.svg === 1 && ui.ctr.hag >= 1 && ui.ctr.tbar === 2 && ui.hagTik, 'arayüz ' + JSON.stringify(ui));
   ok(!['market', 'co', 'ctr', 'port'].some(t => ui[t].tasma || ui[t].undef), 'taşma/undefined ' + JSON.stringify(ui)); ok(!errs.length, 'hata: ' + errs[0]);
   console.log(JSON.stringify(R)); console.log(fail.length ? 'TICARET_FAIL\n - ' + fail.join('\n - ') : 'TICARET_OK'); await b.close(); process.exit(fail.length ? 1 : 0);
 })();
