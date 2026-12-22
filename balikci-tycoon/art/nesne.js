@@ -367,7 +367,7 @@ function glowSpr() {
    nesneler zaten çizilmediği için halesi de çizilmez. window.HK_LIT_OFF = 1 kapatır. */
 var LIT = [], LITK = 0, LIT_MAX = 26;
 function litNow() {
-  var d = G().day, p = clamp(d.t / (gv('DAY_LEN') || 300), 0, 1);
+  var d = G().day, p = d.phase === 'intro' ? 0 : clamp(d.t / (gv('DAY_LEN') || 300), 0, 1);
   if (d.phase === 'closing' || d.phase === 'summary') return 1;
   return p > 0.72 ? Math.min(1, (p - 0.72) / 0.2) : p < 0.07 ? 0.6 * (1 - p / 0.07) : 0;
 }

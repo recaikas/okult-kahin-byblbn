@@ -130,6 +130,51 @@ function buildSky() {
   for (var y = 0; y < h; y++) { var f = Math.pow(y / (h - 1), 1.15); for (var x = 0; x < P; x++) r.setI(x, y, rampAt(cols, f, x, y)); }
   return r.sprite();
 }
+/* v2.31 — GÜN BATIMI ve GECE GÖĞÜ: gündüz göğünün üstüne saydamlıkla basılan hazır resimler. Güneş akşam karşı tepenin
+   ardına iner, kapanışta ay ve yıldızlar çıkar; ikisinin de denize vuran, kıpırdayan bir yolu var. Gündüz hiç çizilmez. */
+function buildGok(gece) {
+  var K = G().K, h = SKYH * K, r = new Ras(P, h), i, x, y;
+  var cols = ramp(gece ? ['#141c38', '#1c2848', '#2a3a62', '#40527e', '#6a7698'] : ['#4a5a9c', '#7a5f9c', '#b8688a', '#e8806a', '#ffab62', '#ffd68a'], 20);
+  for (y = 0; y < h; y++) { var f = Math.pow(y / (h - 1), gece ? 1.1 : 1.35); for (x = 0; x < P; x++) r.setI(x, y, rampAt(cols, f, x, y)); }
+  if (gece) for (i = 0; i < 90; i++) {
+    x = 3 + floor(hash(i, 301) * (P - 6)); y = 3 + floor(Math.pow(hash(i, 302), 1.2) * h * 0.82); var pr = hash(i, 303);
+    r.set(x, y, pr > 0.8 ? '#ffffff' : pr > 0.4 ? '#cdd8f2' : '#8f9cc4');
+    if (pr > 0.93) { r.set(x - 1, y, '#8f9cc4'); r.set(x + 1, y, '#8f9cc4'); r.set(x, y - 1, '#8f9cc4'); r.set(x, y + 1, '#8f9cc4'); }
+  }
+  return r.sprite();
+}
+function buildGunes(ay) {
+  var K = G().K, R0 = (ay ? 7 : 10) * K, HR = R0 + 12 * K, r = new Ras(HR * 2 + 1, HR * 2 + 1, -HR, -HR), x, y;
+  for (y = -HR; y <= HR; y++) for (x = -HR; x <= HR; x++) {
+    var d = Math.sqrt(x * x + y * y);
+    if (d <= R0) {
+      var c = ay ? (x < -R0 * 0.35 ? '#fffdf0' : '#f2edd6') : (y < -R0 * 0.3 ? '#fff0b8' : y < R0 * 0.35 ? '#ffd880' : '#ffb458');
+      if (ay && ((x - 3 * K) * (x - 3 * K) + (y + 2 * K) * (y + 2 * K) < 5 * K || (x + K) * (x + K) + (y - 3 * K) * (y - 3 * K) < 3 * K || (x - 2 * K) * (x - 2 * K) + (y - 3 * K) * (y - 3 * K) < 2 * K)) c = '#d2ccb4';
+      r.set(x, y, c);
+    } else if (d < HR) { var q = 1 - (d - R0) / (HR - R0), b = ((x & 1) * 2 + (y & 1) * 3) % 4 / 4; if (q * q * 3 > b + 0.15) r.set(x, y, ay ? '#dfe6ff' : '#ffd27a', 0.18 + q * q * (ay ? 0.2 : 0.35)); }
+  }
+  return r.sprite();
+}
+function buildYol(ay, f) {                              /* suya vuran ışık yolu: 3 kare */
+  var K = G().K, h = 86 * K, w = 40 * K, r = new Ras(w, h, -(w >> 1), 0), i;
+  for (var y = 2; y < h; y += 3) {
+    var t = y / h, yr = (2.5 + t * 9) * K, n = t < 0.25 ? 3 : 2;
+    for (i = 0; i < n; i++) {
+      if (hash(y * 3 + i, 400 + f) < 0.25 + t * 0.4) continue;
+      var x = round((hash(y + i * 7, 410 + f) - 0.5) * yr * 2), l = 3 + round(hash(y, 420 + f + i) * (4 + t * 9));
+      r.rect(x - (l >> 1), y, l, 1, ay ? '#e8eeff' : (t < 0.4 ? '#ffe0a0' : '#ffb870'), (1 - t) * 0.85);
+    }
+  }
+  return r.sprite();
+}
+function gokHal() {                                     /* { b: gün batımı 0-1, g: gece 0-1, s: güneşin yolu 0-1 } */
+  var H = G(), d = H.day, DL = H.v('DAY_LEN') || 300, p = d.phase === 'intro' ? 0 : d.t / DL;
+  if (!H.started) return { b: 0, g: 0, s: 0 };
+  if (d.phase === 'closing' || d.phase === 'summary') return { b: 1, g: d.phase === 'summary' ? 1 : Math.min(1, (d.ph || 0) / 7), s: 1 };
+  if (p < 0.1) return { b: 0.7 * (1 - p / 0.1), g: 0, s: 0 };
+  return { b: p > 0.64 ? Math.min(1, (p - 0.64) / 0.2) : 0, g: 0, s: p > 0.64 ? (p - 0.64) / 0.36 : 0 };
+}
+var GH = null;
 function glints(r, h, seed, deep) {
   var n = round(P * h / 360), TR = C('#1d5d80'), CR = C('#a4daea'), HI = C('#e6f6fa'), WH = C('#ffffff');
   for (var i = 0; i < n; i++) {
@@ -203,6 +248,23 @@ function buildSmall() {
   return o;
 }
 function small() { return need('small' + G().K, buildSmall, true); }
+function gokKat(ad, gece, al, h0, W, WK, K) {
+  var g = G().ctx, s = need(ad + K, buildGok.bind(null, gece)), ga = g.globalAlpha; if (!s) return;
+  g.globalAlpha = ga * al;
+  if (h0 - SKYH > 0) { g.fillStyle = gece ? '#141c38' : '#4a5a9c'; g.fillRect(0, 0, W, h0 - SKYH); }
+  for (var x = 0; x < WK; x += P) put(s, x, (h0 - SKYH) * K);
+  g.globalAlpha = ga;
+}
+var GNX = 0;                                            /* güneşin / ayın ekrandaki yeri (sanat pikseli) */
+function gokAksam(h0, W, WK, K) {
+  var g = G().ctx, ga = g.globalAlpha, s;
+  gokKat('gokb', 0, GH.b * 0.9, h0, W, WK, K);
+  if (GH.g > 0.02) gokKat('gokg', 1, GH.g * 0.95, h0, W, WK, K);
+  GNX = round(W * 0.62 - G().camX * 0.05);
+  if (GH.s > 0 && GH.g < 0.9) { s = need('gunes' + K, buildGunes.bind(null, 0)); if (s) { g.globalAlpha = ga * Math.min(1, GH.b * 1.6) * (1 - GH.g); put(s, GNX * K + s.ox, round((h0 - 46 + GH.s * 40) * K) + s.oy); } }
+  if (GH.g > 0.1) { s = need('ay' + K, buildGunes.bind(null, 1)); if (s) { g.globalAlpha = ga * GH.g; put(s, round(W * 0.3 * K) + s.ox, round((h0 - 32 - GH.g * 12) * K) + s.oy); } }
+  g.globalAlpha = ga;
+}
 HKA.drawSea = function () {
   var H = G(), K = H.K;
   budgetEnd = now() + BUDGET;
@@ -223,6 +285,8 @@ HKA.drawSea = function () {
       s = SM.cloud[i];
       put(s, round(cx * K) + s.ox, cy * K + s.oy);
     }
+    GH = window.HK_LIT_OFF ? { b: 0, g: 0, s: 0 } : gokHal();
+    if (GH.b > 0.02) gokAksam(h0, W, WK, K);
     for (i = 0; i < SGULLS.length; i++) {
       var sg = SGULLS[i], gy = h0 - sg[1] + round(sin(t * 0.5 + sg[2]) * 2);
       if (gy < -4 || gy > HH) continue;
@@ -242,6 +306,12 @@ HKA.drawSea = function () {
     for (y = yD + jr * Q; y < HK; y += Q) for (x = x0; x < WK; x += P) put(deep, x, y);
   }
   if (yS >= HK) return true;
+  if (h0 > -60 && GH && GH.b > 0.15 && GH.s > 0) {       /* suda ışık yolu (alçak güneş, sonra ay) */
+    var yk = floor(t * 3) % 3, ga = g.globalAlpha, yl;
+    if (GH.g < 0.9 && (yl = need('yol0' + yk + K, buildYol.bind(null, 0, yk)))) { g.globalAlpha = ga * Math.min(1, GH.b) * (1 - GH.g) * 0.9; put(yl, GNX * K + yl.ox, yS + yl.oy); }
+    if (GH.g > 0.1 && (yl = need('yol1' + yk + K, buildYol.bind(null, 1, yk)))) { g.globalAlpha = ga * GH.g * 0.9; put(yl, round(W * 0.3 * K) + yl.ox, yS + yl.oy); }
+    g.globalAlpha = ga;
+  }
   /* parıltılar: dünyaya bağlı hücreler, üçte biri bir anda yanıp söner */
   var CW = 48, CH = 22, cox = H.camOX, r0 = max(0, floor((-h0 - 4) / CH)), r1 = floor((HH - h0) / CH) + 1;
   var c0 = floor(-cox / CW) - 1, c1 = floor((W - cox) / CW) + 1;
@@ -407,6 +477,11 @@ function isikKiyi(s) {
     i = (y * s.w + x) * 4; h = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
     var cam = d[i + 3] > 200 && (h === 0x6e8fa0 || h === 0xa8c4d0 || (h === 0x4a3e30));
     if (cam && (h === 0x4a3e30 || hash(x >> 3, 5) > 0.22)) { d[i] = 255; d[i + 1] = h === 0xa8c4d0 ? 236 : 206; d[i + 2] = h === 0xa8c4d0 ? 170 : 104; d[i + 3] = 255; } else d[i + 3] = 0;
+  }
+  var o = new Uint8ClampedArray(d), dx, dy;                                       /* camın çevresine sıcak hale */
+  for (y = 3; y < s.h - 3; y++) for (x = 3; x < s.w - 3; x++) {
+    i = (y * s.w + x) * 4; if (o[i + 3] !== 255) continue;
+    for (dy = -3; dy <= 3; dy++) for (dx = -3; dx <= 3; dx++) { var q = i + (dy * s.w + dx) * 4, m = 150 - (dx * dx + dy * dy) * 14; if (o[q + 3] !== 255 && m > d[q + 3]) { d[q] = 255; d[q + 1] = 170; d[q + 2] = 80; d[q + 3] = m; } }
   }
   g.putImageData(id, 0, 0); return { cv: cv, ox: s.ox, oy: s.oy, w: s.w, h: s.h };
 }
