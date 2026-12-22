@@ -88,7 +88,7 @@ var STR = {
     envUp1: '🌿 Liman canlanıyor: yol çakıl oldu, ağaçlar yeşeriyor', envUp2: '🪨 Yol arnavut kaldırımı oldu, sahil toparlandı',
     envUp3: '🌺 Liman pırıl pırıl: çiçekler açtı, yola fenerler dikildi',
     specComing: 'Özel bir müşteri geliyor...', parComing: 'Tanıdık bir yüz geliyor… ya da öyle sanıyorsun!', daySpec: 'Özel müşteriler',
-    custTitle: '📖 MÜŞTERİ DEFTERİ', custSub: 'Koya gelen herkes. Görmediğin kara gölge, adını söylemeyen ?????. Siparişini bitir, adını öğren.', custStory: 'HİKÂYE', custSpec: 'ÖZEL', custTypes: 'TİPLER', custAll: 'MÜŞTERİ', custAllSub: 'Koya {n} farklı müşteri geldi. {a} koylu tipi, bir de {c} ülkeden {l} kılıkta yolcu gelebilir.', custHi: '“{h}!” diye selam verdi.', custMore: 'DAHA GÖSTER ({n})', custTap: 'Bir karta dokun.', custNever: 'Henüz koya gelmedi.', custNoName: 'Adını henüz söylemedi. Siparişini tamamla, kendini tanıtsın. Mesleği, konuşmasını bitirince belli olur.', custVisits: 'Kaç kez geldi: {n}', custServed: 'Servis edilen: {n}', custTypeD: 'Sipariş {a}–{b} · sabır {p} sn · fiyat ×{m}', custStoryD: 'Dipteki Söz hikâyesinin bir parçası.', custNewName: '📖 Deftere yazıldı: {n}',
+    custTitle: '📖 MÜŞTERİ DEFTERİ', custSub: 'Koya gelen herkes. Görmediğin kara gölge, adını söylemeyen ?????. Siparişini bitir, adını öğren.', custStory: 'HİKÂYE', custSpec: 'ÖZEL', custTypes: 'TİPLER', custAll: 'MÜŞTERİ', custAllSub: '{a} koylu tipi ve {l} yolcu kılığı. Yolcu kartına dokun, hangi ülkelerden geldiğini gör.', custCn: '{n}/{m} ülke', custHi: '“{h}!” diye selam verdi.', custMore: 'DAHA GÖSTER ({n})', custTap: 'Bir karta dokun.', custNever: 'Henüz koya gelmedi.', custNoName: 'Adını henüz söylemedi. Siparişini tamamla, kendini tanıtsın. Mesleği, konuşmasını bitirince belli olur.', custVisits: 'Kaç kez geldi: {n}', custServed: 'Servis edilen: {n}', custTypeD: 'Sipariş {a}–{b} · sabır {p} sn · fiyat ×{m}', custStoryD: 'Dipteki Söz hikâyesinin bir parçası.', custNewName: '📖 Deftere yazıldı: {n}',
     termsAsk: 'Skor tablosu herkese açıktır. İşletme ve karakter adının görünmesi için Topluluk Kuralları\'nı kabul etmelisin: küfür, nefret, taciz, kişisel bilgi ve reklam yok. Uygunsuz adlar bildirilebilir ve kaldırılır.', termsAccept: 'KABUL EDİYORUM', termsLater: 'ŞİMDİ DEĞİL', termsThanks: 'Teşekkürler! Adın skor tablosunda.', termsChk: 'Topluluk Kuralları\'nı ve Kullanım Koşulları\'nı kabul ediyorum', termsLink: 'Oku', repMenu: 'Bu oyuncu için seçenekler', repTitle: 'Bu ad hakkında', repSub: 'Uygunsuz bir ad mı gördün? Bildir; inceleyip kaldırırız. Gizlersen bu cihazda bir daha görmezsin.', repBtn: '🚩 BİLDİR VE GİZLE', repHide: '🚫 YALNIZ GİZLE', repThanks: 'Bildirdin, teşekkürler. İnceleyeceğiz.', repLimit: 'Bugün çok bildirim gönderdin; satır gizlendi.', repOffline: 'Bildirim gönderilemedi (bağlantı yok); satır bu cihazda gizlendi.', repHidN: '{n} oyuncu gizli · göster', termsBtn: '📜 Topluluk Kuralları', lineIng: '{d} malzemesi (tezgâhta satılmaz, mutfağa gider)', mxCreditF: 'veresiye', mxCredit: 'Muhtar veresiye aldı: yarın sabah {v} ödeyecek', mxCreditPay: 'Muhtar borcunu ödedi: +{v}', mxHoron: '🎻 Horon başladı! 15 sn kimse sabırsızlanmıyor', mxLive: '🎥 Canlı yayın! 30 sn: her satış itibar, kaçan müşteri kayıp', mxFcast: '⚓ Kaptan: "Yarın {e} var, hazırlıklı ol." Yarın ağlar biraz daha hızlı dolar', mxReviewUp: '📝 Sedef Hanım beğendi: yarın daha çok müşteri gelecek', mxStrict: '🧐 Bay Hesapçı şikâyet etti', mxSouv: '🧳 Mehmet Amca bir hatıra bıraktı: {n}', mxSouvCash: '🧳 Mehmet Amca döviz bıraktı: +{v}', dayInsp: 'Gizli müfettiş', inspGood: 'Temiz rapor (kaçan %{r}): +{v}', inspBad: 'Olumsuz rapor (kaçan %{r}): −{v} ceza', helpGot: 'ANLADIM', helpReset: '💡 Sekme ipuçlarını yeniden göster', helpResetD: 'İpuçları sıfırlandı: her sekme ilk açılışta yeniden anlatılacak',
     storyName: 'Dipteki Söz', storyNext: 'Sıradaki: Gün {d} · {t} — bir koy sakini tezgâhına gelecek', storyFin: 'Hikâye tamamlandı. Unvan: Dipteki Sözün Bekçisi', storyBer: 'Bereket Ölçeri', storyBerD: 'ağ verimi {p}%', storyBuffs: 'Kalıcı etkiler', storyFaces: 'Koyun yüzleri', storyDone: '✦ Dipteki Söz tamamlandı: Dipteki Sözün Bekçisi',
     perBook: 'Yolcu Defteri: dünyadan müşteriler', perBookD: 'Dünyanın dört bir yanından yolcular uğrar; tezgâha varınca kendi dilinde selam verirler', rareBook: 'Nadir Balık Defteri', rareBookD: 'Ağlardan arada bir nadir balık çıkar; mevsiminde iki kat sık', rareHint: 'Henüz görülmedi · {a} ağlarında', rareFirst: '★ Nadir balık: {n}! Deftere işlendi ({c}/{t}) · +{v}', rareAgain: '★ Yine {n}! +{v}', albMet: 'Tanıştığın özel müşteriler', albLeft: 'Henüz tanışmadığın {n} kişi daha var — her gün 2 özel müşteri gelir.', albNone: 'Henüz kimseyle tanışmadın. Her gün 2 özel müşteri gelir.', albFav: 'Sevdiği',
@@ -305,7 +305,7 @@ var STR = {
     envUp1: '🌿 The harbor comes alive: gravel road, trees turning green', envUp2: '🪨 The road is cobbled now, the shore tidied up',
     envUp3: '🌺 The harbor shines: flowers bloom, lamps line the road',
     specComing: 'A special customer is coming...', parComing: 'A familiar face is coming… or so you think!', daySpec: 'Special customers',
-    custTitle: '📖 CUSTOMER BOOK', custSub: 'Everyone who visits the cove. Unseen are shadows; those who haven\'t told their name are ?????. Finish their order to learn it.', custStory: 'STORY', custSpec: 'SPECIAL', custTypes: 'TYPES', custAll: 'GUESTS', custAllSub: '{n} different customers so far. {a} local types can come, plus travelers from {c} countries in {l} outfits.', custHi: 'Greeted you with “{h}!”', custMore: 'SHOW MORE ({n})', custTap: 'Tap a card.', custNever: 'Hasn\'t visited the cove yet.', custNoName: 'Hasn\'t told you their name yet. Complete their order and they\'ll introduce themselves. Their job shows once they finish talking.', custVisits: 'Visits: {n}', custServed: 'Served: {n}', custTypeD: 'Order {a}–{b} · patience {p}s · price ×{m}', custStoryD: 'Part of The Promise Below.', custNewName: '📖 Added to the book: {n}',
+    custTitle: '📖 CUSTOMER BOOK', custSub: 'Everyone who visits the cove. Unseen are shadows; those who haven\'t told their name are ?????. Finish their order to learn it.', custStory: 'STORY', custSpec: 'SPECIAL', custTypes: 'TYPES', custAll: 'GUESTS', custAllSub: '{a} local types and {l} traveler outfits. Tap a traveler to see which countries have visited.', custCn: '{n}/{m} countries', custHi: 'Greeted you with “{h}!”', custMore: 'SHOW MORE ({n})', custTap: 'Tap a card.', custNever: 'Hasn\'t visited the cove yet.', custNoName: 'Hasn\'t told you their name yet. Complete their order and they\'ll introduce themselves. Their job shows once they finish talking.', custVisits: 'Visits: {n}', custServed: 'Served: {n}', custTypeD: 'Order {a}–{b} · patience {p}s · price ×{m}', custStoryD: 'Part of The Promise Below.', custNewName: '📖 Added to the book: {n}',
     termsAsk: 'The leaderboard is public. To show your business and character names you must accept the Community Rules: no profanity, hate, harassment, personal information or advertising. Inappropriate names can be reported and are removed.', termsAccept: 'I ACCEPT', termsLater: 'NOT NOW', termsThanks: 'Thanks! Your name is on the leaderboard.', termsChk: 'I accept the Community Rules and Terms of Use', termsLink: 'Read', repMenu: 'Options for this player', repTitle: 'About this name', repSub: 'Saw an inappropriate name? Report it and we will review and remove it. Hide it and you will not see it on this device again.', repBtn: '🚩 REPORT AND HIDE', repHide: '🚫 JUST HIDE', repThanks: 'Reported, thank you. We will review it.', repLimit: 'You sent many reports today; the row is hidden.', repOffline: 'Could not send the report (offline); the row is hidden on this device.', repHidN: '{n} players hidden · show', termsBtn: '📜 Community Rules', lineIng: 'ingredient for {d} (not sold at a stall, goes to the kitchen)', mxCreditF: 'on credit', mxCredit: 'The headman bought on credit: he\'ll pay {v} tomorrow morning', mxCreditPay: 'The headman paid his debt: +{v}', mxHoron: '🎻 Horon time! For 15 s nobody gets impatient', mxLive: '🎥 Live broadcast! 30 s: each sale earns reputation, each lost customer costs', mxFcast: '⚓ The captain: "Tomorrow brings {e}, be ready." Nets fill a little faster tomorrow', mxReviewUp: '📝 Critic Sedef liked it: more customers tomorrow', mxStrict: '🧐 Mr. Tally filed a complaint', mxSouv: '🧳 Uncle Mehmet left a keepsake: {n}', mxSouvCash: '🧳 Uncle Mehmet left some foreign cash: +{v}', dayInsp: 'Secret inspector', inspGood: 'Clean report ({r}% lost): +{v}', inspBad: 'Bad report ({r}% lost): −{v} fine', helpGot: 'GOT IT', helpReset: '💡 Show tab tips again', helpResetD: 'Tips reset: each tab will explain itself again on first open',
     storyName: 'The Promise Below', storyNext: 'Next: Day {d} · {t} — someone from the cove will visit your stall', storyFin: 'Story complete. Title: Keeper of the Promise Below', storyBer: 'Bounty Gauge', storyBerD: 'net yield {p}%', storyBuffs: 'Permanent effects', storyFaces: 'Faces of the cove', storyDone: '✦ The Promise Below complete: Keeper of the Promise Below',
     perBook: 'Traveler Log: guests from around the world', perBookD: 'Travelers from all over the world drop by and greet you in their own language at the stall', rareBook: 'Rare Fish Log', rareBookD: 'Nets now and then bring up a rare fish; twice as often in its season', rareHint: 'Not seen yet · in {a} nets', rareFirst: '★ Rare fish: {n}! Logged ({c}/{t}) · +{v}', rareAgain: '★ Another {n}! +{v}', albMet: 'Special customers you\'ve met', albLeft: '{n} more to meet — 2 special customers visit every day.', albNone: 'You haven\'t met anyone yet. 2 special customers visit every day.', albFav: 'Loves',
@@ -6471,6 +6471,8 @@ function perFit(pq, face) {
   return o;
 }
 function perCount() { var q = perQ(), n = 0, k; for (k in q) n++; return n; }
+function perLooks() { var o = {}, q = perQ(), k, p2; for (k in q) { p2 = k.split('.'); (o[p2[1]] = o[p2[1]] || []).push(p2[0]); } return o; }   /* kılık → gelen ülkeler (eskiden yeniye) */
+function perLookN() { return Object.keys(perLooks()).length; }
 function perTotal() { return PER_C.length * PER_L.length; }
 function perSave() { return Object.keys(perQ()).slice(0, 6000); }
 function perLoad(a) {
@@ -10040,7 +10042,7 @@ function renderTab() {
       var pqq = perQ(), byC = {};
       for (var pk in pqq) { var cc = pk.split('.')[0]; byC[cc] = (byC[cc] || 0) + 1; }
       var cl = PER_C.filter(function (c) { return byC[c.id]; }).map(function (c) { return NM(c.n) + ' ' + byC[c.id]; });
-      h += row('🌍', T('perBook'), cl.length ? escH(cl.join(' · ')) : T('perBookD'), perCount() + '/' + perTotal());
+      h += row('🌍', T('perBook'), cl.length ? escH(cl.join(' · ')) : T('perBookD'), perLookN() + '/' + PER_L.length);
     }
     if (!window.HK_RARE_OFF) {                     /* v2.29: Nadir Balık Defteri */
       var rq = rareQ();
@@ -15720,20 +15722,23 @@ function renderCustBook() {
   var D = custBookData(), per = !window.HK_PER_OFF, tabs = [['story', T('custStory'), D.story], ['spec', T('custSpec'), D.spec], ['type', T(per ? 'custAll' : 'custTypes'), D.type]];
   if (!storyOn() && custTab === 'story') custTab = 'spec';
   el.custTitle.textContent = T('custTitle'); el.custGo.textContent = T('ok');
-  el.custSub.textContent = per && custTab === 'type' ? T('custAllSub', { a: CUST.length, c: PER_C.length, l: PER_L.length, n: perCount() + D.type.filter(function (e) { return e.known; }).length }) : T('custSub');
+  el.custSub.textContent = per && custTab === 'type' ? T('custAllSub', { a: CUST.length, c: PER_C.length, l: PER_L.length }) : T('custSub');
   el.custTabs.innerHTML = tabs.filter(function (q) { return q[0] !== 'story' || storyOn(); }).map(function (q) {
     var k = q[2].filter(function (e) { return e.known; }).length, n = q[2].length;
-    if (per && q[0] === 'type') { k += perCount(); n += perTotal(); }         /* v2.29.1: yolcular da bu sayaçta */
+    if (per && q[0] === 'type') { k += perLookN(); n += PER_L.length; }         /* v2.29.2: sayaç gerçek tip sayısı (koylu tipi + kılık); ülkeler kartın içinde */
     return '<button class="tab' + (q[0] === custTab ? ' on' : '') + '" data-c="' + q[0] + '">' + q[1] + ' <small>' + k + '/' + n + '</small></button>';
   }).join('');
   /* v2.29.1: müşteri sekmesi — önce görülenler (yolcular yeniden eskiye, sonra koylular), sonra henüz gelmeyenlerin gölgeleri.
      Portreler sayfa sayfa çizilir (40'ar), binlerce kart birden kurulmaz. */
   var list = D[custTab], more = 0;
   if (per && custTab === 'type') {
-    var seenL = {}, ids = Object.keys(perQ()).reverse();
-    var L1 = ids.map(function (id) { var pq = perOf({ per: perById(id) }); seenL[pq.l.id] = 1; return { id: id, pq: pq, seen: true, known: true, n: NM(pq.l.n), job: NM(pq.c.n), cnt: 0, d: T('custHi', { h: pq.c.hi }) }; });
-    list = L1.concat(D.type.filter(function (e) { return e.seen; }), D.type.filter(function (e) { return !e.seen; }),
-      PER_L.filter(function (l) { return !seenL[l.id]; }).map(function (l) { return { id: l.id, pq: { c: PER_C[0], l: l, id: 'tr.' + l.id }, seen: false, known: false, n: '', job: '', cnt: 0, d: '' }; }));
+    var LK = perLooks(), sira = Object.keys(perQ()).reverse().map(function (id) { return id.split('.')[1]; }).filter(function (l, i, a) { return a.indexOf(l) === i; });
+    var kart = function (lid) {                                                /* kılık başına tek kart: resmi en son gelen ülkenin hâli */
+      var cs = LK[lid] || [], pq = perOf({ per: perById((cs[cs.length - 1] || 'tr') + '.' + lid) });
+      return { id: lid, pq: pq, look: lid, seen: !!cs.length, known: !!cs.length, n: NM(pq.l.n), job: cs.length ? T('custCn', { n: cs.length, m: PER_C.length }) : '', cnt: 0, d: '' };
+    };
+    list = sira.map(kart).concat(D.type.filter(function (e) { return e.seen; }), D.type.filter(function (e) { return !e.seen; }),
+      PER_L.filter(function (l) { return !LK[l.id]; }).map(function (l) { return kart(l.id); }));
     more = Math.max(0, list.length - custShow); list = list.slice(0, custShow);
   }
   var h = '';
@@ -15752,12 +15757,33 @@ function renderCustBook() {
   });
   el.custGrid.onclick = function (ev) {
     if (ev.target.closest('.ccmore')) { var sc = el.custScr.querySelector('.card'), y = sc.scrollTop; custShow += CUST_PAGE; sfx.tap(); renderCustBook(); sc.scrollTop = y; return; }
+    var pn = ev.target.closest('.ccpan'), uc = ev.target.closest('.uc');
+    if (pn) { if (uc && uc.dataset.h) { sfx.tap(); pn.querySelector('.uhi').textContent = uc.dataset.h; } else if (!uc) { sfx.tap(); custPanel(null); } return; }
     var c = ev.target.closest('.cc'); if (!c) return;
     var e = list[+c.dataset.i]; sfx.tap();
+    if (e.look && e.seen) { custPanel(c.classList.contains('open') ? null : c, e); return; }
+    custPanel(null);
     el.custDet.innerHTML = !e.seen ? escH(T('custNever')) : !e.known ? '<b>?????</b> · ' + escH(e.job) + '<br>' + escH(T('custNoName'))
       : '<b>' + escH(e.n) + '</b>' + (e.job ? ' · ' + escH(e.job) : '') + '<br>' + escH(e.d) + (e.cnt ? '<br>' + escH(T(custTab === 'type' ? 'custServed' : 'custVisits', { n: e.cnt })) : '');
   };
   el.custTabs.onclick = function (ev) { var b = ev.target.closest('.tab'); if (!b) return; custTab = b.dataset.c; custShow = CUST_PAGE; sfx.tap(); renderCustBook(); };
+}
+
+/* v2.29.2 — KILIK KARTI: dokununca altında açılır; o kılığın 33 ülkedeki hâlleri (gelenler resmiyle, gelmeyenler gölge). Portreler yalnız açılınca çizilir. */
+function custPanel(card, e) {
+  var o = el.custGrid.querySelector('.ccpan'), a = el.custGrid.querySelector('.cc.open');
+  if (o) o.remove(); if (a) a.classList.remove('open');
+  if (!card) return;
+  var got = perLooks()[e.look] || [], L = PER_C.filter(function (c) { return got.indexOf(c.id) >= 0; }).concat(PER_C.filter(function (c) { return got.indexOf(c.id) < 0; }));
+  var d = document.createElement('div'); d.className = 'ccpan';
+  d.innerHTML = '<div class="uhd"><b>' + escH(e.n) + '</b><span>' + got.length + '/' + PER_C.length + '</span><i>✕</i></div><div class="ugr">' + L.map(function (c) {
+    var g = got.indexOf(c.id) >= 0;
+    return '<div class="uc' + (g ? '' : ' no') + '" data-h="' + (g ? escH(NM(c.n) + ' · ' + T('custHi', { h: c.hi })) : '') + '"><canvas width="40" height="46"></canvas><small>' + escH(NM(c.n)) + '</small></div>';
+  }).join('') + '</div><div class="uhi">' + T('custTap') + '</div>';
+  card.classList.add('open'); card.after(d);
+  var cv = d.querySelectorAll('canvas');
+  L.forEach(function (c, i) { custPortrait(cv[i], perFit({ c: c, l: e.pq.l, id: c.id + '.' + e.look }, 1), got.indexOf(c.id) < 0); });
+  if (d.scrollIntoView) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 /* Liman menüsü › Albüm: hikâye satırları */
