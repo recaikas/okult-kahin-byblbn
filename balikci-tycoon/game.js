@@ -3036,6 +3036,7 @@ function endDay() {
     wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0), wait: counters.reduce(function (a, c) { return a + trayValue(c); }, 0),
     yz: day.st.yz || [], next: isMarketDay(day.n + 1), auc: auc, wx: day.st.wx ? 1 : 0, combo: day.st.combo | 0   /* v2.26: lodos/yağmur günü · v2.28: en uzun seri */
   };
+  if (NET.on && NET.dn === day.n) day.last.net = [NET.trips, NET.cash];   /* v2.31 */
   day.last.dj = djDayEnd();                        /* v2.28: Günün İşleri (sakin gün işi gün sonunda biter) */
   day.last.pet = petDayEnd();                      /* v2.18-deneme: hayvanların mama ücreti */
   day.last.rent = rentDayEnd();                    /* v2.24-deneme: dükkân kirası (kapalı olsa da) */
@@ -10501,6 +10502,7 @@ function showDayCard() {
   if (L.top) h += dayRow('🏆', T('dayTop'), NM(FISH[L.top.f].n) + ' ×' + L.top.n);
   if (L.out) h += dayRow('⚠️', T('dayOut'), NM(FISH[L.out.f].n) + ' ' + fmtDur(L.out.t));
   if (L.auc) h += dayRow('🔔', T('dayAuction'), L.auc.n + ' × ' + money(L.auc.v), 'g');
+  if (L.net && L.net[0]) h += dayRow('🚚', T('dsNet', { n: L.net[0] }), '+' + money(L.net[1]), 'g');   /* v2.31 */
   if (L.spec && L.spec.length) h += dayRow('⭐', T('daySpec'), escH(L.spec.join(', ')));
   if (L.pet) h += dayRow('🐾', T('petDayRow'), petDayTxt(L.pet), L.pet.fee > 0 ? 'r' : '');   /* v2.18-deneme */
   if (L.rent) h += dayRow('🏠', T('dayRent', { n: L.rent.l.length }), '−' + money(L.rent.tot) + (L.rent.paid < L.rent.tot ? ' ' + T('rentShort') : ''), 'r');   /* v2.24 */
@@ -11507,7 +11509,8 @@ var HOLD_TIERS = [
    PİYASA MOTORU (§4, §5, §10-§14, §21)
    ========================================================= */
 var M = null;
-function cdef(id) { for (var i = 0; i < COMPANIES.length; i++) if (COMPANIES[i].id === id) return COMPANIES[i]; return null; }
+var CO_KOY = { id: 'koy', n: { tr: 'Hamsi Koyu', en: 'Hamsi Koyu' }, col: '#2a4c7d', br: { n: 'Hamsi Koyu', p: { tr: 'Lojistik', en: 'Logistics' }, e: ['o', '#2a4c7d', '#dfeaf0', '#ffc93c', '..........###..#.#####.##g#########.######.#####.#..###..#......'], t: { tr: '', en: '' } } };   /* v2.31: kendi kamyonetimiz */
+function cdef(id) { for (var i = 0; i < COMPANIES.length; i++) if (COMPANIES[i].id === id) return COMPANIES[i]; return id === 'koy' ? CO_KOY : null; }
 function cst(id) { for (var i = 0; i < M.co.length; i++) if (M.co[i].id === id) return M.co[i]; return null; }
 function newMarket() {
   return {
@@ -11597,6 +11600,7 @@ function updateMarket(dt) {
   M.t = day.t;                    /* v1.2: borsa günü = oyun günü, closeDay gün geçişinde */
   mktTick(Math.min(MKT_N, Math.floor(marketProgress() * MKT_N)));
   updateContracts(dt);
+  netTick(dt);                    /* v2.31: lojistik ağı */
 }
 var CYCLES = ['expand', 'normal', 'slow', 'recover'];
 var CYCLE_SEC = { expand: ['tour', 'resto', 'proc', 'log'], slow: ['tour', 'resto', 'whole'], recover: ['yard', 'mach', 'fleet'] };
@@ -12137,7 +12141,7 @@ var CO_INFO = {
         t: { tr: 'Kahvaltıyı kendin yapar, çarşafı kendin toplar, çöpü de atarsın. Yine de "evimiz gibi" diye beş yıldız verirsin.', en: 'You make the breakfast, strip the bed and take out the rubbish. Then you give five stars because it felt like home.' } } ] }
 };
 function brandIx(o) { var k = (o.ty || '') + (o.k || '') + (o.f || ''), h = 0, i; for (i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return (h >>> 3) % 2; }
-function coBrand(co, i) { return (CO_INFO[co] || CO_INFO.kuzey).br[i | 0]; }
+function coBrand(co, i) { return co === 'koy' ? CO_KOY.br : (CO_INFO[co] || CO_INFO.kuzey).br[i | 0]; }
 function brandIn(sh, x, y) {                                          /* 16×16 amblem biçimi */
   var dx = Math.abs(x - 7.5), dy = Math.abs(y - 7.5);
   if (sh === 'o') return dx * dx + dy * dy <= 60;
@@ -12251,7 +12255,7 @@ var REP = {
   ada:     { n: 'Vahap', r: { tr: 'Toptancı', en: 'Wholesaler' }, o: { fez: '#8a1e28', vest: '#7b5ea7', coat: '#f0e6d0', coat2: '#d8c8a8', must: true, belly: 1, skin: 1, hair: '#2a1c12' }, s: { tr: 'Matkap yanında peynir de alır mısın?', en: 'Some cheese with that drill?' } },
   mercan:  { n: 'Bahar', r: { tr: 'Turizm müdürü', en: 'Tourism manager' }, o: { sunHat: '#f4e8c8', shades: true, coat: '#d4a029', coat2: '#f0c860', hairStyle: 2, skin: 1, hair: '#6a3a1c' }, s: { tr: 'Bir oda kaldı! Şaka. Belki de değil.', en: 'One room left! Just kidding. Maybe not.' } }
 };
-var OFF = { market: 'all', ctr: 'all', co: 'gun' };
+var OFF = { market: 'all', ctr: 'all', co: 'gun', toptan: 'depo' };
 function repPic(id) { var q = REP[id], o = { pants: '#2a3442' }, k; for (k in q.o) o[k] = q.o[k]; o.skin = PAL.skin[q.o.skin]; o.face = 1; return facePic('r' + id, o, 26).replace('class="yuz"', 'class="yuz rep"'); }
 function repSay(c) {
   var i, a, wh = secWhisper(c);
@@ -12268,7 +12272,7 @@ function ofLadder(v, L) {
     '<ul class="ldl">' + L.map(function (q) { return '<li' + (v >= q[0] ? ' class="on"' : '') + '><b>' + q[1] + '</b>' + q[2] + '</li>'; }).join('') + '</ul>';
 }
 function ofBadges() {
-  var n = { co: M.boardQ.length, ctr: M.active.length, hold: M.privOffer ? 1 : 0 };
+  var n = { co: M.boardQ.length, ctr: M.active.length, hold: M.privOffer ? 1 : 0, toptan: NET.on ? NET.tr.filter(function (q) { return q.st !== 'home'; }).length : 0 };
   Array.prototype.forEach.call(document.querySelectorAll('#ofTabs .tab'), function (b) { var v = n[b.dataset.t] || 0; v = v ? '' + v : ''; if ((b.dataset.n || '') !== v) { if (v) b.dataset.n = v; else b.removeAttribute('data-n'); } });
 }
 function ofMarket() {
@@ -12452,7 +12456,7 @@ function renderOffice() {
   if (body._h === h && body._t === ofTab) return;                        /* v2.31: değişen bir şey yoksa ekran yeniden kurulmaz (saniyede bir çağrılır) */
   var top = body._t === ofTab ? body.scrollTop : 0;
   body.innerHTML = PX(h); body._h = h; body._t = ofTab; body.scrollTop = top;
-  if (ofTab === 'toptan') depoDraw(body);
+  if (ofTab === 'toptan') { depoDraw(body); netDraw(body); netBind(body); }
   if (ofTab === 'hold') holdDraw(body);
   /* olaylar */
   Array.prototype.forEach.call(body.querySelectorAll('.crow[data-c]'), function (r) {
@@ -13870,6 +13874,7 @@ function reserveWant(it, m, w) {
   var k = itemKey(it), have = (DEPOT.shelf[k] || 0) + (w ? carryKeyCount(w, k) : 0);
   for (var i = 0; i < workers.length; i++) if (workers[i] !== w && workers[i].role === 'depocu') have += carryKeyCount(workers[i], k);
   var res = ctrReserve(k);
+  res += netWant(k);                                             /* v2.31: lojistik ağı için yedek */
   return have < DEPOT_RESERVE + res && matKeyCount(m, k) >= (have < res ? 2 : 3);
 }
 function depotPickable(m, w) { return function (it) { return isSurplus(it) || reserveWant(it, m, w); }; }
@@ -14991,7 +14996,9 @@ function depoDraw(body) {
 }
 function toptanHtml() {
   var h = '', ks = toptanKeys(), i, first = LINES.length ? LINES[0].f : 'hamsi';
-  if (!DEPOT.lvl) return '<div class="empty">' + T('tpNoDepot') + '</div>';
+  if (!window.HK_NET_OFF) h += ofChips('toptan', [['depo', T('ntDepo')], ['ag', T('ntT') + (NET.on ? '' : ' (' + netReq().filter(function (q) { return q[0]; }).length + '/3)')]]);   /* v2.31 */
+  if (OFF.toptan === 'ag' && !window.HK_NET_OFF) return h + netHtml();
+  if (!DEPOT.lvl) return h + '<div class="empty">' + T('tpNoDepot') + '</div>';
   h += depoH() + '<div class="nday">' + T('tpT') + '</div>';
   h += '<div class="crow" style="cursor:default"><div class="nm"><b>' + T('tpHead', { n: NM(FISH[first].n).toLowerCase(), v: fmtDec1(toptanUnit('fish|' + first)), a: toptanArrow() }) + '</b>' +
     '<small>' + T('tpKur', { k: fmtKur(toptanKur()) }) + ' • ' + T('tpLeft', { a: toptanLeft(), b: toptanMax() }) + '</small></div></div>';
@@ -15010,9 +15017,266 @@ function toptanHtml() {
   h += '<div class="note">' + T('tpNote') + '</div>';
   return h;
 }
+/* =========================================================
+   v2.31 — LOJİSTİK AĞI (Ticaret Ofisi › DEPO › LOJİSTİK AĞI)
+   Dört tezgâh bölgesi kendi kendine çalışmaya başlayınca açılır; yeni bir depo ya da kasa açmaz, var olanların üstüne kurulur:
+   mal Soğuk Oda'dan (DEPOT.cold) alınır, antlaşma payına (ctrReserve) dokunulmaz, kamyonet antlaşma kamyonetinin yolundan geçer.
+   Oyuncunun kararları: hangi kasabanın yolu açılsın, hangi kamyonet nereye ne götürsün, depodaki mal önce kime gitsin,
+   parayı yeni kamyonete mi, kasaya mı, soğutucuya mı koysun. Kasaba mala doydukça fiyatı düşer, aç kaldıkça yükselir.
+   Kayıt: DEPOT ek kaydında `net`. window.HK_NET_OFF = 1 kapatır.
+   ========================================================= */
+var NET_T = [
+  { id: 'ova', x: 50, y: 88, d: 50, m: 1.5, cap: 40, c: 0, n: { tr: 'Ovaköy', en: 'Plainville' }, lk: { tr: 'fileto sever', en: 'likes fillets' }, like: function (it) { return it.k === 'fileto'; }, road: [[24, 46], [30, 64], [50, 86]] },
+  { id: 'yayla', x: 62, y: 48, d: 70, m: 1.7, cap: 28, c: 0, n: { tr: 'Karlı Yayla', en: 'Snow Highland' }, lk: { tr: 'füme sever', en: 'likes smoked fish' }, like: function (it) { return it.k === 'fume'; }, road: [[24, 46], [38, 52], [46, 48], [60, 50]] },
+  { id: 'baca', x: 96, y: 106, d: 90, m: 1.75, cap: 60, c: 15000, n: { tr: 'Bacalı', en: 'Chimney Town' }, lk: { tr: 'ucuz balık sever', en: 'likes cheap fish' }, like: function (it) { return FISH[it.f].val < 22; }, road: [[24, 46], [30, 64], [50, 86], [72, 104], [94, 104]] },
+  { id: 'gar', x: 104, y: 66, d: 110, m: 2, cap: 40, c: 30000, n: { tr: 'Gar Kavşağı', en: 'Junction' }, lk: { tr: 'fileto sever', en: 'likes fillets' }, like: function (it) { return it.k === 'fileto'; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66]] },
+  { id: 'kent', x: 146, y: 94, d: 150, m: 2.4, cap: 90, c: 60000, n: { tr: 'Büyükşehir', en: 'Big City' }, lk: { tr: 'pahalı balık sever', en: 'likes fine fish' }, like: function (it) { return FISH[it.f].val >= 30; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66], [124, 82], [144, 92]] },
+  { id: 'sinir', x: 152, y: 42, d: 190, m: 2.9, cap: 34, c: 110000, n: { tr: 'Sınır Kapısı', en: 'Border Gate' }, lk: { tr: 'füme sever', en: 'likes smoked fish' }, like: function (it) { return it.k === 'fume'; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66], [122, 52], [150, 44]] }
+];
+var NET_CFG = { truck: [0, 40000, 80000, 150000], cap: [10, 16, 24], up: [14000, 32000], cool: 18000, long: 100, spoil: 0.12, fuel: 0.45, wait: 40, loy: [80, 250, 600], keep: { tez: 6, den: 2, ag: 0 }, want: { tez: 0, den: 6, ag: 14 } };
+var NET = netNew(), NETUI = { t: 'ova', k: 0 };
+function netNew() { return { on: 0, tr: [], tw: {}, pol: 'den', wish: null, dn: 0, trips: 0, cash: 0, all: 0, log: [] }; }
+function netTown(id) { for (var i = 0; i < NET_T.length; i++) if (NET_T[i].id === id) return NET_T[i]; return NET_T[0]; }
+function netTw(id) { return NET.tw[id] || (NET.tw[id] = { s: 0, tot: 0, op: netTown(id).c ? 0 : 1 }); }
+function netLoy(id) { var t = netTw(id).tot, n = 0; for (var i = 0; i < NET_CFG.loy.length; i++) if (t >= NET_CFG.loy[i]) n++; return n; }
+function netShare(co) { return !!(M && M.co && officeBuilt() && ownPct(cst(co)) >= 0.05); }
+/* ortaklık etkileri: var olan hisselerden gelir */
+var NET_PART = [['mavihat', 'ntPRoad'], ['atlas', 'ntPBox'], ['buzmar', 'ntPCold'], ['ada', 'ntPMkt']];
+function netAutoN() { var n = 0; for (var z = 0; z < 4; z++) if (zoneAuto(z)) n++; return n; }
+function netReq() { return [[netAutoN() >= 4, T('ntR1', { n: netAutoN() })], [DEPOT.lvl >= 2, T('ntR2', { n: Math.min(2, DEPOT.lvl) })], [depotRoleStaff('sevkiyat') > 0, T('ntR3')]]; }
+function netCap(q) { return NET_CFG.cap[q.lv] + (netShare('atlas') ? 2 : 0); }
+function netCool(q) { return q.cool || netShare('buzmar'); }
+function netDur(id) {
+  var t = netTown(id), d = t.d, e = season();
+  if (id === 'yayla' && e && e.id === 'kis') d *= 1.4;                    /* kar yolu yavaşlatır */
+  if (WX.vis > 0.3) d *= 1.25;
+  return d * (netShare('mavihat') ? 0.9 : 1);
+}
+function netMul(id) { var t = netTown(id), c = t.cap * (netShare('ada') ? 1.2 : 1); return (1.2 - 0.6 * clamp(netTw(id).s / c, 0, 1.2)) * (day.market ? 1.1 : 1); }
+function netUnit(q, id, k) {                                            /* kasabada tanesi kaça satılır */
+  var it = keyItem(k), t = netTown(id), v; if (!FISH[it.f]) return 0;
+  v = prodValue(it.k, it.f) * t.m * netMul(id) * (t.like(it) ? 1.15 : 1) * (1 + 0.05 * netLoy(id));
+  if (NET.wish && NET.wish.t === id && NET.wish.k === k && NET.wish.got < NET.wish.need) v *= 1.5;
+  if (t.d > NET_CFG.long && !(q && netCool(q))) v *= 1 - NET_CFG.spoil;
+  return v;
+}
+function netFuel(id) { return Math.round(netTown(id).d * NET_CFG.fuel); }
+function netAvail(k) { return Math.max(0, (DEPOT.cold[k] | 0) - ctrReserve(k) - NET_CFG.keep[NET.pol]); }
+/* Depo Hamalı ağ için ne kadar fazladan yedek tutsun (reserveWant buraya bakar) */
+function netWant(k) { if (!NET.on) return 0; for (var i = 0; i < NET.tr.length; i++) if (NET.tr[i].st === 'home' && (NET.tr[i].k === 'auto' || NET.tr[i].k === k)) return NET_CFG.want[NET.pol]; return 0; }
+function netPick(q) {                                                    /* yüklenecek mal: seçilen ürün ya da kasabada en çok edenler */
+  var cap = netCap(q), o = {}, n = 0, L = [], k;
+  for (k in DEPOT.cold) if (netAvail(k) > 0 && FISH[keyItem(k).f] && (q.k === 'auto' || q.k === k)) L.push(k);
+  L.sort(function (a, b) { return netUnit(q, q.t, b) - netUnit(q, q.t, a); });
+  for (var i = 0; i < L.length && n < cap; i++) { var a = Math.min(cap - n, netAvail(L[i])); o[L[i]] = a; n += a; }
+  return { o: o, n: n };
+}
+function netGo(q) {
+  var P = netPick(q), cap = netCap(q), k, i;
+  if (!(P.n >= cap * 0.6 || (q.w > NET_CFG.wait && P.n >= cap * 0.4))) return false;
+  for (k in P.o) for (i = 0; i < P.o[k]; i++) depotTake(k);
+  q.ld = P.o; q.n = P.n; q.st = 'go'; q.t0 = q.t; q.p = 0; q.dur = netDur(q.t); q.w = 0;
+  if (CTR_OUT.length < 2 && !window.HK_PAL_OFF) { var c = ctrPalPos(5); CTR_OUT.push({ x: c.x, y: c.y, co: 'koy|0', t: 0 }); }
+  return true;
+}
+function netSell(q) {
+  var id = q.t0, t = netTown(id), w = netTw(id), v = 0, k, n, i, l0 = netLoy(id), best = '', bn = 0;
+  for (k in q.ld) {
+    n = q.ld[k]; if (n > bn) { bn = n; best = k; }
+    for (i = 0; i < n; i++) { v += netUnit(q, id, k); w.s++; if (NET.wish && NET.wish.t === id && NET.wish.k === k && NET.wish.got < NET.wish.need) NET.wish.got++; }
+  }
+  v = Math.max(1, Math.round(v) - netFuel(id)); w.tot += q.n;
+  S.cash += v; earn(v); noteDayIncome(v); NET.trips++; NET.cash += v; NET.all += v;
+  NET.log.unshift({ d: day.n, t: id, k: best, n: q.n, v: v }); if (NET.log.length > 8) NET.log.pop();
+  sfx.coin(); toast(T('ntSold', { t: NM(t.n), n: q.n, v: money(v) }));
+  if (NET.wish && NET.wish.t === id && NET.wish.got >= NET.wish.need && !NET.wish.ok) { NET.wish.ok = 1; w.tot += 20; toast(T('ntWishOk', { t: NM(t.n) })); sfx.star(); }
+  if (netLoy(id) > l0) toast(T('ntLoyUp', { t: NM(t.n), n: netLoy(id) }));
+  q.ld = {}; q.n = 0;
+}
+function netWish() {                                                     /* her sabah bir kasaba özel bir mal arar */
+  var T0 = NET_T.filter(function (t) { return netTw(t.id).op; }), G = [], i, k;
+  for (i = 0; i < LINES.length; i++) if (!AREAS[LINES[i].z === undefined ? LINES[i].src : LINES[i].z].locked && !FISH[LINES[i].f].dish) { G.push('fileto|' + LINES[i].f); if (!AREAS[2].locked) G.push('fume|' + LINES[i].f); }
+  for (k in DEPOT.cold) if (DEPOT.cold[k] > 0 && FISH[keyItem(k).f] && G.indexOf(k) < 0) G.push(k);
+  if (!T0.length || !G.length) { NET.wish = null; return; }
+  NET.wish = { t: T0[Math.floor(Math.random() * T0.length)].id, k: G[Math.floor(Math.random() * G.length)], need: 6 + Math.floor(Math.random() * 3) * 3, got: 0, ok: 0 };
+}
+var netAcc = 0;
+function netTick(dt) {
+  if (window.HK_NET_OFF || !DEPOT.lvl) return;
+  if (!NET.on) {
+    netAcc += dt; if (netAcc < 1) return; netAcc = 0;
+    if (!netReq().every(function (q) { return q[0]; })) return;
+    NET.on = 1; NET.tr = [{ t: 'ova', k: 'auto', lv: 0, cool: 0, st: 'home', w: 0, ld: {}, n: 0 }]; OFF.toptan = 'ag';
+    toast(T('ntOpen')); sfx.levelUp(); if (M) notify(T('ntOpen'), 'mid'); save();
+  }
+  if (NET.dn !== day.n) { NET.dn = day.n; NET.trips = 0; NET.cash = 0; netWish(); }
+  NET_T.forEach(function (t) { var w = netTw(t.id); if (w.s > 0) w.s = Math.max(0, w.s - t.cap * dt / DAY_LEN * 1.15); });
+  for (var i = 0; i < NET.tr.length; i++) {
+    var q = NET.tr[i];
+    if (q.st === 'home') { q.w += dt; if (q.w > 1.5 && (q.c = (q.c || 0) + dt) > 1) { q.c = 0; netGo(q); } }
+    else { q.p += dt; if (q.p >= q.dur) { if (q.st === 'go') { netSell(q); q.st = 'back'; q.p = 0; q.dur *= 0.6; } else { q.st = 'home'; q.p = 0; q.w = 0; } } }
+  }
+}
+function netBuy(what, i) {
+  var q = NET.tr[i], c = what === 'tr' ? NET_CFG.truck[NET.tr.length] : what === 'lv' ? NET_CFG.up[q.lv] : what === 'cool' ? NET_CFG.cool : netTown(i).c;
+  if (c === undefined || S.cash < c) { sfx.bad(); toast(T('ntPoor', { v: money(c || 0) })); return false; }
+  S.cash -= c;
+  if (what === 'tr') { NET.tr.push({ t: 'yayla', k: 'auto', lv: 0, cool: 0, st: 'home', w: 0, ld: {}, n: 0 }); NETUI.k = NET.tr.length - 1; }
+  else if (what === 'lv') q.lv++; else if (what === 'cool') q.cool = 1; else { netTw(i).op = 1; toast(T('ntRoadOk', { t: NM(netTown(i).n) })); }
+  sfx.star(); save(); return true;
+}
+function netSave() {
+  if (!NET.on) return undefined;
+  return { p: NET.pol, dn: NET.dn, tp: NET.trips, c: NET.cash, a: NET.all, w: NET.wish, l: NET.log, tw: NET.tw, tr: NET.tr.map(function (q) { return [q.t, q.k, q.lv, q.cool ? 1 : 0, q.st, Math.round(q.p || 0), Math.round(q.dur || 0), q.ld, q.n, q.t0 || q.t]; }) };
+}
+function netKey(k) { return typeof k === 'string' && /^(fileto|fume)\|[a-z]+$/.test(k) && !!FISH[k.split('|')[1]]; }
+function netLoad(x) {
+  NET = netNew(); if (!x || typeof x !== 'object' || !Array.isArray(x.tr)) return;
+  var ok = function (id) { return NET_T.some(function (t) { return t.id === id; }); }, N = function (v, a, b) { v = +v; return isFinite(v) ? clamp(v, a, b) : a; };
+  NET.on = 1; NET.pol = NET_CFG.keep[x.p] === undefined ? 'den' : x.p; NET.dn = N(x.dn, 0, 1e6); NET.trips = N(x.tp, 0, 1e5); NET.cash = N(x.c, 0, 1e13); NET.all = N(x.a, 0, 1e14);
+  if (x.w && ok(x.w.t) && netKey(x.w.k)) NET.wish = { t: x.w.t, k: x.w.k, need: N(x.w.need, 1, 99), got: N(x.w.got, 0, 99), ok: x.w.ok ? 1 : 0 };
+  if (Array.isArray(x.l)) NET.log = x.l.filter(function (q) { return q && ok(q.t) && netKey(q.k); }).slice(0, 8).map(function (q) { return { d: N(q.d, 0, 1e6), t: q.t, k: q.k, n: N(q.n, 0, 99), v: N(q.v, 0, 1e12) }; });
+  NET_T.forEach(function (t) { var w = x.tw && x.tw[t.id]; if (w) NET.tw[t.id] = { s: N(w.s, 0, 999), tot: N(w.tot, 0, 1e9), op: w.op || !t.c ? 1 : 0 }; });
+  x.tr.slice(0, NET_CFG.truck.length).forEach(function (q) {
+    if (!Array.isArray(q) || !ok(q[0])) return; var ld = {}, n = 0, k; if (q[7]) for (k in q[7]) if (netKey(k)) { ld[k] = N(q[7][k], 0, 40) | 0; n += ld[k]; }
+    var st = q[4] === 'go' && n ? 'go' : q[4] === 'back' ? 'back' : 'home';
+    NET.tr.push({ t: q[0], k: q[1] === 'auto' || netKey(q[1]) ? q[1] : 'auto', lv: N(q[2], 0, 2) | 0, cool: q[3] ? 1 : 0, st: st, p: N(q[5], 0, 999), dur: N(q[6], 1, 999), ld: st === 'go' ? ld : {}, n: st === 'go' ? n : 0, t0: ok(q[9]) ? q[9] : q[0], w: 0 });
+  });
+  if (!NET.tr.length) NET.tr.push({ t: 'ova', k: 'auto', lv: 0, cool: 0, st: 'home', w: 0, ld: {}, n: 0 });
+}
+/* ---------- ekran ---------- */
+function netKName(k) { var it = keyItem(k); return prodName(it.k, it.f); }
+function netHtml() {
+  var h = '', i;
+  if (!NET.on) {
+    var R = netReq(), dn = R.filter(function (q) { return q[0]; }).length;
+    return '<div class="nmap off"><canvas width="176" height="128"></canvas></div><div class="ldc"><div class="ldh"><b>' + T('ntLockT') + '</b><span>' + dn + '/3</span></div><p class="ntp">' + T('ntLockD') + '</p><ul class="ntr">' +
+      R.map(function (q) { return '<li class="' + (q[0] ? 'ok' : '') + '"><i>' + (q[0] ? '✓' : '') + '</i>' + q[1] + '</li>'; }).join('') + '</ul></div>';
+  }
+  if (!NET.tr[NETUI.k]) NETUI.k = 0;
+  h += '<div class="ctrs"><span>' + T('ntToday', { n: NET.trips }) + ' <b>' + money(NET.cash) + '</b></span><span>' + T('ntAll') + ' ' + money(NET.all) + '</span></div>';
+  h += '<div class="nmap"><canvas width="176" height="128"></canvas>' + NET_T.map(function (t) {
+    var w = netTw(t.id), m = netMul(t.id), wi = NET.wish && NET.wish.t === t.id && !NET.wish.ok;
+    return '<button data-ntt="' + t.id + '" class="' + (NETUI.t === t.id ? 'on' : '') + (w.op ? '' : ' lk') + '" style="left:' + Math.round(t.x / 1.76) + '%;top:' + Math.round((t.y + 3) / 1.28) + '%"><b>' + NM(t.n) + '</b>' + (w.op ? '<small class="' + (m >= 1 ? 'up' : m < 0.8 ? 'dn' : '') + '">' + (wi ? '★ ' : '') + '×' + fmtKur(t.m * m) + '</small>' : '<small>' + money(t.c) + '</small>') + '</button>';
+  }).join('') + '</div>';
+  /* seçili kasaba */
+  var t0 = netTown(NETUI.t), w0 = netTw(t0.id), full = clamp(w0.s / t0.cap, 0, 1), L0 = netLoy(t0.id);
+  h += '<div class="ldc"><div class="ldh"><b>' + NM(t0.n) + '</b><span>' + (w0.op ? T('ntTrip', { s: mmss(netDur(t0.id)), v: money(netFuel(t0.id)) }) : T('ntShut')) + '</span></div>';
+  if (w0.op) {
+    h += '<div class="ntb"><span>' + T(full < 0.25 ? 'ntHungry' : full < 0.7 ? 'ntOk' : 'ntFull') + '</span><u><i style="width:' + Math.round(full * 100) + '%;background:' + (full < 0.25 ? '#5fd37a' : full < 0.7 ? '#ffc94a' : '#e5533d') + '"></i></u></div>';
+    h += '<small>' + NM(t0.lk) + ' (' + fmtPct(15) + ') • ' + (L0 < 3 ? T('ntLoy', { n: L0, a: w0.tot, b: NET_CFG.loy[L0] }) : T('ntLoyM')) + '</small>';
+    if (NET.wish && NET.wish.t === t0.id) h += '<small class="ntw">★ ' + (NET.wish.ok ? T('ntWishD') : T('ntWish', { k: netKName(NET.wish.k), a: NET.wish.got, b: NET.wish.need })) + '</small>';
+  } else h += '<small>' + NM(t0.lk) + ' • ×' + fmtKur(t0.m) + ' • ' + mmss(t0.d) + '</small><div class="crow2 nt2"><button class="go2' + (S.cash < t0.c ? ' off' : '') + '" data-nto="' + t0.id + '">' + T('ntRoad', { v: money(t0.c) }) + '</button></div>';
+  h += '</div>';
+  /* kamyonetler */
+  h += '<div class="nday">' + T('ntTrucks') + '</div>';
+  NET.tr.forEach(function (q, i) {
+    var sel = NETUI.k === i, tn = NM(netTown(q.st === 'home' ? q.t : q.t0).n), av = netPick(q).n, cp = netCap(q);
+    h += '<div class="ctrc ntc' + (sel ? ' on' : '') + '"><div class="ntch" data-ntk="' + i + '"><canvas width="30" height="18" data-lv="' + q.lv + '" data-cool="' + (netCool(q) ? 1 : 0) + '"></canvas><div class="nm"><b>' + T('ntTruck', { n: i + 1 }) + '</b><small>' +
+      (q.st === 'home' ? T('ntLoadS', { t: tn, a: Math.min(av, cp), b: cp }) : q.st === 'go' ? T('ntGoS', { t: tn, n: q.n, s: mmss(q.dur - q.p) }) : T('ntBackS', { t: tn, s: mmss(q.dur - q.p) })) + '</small></div></div>' +
+      '<div class="tbar"><i style="width:' + Math.round(clamp(q.st === 'home' ? av / cp : q.p / q.dur, 0, 1) * 100) + '%" class="' + (q.st === 'go' ? 'e' : '') + '"></i></div>';
+    if (sel) {
+      h += '<small class="ntl">' + T('ntWhere') + '</small><div class="ofch">' + NET_T.filter(function (t) { return netTw(t.id).op; }).map(function (t) { return '<button data-ntg="' + t.id + '" class="' + (q.t === t.id ? 'on' : '') + '">' + NM(t.n) + '</button>'; }).join('') + '</div>';
+      var G = Object.keys(DEPOT.cold).filter(function (k) { return DEPOT.cold[k] > 0 && netKey(k); }); if (q.k !== 'auto' && G.indexOf(q.k) < 0) G.unshift(q.k);
+      G.sort(function (a, b) { return netUnit(q, q.t, b) - netUnit(q, q.t, a); });
+      h += '<small class="ntl">' + T('ntWhat') + '</small><div class="ofch">' + ['auto'].concat(G.slice(0, 7)).map(function (k) { return '<button data-ntp="' + k + '" class="' + (q.k === k ? 'on' : '') + '">' + (k === 'auto' ? T('ntAuto') : netKName(k) + ' <em>' + fmtDec1(netUnit(q, q.t, k)) + '</em>') + '</button>'; }).join('') + '</div>';
+      if (netTown(q.t).d > NET_CFG.long && !netCool(q)) h += '<small class="dn">' + T('ntSpoil', { p: pct(12) }) + '</small>';
+      h += '<div class="crow2">' + (q.lv < 2 ? '<button class="hag' + (S.cash < NET_CFG.up[q.lv] ? ' off' : '') + '" data-ntu="lv">' + T('ntUpBox', { a: NET_CFG.cap[q.lv], b: NET_CFG.cap[q.lv + 1] }) + '<small>' + money(NET_CFG.up[q.lv]) + '</small></button>' : '') +
+        (q.cool ? '' : '<button class="hag' + (S.cash < NET_CFG.cool ? ' off' : '') + '" data-ntu="cool">' + T('ntUpCool') + '<small>' + money(NET_CFG.cool) + '</small></button>') + '</div>';
+    }
+    h += '</div>';
+  });
+  if (NET.tr.length < NET_CFG.truck.length) h += '<div class="crow2 nt2"><button class="go2' + (S.cash < NET_CFG.truck[NET.tr.length] ? ' off' : '') + '" data-ntb="1">' + T('ntBuyT', { v: money(NET_CFG.truck[NET.tr.length]) }) + '</button></div>';
+  /* öncelik */
+  h += '<div class="nday">' + T('ntPol') + '</div><div class="ofch">' + ['tez', 'den', 'ag'].map(function (k) { return '<button data-ntq="' + k + '" class="' + (NET.pol === k ? 'on' : '') + '">' + T('ntPol_' + k) + '</button>'; }).join('') + '</div><div class="note">' + T('ntPolD_' + NET.pol) + '</div>';
+  /* ortaklar */
+  h += '<div class="nday">' + T('ntPart') + '</div>';
+  NET_PART.forEach(function (q) { var on = netShare(q[0]); h += '<div class="crow ntpt' + (on ? ' on' : '') + '" data-nc="' + q[0] + '">' + coLogo(q[0]) + '<div class="nm">' + NM(cdef(q[0]).n) + '<small>' + T(q[1]) + '</small></div><div class="pr"><small class="' + (on ? 'up' : '') + '">' + (on ? T('ntOn') : pct(Math.floor(ownPct(cst(q[0])) * 1000) / 10) + ' / ' + pct(5)) + '</small></div></div>'; });
+  if (NET.log.length) h += '<div class="nday">' + T('ntLog') + '</div><div class="olog">' + NET.log.map(function (q) { return '<p><i>' + NM(netTown(q.t).n) + '</i>' + q.n + ' ' + netKName(q.k) + ' <b class="up">+' + money(q.v) + '</b></p>'; }).join('') + '</div>';
+  return h;
+}
+/* harita: 176×104 piksel; arazi bir kez çizilir, kamyonetler üstüne konur */
+var NET_MAP = null;
+function netMap() {
+  if (NET_MAP) return NET_MAP;
+  var c = document.createElement('canvas'), g, x, y, W = 176, H = 128, sd = 7; c.width = W; c.height = H; g = c.getContext('2d');
+  function rn() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+  function P(X, Y, w, h, col) { g.fillStyle = col; g.fillRect(X, Y, w, h); }
+  function coast(X) { return 26 + Math.sin(X * 0.07) * 4 + Math.sin(X * 0.19 + 1) * 2 - Math.max(0, X - 110) * 0.16; }
+  for (x = 0; x < W; x++) for (y = 0; y < H; y++) {
+    var k = y - coast(x), col = k < -5 ? '#1c5f7e' : k < -2 ? '#2a86a0' : k < 0 ? '#7fcbd2' : k < 3 ? '#e2cd94' : (y > 74 + Math.sin(x * 0.1) * 5 && x < 116) ? '#8fae54' : '#6d9a4a';
+    if (k >= 3 && (x * 7 + y * 13) % 23 === 0) col = '#7fae58'; if (k < -5 && (x + y * 3) % 19 < 3 && y % 5 === 0) col = '#3f8fae';
+    P(x, y, 1, 1, col);
+  }
+  for (x = 28; x < 112; x += 6) for (y = 98; y < 124; y += 7) if (Math.abs(x - 96) > 13 && (y > 100 || Math.abs(x - 50) > 11)) { P(x, y, 5, 5, (x + y) % 3 ? '#b8b04a' : '#a5c060'); P(x, y + 2, 5, 1, '#8fae54'); }   /* tarlalar */
+  function mount(X, Y, w, h, a, b, sn) { for (var i = 0; i < h; i++) { var ww = Math.round(w * (i + 1) / h); P(X - ww, Y - h + i, ww, 1, a); P(X, Y - h + i, ww, 1, b); if (sn && i < h * 0.42) P(X - ww + (i % 2), Y - h + i, ww * 2 - 1, 1, i % 3 ? '#f4fafc' : '#dfeaf0'); } }
+  mount(76, 48, 12, 18, '#7c8f78', '#5f7362', 1); mount(62, 38, 10, 14, '#869a80', '#677b68', 1); mount(90, 44, 9, 12, '#7c8f78', '#5f7362', 0); mount(128, 38, 10, 12, '#8a8f70', '#6d735a', 0); mount(168, 34, 9, 13, '#8a8f70', '#6d735a', 0);
+  for (var i = 0; i < 95; i++) { x = 8 + rn() * 160; y = coast(x) + 7 + rn() * 88; if (y < H - 3) { P(x | 0, y | 0, 2, 2, '#3f7038'); P(x | 0, (y | 0) + 2, 1, 1, '#4a2f1c'); P(x | 0, y | 0, 1, 1, '#5a9048'); } }
+  for (y = 54; y < H; y++) { x = 118 + Math.sin(y * 0.13) * 5; P(x | 0, y, 3, 1, '#4f9fc0'); }                                                       /* ırmak */
+  NET_T.forEach(function (t) { netRoad(g, t.road, 3, '#4a3a2a'); }); NET_T.forEach(function (t) { netRoad(g, t.road, 1, '#d8c49a'); });
+  /* liman */
+  P(14, 36, 16, 3, '#8a5a33'); P(16, 30, 7, 6, '#f4ecd8'); P(15, 28, 9, 2, '#c8442f'); P(24, 33, 5, 4, '#e8dcc0'); P(23, 31, 7, 2, '#c8442f'); P(8, 32, 6, 2, '#5d3c1c'); P(10, 27, 1, 5, '#3a2a1a'); P(11, 28, 3, 3, '#f4f4ee'); P(18, 33, 2, 3, '#4a2f1c');
+  NET_MAP = c; return c;
+}
+function netRoad(g, R, w, col) { g.fillStyle = col; for (var i = 1; i < R.length; i++) { var a = R[i - 1], b = R[i], n = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])), k; for (k = 0; k <= n; k++) g.fillRect(Math.round(a[0] + (b[0] - a[0]) * k / n) - (w >> 1), Math.round(a[1] + (b[1] - a[1]) * k / n) - (w >> 1), w, w); } }
+function netAt(R, f) { var L = 0, i, d = [], s; for (i = 1; i < R.length; i++) { s = Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1]); d.push(s); L += s; } s = clamp(f, 0, 1) * L; for (i = 0; i < d.length; i++) { if (s <= d[i] || i === d.length - 1) return [lerp(R[i][0], R[i + 1][0], clamp(s / d[i], 0, 1)), lerp(R[i][1], R[i + 1][1], clamp(s / d[i], 0, 1))]; s -= d[i]; } }
+function netTownPic(g, t) {
+  var x = t.x, y = t.y, w = netTw(t.id), on = NET.on && w.op, i;
+  function P(X, Y, W, H, c) { g.fillStyle = c; g.fillRect(x + X, y + Y, W, H); }
+  function ev(X, Y, c, d) { P(X, Y, 5, 4, '#f0e6d0'); P(X - 1, Y - 2, 7, 2, c); P(X, Y - 3, 5, 1, c); P(X + 1, Y + 1, 1, 1, '#4a6a8a'); P(X + 3, Y + 2, 1, 2, d || '#5d3c1c'); }
+  if (t.id === 'ova') { ev(-9, -4, '#c8542f'); ev(-2, -6, '#b8482a'); ev(4, -3, '#d8743f'); P(10, -7, 1, 8, '#5d3c1c'); P(8, -8, 5, 1, '#e8d8a0'); P(10, -10, 1, 5, '#e8d8a0'); }
+  else if (t.id === 'yayla') { ev(-8, -3, '#7a4a2a'); ev(0, -5, '#7a4a2a'); P(-9, -6, 7, 1, '#f4fafc'); P(-1, -8, 7, 1, '#f4fafc'); P(8, -2, 2, 2, '#f4f4ee'); P(11, 0, 2, 2, '#f4f4ee'); }
+  else if (t.id === 'baca') { P(-10, -5, 12, 6, '#a86a52'); for (i = 0; i < 4; i++) P(-10 + i * 3, -7, 2, 2, '#8a5240'); P(4, -14, 3, 15, '#8a5240'); P(4, -14, 3, 2, '#e8dcc0'); P(8, -10, 2, 11, '#9a5f4a'); P(3, -18, 4, 3, 'rgba(230,230,230,.8)'); P(6, -21, 4, 3, 'rgba(230,230,230,.5)'); P(-8, -3, 2, 2, '#ffd98f'); P(-4, -3, 2, 2, '#ffd98f'); }
+  else if (t.id === 'gar') { P(-9, -6, 16, 7, '#e8c88a'); P(-10, -8, 18, 2, '#8a3a2a'); P(-3, -13, 5, 6, '#e8c88a'); P(-4, -14, 7, 2, '#8a3a2a'); P(-1, -11, 2, 2, '#ffffff'); P(-12, 3, 26, 1, '#5a4a3a'); for (i = 0; i < 9; i++) P(-12 + i * 3, 2, 1, 3, '#3a2a1a'); }
+  else if (t.id === 'kent') { [[-14, 11, '#8aa0b4'], [-9, 17, '#6f88a0'], [-3, 13, '#a0b4c4'], [2, 21, '#5f7a94'], [8, 15, '#8aa0b4'], [13, 9, '#a0b4c4']].forEach(function (b) { P(b[0], -b[1], 5, b[1] + 1, b[2]); for (var j = 2; j < b[1] - 1; j += 3) { P(b[0] + 1, -b[1] + j, 1, 1, '#ffe08a'); P(b[0] + 3, -b[1] + j, 1, 1, j % 2 ? '#ffe08a' : '#3a4a5a'); } }); }
+  else { P(-8, -11, 2, 12, '#d8d2c4'); P(7, -11, 2, 12, '#d8d2c4'); P(-9, -13, 19, 3, '#3a5a8a'); P(-4, -4, 5, 5, '#e8dcc0'); P(-5, -5, 7, 1, '#c8442f'); for (i = 0; i < 6; i++) P(-6 + i * 2, 2, 2, 1, i % 2 ? '#ffffff' : '#e5533d'); }
+  if (!on) { g.fillStyle = 'rgba(20,34,44,.55)'; g.fillRect(x - 15, y - 22, 34, 27); g.fillStyle = '#ffd24a'; g.fillRect(x - 2, y - 9, 6, 5); g.fillStyle = '#c9952f'; g.fillRect(x - 1, y - 12, 1, 3); g.fillRect(x + 2, y - 12, 1, 3); g.fillRect(x - 1, y - 13, 4, 1); return; }
+  for (i = 0; i < netLoy(t.id); i++) { P(-12 + i * 5, -20, 1, 6, '#3a2a1a'); P(-11 + i * 5, -20, 3, 2, ['#c8442f', '#ffd24a', '#2f9a5a'][i]); }
+}
+function netTruckPic(g, x, y, lv, cool, fl) {                          /* 30×18 yandan kamyonet; fl: sola bakar */
+  g.save(); g.translate(x, y); if (fl) { g.translate(30, 0); g.scale(-1, 1); }
+  function P(X, Y, W, H, c) { g.fillStyle = c; g.fillRect(X, Y, W, H); }
+  var bw = 13 + lv * 2, bx = 19 - bw; P(bx, 3 - lv, bw, 10 + lv, '#0f1c28'); P(bx + 1, 4 - lv, bw - 2, 8 + lv, cool ? '#dff2f8' : '#2a4c7d'); P(bx + 1, 4 - lv, bw - 2, 1, cool ? '#ffffff' : '#4a74ac');
+  P(bx + 3, 7, 6, 2, cool ? '#5f8fb0' : '#cddde6'); P(bx + 9, 6, 1, 1, cool ? '#5f8fb0' : '#cddde6'); P(bx + 9, 9, 1, 1, cool ? '#5f8fb0' : '#cddde6'); P(bx + 3, 7, 1, 1, '#0f1c28');   /* küçük hamsi */
+  P(19, 5, 9, 9, '#0f1c28'); P(20, 6, 6, 7, '#d8a43a'); P(22, 6, 4, 3, '#a8def0'); P(26, 9, 2, 4, '#d8a43a'); P(27, 10, 1, 1, '#fff6c8'); P(3, 13, 25, 1, '#22303c');
+  [[5, 13], [21, 13]].forEach(function (w) { P(w[0], w[1] - 1, 5, 5, '#15161a'); P(w[0] + 1, w[1], 3, 3, '#4a4e56'); P(w[0] + 2, w[1] + 1, 1, 1, '#d0d6da'); });
+  if (cool) P(bx + 1, 1 - lv, 4, 2, '#8fd0e4'); g.restore();
+}
+function netDraw(body) {
+  var cv = body.querySelector('.nmap canvas'), g; if (!cv) return;
+  g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(netMap(), 0, 0); NET_T.forEach(function (t) { netTownPic(g, t); });
+  if (NET.on) NET.tr.forEach(function (q, i) {
+    var t = netTown(q.st === 'home' ? q.t : q.t0), f = q.st === 'go' ? q.p / q.dur : q.st === 'back' ? 1 - q.p / q.dur : 0, a = netAt(t.road, f), x = Math.round(a[0]) - (q.st === 'home' ? 10 - i * 7 : 0), y = Math.round(a[1]) - (q.st === 'home' ? -4 : 0);
+    g.fillStyle = '#0f1c28'; g.fillRect(x - 4, y - 5, 9, 6); g.fillStyle = q.cool ? '#dff2f8' : '#2a4c7d'; g.fillRect(x - 3 + (q.st === 'back' ? 2 : 0), y - 4, 5, 4); g.fillStyle = '#ffc93c'; g.fillRect(q.st === 'back' ? x - 3 : x + 2, y - 3, 2, 3); g.fillStyle = '#e8eef2'; g.fillRect(x - 3, y + 1, 1, 1); g.fillRect(x + 3, y + 1, 1, 1);
+    if (NETUI.k === i) { g.fillStyle = '#ffe27a'; g.fillRect(x - 1, y - 9, 3, 1); g.fillRect(x, y - 8, 1, 1); }
+  });
+  Array.prototype.forEach.call(body.querySelectorAll('.ntch canvas'), function (c) { netTruckPic(c.getContext('2d'), 0, 0, +c.dataset.lv, +c.dataset.cool, 0); });
+}
+function netBind(body) {
+  function on(sel, fn) { Array.prototype.forEach.call(body.querySelectorAll(sel), function (b) { b.onclick = function () { fn(b); renderOffice(); }; }); }
+  on('[data-ntt]', function (b) { sfx.tap(); NETUI.t = b.dataset.ntt; });
+  on('[data-ntk]', function (b) { sfx.tap(); NETUI.k = +b.dataset.ntk; });
+  on('[data-ntg]', function (b) { sfx.tap(); NET.tr[NETUI.k].t = b.dataset.ntg; NETUI.t = b.dataset.ntg; NET.tr[NETUI.k].w = 0; save(); });
+  on('[data-ntp]', function (b) { sfx.tap(); NET.tr[NETUI.k].k = b.dataset.ntp; save(); });
+  on('[data-ntq]', function (b) { sfx.tap(); NET.pol = b.dataset.ntq; save(); });
+  on('[data-ntu]', function (b) { netBuy(b.dataset.ntu, NETUI.k); });
+  on('[data-ntb]', function () { netBuy('tr'); });
+  on('[data-nto]', function (b) { netBuy('yol', b.dataset.nto); });
+}
+Object.assign(STR.tr, { ntDepo: 'Depo', ntT: 'Lojistik ağı', ntLockT: 'Lojistik ağını aç', ntLockD: 'Tezgâhlar kendi kendine çalışmaya başlayınca kamyonetlerin kasabalara balık taşır. İlk kamyonet hediye.', ntR1: '4 bölge otomatik çalışsın ({n}/4)', ntR2: 'Depo seviye 2: Soğuk Oda ({n}/2)', ntR3: 'Depoda bir Sevkiyatçı olsun',
+  ntOpen: '🚚 Lojistik ağı açıldı! Ticaret Ofisi, DEPO sekmesinde ilk kamyonetin hazır.', ntToday: 'Bugün {n} sefer', ntAll: 'Toplam', ntTrip: 'gidiş {s} • yakıt {v}', ntShut: 'yol kapalı', ntHungry: 'Pazar aç, fiyat yüksek', ntOk: 'Pazar dengeli', ntFull: 'Pazar doydu, fiyat düşük', ntLoy: 'Tanınma {n}/3 ({a}/{b} mal)', ntLoyM: 'Tanınma 3/3', ntWish: 'Bugün aranan: {k} {a}/{b}, tanesi ×1,5', ntWishD: 'Bugün aranan mal tamamlandı', ntRoad: 'YOLU AÇ: {v}',
+  ntTrucks: 'KAMYONETLER', ntTruck: '{n}. kamyonet', ntLoadS: '{t} için yükleniyor: {a}/{b}', ntGoS: '{t} yolunda, {n} mal • {s}', ntBackS: '{t} dönüşü • {s}', ntWhere: 'Nereye gitsin?', ntWhat: 'Ne götürsün? (orada tanesi)', ntAuto: 'En kârlısı', ntSpoil: 'Yol uzun: soğutucu yoksa fiyat {p} düşer', ntUpBox: 'Kasayı büyüt {a} → {b}', ntUpCool: 'Soğutucu tak', ntBuyT: 'YENİ KAMYONET: {v}',
+  ntPol: 'DEPODAKİ MAL ÖNCE KİME?', ntPol_tez: 'Tezgâhlara', ntPol_den: 'Dengeli', ntPol_ag: 'Ağa', ntPolD_tez: 'Her maldan 6 tane tezgâhlara ayrılır, kalanı yola çıkar.', ntPolD_den: 'Her maldan 2 tane ayrılır, hamal ağ için biraz yedek taşır.', ntPolD_ag: 'Hamal depoyu ağ için doldurur. Kamyonet dolu gider, tezgâh boş kalabilir.',
+  ntPart: 'ORTAKLIKLARIN KATKISI (%5 hisse)', ntPRoad: 'Yollar %10 kısalır', ntPBox: 'Her kamyonete 2 mal daha sığar', ntPCold: 'Bütün kamyonetler soğutuculu sayılır', ntPMkt: 'Kasabalar %20 geç doyar', ntOn: 'Açık', ntLog: 'SON SEFERLER', ntSold: '🚚 {t}: {n} mal satıldı, +{v}', ntWishOk: '★ {t} aradığı malı buldu, tanınman arttı', ntLoyUp: '{t} seni tanıdı: seviye {n}, fiyat +%5', ntRoadOk: '{t} yolu açıldı', ntPoor: 'Yeterli para yok: {v} gerekli', dsNet: 'Lojistik ağı ({n} sefer)' });
+Object.assign(STR.en, { ntDepo: 'Depot', ntT: 'Supply network', ntLockT: 'Open the supply network', ntLockD: 'Once your stalls run themselves, your trucks can carry fish to nearby towns. The first truck is a gift.', ntR1: '4 zones running on auto ({n}/4)', ntR2: 'Depot level 2: Cold Room ({n}/2)', ntR3: 'Hire a Dispatcher for the depot',
+  ntOpen: '🚚 Supply network open! Your first truck waits in the Trade Office, DEPOT tab.', ntToday: '{n} trips today', ntAll: 'Total', ntTrip: 'one way {s} • fuel {v}', ntShut: 'road closed', ntHungry: 'Hungry market, high price', ntOk: 'Steady market', ntFull: 'Market is full, low price', ntLoy: 'Fame {n}/3 ({a}/{b} goods)', ntLoyM: 'Fame 3/3', ntWish: 'Wanted today: {k} {a}/{b}, ×1.5 each', ntWishD: 'Today\'s wanted goods delivered', ntRoad: 'OPEN ROAD: {v}',
+  ntTrucks: 'TRUCKS', ntTruck: 'Truck {n}', ntLoadS: 'Loading for {t}: {a}/{b}', ntGoS: 'To {t}, {n} goods • {s}', ntBackS: 'Back from {t} • {s}', ntWhere: 'Where to?', ntWhat: 'Carry what? (price there)', ntAuto: 'Best price', ntSpoil: 'Long road: price drops {p} without a cooler', ntUpBox: 'Bigger box {a} → {b}', ntUpCool: 'Fit a cooler', ntBuyT: 'NEW TRUCK: {v}',
+  ntPol: 'WHO GETS DEPOT GOODS FIRST?', ntPol_tez: 'Stalls', ntPol_den: 'Balanced', ntPol_ag: 'Network', ntPolD_tez: '6 of each product stay for the stalls, the rest hits the road.', ntPolD_den: '2 of each stay, porters bring a small reserve for the network.', ntPolD_ag: 'Porters fill the depot for the network. Trucks leave full, stalls may run dry.',
+  ntPart: 'WHAT YOUR SHARES ADD (5% stake)', ntPRoad: 'Roads are 10% shorter', ntPBox: '2 more goods fit in each truck', ntPCold: 'Every truck counts as cooled', ntPMkt: 'Towns fill up 20% slower', ntOn: 'Active', ntLog: 'LATEST TRIPS', ntSold: '🚚 {t}: sold {n} goods, +{v}', ntWishOk: '★ {t} got its wanted goods, your fame grows', ntLoyUp: '{t} knows you now: level {n}, price +5%', ntRoadOk: 'Road to {t} is open', ntPoor: 'Not enough money: {v} needed', dsNet: 'Supply network ({n} trips)' });
 /* ---------- kayıt ---------- */
-function depotSaveExtra() { return { r: DEPOT.raw, kur: DEPOT.kur, kp: DEPOT.kurPrev, td: DEPOT.td, pt: DEPOT.parti }; }
+function depotSaveExtra() { return { r: DEPOT.raw, kur: DEPOT.kur, kp: DEPOT.kurPrev, td: DEPOT.td, pt: DEPOT.parti, net: netSave() }; }
 function depotLoadExtra(x) {
+  netLoad(x && typeof x === 'object' ? x.net : null);
   var k;
   DEPOT.raw = {}; DEPOT.kur = 1; DEPOT.kurPrev = 1; DEPOT.td = 0; DEPOT.parti = 0;
   if (!x || typeof x !== 'object' || Array.isArray(x)) return;
@@ -16882,7 +17146,7 @@ var HELP = {
   of_port: { ic: '💼', tr: ['PORTFÖY', 'Elindeki hisseler: kaç adet, ortalama alış fiyatı, şu anki değeri ve kâr/zarar yüzdesi. Altta toplam portföy, kasan ve özel şirket gelirin.'], en: ['PORTFOLIO', 'The shares you hold: count, average buy price, current value and profit/loss. Below: total portfolio, cash and private income.'] },
   of_news: { ic: '📰', tr: ['HABER', 'Hisse fiyatlarını oynatan haberler; yeşil yükseltir, kırmızı düşürür. Al-sat kararından önce buraya bak.'], en: ['NEWS', 'News that moves share prices; green pushes up, red pulls down. Check it before you trade.'] },
   of_hold: { ic: '🏦', tr: ['HOLDİNG', 'Toplam değerin: liman varlığın, portföyün ve bağlı ortaklıkların. Arada çıkan özel şirket tekliflerini satın alırsan her gün gelir getirir.'], en: ['HOLDING', 'Your total worth: harbor assets, portfolio and subsidiaries. Private company offers that pop up bring daily income if you buy them.'] },
-  of_toptan: { ic: '📦', tr: ['TOPTAN', 'Ambardaki ham balığı ve Soğuk Odadaki fileto/füme\'yi 10\'luk partiyle toptan satarsın. Fiyat her gün değişen kura (×0,8–1,2) bağlı; günde 3 parti, Rampa ile 4. Ok, kurun dünden yüksek mi düşük mü olduğunu gösterir.'], en: ['WHOLESALE', 'Sell raw fish from the Store and fillet/smoked from the Cold Room in batches of 10. The price follows a daily rate (x0.8-1.2); 3 batches a day, 4 with the Ramp. The arrow shows whether the rate is above or below yesterday.'] },
+  of_toptan: { ic: '📦', tr: ['DEPO', 'Ambardaki ham balığı ve Soğuk Odadaki fileto/füme\'yi 10\'luk partiyle toptan satarsın. Fiyat her gün değişen kura (×0,8–1,2) bağlı; günde 3 parti, Rampa ile 4. Ok, kurun dünden yüksek mi düşük mü olduğunu gösterir. LOJİSTİK AĞI: dört tezgâh bölgesi otomatik çalışınca kamyonetlerin depodaki malı kasabalara satar.'], en: ['DEPOT', 'Sell raw fish from the Store and fillet/smoked from the Cold Room in batches of 10. The price follows a daily rate (x0.8-1.2); 3 batches a day, 4 with the Ramp. The arrow shows whether the rate is above or below yesterday. SUPPLY NETWORK: once four stall zones run on auto, your trucks sell depot goods in nearby towns.'] },
   stall: { ic: '🐟', tr: ['TEZGÂHLAR', 'Her tezgâhın bugünkü geliri, gideri ve net kazancı. Oklar düne göre artışı (▲) ya da azalışı (▼) gösterir.', 'Tezgâha dokununca ayrıntı açılır. Yetişemediğin tezgâhı KAPALI yap: o tezgâha müşteri gelmez, ağ o türü üretmez.'], en: ['STALLS', 'Each stall\'s income, expense and net today. Arrows show the rise (▲) or fall (▼) versus yesterday.', 'Tap a stall for details. Switch OFF a stall you can\'t keep up with: no customers come and its net stops.'] },
   cust: { ic: '📖', tr: ['MÜŞTERİ DEFTERİ', 'Koya gelen herkesin koleksiyonu. Hiç görmediğin kara gölgedir (???). Gördüğün ama adını bilmediğin ?????\'dır.', 'Bir özel müşterinin siparişini tamamla: kendini tanıtır, adı deftere yazılır. Kartlara dokununca ayrıntı çıkar.'], en: ['CUSTOMER BOOK', 'A collection of everyone who visits the cove. Unseen ones are shadows (???). Seen but unnamed ones are ?????.', 'Complete a special customer\'s order and they introduce themselves; the name goes in the book. Tap a card for details.'] },
   hal: { ic: '📦', tr: ['BALIK HALİ', 'Toptan mal gelen yer. Paletleri sen taşıyamazsın; Hal Hamalı alır ve depoya ya da tezgâhlara götürür. Hamal yoksa mal doğrudan depoya iner.'], en: ['FISH HALL', 'Where wholesale goods arrive. You can\'t carry the pallets; the Hall Porter takes them to the depot or the stalls. Without one, goods go straight to the depot.'] },
@@ -23675,7 +23939,7 @@ window.BT = {
   specOutfit: function (id, face) { return specOutfit(specById(id), face || 1); },
   specState: function () { return { spec: day.spec, sp: day.sp, sp3: day.sp3, normals: day.normals, active: customers.filter(function (c) { return c.spec; }).map(function (c) { return c.spec + ':' + c.state; }) }; },
   autoState: function () { return { min: S.autoMin, t: Math.round(saveT), left: Math.round(autoLeft()) }; }, fastForwardAutosave: function (sec) { saveT += sec; },
-  yardFolk: function () { return yardFolk; }, roadFlow: function () { return roadFlow(); }, ui: { openSettings: openSettings, openPauseMenu: openPauseMenu, openStallScreen: openStallScreen, openHal: openHal, openOffice: openOffice, openChapter: openChapter, fbShow: fbShow, fbClose: fbClose, showChapterCard: showChapterCard, closeSettings: function () { el.settingsScreen.classList.add('hidden'); syncPause(); } }, mkt: { corpAction: function (c, k) { corpAction(c, k); }, ownPct: function (c) { return ownPct(c); }, shares: function (c) { return shares(c); }, migrate: function (d) { return migrateMarket(d); }, newMarket: function () { return newMarket(); }, tick: function (n) { mktTick(n); }, fac: function (c) { return mktFac(c); } }, T: function (k) { return T(k); }, rushNow: function () { return rushNow(); }, mgrAct: function () { return mgrAct; }, showChapterCard: function () { showChapterCard(); }, chapterGroups: function () { return chapterGroups(); }, ACH_IDS: function () { return (typeof ACH !== 'undefined' ? ACH : []).map(function (q) { return q.id; }); },
+  yardFolk: function () { return yardFolk; }, roadFlow: function () { return roadFlow(); }, ui: { openSettings: openSettings, openPauseMenu: openPauseMenu, openStallScreen: openStallScreen, openHal: openHal, openOffice: openOffice, openChapter: openChapter, fbShow: fbShow, fbClose: fbClose, showChapterCard: showChapterCard, closeSettings: function () { el.settingsScreen.classList.add('hidden'); syncPause(); } }, mkt: { corpAction: function (c, k) { corpAction(c, k); }, ownPct: function (c) { return ownPct(c); }, shares: function (c) { return shares(c); }, migrate: function (d) { return migrateMarket(d); }, newMarket: function () { return newMarket(); }, tick: function (n) { mktTick(n); }, net: function () { return NET; }, netTick: function (dt) { netTick(dt); }, netLoad: function (x) { netLoad(x); }, netReq: function () { return netReq(); }, netUnit: function (q, t, k) { return netUnit(q, t, k); }, netMul: function (t) { return netMul(t); }, netBuy: function (a, b) { return netBuy(a, b); }, netUI: NETUI, off: OFF, fac: function (c) { return mktFac(c); } }, T: function (k) { return T(k); }, rushNow: function () { return rushNow(); }, mgrAct: function () { return mgrAct; }, showChapterCard: function () { showChapterCard(); }, chapterGroups: function () { return chapterGroups(); }, ACH_IDS: function () { return (typeof ACH !== 'undefined' ? ACH : []).map(function (q) { return q.id; }); },
   cue: { play: function (id) { cuePlay(id); }, stop: function () { cueStop(0.3); }, on: function () { return CUE.on; }, held: function () { return !!music.held; }, pos: function () { return { si: music.si, li: music.li, bar: music.bar }; } },
   HFX: HFX,
   tax: { q: function () { return taxQ(); }, st: function () { return TAX; }, start: function () { taxStart(); }, lines: TAX_LINES, mgrLines: TAX_MGR_LINES, collect: function () { taxCollect(); }, mgrAct: function () { return mgrAct; }, debtLines: TAX_DEBT_LINES, fleeLines: TAX_FLEE_LINES, workLines: TAX_WORK_LINES, over: function () { return overOn; }, need: function () { return taxNeedSoon(); } },

@@ -237,7 +237,7 @@ const SHOT = __dirname + '/screenshots/depo/';
   R.ins2 = await q(() => ({ ins: JSON.parse(JSON.stringify(BT.S.insaat.depot || null)), lvl: BT.DEPOT.lvl }));
   ok(R.ins2.ins && R.ins2.ins.lv === 5 && R.ins2.ins.left === 5 && R.ins2.lvl === 4, 'Sv5 inşaatı 5 gün sürmedi ' + JSON.stringify(R.ins2));
   await q(() => { window.HK_INSAAT_OFF = 1; BT.S.insaat = {}; BT.DEPOT.lvl = 5; });
-  R.lang = await q(() => { BT.setLang('en'); BT.DEPOT.raw = { 'fish|hamsi': 3 }; const out = { en: BT.depo.toptanHtml().slice(0, 600) }; BT.setLang('tr'); return out; });
+  R.lang = await q(() => { BT.setLang('en'); BT.DEPOT.raw = { 'fish|hamsi': 3 }; const out = { en: BT.depo.toptanHtml().slice(0, 1600) }; BT.setLang('tr'); return out; });
   ok(/wholesale|STORE|batch/i.test(R.lang.en) && !/Bugün/.test(R.lang.en), 'EN metin yok ' + R.lang.en.slice(0, 160));
 
   /* ---------- 8) ekran görüntüsü: 5 bölmeli depo (390x844) ---------- */
