@@ -5,7 +5,7 @@ const { chromium } = require('./test-offline');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const URL = process.env.URL || 'http://localhost:8099/index.html';
 (async () => {
-  const b = await chromium.launch(); const fail = [], errs = [], seen = [];
+  const b = await chromium.launch(); const fail = [], errs = [], seen = []; let ikon = 0;
   for (const lang of ['tr', 'en']) {
     const p = await b.newPage({ viewport: { width: 390, height: 844 } });
     p.on('pageerror', e => errs.push(e.message));
@@ -28,17 +28,20 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     for (const [x, y] of [[16.4, 3.4], [18.2, 6.5], [5, 3], [5, 9]]) {
       await p.evaluate(q => { BT.player.x = q[0]; BT.player.y = q[1]; }, [x, y]); await sleep(700);
       const r = await p.evaluate(() => window.__lab.slice());
+      /* v2.31: baştaki emoji çizim simgeye dönüyor (14 px); simge + yazı birlikte ortalanır → yazı 7 px sağda */
+      const ic = new Set(await p.evaluate(() => [...HKG.v('UIP').keys()].map(k => HKG.v('uiEmo')(k.split('|').slice(5).join('|').replace(/^\d+\|/, ''))).filter(Boolean).map(e => e[1]))); ikon += ic.size;
       for (const q of r) {
         seen.push(q.s);
         if (q.align !== 'left') fail.push(lang + ': hizalama ' + q.align + ' — ' + q.s);
-        if (q.box !== null && Math.abs(q.mid - q.box) > 1.5) fail.push(lang + ': yazı kutudan kaymış (' + (q.mid - q.box).toFixed(1) + ' px) — ' + q.s);
+        if (q.box !== null && Math.abs(q.mid - q.box - (ic.has(q.s) ? 7 : 0)) > 1.5) fail.push(lang + ': yazı kutudan kaymış (' + (q.mid - q.box).toFixed(1) + ' px) — ' + q.s);
       }
     }
     await p.close();
   }
   await b.close();
   const labs = [...new Set(seen)];
-  if (!labs.some(s => /️/.test(s))) fail.push('emojili (U+FE0F) etiket hiç çizilmedi: test bir şey ölçmedi');
+  if (!ikon) fail.push('simgeli etiket hiç çizilmedi: test bir şey ölçmedi');
+  if (labs.some(s => /️/.test(s))) fail.push('etikette telefon emojisi kaldı: ' + labs.filter(s => /️/.test(s)).join(', '));
   if (errs.length) fail.push('sayfa hatası: ' + errs.join(' | '));
   console.log(labs.length + ' farklı etiket', JSON.stringify(labs.slice(0, 12)));
   console.log(fail.length ? 'ETIKET_FAIL\n - ' + [...new Set(fail)].slice(0, 20).join('\n - ') : 'TAMAM: etiket hizası testi geçti');

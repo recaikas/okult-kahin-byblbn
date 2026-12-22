@@ -585,18 +585,21 @@ function drawJoystick(jx, jy, dx, dy, a) {
 var uiSig = '', UIHIT = {};                          /* UIHIT: dokunulabilen etiketlerin ekrandaki yeri */
 /* v2.29.3: aynı yazı (×3, Ambar, 12/18 …) her karede harf harf yeniden çizilmez; bir kez küçük resme dökülür, sonra tek kopyalama */
 var UIP = new Map();
+/* v2.31: sahnedeki etiketlerin başındaki emoji de oyunun çizim simgesi olur (telefona göre değişmesin) */
+function uiEmo(s) { if (s.charCodeAt(0) < 0x2300 || s.charCodeAt(0) < 0xd800 && s.charCodeAt(0) > 0x2bff) return null; var i = s.indexOf(' '), k = i > 0 && i < 5 ? EMO_MAP[s.slice(0, i)] : EMO_MAP[s]; return k && ICONS[k] ? [ICONS[k], i > 0 ? s.slice(i + 1) : ''] : null; }
+function uiIcoDraw(g, I, x, y) { for (var r = 0; r < I.length; r++) for (var c = 0; c < I[r].length; c++) { var col = IPAL[I[r].charAt(c)]; if (col) { g.fillStyle = col; g.fillRect(x + c, y + r, 1, 1); } } }
 function uiPic(q) {
   var k = q.t + '|' + (q.sz || 0) + '|' + (q.c || '') + '|' + (q.o || '') + '|' + (FINE ? 1 : 0) + DPR2 + '|' + q.s, P = UIP.get(k);
   if (P) return P;
   if (UIP.size > 260) UIP.clear();
   var cv = document.createElement('canvas'), g = cv.getContext('2d'), lev = q.t !== 3, fs = !lev ? q.sz : q.t === 2 ? 9.5 : q.t === 4 ? 10.5 : q.t === 5 ? 9 : 10;
   g.font = uiFont(fs);
-  var tw = textW(g, q.s, fs), T2 = [q.s];
+  var em = uiEmo(q.s), ei = em ? 14 : 0, S0 = em ? em[1] : q.s, tw = textW(g, S0, fs) + ei, T2 = [S0];
   if (q.t === 1 && tw > 236) {                          /* v2.29.3: uzun söz iki satıra bölünür (dar telefonda ekrandan taşıyordu) */
-    var md = q.s.length / 2, bi = -1, si2; for (si2 = 0; si2 < q.s.length; si2++) if (q.s[si2] === ' ' && Math.abs(si2 - md) < Math.abs(bi - md)) bi = si2;
-    if (bi > 0) { T2 = [q.s.slice(0, bi), q.s.slice(bi + 1)]; tw = Math.max(textW(g, T2[0], fs), textW(g, T2[1], fs)); }
+    var md = S0.length / 2, bi = -1, si2; for (si2 = 0; si2 < S0.length; si2++) if (S0[si2] === ' ' && Math.abs(si2 - md) < Math.abs(bi - md)) bi = si2;
+    if (bi > 0) { T2 = [S0.slice(0, bi), S0.slice(bi + 1)]; tw = Math.max(textW(g, T2[0], fs) + ei, textW(g, T2[1], fs)); }
   }
-  var w = lev ? Math.round(tw) + 9 : tw, h = fs + 6 + (T2.length - 1) * (fs + 2), up = Math.ceil(fs * 1.25) + 3;
+  var w = lev ? Math.round(tw) + 9 : tw, h = Math.max(fs + 6, em && lev ? 16 : 0) + (T2.length - 1) * (fs + 2), up = Math.ceil(fs * 1.25) + 3;
   cv.width = Math.ceil((lev ? w : tw + 8) * DPR2); cv.height = Math.ceil((lev ? h + 2 : up + Math.ceil(fs * 0.45) + 3) * DPR2);
   g.setTransform(DPR2, 0, 0, DPR2, 0, 0); g.font = uiFont(fs); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   if (lev) {
@@ -613,10 +616,10 @@ function uiPic(q) {
     }
     g.fillStyle = q.t === 1 ? '#c9a15e' : q.t === 5 ? '#9a9ea2' : '#7a9ab0';       /* kilim çentiği: üst kenarda iki altın nokta */
     g.fillRect(2, 2, 2, 1); g.fillRect(w - 4, 2, 2, 1);
-    g.fillStyle = q.c || '#f4e9d2'; T2.forEach(function (s2, li) { g.fillText(s2, Math.round((w - textW(g, s2, fs)) / 2), h - 5 - (T2.length - 1 - li) * (fs + 2)); });
+    g.fillStyle = q.c || '#f4e9d2'; T2.forEach(function (s2, li) { var e0 = li ? 0 : ei, x0 = Math.round((w - textW(g, s2, fs) - e0) / 2), y0 = h - 5 - (T2.length - 1 - li) * (fs + 2); g.fillText(s2, x0 + e0, y0); if (e0) { var fc = g.fillStyle; uiIcoDraw(g, em[0], x0, y0 - Math.round(fs * 0.38) - 6); g.fillStyle = fc; } });
   } else {
     g.lineWidth = 3; g.strokeStyle = q.o || 'rgba(10,26,39,.92)'; g.lineJoin = 'round';
-    g.strokeText(q.s, 3, up); g.fillStyle = q.c || '#f4e9d2'; g.fillText(q.s, 3, up);
+    g.strokeText(S0, 3 + ei, up); g.fillStyle = q.c || '#f4e9d2'; g.fillText(S0, 3 + ei, up); if (em) uiIcoDraw(g, em[0], 3, Math.max(0, up - Math.round(fs * 0.38) - 6));
   }
   P = { cv: cv, w: w, h: h, up: up }; UIP.set(k, P); return P;
 }
@@ -6043,6 +6046,8 @@ var ICONS = {
   ziskele:['.........kk.','........kaki','.......kak.i','......kak..i','.....kak...i','....kak...rr','...kak....ww','..kak.....i.','.kdk......ik','.kk......ii.','tltltltltltl','.tttttttttt.'],
   zfume:  ['.....k......','....kyk.....','....kyyk..k.','...kyyyk.kok','..kkyoyykkok','..kyooyyyok.','.kyoorryyok.','.kyorrrryyk.','.kyorrrroyk.','..kyorrroyk.','..kkyooyykk.','....kkkk....'],
   zmut:   ['...l..l.....','....l..l....','....kkkk....','...kddddk...','.kkkkkkkkkk.','.kooooooook.','kooooyoooook','kooooooooook','.kooooooook.','..kkooookk..','...kkkkkk...','............'],
+  yelken: ['.....d......','....wdr.....','...wwdrr....','...wwdrr....','..wwwdrrr...','..wwwdrrrr..','.wwwwdrrrr..','.....d......','kaaaaaaaaak.','.kaaaaaaak..','..kkkkkkk...','ttwtttwtttw.'],
+  megafon: ['............','........yy..','......yyyy..','....yyyyyy.w','.rryyyyyyy..','.rryyyyyyyww','.rryyyyyyy..','....yyyyyy.w','.....dyyyy..','.....dd.yy..','......dd....','............'],
   fener:  ['....kkkk....','...kyyyyk...','...kwwwwk...','..kkkkkkkk..','..kwwrrwwk..','..kwwrrwwk..','..kwwrrwwk..','.kkwwrrwwkk.','.kssssssssk.','.kkkkkkkkkk.','............','............']
 };
 /* HTML panelleri için: ikonu data-URL'e çevir (bir kez üretilir, önbelleğe alınır) */
@@ -6076,11 +6081,11 @@ var EMO_MAP = {
   '🔓': 'alan', '⬆️': 'yukselt', '⬆': 'yukselt', '🔨': 'yapi', '🏭': 'bina', '🔒': 'kilit',
   '⚠️': 'uyari', '⚠': 'uyari', '🏗️': 'yapi', '🏗': 'yapi', '🏝️': 'alan', '🏝': 'alan',
   '🧾': 'pazar', '👟': 'yukselt', '📦': 'kufe', '🏆': 'kupa', '🚶': 'hamal',
-  '🏚️': 'bina', '🏚': 'bina', '🫖': 'cayb', '📣': 'hal', '🗿': 'proje', '🕹️': 'yukselt', '🕹': 'yukselt',
+  '🏚️': 'bina', '🏚': 'bina', '🫖': 'cayb', '📣': 'megafon', '🗿': 'proje', '🕹️': 'yukselt', '🕹': 'yukselt',
   '🎣': 'levrek', '🍣': 'somon', '🐠': 'uskumru', '🐡': 'palamut', '🐋': 'ton', '🐟': 'hamsi',
   '🗺️': 'harita', '🗺': 'harita', '⚓': 'capa', '💬': 'soz', '🔥': 'ates', '👷': 'hamal', '💸': 'para', '✔': 'ok', '↔️': 'yapi', '↔': 'yapi', '💾': 'kasa',
   '🌅': 'gun', '☀️': 'gun', '☀': 'gun', '🌇': 'gun', '🎪': 'pazar', '⏸': 'sure',
-  '🤝': 'koop', '🔔': 'mezat', '🕸️': 'ag', '🕸': 'ag', '⚖️': 'kantar', '⚖': 'kantar', '⛵': 'cekek',
+  '🤝': 'koop', '🔔': 'mezat', '🕸️': 'ag', '🕸': 'ag', '⚖️': 'kantar', '⚖': 'kantar', '⛵': 'yelken',
   '🧿': 'nazar', '⛲': 'cesme', '🧶': 'kilim', '🗼': 'fener',
   '📜': 'tomar', '👔': 'kravat', '📰': 'gazete', '🍲': 'tencere', '🥘': 'tencere', '📖': 'kitap', '📕': 'kitap', '🎁': 'hediye', '🌺': 'cicek', '🌷': 'cicek', '🎩': 'silindir', '⚙️': 'disli', '⚙': 'disli', '💡': 'ampul', '🌧️': 'yagmur', '💍': 'yuzuk', '🎖️': 'madalya', '🎖': 'madalya', '🏅': 'madalya', '⚓': 'capa', '🌍': 'dunya', '📈': 'artis', '📉': 'dusus', '🪙': 'sikke', '🕵️': 'fotr', '🗺️': 'harita', '🧭': 'pusula', '❄️': 'kartane', '❄': 'kartane', '🍂': 'yaprak', '🌱': 'filiz', '🌿': 'filiz', '🪕': 'saz', '🍷': 'kadeh', '🪑': 'sandalye', '🪜': 'merdiven', '⛴️': 'vapur', '🚚': 'kamyon', '🧳': 'bavul', '⏳': 'kumsaat', '☕': 'cayb', '❤️': 'kalp', '❤': 'kalp', '🏘️': 'evler', '🔝': 'ok_ust', '🔧': 'tamir'
 };
