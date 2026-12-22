@@ -616,6 +616,7 @@ function uiPic(q) {
   P = { cv: cv, w: w, h: h, up: up }; UIP.set(k, P); return P;
 }
 function renderUI() {
+  if (!S.started) uiQ.length = 0;                   /* v2.29.3: başlık ekranının arkasında sayı ve ad etiketi görünmesin */
   trimLabels();
   var sg = '', vis = 0, n0;
   for (n0 = 0; n0 < uiQ.length; n0++) {

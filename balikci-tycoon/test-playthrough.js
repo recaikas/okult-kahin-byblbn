@@ -47,13 +47,16 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
   };
   const waitFor = async (fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await handleScreens(); await sleep(250); } return false; };
   /* --- arayüzden alım --- */
-  const openTab = async (t, sub) => {
+  /* v2.25+: PERSONEL / YAPI sekmelerinde bölge şeridi (#dpZone) var; kartlar yalnız seçili bölgenin */
+  const zoneN = () => p.evaluate(() => [...document.querySelectorAll('#dpZone button')].filter(b => b.offsetParent && b.dataset.z !== undefined).map(b => b.dataset.z));
+  const openTab = async (t, sub, z) => {
     if (await introOn()) throw new Error('INTRO');
     for (let k = 0; k < 4; k++) { const h = await handleScreens(); if (!h.length) break; await sleep(250); }
     const cur = await p.evaluate(() => { const on = document.querySelector('.dtab.on'); return on ? on.dataset.t : null; });
     if (cur !== t) { await p.click('.dtab[data-t="' + t + '"]'); await sleep(200); }
     else { await p.click('.dtab[data-t="' + t + '"]'); await sleep(150); await p.click('.dtab[data-t="' + t + '"]'); await sleep(200); }
     if (sub) { await p.click('#dpSub button[data-s="' + sub + '"]'); await sleep(200); }
+    if (z !== undefined && z !== null) { await p.evaluate(z => { const b = [...document.querySelectorAll('#dpZone button')].find(b => b.offsetParent && b.dataset.z === String(z)); if (b) b.click(); }, z); await sleep(200); }
   };
   const introOn = () => p.evaluate(() => !document.getElementById('introScr').classList.contains('hidden'));
   const closeBar = async () => { if (await introOn()) return; await handleScreens(); await sleep(150); await handleScreens(); if (await p.isVisible('#dpClose')) { await p.click('#dpClose', { timeout: 3000 }).catch(() => { }); await sleep(150); } };   /* panel bu arada kendiliğinden kapanmış olabilir (ara sahne) */
@@ -67,12 +70,12 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
   };
   /* bir sekmede alınabilir (yeşil) kartları sırayla al; filtre kartın başlığına uygulanır */
   const buyAll = async (tab, sub, filt, maxN = 40) => {
-    let n = 0;
-    for (let k = 0; k < maxN; k++) {
-      await openTab(tab, sub);
+    let n = 0, zi = 0; await openTab(tab, sub); const zs = await zoneN();
+    for (let k = 0; n < maxN && k < 200; k++) {
+      await openTab(tab, sub, zs[zi]);
       const cs = await cards();
       const c = cs.find(c => !/no|done/.test(c.cls) && /\$/.test(c.btn) && (!filt || (typeof filt === 'function' ? filt(c.t) : filt.test(c.t))));
-      if (!c) break;
+      if (!c) { if (++zi < zs.length) continue; break; }
       const spent = await clickCard(c.i);
       if (spent <= 0) { log('  ! alım olmadı:', tab, sub || '', c.t, c.btn); break; }
       n++; log('  + ' + tab + (sub ? '/' + sub : '') + ': ' + c.t.trim() + ' (' + Math.round(spent) + ')');
@@ -140,10 +143,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
     for (const role of ['hamal', 'filetocu', 'tezgahtar', 'kasiyer'].concat(z === 3 ? ['asci'] : [])) {
       const have = await p.evaluate(([z, r]) => BT.workers.some(w => w.zone === z && w.role === r), [z, role]);
       if (have) continue;
-      await openTab('staff');
-      const cs = await cards(); const zc = cs.find(c => new RegExp(['İskelesi', 'Pazarı', 'Fümehane', 'Mutfağı'][z]).test(c.t) && /personeli/.test(c.t));
-      if (!zc) { log('  ! bölge personel kartı yok z' + z); break; }
-      await p.evaluate(i => document.querySelectorAll('#dpCards .dcard')[i].querySelector('.buy').click(), zc.i); await sleep(200);
+      await openTab('staff', null, z);
       const rc = (await cards()).find(c => c.t.includes(['Hamal', 'Filetocu', 'Tezgâhtar', 'Tahsildar', 'Aşçı'][['hamal', 'filetocu', 'tezgahtar', 'kasiyer', 'asci'].indexOf(role)]));
       if (!rc || /no/.test(rc.cls)) { log('  ! ' + role + ' alınamadı z' + z, rc && rc.btn); await closeBar(); break; }
       const sp = await clickCard(rc.i); log('  + personel z' + z + ' ' + role + ' (' + Math.round(sp) + ')');
@@ -154,8 +154,8 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
     /* son tamamlama turunda: müdür ücreti rastgele (≈8–19 bin), bütçe şansa kalmasın, eksikse tamamlanır (kayda yazılır) */
     const top = !topUp ? 0 : await p.evaluate(() => { const need = 60000 - BT.S.cash; if (need > 0) BT.S.cash += need; return Math.max(0, Math.round(need)); });
     if (top) log('  (müdür bütçesi +' + top + ')');
-    await openTab('staff');
-    let cs = await cards(); const mc = cs.find(c => /Müdür gerekli/.test(c.t) && c.t.includes(['İskelesi', 'Pazarı', 'Fümehane', 'Mutfağı'][z]));
+    await openTab('staff', null, z);
+    let cs = await cards(); const mc = cs.find(c => /Müdür gerekli/.test(c.t));
     if (!mc) { log('  ! müdür kartı yok z' + z, cs.map(c => c.t).filter(t => /Müdür|Devret|OTOMAT/.test(t))); await closeBar(); return; }
     await p.evaluate(i => document.querySelectorAll('#dpCards .dcard')[i].querySelector('.buy').click(), mc.i); await sleep(250);
     cs = await cards(); log('  adaylar:', cs.slice(1).map(c => c.t + ' [' + c.s.split('•').slice(0, 2).join('|').trim() + ']'));
@@ -163,10 +163,11 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
     await closeBar();
   };
   const buildSlots = async () => {
-    for (let k = 0; k < 10; k++) {
-      await openTab('build', 'dev');
+    await openTab('build', 'dev'); const zs = await zoneN(); let zi = 0;
+    for (let k = 0; k < 14; k++) {
+      await openTab('build', 'dev', zs[zi]);
       const cs = await cards(); const empty = cs.find(c => /Boş|Empty/.test(c.t) || /SEÇ/.test(c.btn) && !/Değiştir|REPLACE/i.test(c.btn));
-      if (!empty) break;
+      if (!empty) { if (++zi < zs.length) continue; break; }
       await p.evaluate(i => document.querySelectorAll('#dpCards .dcard')[i].querySelector('.buy').click(), empty.i); await sleep(200);
       const opts = (await cards()).filter(c => c.i > 0);
       const pickC = opts.find(c => /Tezgâh/.test(c.t) && !/no/.test(c.cls)) || opts.find(c => !/no|done/.test(c.cls) && /\$/.test(c.btn));

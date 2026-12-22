@@ -884,6 +884,10 @@
     background:var(--pnl);border-top:3px solid var(--edge);border-bottom:3px solid var(--edge);padding:6px 6px 8px}
   #arrChestP .dphead .btn{min-width:44px;height:44px}
   #arrChestL .buy{min-height:44px}
+  /* v2.29.3: left:50% ile ortalanan kutular en çok yarım ekran genişliyordu (Hamsi Hoca'nın sözü 6 satıra bölünüyordu) */
+  #objective,#toast,#coach,#dayBanner{width:max-content}
+  #objective,#toast,#coach{max-width:min(92vw,420px)}
+  #objective{white-space:normal} #objText{text-align:left;text-wrap:balance}
   body.arr #toast{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   body.arr.arrChest #toast{bottom:calc(64px + 40vh)}   /* v2.22.1: :has() yerine sınıf (Safari'de her DOM değişiminde tüm sayfa stili yeniden hesaplanıyordu) */
   /* v2.21 — gece testi: dokunma hedefleri ≥ 44 px (görünüm aynı kalır, dokunma alanı büyür), taşmalar, kaydırma ipucu */
