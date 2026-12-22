@@ -6048,6 +6048,33 @@ var ICONS = {
   zmut:   ['...l..l.....','....l..l....','....kkkk....','...kddddk...','.kkkkkkkkkk.','.kooooooook.','kooooyoooook','kooooooooook','.kooooooook.','..kkooookk..','...kkkkkk...','............'],
   yelken: ['.....d......','....wdr.....','...wwdrr....','...wwdrr....','..wwwdrrr...','..wwwdrrrr..','.wwwwdrrrr..','.....d......','kaaaaaaaaak.','.kaaaaaaak..','..kkkkkkk...','ttwtttwtttw.'],
   megafon: ['............','........yy..','......yyyy..','....yyyyyy.w','.rryyyyyyy..','.rryyyyyyyww','.rryyyyyyy..','....yyyyyy.w','.....dyyyy..','.....dd.yy..','......dd....','............'],
+  yunus: ['............','.....kk.....','....knnkkk..','...knnnnnnk.','..knnnnnnknk','.knnnnnnnnnn','.knnlllllkk.','knnkkkkkk...','knk.........','.kk.kk......','............','ltlltltlltlt'],
+  konfeti: ['..r....y..g.','.....t......','.g..y..r..t.','...kk.......','..kyyk..y..r','..kyoyk.....','.kyyoyyk..g.','.kyoyyoyk...','kyyyoyykk.t.','kyoyykkk....','kyykk.......','kkk.........'],
+  cop: ['............','....kkkk....','.kkkkkkkkkk.','.kiiiiiiiik.','.kkkkkkkkkk.','..kiniinik..','..kiniinik..','..kiniinik..','..kiniinik..','..kiiiiiik..','..kkkkkkkk..','............'],
+  parilti: ['.....y......','.....y......','....yyy.....','..yyywyyy...','....yyy...y.','.....y...yyy','.....y....y.','..y.........','.yyy....y...','..y....yyy..','........y...','............'],
+  tava: ['............','............','....kkkkk...','..kknnnnnkk.','.knwwwwnnnk.','.knwyyywnnk.','.knwyyywnnk.','.knnwwwnnnk.','..kknnnnkkk.','....kkkk.kak','..........ka','............'],
+  yesil: ['............','....kkkk....','..kkggggkk..','.kggwwggggk.','.kgwwgggggk.','kggwggggggek','kgggggggggek','.kgggggggek.','.kggggggeek.','..kkeeeekk..','....kkkk....','............'],
+  kirmizi: ['............','....kkkk....','..kkrrrrkk..','.krrwwrrrrk.','.krwwrrrrrk.','krrwrrrrrrmk','krrrrrrrrrmk','.krrrrrrrmk.','.krrrrrrmmk.','..kkmmmmkk..','....kkkk....','............'],
+  zar: ['............','.kkkkkkkkkk.','.kwwwwwwwwk.','.kwkkwwkkwk.','.kwkkwwkkwk.','.kwwwkkwwwk.','.kwwwkkwwwk.','.kwkkwwkkwk.','.kwkkwwkkwk.','.kwwwwwwwwk.','.kkkkkkkkkk.','............'],
+  kep: ['............','.....kk.....','...kkbbkk...','.kkbbbbbbkk.','kbbbbbbbbbbk','.kkbbbbbbkky','...kkbbkk..y','..kbkkkkbk.y','..kbbbbbbk.y','...kkbbkk.yo','.....kk...oy','............'],
+  dalga: ['............','....kkkk....','..kkttttk...','.ktttwwttk..','.kttwkkwtk..','kttwk..kk...','kttwk.......','ktttwk....kk','kttttwwwwwtt','kttttttttttt','kbtbttbtbttb','kkkkkkkkkkkk'],
+  bayrak: ['............','.kk.........','.kdrrr......','.kdrrrrrr...','.kdrrrrrrrr.','.kdrrrrrr...','.kdrrr......','.kd.........','.kd.........','.kd.........','.kd.........','.kk.........'],
+  odun: ['............','............','.....kkkkk..','...kkdaadak.','..kaakdadak.','.kaaaakddkk.','.kaddakkkdak','.kadaakdaaak','.kaaaakaddak','..kkkkkaaak.','.......kkk..','............'],
+  simit: ['............','....kkkk....','..kkooookk..','.kowoowoook.','.kookkkkowk.','kowk....kook','kook....kwok','.kookkkkook.','.koowooowok.','..kkooookk..','....kkkk....','............'],
+  el: ['............','....kk.k....','..kkpkpkk...','..kpkpkpkk..','..kpkpkpkpk.','..kpppppkpk.','kkkpppppppk.','kpkpppppppk.','kpppppppppk.','.kppppppppk.','..kkpppppk..','....kkkkk...'],
+  biber: ['.......ee...','......eee...','.....kekk...','....krrrrk..','....krwrrk..','....krrrrk..','...krrrrk...','...krrrk....','..krrrk.....','.krrrk......','.kkkk.......','............'],
+  zeytin: ['............','......ee....','....eegee...','...eeggge...','..kkkegee...','.kgggkee....','kgwggek.....','kggggekkk...','kggeekgggk..','.kkkkgwgek..','....kggeek..','.....kkkk...'],
+  uzum: ['.....d......','..ee.d......','.eggedee....','..eevvvk....','.kvvkvvvk...','kvwvkvwvvk..','kvvvvkvvvk..','.kvvkvvkk...','..kvwvkvvk..','..kvvvkvk...','...kvvkk....','....kk......'],
+  kanarya: ['............','....kkkk....','...kyyyyk...','..kyykyyk...','.ooyyyyyyk..','..kyyyyyyyk.','..kyyyooyyyk','...kyyyooyyk','....kyyyykk.','.....kkkk...','....d..d....','.dddddddddd.'],
+  saksi: ['....r...y...','...rrr.yyy..','....r.e.y...','....eeeee...','...e.eee.e..','..kkkkkkkkk.','..kooooooxk.','..kkkkkkkkk.','...koooxxk..','...koooxxk..','...kkkkkkk..','............'],
+  kosk: ['.....yy.....','....kmmk....','...kmmmmk...','.kkmmmmmmkk.','kmmmmmmmmmmk','.kkkkkkkkkk.','..kwbkkbwk..','..kwbkkbwk..','.kkkkkkkkkk.','.kwwwddwwwk.','.kwwwddwwwk.','.kkkkkkkkkk.'],
+  semsiye: ['.....k......','...kkrkk....','..krrwrrk...','.krrwwwrrk..','krrwwwwwrrk.','kkkkkdkkkkk.','.....d......','.....d......','.....d......','.....d...uu.','ssssssssssss','.ssssssssss.'],
+  kapi: ['..kkkkkkkk..','..kaaaaaak..','..kaddddak..','..kadaadak..','..kadaadak..','..kaddddak..','..kaaaayak..','..kaddddak..','..kadaadak..','..kaddddak..','..kaaaaaak..','.kkkkkkkkkk.'],
+  salata: ['............','...gg.rr....','..ggggrrge..','.geggggggeg.','.ggrggeggge.','kkkkkkkkkkkk','kwwwwwwwwwwk','kttttttttttk','.kwwwwwwwwk.','..kwwwwwwk..','...kkkkkk...','............'],
+  sunger: ['............','............','..kkkkkkkk..','.kyyyyyyyyk.','.kyoyyyoyyk.','.kyyyyyyyyk.','.kyyoyyyoyk.','.kkkkkkkkkk.','.keeeeeeeek.','.keeeeeeeek.','..kkkkkkkk..','............'],
+  ses0: ['............','.....kk.....','....kwk.....','.kkkwwk.r..r','.kwwwwk..rr.','.kwwwwk..rr.','.kwwwwk.r..r','.kkkwwk.....','....kwk.....','.....kk.....','............','............'],
+  ses1: ['............','.....kk.....','....kwk.....','.kkkwwk.....','.kwwwwk..y..','.kwwwwk..y..','.kwwwwk..y..','.kkkwwk.....','....kwk.....','.....kk.....','............','............'],
+  ses2: ['............','.....kk..y..','....kwk...y.','.kkkwwk.y.y.','.kwwwwk..y.y','.kwwwwk..y.y','.kwwwwk..y.y','.kkkwwk.y.y.','....kwk...y.','.....kk..y..','............','............'],
   fener:  ['....kkkk....','...kyyyyk...','...kwwwwk...','..kkkkkkkk..','..kwwrrwwk..','..kwwrrwwk..','..kwwrrwwk..','.kkwwrrwwkk.','.kssssssssk.','.kkkkkkkkkk.','............','............']
 };
 /* HTML panelleri için: ikonu data-URL'e çevir (bir kez üretilir, önbelleğe alınır) */
@@ -12766,7 +12793,7 @@ function renderBoard() {
       h += '<div class="bsep">• • •</div>' + boardRow(info.me, info.me.rank - 1, true, on);
     } else if (me >= BOARD_SHOW) h += '<div class="bsep">• • •</div>' + boardRow(list[me], me, true, on);
     if (nh) h += '<button class="bhid" id="boardUnhide">' + T('repHidN', { n: nh }) + '</button>';
-    el.boardRows.innerHTML = h;
+    el.boardRows.innerHTML = PX(h);
     Array.prototype.forEach.call(el.boardRows.querySelectorAll('.bmore'), function (b) { b.onclick = function () { openReport(b.dataset.id, b.dataset.n); }; });
     var uh = document.getElementById('boardUnhide');
     if (uh) uh.onclick = function () { hiddenRuns = []; savePref(); sfx.tap(); renderBoard(); };
@@ -17608,8 +17635,8 @@ function helpOnce(key) {
 function helpShow() {
   var key = helpQ[0]; if (!key || CHS.on) return;
   var h = HELP[key], L = h[lang] || h.tr;
-  el.helpT.textContent = h.ic + ' ' + L[0];
-  el.helpB.innerHTML = L.slice(1).map(function (x) { return '<p>' + escH(x) + '</p>'; }).join('');
+  el.helpT.innerHTML = PX(escH(h.ic + ' ' + L[0]));
+  el.helpB.innerHTML = PX(L.slice(1).map(function (x) { return '<p>' + escH(x) + '</p>'; }).join(''));
   el.helpGo.textContent = T('helpGot');
   el.helpScr.classList.remove('hidden'); syncPause();
 }
@@ -18394,6 +18421,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#introLang button'), fun
 });
 ICONS.gazete = ['............', '.kkkkkkkkkk.', '.kcccccccck.', '.kckkkkkkck.', '.kcccccccck.', '.kcssscnnck.', '.kcssscccck.', '.kcssscnnck.', '.kccccccmmk.', '.kcnnnnnmmk.', '.kkkkkkkkkk.', '............'];
 EMO_MAP['📰'] = 'gazete'; _emoRe = null;
+Object.assign(EMO_MAP, {'🐬': 'yunus', '🎉': 'konfeti', '🎊': 'konfeti', '🗑️': 'cop', '🗑': 'cop', '✨': 'parilti', '🍳': 'tava', '🟢': 'yesil', '🔴': 'kirmizi', '🎲': 'zar', '🎓': 'kep', '🌊': 'dalga', '🚩': 'bayrak', '🪵': 'odun', '🥯': 'simit', '✅': 'ok', '⏰': 'sure', '⏱': 'sure', '🎻': 'saz', '📝': 'tomar', '✍': 'tomar', '🏢': 'bina', '😾': 'kedi', '🛒': 'kufe', '🌤️': 'gun', '🧱': 'bina', '🏮': 'fener', '👥': 'hamal', '📂': 'kasa', '💪': 'hamal', '🧐': 'fotr', '✋': 'el', '🤲': 'el', '🌶': 'biber', '🫒': 'zeytin', '🍇': 'uzum', '🐦': 'kanarya', '🪴': 'saksi', '🏯': 'kosk', '🏖': 'semsiye', '🚪': 'kapi', '🥗': 'salata', '🧽': 'sunger', '🔇': 'ses0', '🔉': 'ses1', '🔊': 'ses2'}); _emoRe = null;   /* v2.31: kalan telefon emojileri de çizim simge */
 
 /* v1.3.2 — yerleşim denetimi: tam gelişmiş limanda her nesnenin kapladığı alan (en büyük hâliyle).
    Aynı "own" değerine sahip parçalar birbirine ait (ör. tezgâh + tepsisi) ve çakışma sayılmaz. */
@@ -23972,10 +24000,10 @@ function lokTabLabel(t) {
 }
 function renderLokPanel() {
   var q = lokQ(), h = '', i, crew = lokCrew(), tab = LOK_TABS.indexOf(LKR.tab) >= 0 ? LKR.tab : 'menu', arts = [], body = document.getElementById('lokRows'), warn = lokPantryWarn();
-  document.getElementById('lokTitle').textContent = '🍽 ' + T('lkName') + ' • ' + T('level') + q.lv;
+  document.getElementById('lokTitle').innerHTML = PX(escH('🍽 ' + T('lkName') + ' • ' + T('level') + q.lv));
   document.getElementById('lokSub').textContent = T('lkSub', { t: lokTblN(), a: crew.length, b: lokCrewCap(), s: q.sv, m: lokMenu().length, l: q.lv, d: lokDolapN(), c: lokDolapCap() });
   document.getElementById('lokClose').textContent = T('close');
-  var ob = document.getElementById('lokOnBtn'); ob.textContent = T(lokOn() ? 'lkOnBtnOn' : 'lkOnBtnOff'); ob.classList.toggle('off', !lokOn()); ob.classList.toggle('hidden', !!window.HK_LOK_OPEN);
+  var ob = document.getElementById('lokOnBtn'); ob.innerHTML = PX(escH(T(lokOn() ? 'lkOnBtnOn' : 'lkOnBtnOff'))); ob.classList.toggle('off', !lokOn()); ob.classList.toggle('hidden', !!window.HK_LOK_OPEN);
   document.getElementById('lokTabs').innerHTML = LOK_TABS.map(function (t) {
     return '<button class="tab' + (t === tab ? ' on' : '') + (t === 'menu' && warn.length ? ' w' : '') + '" data-lt="' + t + '">' + lokTabLabel(t) + '</button>';
   }).join('');
@@ -24427,7 +24455,7 @@ function fbRender() {
   fbCount.textContent = n + '/' + FB_LEN; fbCount.classList.toggle('bad', n > FB_LEN);
   fbSendBtn.disabled = fb.busy; fbSendBtn.textContent = T(fb.busy ? 'fbSending' : 'fbSend');
   var gEl = document.getElementById('fbGift'), g = fbGiftReady();
-  gEl.classList.toggle('hidden', !g); if (g) gEl.textContent = T('fbGiftHint', { n: FB_GIFT_TXT, v: money(fbGiftAmt()) });
+  gEl.classList.toggle('hidden', !g); if (g) gEl.innerHTML = PX(escH(T('fbGiftHint', { n: FB_GIFT_TXT, v: money(fbGiftAmt()) })));
 }
 function fbErr(msg) {
   fbErrEl.textContent = msg || ''; fbErrEl.classList.toggle('hidden', !msg);
