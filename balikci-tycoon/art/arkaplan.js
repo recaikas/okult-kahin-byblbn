@@ -399,6 +399,17 @@ function mevKiyi(s, m) {
   }
   g.putImageData(id, 0, 0); return { cv: cv, ox: s.ox, oy: s.oy, w: s.w, h: s.h };
 }
+/* v2.31: karşı köyün akşam pencereleri: hazır resimdeki cam pikselleri sarıya boyanır, gerisi saydam (bir kez hazırlanır) */
+function isikKiyi(s) {
+  var cv = document.createElement('canvas'); cv.width = s.w; cv.height = s.h;
+  var g = cv.getContext('2d'); g.drawImage(s.cv, 0, 0); var id = g.getImageData(0, 0, s.w, s.h), d = id.data, i, x, y, h;
+  for (y = 0; y < s.h; y++) for (x = 0; x < s.w; x++) {
+    i = (y * s.w + x) * 4; h = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
+    var cam = d[i + 3] > 200 && (h === 0x6e8fa0 || h === 0xa8c4d0 || (h === 0x4a3e30));
+    if (cam && (h === 0x4a3e30 || hash(x >> 3, 5) > 0.22)) { d[i] = 255; d[i + 1] = h === 0xa8c4d0 ? 236 : 206; d[i + 2] = h === 0xa8c4d0 ? 170 : 104; d[i + 3] = 255; } else d[i + 3] = 0;
+  }
+  g.putImageData(id, 0, 0); return { cv: cv, ox: s.ox, oy: s.oy, w: s.w, h: s.h };
+}
 HKA.drawVillage = function () {
   var H = G(), K = H.K;
   H.camT(0, 0);
@@ -411,6 +422,11 @@ HKA.drawVillage = function () {
   var o1 = mod(round(H.camX * 0.12 * K), far.w), o2 = mod(round(H.camX * 0.22 * K), near.w);
   for (x = -o1; x < WK; x += far.w) put(far, x, h0 * K + far.oy);
   for (x = -o2; x < WK; x += near.w) put(near, x, h0 * K + near.oy);
+  var lk = HKA.litK ? HKA.litK() : 0;
+  if (lk > 0.1) {
+    var isk = need('visik' + K, isikKiyi.bind(null, need('vnear' + K, buildNear)));
+    if (isk) { var ga = H.ctx.globalAlpha; H.ctx.globalAlpha = ga * lk; for (x = -o2; x < WK; x += near.w) put(isk, x, h0 * K + isk.oy); H.ctx.globalAlpha = ga; }
+  }
   return true;
 };
 

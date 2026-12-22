@@ -362,12 +362,48 @@ function glowSpr() {
     }
   });
 }
+/* v2.31 — AKŞAM IŞIKLARI: lamba, pencere, ocak ve fenerler çizilirken yerlerini bırakır; akşam tonundan sonra hepsinin
+   üstüne sıcak bir hale basılır (ışık tonun altında kalıp sönmesin). Yalnız akşam, kapanış ve şafakta çalışır; ekran dışı
+   nesneler zaten çizilmediği için halesi de çizilmez. window.HK_LIT_OFF = 1 kapatır. */
+var LIT = [], LITK = 0, LIT_MAX = 26;
+function litNow() {
+  var d = G().day, p = clamp(d.t / (gv('DAY_LEN') || 300), 0, 1);
+  if (d.phase === 'closing' || d.phase === 'summary') return 1;
+  return p > 0.72 ? Math.min(1, (p - 0.72) / 0.2) : p < 0.07 ? 0.6 * (1 - p / 0.07) : 0;
+}
+HKA.litBasla = function () { LIT.length = 0; LITK = window.HK_LIT_OFF || !G().started ? 0 : litNow(); };
+function litS(sx, sy, r, a) {
+  if (LITK <= 0.03 || LIT.length >= LIT_MAX * 4) return;
+  var g = G(), q = Math.abs(r), ex = sx + g.camOX, ey = sy + g.camOY;
+  if (ex > -q && ey > -q && ex < g.W + q && ey < g.H + q) LIT.push(sx, sy, r, a || 1);
+}
+function lit(x, y, z, r, a) { if (LITK > 0.03) litS(R(pX(x, y)), R(pY(x, y, z)), r, a); }
+var BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function haleSpr(r, yer) {
+  return L.sprite('hale|' + r + (yer ? 'y' : '') + '|' + G().K, function (b) {
+    var K = G().K, rx = r * K, ry = yer ? rx * 0.55 : rx, x, y;
+    for (y = -Math.ceil(ry); y <= ry; y++) for (x = -rx; x <= rx; x++) {
+      var q = Math.sqrt((x * x) / (rx * rx) + (y * y) / (ry * ry)); if (q >= 1) continue;
+      var v = (1 - q) * (1 - q) * 6, n = Math.floor(v + (BAY[(y & 3) * 4 + (x & 3)] + 0.5) / 16);      /* 6 basamak, noktalı geçiş */
+      if (n > 0) b.set(x, y, q < 0.3 ? '#ffc070' : '#ff9a44', Math.min(1, n / 6));
+    }
+  });
+}
+HKA.litK = function () { return LITK; };
+HKA.litCiz = function () {
+  if (LITK <= 0.03 || !LIT.length) return;
+  var g = G().ctx, op = g.globalCompositeOperation, i, fl = 0.94 + Math.sin(T() * 5.3) * 0.03 + Math.sin(T() * 11.7) * 0.03;
+  g.globalCompositeOperation = 'lighter';
+  for (i = 0; i < LIT.length; i += 4) L.blit(haleSpr(Math.abs(LIT[i + 2]), LIT[i + 2] < 0), LIT[i], LIT[i + 1], clamp(LITK * LIT[i + 3] * 0.6 * fl, 0, 1));
+  g.globalCompositeOperation = op;
+};
 HKA.drawLamp = function (x, y) {
   var sx = R(pX(x, y)), sy = R(pY(x, y, 0)), day = G().day, DL = gv('DAY_LEN');
   var p = clamp(day.t / DL, 0, 1), night = p > 0.7 || p < 0.1 || day.phase === 'closing' || day.phase === 'summary';
   L.blit(glowSpr(), sx, sy, night ? 0.30 : 0.13);
   var g = Math.sin(T() * 3.1), f = g > 0.4 ? 1 : g < -0.4 ? 2 : 0;
   L.blit(lampSpr(f), sx, sy);
+  lit(x, y, 28, 18); lit(x, y, 0, -32, 0.6);
 };
 
 /* =====================================================================
@@ -780,6 +816,7 @@ HKA.drawSmoker = function () {
   L.blit(smokerSpr(), sx, sy0);
   var mouthX = R(pX(-0.1 + s.x, s.y + 0.65)), mouthY = R(pY(-0.1 + s.x, s.y + 0.65, 1));
   L.blit(fireSpr(Math.floor(t * 7) % 3, 5), mouthX, mouthY);
+  lit(s.x - 0.1, s.y + 0.7, 4, 17, 1.1);
   L.blit(hangFishSpr(Math.floor(t * 1.4 / (Math.PI * 2) * 4 * 2) % 4), sx, sy0);
   if (s.cur) {
     var bx = R(pX(s.x + 0.35, s.y - 0.35)), by = R(pY(s.x + 0.35, s.y - 0.35, 14)) - 23;
@@ -957,6 +994,7 @@ HKA.drawCounter = function (c) {
   var sw2 = Math.sin(T() * G().ANIM.waveFps) * 0.8;
   L.blit(scaleSpr(sw2 > 0.35 ? 2 : sw2 < -0.35 ? 0 : 1), sx, sy);
   if (/^b\d$/.test(c.key)) gf('drawStallSign')(c);
+  if (LITK > 0.03) lit(c.x, c.y, 17, gf('stallFame')(c) >= 3 ? 20 : 14, gf('stallFame')(c) >= 3 ? 0.9 : 0.5);
   gf('drawStack')(c.x, c.y, gf('shelfItems')(c), 12, 3.2);
   var NM = gf('NM'), FISH = G().FISH, Tt = gf('T');
   gf('labelAt')(c.x, c.y - 1.5, 46, (c.fish ? NM(FISH[c.fish].n) : Tt('stStall')) + ' ' + gf('shelfN')(c) + '/' + gf('counterMax')(c), '#ffd9a8', '' + gf('shelfN')(c));
@@ -1136,6 +1174,7 @@ HKA.drawBoat = function (bt) {
   L.blit(boatSpr(bt.r ? 1 : 0, Math.floor(t * 3) % 3), sx, sy);
   L.fr(sx, sy, 17, -12, 2, 3, gf('phase2')(t, 1) ? '#5fd37a' : '#2a6a3c');          /* sancak feneri */
   L.fr(sx, sy, 17, -12, 1, 1, '#c8ffd0');
+  if (LITK > 0.03) { litS(sx - 4, sy - 10, 13, 0.9); litS(sx - 3, sy + 7, -12, 0.6); }        /* dümen evi lambası + suya vuran ışık */
 };
 /* v2.27 — Sefer Teknesi donanımı: Sv2 motor bacası (seferde duman), Sv3 gırgır ağ makarası + bumba, dönüşte dolu balık sandıkları.
    Tekne sprite'ıyla aynı çapa ve sallantı; ince piksel, koyu dış hat, sol-üstten ışık. */
@@ -1281,6 +1320,31 @@ function panelW(c, lc, step) { return function (X, Y) { return (((X % step) + st
 /* dünya noktası + sanat pikseli kayması + boyut (sanat pikseli) → ince dikdörtgen */
 function pr(b, x, y, z, dx, dy, w, h, c) { b.rect(R(fx(x, y) + dx * KK), R(fy(x, y, z) + dy * KK), Math.max(1, R(w * KK)), Math.max(1, R(h * KK)), c); }
 function crateK(b, x, y, z, c) { c = c || '#a9743f'; box(b, x - 0.1, y - 0.1, 0.2, 0.2, z || 0, (z || 0) + 4, shd(c, 22), woodH(shd(c, -18), 3), woodH(c, 3)); }
+/* v2.31: açık balık sandığı (tahta ya da beyaz köpük): üstünde buz ve balıklar görünür. f: [gövde, karın] rengi */
+function fishBoxK(b, x, y, z, f, kopuk, seed) {
+  var s = 0.36, x0 = x - s / 2, y0 = y - s / 2, x1 = x0 + s, y1 = y0 + s, h = 4.5, z1 = z + h, c = kopuk ? '#e6eef2' : ['#c39a58', '#a8793e', '#b58a4c'][seed % 3], k, kn = kopuk ? '#7d99a8' : '#4a2f1c';
+  var sl = kopuk ? 0.24 : 0.32, sr = kopuk ? 0.08 : 0.1;
+  box(b, x0, y0, s, s, z, z1, c, function (u, v) { return kopuk ? (v > 1.6 && v < 2.8 ? '#5f9fce' : dark(c, sl)) : (v > 1.9 && v < 2.6 ? '#3a2414' : dark(c, sl)); }, function (u, v) { return kopuk ? (v > 1.6 && v < 2.8 ? '#6fb0dc' : dark(c, sr)) : (v > 1.9 && v < 2.6 ? '#5a3a22' : dark(c, sr)); });
+  vl(b, x0, y1, z, z1, kn); vl(b, x1, y1, z, z1, kopuk ? '#c9d8e0' : dark(c, 0.02)); vl(b, x1, y0, z, z1, kn); hl(b, x0, y1, x1, y1, z, kn); hl(b, x1, y0, x1, y1, z, kn);   /* kenarlar: sandıklar birbirinden ayrılsın */
+  quadW(b, x0 + 0.05, y0 + 0.05, s - 0.1, s - 0.1, z1, function (X, Y) { return hash(X + seed, Y) > 0.5 ? '#f4fbfe' : '#cfe4ee'; });
+  for (k = 0; k < 2; k++) {                                                      /* buzun üstünde iki balık */
+    var X = R(fx(x, y)) - 5 + k * 4, Y = R(fy(x, y, z1)) - 2 + k * 2;
+    b.rect(X + 1, Y, 5, 1, f[0]); b.rect(X + 1, Y + 1, 4, 1, f[1]); b.set(X, Y - 1, dark(f[0], 0.25)); b.set(X, Y + 1, dark(f[0], 0.25)); b.set(X + 5, Y, '#20303a');
+  }
+}
+var FBC = [['#8fa9bd', '#d7e4ee']];
+var FBL = [[2, 0, 0], [1, 0, 0], [0, 0, 0], [2, 0, 1], [1, 0, 1], [2, 1, 0], [1, 1, 0], [2, 0, 2]];   /* yığılma sırası: sütun (sağdan), sıra (öne), kat */
+function fishBoxRow(b, x, y, n, kol, kopuk, mix) {                               /* n sandık basamaklı yığılır (en çok 8) */
+  var fr = G().FISH, ids = (mix || '').split(',').filter(function (q) { return fr && fr[q]; }), L2 = FBL.map(function (q, i) { return [q[0] - 3 + kol, q[1], q[2], i]; }).filter(function (q) { return q[0] >= 0; }).slice(0, n);
+  L2.sort(function (p, q) { return p[1] - q[1] || p[2] - q[2] || p[0] - q[0]; });
+  L2.forEach(function (q) { var f = ids.length ? fr[ids[q[3] % ids.length]] : null; fishBoxK(b, x + q[0] * 0.42, y + q[1] * 0.44, q[2] * 4.5, f ? [f.col, f.bel] : FBC[0], kopuk, q[3]); });
+}
+/* depodaki balık türleri (çoktan aza ilk 3): sandıkların üstünde onlar görünür */
+function depotMix(o) {
+  var n = {}, kf = gf('keyItem'), k, f;
+  for (k in o) if (o[k] > 0) { f = kf(k).f; if (f) n[f] = (n[f] || 0) + o[k]; }
+  return Object.keys(n).sort(function (p, q) { return n[q] - n[p] || (p < q ? -1 : 1); }).slice(0, 3).sort().join(',');
+}
 function iceK(b, x, y, z) { box(b, x - 0.09, y - 0.09, 0.18, 0.18, z || 0, (z || 0) + 4, '#f4fbff', '#9ccbe0', '#bfe0ef'); }
 function miniTableK(b, x, y, cloth) {
   vl(b, x, y + 0.02, 0, 4, '#6f4526', 2);
@@ -1827,6 +1891,7 @@ HKA.drawOffice = function () {
   at(sprM('bina', 'office|' + Math.min(4, na) + '|' + G().K, 0, 0, function (b) { officeStatic(b, o, na); }), o.x, o.y, 0);
   var x1 = o.x + o.w / 2, y0 = o.y - o.h / 2, y1 = o.y + o.h / 2;
   flagAt(x1 + 0.2, y0 + 0.1, 46, 20, 12);
+  lit(o.x, y1 + 0.14, 23, 20, 0.8); lit(x1, o.y, 22, 17, 0.6); lit(o.x, y1, 9, 17, 0.7);
   var pl = G().player;
   if (d2(pl.x, pl.y, o.x, o.y + 1.1) < 4) gf('uiLabel')(o.x, o.y, 48, Tt('office'), P().gold, 1);
   if (na) gf('uiBadge')(x1 + 0.45, y1 + 0.3, 16, na + '/' + gf('maxActive')(), '#9df5b0');
@@ -1980,6 +2045,7 @@ HKA.drawHut = function () {
   var H = 13 + Lv * 1.5;
   gf('shadow')(o.x, o.y, 1.0);
   at(sprM('bina', 'hut|' + Lv + '|' + G().K, 0, 0, function (b) { hutStatic(b, o, Lv); }), o.x, o.y, 0);
+  lit(o.x + o.w / 2, o.y, 8, 14, 0.9);
   if (Lv >= 4 && Math.random() < 0.03) gf('addPuff')(o.x - o.w / 2 + 0.35, o.y - 0.15, '#d8d2c4');
   if (Lv >= 5) flagAt(o.x + o.w / 2 + 0.1, o.y - o.h / 2 + 0.1, 30, 16, 10);
   if (gf('nearDoor')(o.door)) gf('uiLabel')(o.x, o.y, H + 12 + Lv, Tt('hutName') + ' ' + Tt('level') + Lv, '#ffd9a8', 1);
@@ -2171,7 +2237,7 @@ function wsName(sxw, syw, s, fl) {
 }
 
 /* ---------- DEPO / AMBAR (oluklu sac, sürgülü kapı, Sv3 ışıklık; kapı önünde doluluk sandıkları; v2.18 bölmeler ayrı kanat) ---------- */
-function depotStatic(b, o, Lv, fillN) {
+function depotStatic(b, o, Lv, fillN, mix) {
   var sw = Lv === 1 ? 0.75 : 1, W = o.w * sw, D = o.h * sw, H = [0, 15, 18, 19, 20, 20][Math.min(5, Lv)], k;
   var x1 = o.w / 2, y1 = o.h / 2, x0 = x1 - W, y0 = y1 - D, dx = o.door.x - o.x;
   quadW(b, x0 - 0.1, y0 - 0.1, W + 0.2, D + 0.35, 0.4, function (X, Y) { return (((X + Y * 2) % 20 === 0)) ? '#958e7a' : '#a8a08c'; });
@@ -2182,7 +2248,25 @@ function depotStatic(b, o, Lv, fillN) {
   roofGableX(b, x0 - 0.1, x1 + 0.1, y0 - 0.1, y1 + 0.1, H, 6 + Lv, '#8d959b', '#5a6167', '#a8a18f', '#6c767d', 6);
   if (Lv >= 3) roofPlane(b, [[-0.4, y1 - D / 4, H + 3], [0.4, y1 - D / 4, H + 3], [0.4, y1 - 0.1, H + 1], [-0.4, y1 - 0.1, H + 1]], '#9fbfcc', '#6c8a96', 3);
   /* v2.18-deneme: yan rampa / forklift kalktı — Sv2+ bölmeler ayrı kanat (HKA.drawDepotWing) */
-  for (k = 0; k < fillN; k++) crateK(b, dx + 0.55 + (k % 2) * 0.24, y1 + 0.25 + Math.floor(k / 4) * 0.02, Math.floor((k % 4) / 2) * 4, k % 2 ? '#c9a15e' : '#a8793e');
+  /* v2.31: ambar seviyeyle süslenir: kapı feneri, taş süpürgelik, yan pencere, boyalı kuşak, vinç kolu, tavan havalandırması */
+  wall(b, x0, y1, x1, y1, 0, 2, stoneW('#7a705e')); wall(b, x1, y0, x1, y1, 0, 2, stoneW('#8f8572'));
+  pr(b, dx + 0.42, y1, 13, 0, 0, 1.5, 1, '#2c343c'); pr(b, dx + 0.46, y1, 12, 0, 0, 2, 2.5, '#ffd98f'); pr(b, dx + 0.46, y1, 12.6, -0.5, 0, 3, 0.5, '#2c343c');
+  if (Lv >= 2) {
+    winR(b, x1, y0 + D * 0.3, y0 + D * 0.62, 6, 11, '#8fb8c8', '#5a6167'); vl(b, x1, y0 + D * 0.46, 6, 11, '#5a6167', 1); hl(b, x1, y0 + D * 0.3, x1, y0 + D * 0.62, 8.5, '#5a6167');
+    pr(b, x1, y0 + D * 0.36, 10.4, 0, 0, 1, 2, '#d8eef6');
+  }
+  if (Lv >= 3) { wall(b, x0, y1, x1, y1, H - 5, H - 3, '#2a6f97'); wall(b, x1, y0, x1, y1, H - 5, H - 3, '#3a86b0'); hl(b, x0, y1, x1, y1, H - 5, '#e8e0c8'); hl(b, x1, y0, x1, y1, H - 5, '#f4efdc'); }
+  if (Lv >= 4) {                                                                    /* kapı üstünde makaralı vinç kolu, ucunda balık ağı */
+    line(b, fx(dx + 0.5, y1), fy(dx + 0.5, y1, H + 1), fx(dx + 0.5, y1 + 0.55), fy(dx + 0.5, y1 + 0.55, H + 2), '#4a2f1c'); line(b, fx(dx + 0.5, y1), fy(dx + 0.5, y1, H + 1) + 1, fx(dx + 0.5, y1 + 0.55), fy(dx + 0.5, y1 + 0.55, H + 2) + 1, '#7a5230');
+    var vX = R(fx(dx + 0.5, y1 + 0.55)), vY = R(fy(dx + 0.5, y1 + 0.55, H + 2));
+    b.rect(vX - 1, vY + 1, 3, 3, '#c9952f'); b.rect(vX, vY + 4, 1, 7, '#c9b98a');
+    b.rect(vX - 3, vY + 11, 7, 6, '#6f8fa8'); b.rect(vX - 2, vY + 17, 5, 1, '#5a7488'); for (k = 0; k < 9; k++) b.set(vX - 3 + (k * 3) % 7, vY + 11 + (k * 2) % 6, '#d7e4ee');
+  }
+  if (Lv >= 5) for (k = 0; k < 2; k++) {                                            /* tavan havalandırması */
+    var hx = x0 + W * (0.3 + k * 0.4), hy = (y0 + y1) / 2;
+    pr(b, hx, hy, H + 6 + Lv + 4, -2, 0, 5, 4, '#7d868d'); pr(b, hx, hy, H + 6 + Lv + 4, -2, 0, 2, 4, '#a8b0b6'); pr(b, hx, hy, H + 6 + Lv + 5, -2.5, 0, 6, 1, '#c9d0d6');
+  }
+  fishBoxRow(b, dx + 0.62, y1 + 0.26, fillN, 3, false, mix);
   wsSignK(b, x0 + 0.12, y1 + 0.15, 'ambar');                                      /* Ambar tabelası: sandık + balık resmi (kanatlarla aynı) */
   b.outline(0.55);
 }
@@ -2193,7 +2277,9 @@ HKA.drawDepot = function () {
   var x1 = o.x + o.w / 2, y1 = o.y + o.h / 2, x0 = x1 - W, y0 = y1 - D;
   gf('shadow')(x0 + W / 2, y0 + D / 2, 1.5 * sw);
   var cnt = gf('depotCount')(), cap = gf('depotCap')(), fillN = Math.min(8, Math.ceil(cnt / Math.max(1, cap) * 8));
-  at(sprM('bina', 'depot|' + Lv + '|' + fillN + '|' + G().K, 0, 0, function (b) { depotStatic(b, o, Lv, fillN); }), o.x, o.y, 0);
+  var mix = fillN ? depotMix(Lv === 1 ? Object.assign({}, o.cold, o.raw) : o.raw) : '';
+  at(sprM('bina', 'depot|' + Lv + '|' + fillN + '|' + mix + '|' + G().K, 0, 0, function (b) { depotStatic(b, o, Lv, fillN, mix); }), o.x, o.y, 0);
+  lit(o.door.x + 0.5, y1, 11, 14, 0.8); if (Lv >= 2) lit(x1, y0 + D * 0.46, 8, 11, 0.5);
   wsName(x0 + 0.12, y1 + 0.15, Tt('wsAmbar'));
   var near = gf('nearDoor')(o.door);
   if (near) gf('uiLabel')(o.x, o.y, H + 14, Tt('depotName') + ' ' + cnt + '/' + cap, '#ffd9a8', 1);
@@ -2205,7 +2291,7 @@ HKA.drawDepot = function () {
 function whallStatic(b, o, pc) {
   var x = -o.w / 2, y = -o.h / 2, k, kk;
   quadW(b, x, y, o.w, o.h, 1, function (X, Y) { return (((X - Y * 2) % 16 === 0)) ? '#8a8478' : '#9d968a'; });
-  for (k = 0; k < 6; k++) crateK(b, x + 0.4 + (k % 3) * 0.3, y + 0.5 + Math.floor(k / 3) * 0.35, 1, k % 2 ? '#8a5a33' : '#a9743f');
+  for (k = 0; k < 6; k++) fishBoxK(b, x + 0.4 + (k % 3) * 0.46, y + 0.42 + Math.floor(k / 3) * 0.5, 1, [['#8fa9bd', '#d7e4ee'], ['#5f8f8a', '#cfe6df'], ['#d98455', '#f7c9a4']][(k * 2 + 1) % 3], k > 3, k);
   box(b, x + o.w - 0.6, y + 0.3, 0.3, 0.3, 1, 7, '#8b949c', '#5d666e', '#6c767d');
   pr(b, x + o.w - 0.45, y + 0.6, 10, -2, 0, 5, 3, '#cfe6a8');
   [[x, y + o.h], [x + o.w / 2, y + o.h], [x + o.w, y + o.h], [x + o.w, y + o.h / 2], [x + o.w, y]].forEach(function (c2) { vl(b, c2[0], c2[1], 0, 20, '#4a5663', 3); pr(b, c2[0], c2[1], 20, -1, 0, 3, 1, '#6c7a88'); });
@@ -2221,7 +2307,7 @@ function whallStatic(b, o, pc) {
   if (pc) {
     var dx = o.door.x - o.x, dy = o.door.y - o.y;
     box(b, dx + 0.35, dy - 0.35, 0.6, 0.45, 0, 2, '#b8895a', '#7a4e2a', '#9a6a3d');
-    for (k = 0; k < pc; k++) crateK(b, dx + 0.5 + (k % 3) * 0.17, dy - 0.25 + Math.floor(k / 3) * 0.02, 2 + Math.floor(k / 3) * 4, k % 2 ? '#c9a15e' : '#a8793e');
+    for (k = 0; k < pc; k++) fishBoxK(b, dx + 0.5 + (k % 2) * 0.36, dy - 0.13, 2 + (k >> 1) * 4.5, FBC[0], false, k);
   }
   b.outline(0.55);
 }
@@ -3133,7 +3219,7 @@ function sackK(b, x, y, z, c) {
     function (u, zz) { return zz > 3.3 ? lite(c, 0.1) : ((R(u * 2) + R(zz * 2)) % 5 === 0 ? dark(c, 0.15) : dark(c, 0.06)); }, function () { return dark(c, 0.2); });
   pr(b, x, y, z + 5.5, -1, 0, 2, 1.5, dark(c, 0.35));
 }
-function wingStatic(b, o, m, fillN) {
+function wingStatic(b, o, m, fillN, mix) {
   var w = o.w, h = o.h, x0 = -w / 2, y0 = -h / 2, x1 = x0 + w, y1 = y0 + h, H = m.H, W = m.wall, k, K = KK;
   quadW(b, x0 - 0.08, y0 - 0.08, w + 0.16, h + 0.3, 0.4, function (X, Y) { return ((X + Y * 2) % 22 === 0) ? '#958e7a' : hash(X >> 1, Y) > 0.94 ? '#b8b09c' : '#a8a08c'; });
   if (o.k === 'soguk') {
@@ -3191,7 +3277,7 @@ function wingStatic(b, o, m, fillN) {
     var wh = [[x0 + 0.3, y1 + 0.8], [x0 + 0.85, y1 + 0.8], [x0 + 1.2, y1 + 0.78]];
     for (k = 0; k < 3; k++) { var WX = R(fx(wh[k][0], wh[k][1])), WY = R(fy(wh[k][0], wh[k][1], 1.5)); b.rect(WX - 2, WY - 3, 5, 6, '#1c1c1c'); b.rect(WX - 3, WY - 2, 7, 4, '#1c1c1c'); b.rect(WX - 1, WY - 1, 3, 2, '#8d96a0'); b.set(WX - 1, WY - 1, '#c9d0d6'); }
   } else if (o.k !== 'kiler') {
-    for (k = 0; k < fillN; k++) crateK(b, x0 + 0.3 + (k % 3) * 0.24, y1 + 0.28 + (k >> 2) * 0.02, (k % 3 === 2 ? 4 : 0), k % 2 ? '#c9a15e' : '#a8793e');
+    fishBoxRow(b, o.k === 'soguk' ? x0 + 1.52 : x0 + 0.55, y1 + 0.26, o.k === 'soguk' ? Math.ceil(fillN * 0.7) : Math.min(5, fillN), o.k === 'soguk' ? 2 : 3, o.k === 'soguk', mix);
   }
   /* tabela direği + boyalı levha (köşede, resimli; yazı yok) */
   wsSignK(b, wsFlip(o.k) ? x1 - 0.12 : x0 + 0.12, y1 + 0.15, o.k);
@@ -3208,7 +3294,8 @@ HKA.drawDepotWing = function (o) {
   var m = gf('depotWing')(o.k); if (!m || m.x === undefined) return false;
   var fl = o.fill || 0, fillN = o.k === 'rampa' ? Math.min(4, Math.ceil(fl * 4)) : (o.k === 'kiler' ? 0 : Math.min(6, Math.ceil(fl * 6)));
   gf('shadow')(o.x, o.y, o.w * 0.8);
-  at(spr('wing|' + o.k + '|' + fillN + '|' + G().K, 0, 0, function (b) { wingStatic(b, o, m, fillN); }), o.x, o.y, 0);
+  var dp = gv('DEPOT'), mix = fillN && o.k !== 'rampa' ? depotMix(o.k === 'soguk' ? dp.cold : dp.raw) : '';
+  at(spr('wing|' + o.k + '|' + fillN + '|' + mix + '|' + G().K, 0, 0, function (b) { wingStatic(b, o, m, fillN, mix); }), o.x, o.y, 0);
   var x0 = o.x - o.w / 2, y1 = o.y + o.h / 2, x1 = x0 + o.w, t = o.t || T();
   if (o.k === 'soguk') {
     L.blit(fanSpr(Math.floor(t * 10) % 9), R(pX(x1 + 0.34, o.y)), R(pY(x1 + 0.34, o.y, 4)));

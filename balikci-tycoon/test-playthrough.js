@@ -53,9 +53,13 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
   const openTab = async (t, sub, z) => {
     if (await introOn()) throw new Error('INTRO');
     for (let k = 0; k < 4; k++) { const h = await handleScreens(); if (!h.length) break; await sleep(250); }
-    const cur = await p.evaluate(() => { const on = document.querySelector('.dtab.on'); return on ? on.dataset.t : null; });
-    if (cur !== t) { await p.click('.dtab[data-t="' + t + '"]'); await sleep(200); }
-    else { await p.click('.dtab[data-t="' + t + '"]'); await sleep(150); await p.click('.dtab[data-t="' + t + '"]'); await sleep(200); }
+    const tabTo = async () => {
+      const cur = await p.evaluate(() => { const on = document.querySelector('.dtab.on'); return on ? on.dataset.t : null; });
+      if (cur !== t) { await p.click('.dtab[data-t="' + t + '"]', { timeout: 4000 }); await sleep(200); }
+      else { await p.click('.dtab[data-t="' + t + '"]', { timeout: 4000 }); await sleep(150); await p.click('.dtab[data-t="' + t + '"]', { timeout: 4000 }); await sleep(200); }
+    };
+    /* sekmeye basarken araya bir ekran (gazete, gün sonu, soru) girebilir: kapatıp yeniden dene */
+    for (let k = 0; ; k++) { try { await tabTo(); break; } catch (e) { if (k >= 5) { await shot('sekme-kapali'); throw e; } log('  · sekme kapalı, ekranlar kapatılıyor', await p.evaluate(() => [...document.querySelectorAll('.overlay')].filter(o => !o.classList.contains('hidden')).map(o => o.id))); await handleScreens(); await sleep(400); } }
     if (sub) { await p.click('#dpSub button[data-s="' + sub + '"]'); await sleep(200); }
     if (z !== undefined && z !== null) { await p.evaluate(z => { const b = [...document.querySelectorAll('#dpZone button')].find(b => b.offsetParent && b.dataset.z === String(z)); if (b) b.click(); }, z); await sleep(200); }
   };

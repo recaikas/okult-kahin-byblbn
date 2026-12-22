@@ -8747,9 +8747,9 @@ function drawSeason() {
 }
 function dayTint() {
   var p = clamp(day.t / DAY_LEN, 0, 1), a = 0, col = '#ffb27a';
-  if (day.phase === 'closing' || day.phase === 'summary') { a = 0.30; col = '#2b3f63'; }
+  if (day.phase === 'closing' || day.phase === 'summary') { a = 0.38; col = '#2b3f68'; }
   else if (p < 0.12) { a = 0.20 * (1 - p / 0.12); col = '#ffb27a'; }
-  else if (p > 0.70) { a = 0.28 * ((p - 0.70) / 0.30); col = '#6a4a7a'; }
+  else if (p > 0.70) { a = 0.36 * ((p - 0.70) / 0.30); col = '#553f7c'; }
   if (a <= 0.001) return;
   ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'source-atop';
   ctx.fillStyle = col; ctx.fillRect(0, 0, VW, VH); ctx.restore();
@@ -9127,6 +9127,7 @@ function render() {
   var shk = 0, shy = 0;
   if (HFX.sh > 0) { var sa = 4.5 * (HFX.sh / HFX_SH); shk = R(Math.sin(gameT * 83) * sa); shy = R(Math.cos(gameT * 71) * sa * 0.7); }   /* v2.22: Haşmet Bey girişinde kısa sarsıntı */
   camOX = R(W / 2 - camX) + shk; camOY = R(H * 0.46 - camY) + shy;
+  if (FINE && window.HKA && HKA.litBasla) HKA.litBasla();
   /* v1.3: ufuk dünyaya bağlı — haritanın en kuzey köşesinin biraz üstünde. Eskiden ekrana sabitti;
      harita büyüyünce oyun alanı ufkun üstüne taşıyor, kasaba iskelenin yanında görünüyordu. */
   horizonY = camOY + R(pY(0, 0, 0)) - HORIZON_GAP;
@@ -9289,6 +9290,7 @@ function render() {
   if (S.started) drawSeason();              /* v2.29.3 — kar, yaprak, çiçek yaprağı */
   if (S.started) drawWeather();             /* v2.26 — lodos: yağmur çizgileri + koyu ton */
   if (S.started) dayTint();                 /* v1.2 — sabah/gündüz/akşam tonu */
+  if (FINE && window.HKA && HKA.litCiz && !paused) { camT(camOX, camOY); HKA.litCiz(); camT(0, 0); }      /* v2.31 — akşam ışıkları */
   if (tg) drawTutEdge(tg);                  /* v1.9 — hedef ekran dışındaysa kenarda ok */
   camT(camOX, camOY);
   renderUI();
@@ -15874,14 +15876,15 @@ function drawSpecialTag(cu) {
     cu.fxT = (cu.fxT || 0) + FDT;
     if (cu.fxT > 1.3) { cu.fxT = 0; addFloat(cu.x + rnd(-0.3, 0.3), cu.y - 0.6, sp.fx, sp.fxc); }
   }
-  uiLabel(cu.x, cu.y, 44, (cu.story ? '✦ ' : '★ ') + (specName(sp) === '?????' && specJob(sp) === '?????' ? '?????' : specName(sp) + ' · ' + specJob(sp)), cu.story ? '#9fe3ff' : '#ffc94a', 0.95);
+  var tz = cu.state === 'wait' ? 44 : 31;                                      /* yürürken sipariş balonu yok: ad başın hemen üstünde, havada kalmaz */
+  uiLabel(cu.x, cu.y, tz, (cu.story ? '✦ ' : '★ ') + (specName(sp) === '?????' && specJob(sp) === '?????' ? '?????' : specName(sp) + ' · ' + specJob(sp)), cu.story ? '#9fe3ff' : '#ffc94a', 0.95);
   if (cu.state === 'wait' && !cu.sndHi) { cu.sndHi = true; specSfx(sp); }                                  /* v1.3: gelişte kendi sesi */
   if (cu.state === 'leave' && cu.happyLeave !== false && !cu.sndBye) { cu.sndBye = true; specSfx(sp); }
   var line = null;
   if (specTalking(cu) && !cu.story) line = (cu.sayT || 0) < specMeDur(cu) ? NM(sp.me) : NM(specHiLine(cu, sp));
   if (cu.state === 'leave' && cu.happyLeave === false && sp.mad && (cu.byeT || 0) < sayDur(NM(sp.mad))) line = NM(sp.mad);   /* v2.9: kızgın giderken */
   if (cu.state === 'leave' && cu.happyLeave !== false && (cu.byeT || 0) < sayDur(NM(sp.bye))) line = NM(sp.bye);
-  if (line) uiLabel(cu.x, cu.y, 56, '“' + line + '”', '#f4e9d2', 0.95);
+  if (line) uiLabel(cu.x, cu.y, tz + 12, '“' + line + '”', '#f4e9d2', 0.95);
   if (specTalking(cu)) {                                                           /* söz bitene kadar küçük süre çubuğu */
     var k = clamp((cu.sayT || 0) / specHiDur(cu), 0, 1), bx = R(pX(cu.x, cu.y)) - 10, by = R(pY(cu.x, cu.y, 0)) - 36;
     px(bx, by, 20, 2, 'rgba(20,14,8,.6)'); px(bx, by, R(20 * k), 2, '#ffc94a');
