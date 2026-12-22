@@ -5306,7 +5306,7 @@ function updateCustomers(dt) {
     } else {
       cu.x += ((13.6 + (cu.c.lane || 0) * 0.5) - cu.x) * Math.min(1, dt * (cu.spec ? 0.9 : 1.6));
       if (cu.spec) cu.byeT = (cu.byeT || 0) + dt;
-      cu.y -= (cu.spec ? SPEC_LEAVE : 3.6) * (cu.flee ? 1.8 : 1) * dt;   /* v2.24: köprüden geri yürürler */ cu.bob += dt * (cu.spec ? 5 : 8) * (cu.flee ? 1.6 : 1);   /* v2.14: memurdan kaçan koşar */
+      cu.y -= (cu.spec ? SPEC_LEAVE : 3.6) * (cu.flee ? 1.8 : 1) * (cu.say && cu.leaveT < SAY_DUR ? 0.5 : 1) * dt;   /* v2.24: köprüden geri yürürler */ cu.bob += dt * (cu.spec ? 5 : 8) * (cu.flee ? 1.6 : 1);   /* v2.14: memurdan kaçan koşar */
       if (cu.y < -8.5) customers.splice(i, 1);   /* v2.24: köprüde ufka karışınca kalkar */
     }
   }
@@ -6935,7 +6935,7 @@ function drawCustomer(cu) {
   if (cu.spec) drawSpecialTag(cu);
   if (cu.state === 'leave') {                                    /* mutlu ayrılış */
     if ((cu.leaveT = (cu.leaveT || 0) + FDT) < 1.2 && !cu.say) drawEmote(cu.x, cu.y, 34, cu.happyLeave === false ? 'angry' : 'love');
-    if (cu.say && cu.leaveT < SAY_DUR) uiLabel(cu.x, cu.y, 37, '“' + sayTxt(cu.say, perOf(cu) ? perOf(cu).c.id : '', cu.c && cu.c.fish) + '”', cu.happyLeave === false ? '#ffb0a0' : '#f4e9d2', clamp((SAY_DUR - cu.leaveT) * 4, 0, 1));
+    if (cu.say && cu.leaveT < SAY_DUR && sayView(cu)) uiLabel(cu.x, cu.y, 37, '“' + sayTxt(cu.say, perOf(cu) ? perOf(cu).c.id : '', cu.c && cu.c.fish) + '”', cu.happyLeave === false ? '#ffb0a0' : '#f4e9d2', clamp((SAY_DUR - cu.leaveT) * 4, 0, 1));
     return;
   }
   if (cu.state !== 'wait') return;
@@ -10365,10 +10365,11 @@ function sayPick(c, cu) {
   if (stallFame(c) >= 3 && r > 0.7) return 'n';
   return cu.ord && (cu.ord.dm || isDish(c.fish)) ? 'y' : k === 'fume' ? 'd' : 't';
 }
+function sayView(cu) { var x = uiX(cu.x, cu.y, 0), y = uiY(cu.x, cu.y, 0, 0); return x > 12 && x < VW - 12 && y > 60 && y < VH + 30; }   /* konuşan ekranda mı */
 function sayStart(cu, code) {                          /* aynı anda en çok iki söz, oyuncunun yakınında */
   if (window.HK_SAY_OFF || cu.flee || cu.ferry && code.charAt(0) === 'k') return;
   sayBusy = sayBusy.filter(function (q) { return q.state === 'leave' && (q.leaveT || 0) < SAY_DUR && customers.indexOf(q) >= 0; });
-  if (sayBusy.length >= 2 || dist2(player.x, player.y, cu.x, cu.y) > 90 || Math.random() > (code.charAt(0) === 'k' ? 0.9 : 0.4)) return;
+  if (sayBusy.length >= 2 || !sayView(cu) || Math.random() > (code.charAt(0) === 'k' ? 0.9 : 0.4)) return;
   cu.say = code; sayBusy.push(cu);
 }
 function sayNote(c, cu) {
