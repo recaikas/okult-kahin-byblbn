@@ -12222,7 +12222,7 @@ Object.assign(STR.tr, {
   ofSum: 'Teslim {a} • Kaçan {b}', ofUnit: 'tanesi {a}', ofShop: 'tezgâhta {a}', ofTime: 'Süre', ofPay: 'Ödül', ofRelP: 'İlişki', ofReady: 'Depoda hazır', ofHave: 'Depoda {a}/{b}', ofActT: 'SÜREN KONTRATLAR', ofOffT: 'TEKLİFLER',
   ofPfT: 'Portföyün değeri', ofBestS: 'En iyi hissen', ofWorstS: 'En zayıf hissen', ofDivE: 'temettü {v}', ofDay2: 'bugün {v}',
   ofPaper: 'LİMAN BORSASI', ofPaperN: '{d}. gün sayısı', ofLog: 'OFİS DEFTERİ', ofEff: 'Etkisi {p}', ofNewsL: 'ÖNCEKİ HABERLER',
-  ofNext: 'Sıradaki: {n}', ofNextV: '{v} kaldı', ofTop: 'En üst basamaktasın', ofComp: 'Değer neyden oluşuyor', ofPerkT: 'Çalışan avantajlar', ofPerk0: 'Bir şirkette payın %5 olunca ilk avantaj açılır.', ofPrivT: 'İŞLETMELERİN', ofOfferT: 'SATILIK İŞLETME', ofSubsT: 'BAĞLI ORTAKLIKLAR', ofBack: '{n} günde kendini öder', ofKun: 'Şirketin hikayesi', ofSince: '{y} yılından beri', ofFounder: 'Kurucu', ofHq: 'Merkez', ofCrew: 'Çalışan', ofCrewN: '{n} kişi', ofBrT: 'MARKALARI', ofNewsBr: 'Gözler {b} markasında.', ofGun: 'Bugün', of30: 'Son 30 gün', ofOpen: 'Açılış {a} • dünkü kapanış {b} (kesik çizgi)', ofFacT: 'Fiyatı ne itiyor', ofVolH: 'Çok oynak', ofVolM: 'Oynak', ofVolL: 'Sakin', fac_haber: 'Haber', fac_guven: 'Güven', fac_gelisme: 'Gelişme', fac_talep: 'Talep', fac_likidite: 'Bol hisse'
+  ofNext: 'Sıradaki: {n}', ofNextV: '{v} kaldı', ofTop: 'En üst basamaktasın', ofComp: 'Değer neyden oluşuyor', ofPerkT: 'Çalışan avantajlar', ofPerk0: 'Bir şirkette payın %5 olunca ilk avantaj açılır.', ofPrivT: 'İŞLETMELERİN', ofOfferT: 'SATILIK İŞLETME', ofSubsT: 'BAĞLI ORTAKLIKLAR', ofBack: '{n} günde kendini öder', ofBoardC: 'Bir karar seç, bedeli {v}', ofKun: 'Şirketin hikayesi', ofSince: '{y} yılından beri', ofFounder: 'Kurucu', ofHq: 'Merkez', ofCrew: 'Çalışan', ofCrewN: '{n} kişi', ofBrT: 'MARKALARI', ofNewsBr: 'Gözler {b} markasında.', ofGun: 'Bugün', of30: 'Son 30 gün', ofOpen: 'Açılış {a} • dünkü kapanış {b} (kesik çizgi)', ofFacT: 'Fiyatı ne itiyor', ofVolH: 'Çok oynak', ofVolM: 'Oynak', ofVolL: 'Sakin', fac_haber: 'Haber', fac_guven: 'Güven', fac_gelisme: 'Gelişme', fac_talep: 'Talep', fac_likidite: 'Bol hisse'
 });
 Object.assign(STR.en, {
   ofAll: 'All', ofOwn: 'Mine', ofUp: 'Rising', ofDn: 'Falling', ofRdy: 'In depot', ofBest: 'Best paid', ofNo: 'Nothing to show here.',
@@ -12234,7 +12234,7 @@ Object.assign(STR.en, {
   ofSum: 'Delivered {a} • Missed {b}', ofUnit: '{a} each', ofShop: '{a} at the stall', ofTime: 'Time', ofPay: 'Reward', ofRelP: 'Relation', ofReady: 'Ready in depot', ofHave: 'In depot {a}/{b}', ofActT: 'RUNNING CONTRACTS', ofOffT: 'OFFERS',
   ofPfT: 'Portfolio value', ofBestS: 'Your best share', ofWorstS: 'Your weakest share', ofDivE: 'dividend {v}', ofDay2: 'today {v}',
   ofPaper: 'HARBOR EXCHANGE', ofPaperN: 'Day {d} issue', ofLog: 'OFFICE LOG', ofEff: 'Effect {p}', ofNewsL: 'EARLIER NEWS',
-  ofNext: 'Next: {n}', ofNextV: '{v} to go', ofTop: 'You are at the top step', ofComp: 'What your worth is made of', ofPerkT: 'Active perks', ofPerk0: 'The first perk opens at a 5% stake in a company.', ofPrivT: 'YOUR BUSINESSES', ofOfferT: 'BUSINESS FOR SALE', ofSubsT: 'SUBSIDIARIES', ofBack: 'pays back in {n} days', ofKun: 'Company story', ofSince: 'since {y}', ofFounder: 'Founder', ofHq: 'Head office', ofCrew: 'Crew', ofCrewN: '{n} people', ofBrT: 'BRANDS', ofNewsBr: 'All eyes are on {b}.', ofGun: 'Today', of30: 'Last 30 days', ofOpen: 'Open {a} • last close {b} (dashed)', ofFacT: 'What moves the price', ofVolH: 'Very jumpy', ofVolM: 'Jumpy', ofVolL: 'Calm', fac_haber: 'News', fac_guven: 'Trust', fac_gelisme: 'Growth', fac_talep: 'Demand', fac_likidite: 'Free shares'
+  ofNext: 'Next: {n}', ofNextV: '{v} to go', ofTop: 'You are at the top step', ofComp: 'What your worth is made of', ofPerkT: 'Active perks', ofPerk0: 'The first perk opens at a 5% stake in a company.', ofPrivT: 'YOUR BUSINESSES', ofOfferT: 'BUSINESS FOR SALE', ofSubsT: 'SUBSIDIARIES', ofBack: 'pays back in {n} days', ofBoardC: 'Pick one decision, it costs {v}', ofKun: 'Company story', ofSince: 'since {y}', ofFounder: 'Founder', ofHq: 'Head office', ofCrew: 'Crew', ofCrewN: '{n} people', ofBrT: 'BRANDS', ofNewsBr: 'All eyes are on {b}.', ofGun: 'Today', of30: 'Last 30 days', ofOpen: 'Open {a} • last close {b} (dashed)', ofFacT: 'What moves the price', ofVolH: 'Very jumpy', ofVolM: 'Jumpy', ofVolL: 'Calm', fac_haber: 'News', fac_guven: 'Trust', fac_gelisme: 'Growth', fac_talep: 'Demand', fac_likidite: 'Free shares'
 });
 /* her şirketin temsilcisi: adı, işi, kıyafeti ve ağzından düşmeyen sözü (hepsi kurgu) */
 var REP = {
@@ -12314,7 +12314,7 @@ function ofCo() {
   var bq = null;
   for (i = 0; i < M.boardQ.length; i++) if (M.boardQ[i].co === c.id) bq = M.boardQ[i];
   if (bq) {
-    h += '<div class="ctrc brd"><b>' + T('boardT') + '</b><small>' + money(Math.round(c.price * shares(c) * 0.02)) + '</small><div class="qrow">';
+    h += '<div class="ctrc brd"><b>' + T('boardT') + '</b><small>' + T('ofBoardC', { v: money(Math.round(c.price * shares(c) * 0.02)) }) + '</small><div class="qrow">';
     for (i = 0; i < bq.opts.length; i++) h += '<button data-bd="' + bq.opts[i] + '">' + T('b' + bq.opts[i].charAt(0).toUpperCase() + bq.opts[i].slice(1)) + '</button>';
     h += '</div></div>';
   }
@@ -15468,6 +15468,7 @@ function drawAdBureau(o) {
 function drawAdPoster(o) {
   var d = o.ad ? adDef(o.ad) : null, x = o.x, y0 = o.y - 0.55;
   var F = function (a, b, z0, z1, c) { wallQ(x, y0 + a, x, y0 + b, z0, z1, c); };
+  if (o.br) { var be = coBrand(o.br.split('|')[0], +o.br.split('|')[1]).e; F(0, 1.1, 14, 30, '#f4ecd6'); F(0.3, 0.8, 18, 28, be[1]); F(0.42, 0.68, 21, 25, be[2]); F(0.2, 0.9, 15, 17, be[1]); return; }
   var bg = d ? d.bg : '#ece4cc', ink = d ? d.ink : '#8a8472';
   F(0, 1.1, 14, 30, bg); F(0, 1.1, 28, 30, ink); F(0, 1.1, 14, 16, ink);
   if (!d) {                                                                  /* boş pano: iğneli boş levha + çizgiler */
@@ -15481,10 +15482,21 @@ function drawAdPoster(o) {
   else if (d.id === 'radyo') { F(0.14, 0.96, 17, 25, '#8a5a33'); F(0.2, 0.5, 18.5, 23.5, '#d9c48a'); F(0.6, 0.72, 20, 23, '#e8c35a'); F(0.8, 0.9, 20, 23, '#e8c35a'); F(0.5, 0.56, 25, 28, '#c9d0d6'); }
   else if (d.id === 'panayir') { for (var k = 0; k < 4; k++) { F(0.1 + k * 0.24, 0.3 + k * 0.24, 22 - (k % 2) * 2, 26 - (k % 2) * 2, ['#f2c230', '#2f7a4a', '#2a4c7d', '#f4e9d2'][k]); } F(0.08, 1.0, 26, 27, '#4a2f1c'); }
 }
+/* her gün başka marka; hissesi alınmış şirketin markası her üç günden ikisinde öne geçer */
+function bbBrand(i) {
+  if (!M || !officeBuilt() || window.HK_BBR_OFF) return '';
+  var k = (day.n || 1) * 5 + i * 7, own = [], j; for (j = 0; j < M.co.length; j++) if (M.co[j].own) own.push(M.co[j].id);
+  var id = own.length && k % 3 ? own[k % own.length] : M.co[k % M.co.length].id; return id + '|' + ((k >> 1) % 2);
+}
 function drawBillboardAd(x, y, i) {
   drawBillboard(x, y, i);                                                    /* direkler + çerçeve + (eski) logo; ince modda HKA.drawBillboard */
+  var id = adBuilt() ? adBbAd(i) : '', br = id ? '' : bbBrand(i);
+  if (br) {                                                                  /* v2.31: boş panoda şirketlerin marka afişi */
+    drawAdPoster({ x: x, y: y, i: i, ad: '', br: br, left: 0, t: gameT });
+    if (dist2(player.x, player.y, x, y) < 9) { var bq = br.split('|'), bb = coBrand(bq[0], +bq[1]); uiText(x, y, 35, bb.n + ' • ' + NM(bb.p), '#cfe6f2', 8, 1, 0, 0, true); }
+    return;
+  }
   if (!adBuilt()) return;
-  var id = adBbAd(i), a = adArr();
   drawAdPoster({ x: x, y: y, i: i, ad: id, text: adBbText(i), left: id ? adLeftOf(id) : 0, t: gameT });
   if (dist2(player.x, player.y, x, y) < 150) uiText(x, y, 35, adBbText(i), id ? '#ffe9b8' : '#cfd6dc', 8, 1, 0, 0, true);
 }

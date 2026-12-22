@@ -9,20 +9,22 @@ const CAP = {
     ['liman', 'Küçük iskeleden büyük limana', 'Balığı tut, kes, sat. Koyunu büyüt.'],
     ['yolcu', '350 müşteri tipi, tek koy', '33 ülkeden yolcular kendi dilinde selam verir.'],
     ['lokanta', 'Sahil Lokantası', 'Aşçı pişirir, garson koşar, masalar dolar.'],
+    ['aksam', 'Akşam olunca ışıklar yanar', 'Gün batımı, yağmur, kar: koy her gün başka.'],
     ['ozel', '90 tuhaf müşteri', 'Siparişini bitir, adını öğren.'],
     ['nadir', 'Nadir balığın peşinde', 'Ağlardan altı nadir balık çıkar, biri Altın Hamsi.'],
     ['hoca', 'Yolu Hamsi Hoca gösterir', 'Konuşan küçük hamsi ilk adımlarda yanında.'],
-    ['ofis', 'Limanın borsası', 'Hisse al, kontrat tamamla, holdingini kur.'],
+    ['ofis', 'Limanın borsası', '12 şirket, 24 marka. Hisse al, kontrat tamamla.'],
     ['soz', 'Dipteki Söz', '12 günlük bir Anadolu efsanesi, oyunun içinde.']
   ],
   en: [
     ['liman', 'From a tiny pier to a grand harbor', 'Catch, fillet, sell. Grow your cove.'],
     ['yolcu', '350 customer types, one cove', 'Travelers from 33 countries greet you in their own language.'],
     ['lokanta', 'The Seaside Restaurant', 'Cooks cook, waiters run, tables fill up.'],
+    ['aksam', 'Lights come on at dusk', 'Sunset, rain, snow: the cove changes every day.'],
     ['ozel', '90 quirky customers', 'Finish their order to learn their name.'],
     ['nadir', 'On the trail of rare fish', 'Six rare fish hide in your nets. One is golden.'],
     ['hoca', 'Meet the Anchovy Coach', 'A little talking fish guides your first steps.'],
-    ['ofis', 'A stock market for your harbor', 'Trade shares, fill contracts, build a holding.'],
+    ['ofis', 'A stock market for your harbor', '12 companies, 24 brands. Trade shares, fill contracts.'],
     ['soz', 'The Promise Below', 'A 12-day Anatolian legend, inside the game.']
   ]
 };
@@ -47,8 +49,9 @@ return {f:f/W,capOver:t.scrollHeight>t.clientHeight+1,tag:(b.offsetHeight+i.offs
     for (const [kind, [w, h, src]] of Object.entries(SIZES)) {
       const dir = path.join(OUT, lang, kind); fs.mkdirSync(dir, { recursive: true });
       const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }); await p.goto(BASE + 'fonts/OFL.txt');
-      for (let n = 0; n < CAP[lang].length; n++) {
-        const [id, cap, sub] = CAP[lang][n];
+      const L = CAP[lang].filter(q => src === 'app' || q[0] !== 'nadir');   /* Google Play en çok 8 ekran alır */
+      for (let n = 0; n < L.length; n++) {
+        const [id, cap, sub] = L[n];
         await p.setContent(page(w, h, uri(path.join(IN, lang, id + '-' + src + '.png')), cap, sub, src === 'app' ? 956 / 440 : 782 / 440));
         await p.evaluate(async () => { await document.fonts.load('700 40px "Pixelify Sans"', 'ĞÜŞİÖÇğüşıöç Aa'); await document.fonts.ready; await document.querySelector('img').decode(); });
         const r = await p.evaluate(() => go()); await p.waitForTimeout(80);

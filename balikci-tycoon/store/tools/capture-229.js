@@ -39,7 +39,7 @@ const FLAGS = `window.HK_STORE_SHOT=1;`;
       window.__per = setInterval(() => BT.customers.forEach(cu => { if (!cu.spec && !cu.per && !cu.__p) { cu.__p = 1; cu.per = [Math.floor(Math.random() * BT.per.C.length), Math.floor(Math.random() * BT.per.L.length)]; } }), 200);
       window.__sq = setInterval(() => { BT.counters.forEach(c => { c.spawnT = Math.min(c.spawnT, 0.4); }); BT.customers.forEach(c => { if (c.state === 'wait' && c.pat !== undefined) c.pat = Math.max(c.pat, 40); }); }, 300);
       for (let i = 0; i < 26; i++) { if (i === 9) BT.M().co.forEach((c, k) => { c.own = [420, 0, 760, 0, 900, 130][k % 6]; c.free -= c.own; c.inv = c.own * c.price; c.rel = 30 + k * 5; }); BT.closeDay(); }
-      window.__t = setInterval(() => { if (BT.day.t > BT.DAY_LEN * 0.55) BT.day.t = BT.DAY_LEN * 0.35; }, 500);
+      window.__t = setInterval(() => { if (window.__gece) { if (BT.day.t < BT.DAY_LEN * 0.9 || BT.day.t > BT.DAY_LEN * 0.96) BT.day.t = BT.DAY_LEN * 0.93; } else if (BT.day.t > BT.DAY_LEN * 0.55) BT.day.t = BT.DAY_LEN * 0.35; }, 500);
     });
     await sleep(25000);
     const look = (x, y) => p.evaluate(([x, y]) => { BT.player.x = x; BT.player.y = y; BT.player.carry.length = 0; }, [x, y]);
@@ -49,6 +49,10 @@ const FLAGS = `window.HK_STORE_SHOT=1;`;
       await shot(p, 'yolcu', async () => { await clean(p); await p.evaluate(() => BT.customers.forEach(c => { if (c.per) c.hiT = 0.03; })); });
       await p.evaluate(() => { const z = document.querySelector('#zoomSeg button[data-z="2"]'); z && z.click(); document.getElementById('settingsScreen').classList.add('hidden'); }); }
     if (want('lokanta')) { await look(30.2, 20.6); await sleep(want('liman') ? 14000 : 30000); if (process.env.DBG) console.log(await p.evaluate(() => JSON.stringify([BT.lok.R.grp.map(g => [g.type, g.st, g.tb, g.mem[0] && [g.mem[0].x.toFixed(1), g.mem[0].y.toFixed(1)]]), BT.lok.R.t.map(t => t.st), BT.lok.tbl(), BT.lok.menu(), BT.day.phase, BT.areas[4].lvl]))); await shot(p, 'lokanta', () => clean(p)); }
+    if (want('aksam')) {                               /* v2.31: akşam, ışıklar yanınca */
+      await p.evaluate(() => { window.__gece = 1; BT.day.t = BT.DAY_LEN * 0.93; }); await look(6.6, 2.6); await sleep(4000); await shot(p, 'aksam', () => clean(p));
+      await p.evaluate(() => { window.__gece = 0; BT.day.t = BT.DAY_LEN * 0.35; }); await sleep(1500);
+    }
     if (want('grafik')) {                              /* Play öne çıkan görselinin zemini: arayüzsüz, yatay */
       await p.addStyleTag({ content: 'body.gfx #ui{visibility:hidden!important} body.gfx > *:not(#game):not(#wrap):not(canvas), body.gfx .hud, body.gfx #hud, body.gfx #devbar { visibility:hidden!important }' });
       await p.setViewportSize({ width: 1024, height: 500 }); await look(11.8, 6.4); await sleep(3000); await clean(p);

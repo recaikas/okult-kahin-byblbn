@@ -3499,7 +3499,15 @@ function posterArt(b, id, bg, ink) {
     P2(6, 7, 14, 18, '#f7f2e2'); for (k = 0; k < 5; k++) P2(8, 10 + k * 3, 10 - (k % 2) * 3, 1, '#cbc2a6'); D(13, 7, 1, '#c4553d');
   }
 }
+function markaAfis(b, co) {                                     /* v2.31: krem kâğıtta büyük amblem, altında iki satır yazı izi */
+  var br = brOf(co), f = gf('brandPx'), c, r, p, bg = '#f4ecd6';
+  for (c = 1; c < 26; c++) for (r = 1; r < 32; r++) facePx(b, c, r, r < 3 || r > 29 ? br.e[1] : r === 3 || r === 29 ? br.e[3] : hash(c, r) > 0.95 ? '#fffaf0' : bg);
+  for (r = 0; r < 16; r++) for (c = 0; c < 16; c++) { p = f(br, c, r); if (p) facePx(b, c + 5, r + 5, p === 'L' ? lite(br.e[1], 0.2) : p === 'D' ? shd(br.e[1], -36) : p); }
+  for (c = 5; c < 21; c++) if (c % 5 !== 4) { facePx(b, c, 23, br.e[1]); facePx(b, c, 24, br.e[1]); }
+  for (c = 8; c < 18; c++) if (c % 4 !== 3) facePx(b, c, 26, '#8a7a5c');
+}
 HKA.drawAdPoster = function (o) {
+  if (o.br) { at(L.sprite('marafis|' + o.br + '|' + G().K, function (b) { markaAfis(b, o.br); }), o.x, o.y, 0); return; }
   var d = o.ad ? gf('adDef')(o.ad) : null, id = d ? d.id : '', bg = d ? d.bg : '#ece4cc', ink = d ? d.ink : '#8a8472';
   at(L.sprite('poster|' + id + '|' + G().K, function (b) { posterArt(b, id, bg, ink); }), o.x, o.y, 0);
 };
