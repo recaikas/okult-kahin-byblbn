@@ -393,8 +393,8 @@ HKA.litK = function () { return LITK; };
 HKA.litCiz = function () {
   if (LITK <= 0.03 || !LIT.length) return;
   var g = G().ctx, op = g.globalCompositeOperation, i, fl = 0.94 + Math.sin(T() * 5.3) * 0.03 + Math.sin(T() * 11.7) * 0.03;
-  g.globalCompositeOperation = 'lighter';
-  for (i = 0; i < LIT.length; i += 4) L.blit(haleSpr(Math.abs(LIT[i + 2]), LIT[i + 2] < 0), LIT[i], LIT[i + 1], clamp(LITK * LIT[i + 3] * 0.6 * fl, 0, 1));
+  var gc = G().day.phase !== 'play'; g.globalCompositeOperation = 'lighter';
+  for (i = 0; i < LIT.length; i += 4) L.blit(haleSpr(Math.abs(LIT[i + 2]), LIT[i + 2] < 0), LIT[i], LIT[i + 1], clamp(LITK * LIT[i + 3] * (gc ? 0.78 : 0.62) * fl, 0, 1));
   g.globalCompositeOperation = op;
 };
 HKA.drawLamp = function (x, y) {

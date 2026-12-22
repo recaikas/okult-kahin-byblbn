@@ -259,6 +259,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
     await buyAll('level', null, UPG, 30);
     await buyAll('build', 'dev', /Füme Makinesi/, 2);                          /* sayaca girenler önce; depo ekibi parayı bitirmesin */
     for (const z of [0, 1, 2, 3]) if (!(await p.evaluate(z => BT.mgr(z), z))) { await hireZone(z); await hireMgr(z, true); }
+    await buyAll('build', 'meydan', /Kulübe|Depo$|Depo  |Hali/, 8);          /* sayaca girenler önce; hamal ve reklam sonra */
     await buyAll('build', 'meydan', null, 8);
     await investProject();
   } catch (e) { if (e.message !== 'INTRO') throw e; log('  (sayaç doldu, gazete açıldı)'); } });

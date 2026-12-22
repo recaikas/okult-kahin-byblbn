@@ -8745,14 +8745,17 @@ function drawSeason() {
     if (pic) HKA.yagan(id, i, x, y, t, near); else px(x, y, near ? 2 : 1, near ? 2 : 1, id === 'kis' ? '#ffffff' : id === 'son' ? '#d9862c' : '#ffb0c8');
   }
 }
+/* v2.31: ton çarpılarak (multiply) basılır: koyular sislenmez, gece net kalır. Renkler 0-255; k = tonun gücü */
+var TINT = { safak: [255, 222, 196], aksam: [206, 158, 184], gece: [130, 142, 204] };
 function dayTint() {
-  var p = clamp(day.t / DAY_LEN, 0, 1), a = 0, col = '#ffb27a';
-  if (day.phase === 'closing' || day.phase === 'summary') { a = 0.38; col = '#2b3f68'; }
-  else if (p < 0.12) { a = 0.20 * (1 - p / 0.12); col = '#ffb27a'; }
-  else if (p > 0.70) { a = 0.36 * ((p - 0.70) / 0.30); col = '#553f7c'; }
-  if (a <= 0.001) return;
-  ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'source-atop';
-  ctx.fillStyle = col; ctx.fillRect(0, 0, VW, VH); ctx.restore();
+  var p = clamp(day.t / DAY_LEN, 0, 1), a = 0, c = TINT.safak, b;
+  if (day.phase === 'intro') p = 0;
+  if (day.phase === 'closing' || day.phase === 'summary') { b = day.phase === 'summary' ? 1 : clamp((day.ph || 0) / 7, 0, 1); a = 1; c = [0, 1, 2].map(function (i) { return TINT.aksam[i] + (TINT.gece[i] - TINT.aksam[i]) * b; }); }
+  else if (p < 0.12) a = 1 - p / 0.12;
+  else if (p > 0.70) { a = (p - 0.70) / 0.30; c = TINT.aksam; }
+  if (a <= 0.01) return;
+  ctx.save(); ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = 'rgb(' + c.map(function (v) { return Math.round(255 - (255 - v) * a); }).join(',') + ')'; ctx.fillRect(0, 0, VW, VH); ctx.restore();
 }
 
 /* ---------- v2.0: TİCARET OFİSİ — cumbalı konak ---------- */

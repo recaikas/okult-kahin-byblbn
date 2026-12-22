@@ -613,7 +613,7 @@ window.BT_SPECIALS = [
     bye: { tr: 'Doğru seçtim galiba… değil mi? DEĞİL Mİ?', en: 'I chose right… didn\'t I? DIDN\'T I?' },
     look: { hair: '#3a2a20', hairStyle: 0, coat: '#3a6fb0', coat2: '#e8c840', cape: '#c62828', sk: 0, pants: '#2a3a5a' } },
   { id: 'p_fisilti', par: true, n: { tr: 'Fısıltıcı Lale', en: 'Whispering Wren' }, fav: 'levrek', sfx: 'sing', fx: '♪', fxc: '#9ad8d0', tip: 1.4, pat: 130,
-    job: { tr: 'Yatak odası şarkıcısı', en: 'Bedroom pop singer' }, trait: { tr: 'Her şeyi fısıldar; siparişi bile.', en: 'Whispers everything, even her order.' },
+    job: { tr: 'Evde kaydeden şarkıcı', en: 'Bedroom pop singer' }, trait: { tr: 'Her şeyi fısıldar; siparişi bile.', en: 'Whispers everything, even her order.' },
     me: { tr: '(fısıltıyla) Selam… ben Lale. Şarkılarımı fısıldarım.', en: '(whispering) Hi… I\'m Wren. I whisper my songs.' },
     hi: { tr: '(fısıltıyla) Bir levrek… lütfen… bağırmayın.', en: '(whispering) One sea bass… please… no shouting.' },
     bye: { tr: '(fısıltıyla) Bu… bayağı iyiydi.', en: '(whispering) That was… actually good.' },
