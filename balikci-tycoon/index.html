@@ -347,7 +347,7 @@
   #custDet{min-height:40px;font-size:12px;line-height:1.45;padding:7px;background:rgba(255,255,255,.04);border-left:3px solid var(--edge);margin-bottom:8px;color:var(--ink2)}
   #custDet b{color:var(--gold)}
   #custBtn{font-size:16px}
-  #custBtn.new{animation:custPulse 1s infinite}
+  #custBtn.new{animation:custPulse 1s steps(2) infinite}   /* v2.29.3: akıcı gölge canlandırması her karede yeniden boyatıyordu */
   @keyframes custPulse{50%{box-shadow:0 0 0 3px #ffc94a}}
 
   /* ---------- tam ekranlar ---------- */
@@ -844,7 +844,7 @@
   /* görev çubuğu + rozetler */
   #objective{background:linear-gradient(180deg,rgba(var(--r26-52-74),.92),rgba(var(--r14-32-48),.92));border:1px solid var(--n081521);
     border-radius:var(--rad);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(217,180,94,.18),var(--deepS);padding:5px 11px}
-  #objective .lbl{color:var(--brass2)}
+  #objective .lbl{color:var(--brass2);margin-top:0}
   #objective.dj{opacity:.86}#objective.dj .lbl{color:#8fe08a}   /* v2.28: Günün İşleri bandı (sipariş/öğreticiden sakin) */
   #queueHint{background:linear-gradient(180deg,#5a1f16,#3e130c);border:2px solid #1a0603;border-radius:var(--rad);box-shadow:var(--hi),var(--deepS)}
   #pauseBadge{border:2px solid var(--brass);border-radius:var(--rad);box-shadow:var(--hi),var(--deep);
@@ -1098,7 +1098,7 @@
 <div id="lvlUp" class="hidden"><div id="lvlConf"></div><small id="lvlNum">SEVİYE 2</small><b id="lvlTitle">Tayfa</b><div id="lvlList"></div></div>
 <div id="dayBanner" class="hidden"><b id="dayBannerT">GÜN 1</b><small id="dayBannerS"></small></div>
 <button id="actBtn" class="hidden">—</button>
-<button id="tradeBtn" class="hidden">🏛️ <span id="tradeLbl">TİCARET</span></button>
+<button id="tradeBtn" class="hidden"><span id="tradeIc">🏛️</span> <span id="tradeLbl">TİCARET</span></button>
 
 <div id="devbar" class="hidden">
   <button class="dtab" data-t="area"><i class="ci" data-i="alan"></i><span id="dtArea">ALAN</span></button>

@@ -591,7 +591,12 @@ function uiPic(q) {
   if (UIP.size > 260) UIP.clear();
   var cv = document.createElement('canvas'), g = cv.getContext('2d'), lev = q.t !== 3, fs = !lev ? q.sz : q.t === 2 ? 9.5 : q.t === 4 ? 10.5 : q.t === 5 ? 9 : 10;
   g.font = uiFont(fs);
-  var tw = textW(g, q.s, fs), w = lev ? Math.round(tw) + 9 : tw, h = fs + 6, up = Math.ceil(fs * 1.25) + 3;
+  var tw = textW(g, q.s, fs), T2 = [q.s];
+  if (q.t === 1 && tw > 236) {                          /* v2.29.3: uzun söz iki satıra bölünür (dar telefonda ekrandan taşıyordu) */
+    var md = q.s.length / 2, bi = -1, si2; for (si2 = 0; si2 < q.s.length; si2++) if (q.s[si2] === ' ' && Math.abs(si2 - md) < Math.abs(bi - md)) bi = si2;
+    if (bi > 0) { T2 = [q.s.slice(0, bi), q.s.slice(bi + 1)]; tw = Math.max(textW(g, T2[0], fs), textW(g, T2[1], fs)); }
+  }
+  var w = lev ? Math.round(tw) + 9 : tw, h = fs + 6 + (T2.length - 1) * (fs + 2), up = Math.ceil(fs * 1.25) + 3;
   cv.width = Math.ceil((lev ? w : tw + 8) * DPR2); cv.height = Math.ceil((lev ? h + 2 : up + Math.ceil(fs * 0.45) + 3) * DPR2);
   g.setTransform(DPR2, 0, 0, DPR2, 0, 0); g.font = uiFont(fs); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   if (lev) {
@@ -608,7 +613,7 @@ function uiPic(q) {
     }
     g.fillStyle = q.t === 1 ? '#c9a15e' : q.t === 5 ? '#9a9ea2' : '#7a9ab0';       /* kilim çentiği: üst kenarda iki altın nokta */
     g.fillRect(2, 2, 2, 1); g.fillRect(w - 4, 2, 2, 1);
-    g.fillStyle = q.c || '#f4e9d2'; g.fillText(q.s, Math.round((w - tw) / 2), h - 5);
+    g.fillStyle = q.c || '#f4e9d2'; T2.forEach(function (s2, li) { g.fillText(s2, Math.round((w - textW(g, s2, fs)) / 2), h - 5 - (T2.length - 1 - li) * (fs + 2)); });
   } else {
     g.lineWidth = 3; g.strokeStyle = q.o || 'rgba(10,26,39,.92)'; g.lineJoin = 'round';
     g.strokeText(q.s, 3, up); g.fillStyle = q.c || '#f4e9d2'; g.fillText(q.s, 3, up);
@@ -11682,7 +11687,7 @@ function syncTradeBtn() {
   var btn = document.getElementById('tradeBtn');
   var near = officeBuilt() && dist2(player.x, player.y, office.x, office.y) < 7 && !barTab;
   var dep = !near && officeBuilt() && DEPOT.lvl > 0 && dist2(player.x, player.y, DEPOT.door.x, DEPOT.door.y) < 3 && !barTab;
-  if (dep !== tradeDep) { tradeDep = dep; document.getElementById('tradeLbl').textContent = T(dep ? 'depotName' : 'trade'); }
+  if (dep !== tradeDep) { tradeDep = dep; document.getElementById('tradeLbl').textContent = T(dep ? 'depotName' : 'trade'); document.getElementById('tradeIc').textContent = dep ? '📦' : '🏛️'; }
   near = near || dep;
   btn.classList.toggle('hidden', !near);
 }
@@ -15629,7 +15634,7 @@ function drawSpecialTag(cu) {
     cu.fxT = (cu.fxT || 0) + FDT;
     if (cu.fxT > 1.3) { cu.fxT = 0; addFloat(cu.x + rnd(-0.3, 0.3), cu.y - 0.6, sp.fx, sp.fxc); }
   }
-  uiLabel(cu.x, cu.y, 44, (cu.story ? '✦ ' : '★ ') + specName(sp) + ' · ' + specJob(sp), cu.story ? '#9fe3ff' : '#ffc94a', 0.95);
+  uiLabel(cu.x, cu.y, 44, (cu.story ? '✦ ' : '★ ') + (specName(sp) === '?????' && specJob(sp) === '?????' ? '?????' : specName(sp) + ' · ' + specJob(sp)), cu.story ? '#9fe3ff' : '#ffc94a', 0.95);
   if (cu.state === 'wait' && !cu.sndHi) { cu.sndHi = true; specSfx(sp); }                                  /* v1.3: gelişte kendi sesi */
   if (cu.state === 'leave' && cu.happyLeave !== false && !cu.sndBye) { cu.sndBye = true; specSfx(sp); }
   var line = null;
