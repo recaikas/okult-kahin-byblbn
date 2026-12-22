@@ -1276,6 +1276,25 @@ function lid(sk, fx) {
     b.rect(x1, -38, 3, 2, c); b.rect(x1, -36, 3, 1, d); b.rect(x2, -38, 3, 2, c); b.rect(x2, -36, 3, 1, d);
   });
 }
+/* v2.31 — EL ARABASI: depo hamalı (mavi), sevkiyatçı (yeşil) ve hal hamalı (kırmızı) malı kucağında değil arabada taşır;
+   yüzleri yığının arkasında kalmaz, uzaktan renginden tanınırlar. İki tekerlek karesi. */
+var CARTC = { depocu: ['#3a86b0', '#2a5f80'], sevkiyat: ['#4f9a78', '#346a52'], halhamal: ['#c4553d', '#8e3425'] };
+function cartSpr(role, fx, k) {
+  return L.sprite('araba|' + role + (fx > 0 ? 1 : 0) + k, function (b) {
+    var c = CARTC[role], i, w;
+    function r(x, y, ww, h, cl) { b.rect(fx > 0 ? x : -x - ww + 1, y, ww, h, cl); }
+    for (i = 0; i < 16; i++) { r(-17 - (i >> 2), -9 - i, 2, 1, '#8a5a33'); }                                   /* tutamak */
+    r(-24, -26, 6, 2, '#5a3a22'); r(-24, -26, 6, 1, '#7a5230');
+    r(-17, -11, 34, 2, '#c99a5e'); r(-17, -11, 34, 1, '#e2bc82'); r(-17, -9, 34, 3, c[0]); r(-17, -7, 34, 1, c[1]);  /* kasa */
+    for (i = -13; i < 16; i += 7) r(i, -11, 1, 2, '#a87a45');
+    r(16, -18, 2, 12, c[0]); r(16, -18, 2, 1, '#f4ead6');                                                       /* ön siper */
+    for (w = -10; w <= 10; w += 20) {
+      var wx = fx > 0 ? w : -w; b.circ(wx, -3, 4, '#20242a'); b.circ(wx, -3, 2, '#9aa4ae'); b.set(wx, -3, '#20242a');
+      if (k) { b.set(wx - 1, -4, '#20242a'); b.set(wx + 1, -2, '#20242a'); } else { b.set(wx + 1, -4, '#20242a'); b.set(wx - 1, -2, '#20242a'); }
+    }
+    b.outline(0.55);
+  });
+}
 /* ---------------- kanca: drawPerson ---------------- */
 HKA.drawPerson = function (a, o) {
   var H = G();
@@ -1306,7 +1325,11 @@ HKA.drawPerson = function (a, o) {
     var sd = a._bk || (a._bk = 3 + Math.random() * 2.4);
     if ((H.t + sd * 7) % sd < 0.13) { var up = pose === 4 ? -1 : 0, tl = o.tall ? 8 : o.short ? -4 : 0; L.blit(lid(o.skin, fx), sx, sy + bodyOff + (up - tl) / H.K); }
   }
-  if (carrying) gStack(a.x, a.y, a.carry, 16 + bodyOff - idle, 3.4);
+  if (a.role && CARTC[a.role] && o.el !== 'cay') {
+    var cd = fx * 16 / 24, ck = moving ? Math.floor(t * 0.9) & 1 : 0;
+    gShadow(a.x + cd, a.y - cd + 0.1, 0.5); L.blit(cartSpr(a.role, fx, ck), sx + fx * 16, sy + 1);
+    if (carrying) gStack(a.x + cd, a.y - cd, a.carry, 5, 3);
+  } else if (carrying) gStack(a.x, a.y, a.carry, 16 + bodyOff - idle, 3.4);
   return true;
 };
 
