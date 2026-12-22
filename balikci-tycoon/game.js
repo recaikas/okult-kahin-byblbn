@@ -223,7 +223,7 @@ var STR = {
     sellLock: 'Aynı pazar gününde satılamaz', sold: 'Satış: +{v}',
     threshold: '{n}: %{p} ortaklık!', subsidiary: '{n} bağlı ortaklık oldu', privBought: '{n} satın alındı',
     tabMarket: 'PİYASA', tabCo: 'ŞİRKET', tabCtr: 'KONTRAT', tabPort: 'PORTFÖY', tabNews: 'HABER', tabHold: 'HOLDİNG',
-    pfNone: 'Henüz hissen yok. PİYASA sekmesinden bir şirkete dokun, ŞİRKET sekmesinde AL düğmeleri var.', ctrPaceS: 'Kalanı depoda hazır', ctrPace0: 'Henüz mal gelmedi', ctrPaceOk: 'Bu hızla yetişir, {t} sonra biter', ctrPaceNo: 'Bu hızla {n} ürün eksik kalır', ctrRec: '{a} teslim, {b} kaçan', ctrRec0: 'ilk antlaşma', idxD: 'Son {n} gün', pfPL: 'Kâr / zarar', pfDiv: 'Sıradaki temettü', pfDivD: '{n} gün sonra', dToday: 'Bugün', dYest: 'Dün', dAgo: '{n} gün önce',
+    dayYz: 'Bugün deftere giren yeni yüz: {n}', pfNone: 'Henüz hissen yok. PİYASA sekmesinden bir şirkete dokun, ŞİRKET sekmesinde AL düğmeleri var.', ctrPaceS: 'Kalanı depoda hazır', ctrPace0: 'Henüz mal gelmedi', ctrPaceOk: 'Bu hızla yetişir, {t} sonra biter', ctrPaceNo: 'Bu hızla {n} ürün eksik kalır', ctrRec: '{a} teslim, {b} kaçan', ctrRec0: 'ilk antlaşma', idxD: 'Son {n} gün', pfPL: 'Kâr / zarar', pfDiv: 'Sıradaki temettü', pfDivD: '{n} gün sonra', dToday: 'Bugün', dYest: 'Dün', dAgo: '{n} gün önce',
     idx: 'Liman 12', day: 'Borsa günü', health: 'Sağlık', growth: 'Büyüme', risk: 'Risk',
     rel: 'İlişki', own: 'Pay', floatSh: 'Serbest', price: 'Fiyat', buyB: 'AL', sellB: 'SAT',
     accept: 'KABUL ET', commission: 'komisyon', takeover: 'DEVRAL', boardT: 'YÖNETİM KURULU',
@@ -433,7 +433,7 @@ var STR = {
     sellLock: 'Cannot sell on the same market day', sold: 'Sold: +{v}',
     threshold: '{n}: {p}% stake!', subsidiary: '{n} is now a subsidiary', privBought: '{n} acquired',
     tabMarket: 'MARKET', tabCo: 'COMPANY', tabCtr: 'CONTRACT', tabPort: 'PORTFOLIO', tabNews: 'NEWS', tabHold: 'HOLDING',
-    pfNone: 'No shares yet. Tap a company in the MARKET tab; the BUY buttons are in the COMPANY tab.', ctrPaceS: 'The rest is ready in the depot', ctrPace0: 'No goods delivered yet', ctrPaceOk: 'On pace, done in {t}', ctrPaceNo: 'At this pace {n} will be missing', ctrRec: '{a} delivered, {b} missed', ctrRec0: 'first deal', idxD: 'Last {n} days', pfPL: 'Profit / loss', pfDiv: 'Next dividend', pfDivD: 'in {n} days', dToday: 'Today', dYest: 'Yesterday', dAgo: '{n} days ago',
+    dayYz: 'New faces in the book today: {n}', pfNone: 'No shares yet. Tap a company in the MARKET tab; the BUY buttons are in the COMPANY tab.', ctrPaceS: 'The rest is ready in the depot', ctrPace0: 'No goods delivered yet', ctrPaceOk: 'On pace, done in {t}', ctrPaceNo: 'At this pace {n} will be missing', ctrRec: '{a} delivered, {b} missed', ctrRec0: 'first deal', idxD: 'Last {n} days', pfPL: 'Profit / loss', pfDiv: 'Next dividend', pfDivD: 'in {n} days', dToday: 'Today', dYest: 'Yesterday', dAgo: '{n} days ago',
     idx: 'Port 12', day: 'Market Day', health: 'Health', growth: 'Growth', risk: 'Risk',
     rel: 'Relation', own: 'Stake', floatSh: 'Float', price: 'Price', buyB: 'BUY', sellB: 'SELL',
     accept: 'ACCEPT', commission: 'fee', takeover: 'TAKEOVER', boardT: 'BOARD',
@@ -2893,7 +2893,7 @@ function endDay() {
     n: day.n, market: day.market, inc: day.st.inc, served: day.st.served,
     lost: day.st.lost, fish: day.st.fish, top: topSeller(), out: worstOut(), spec: (day.st.spec || []).slice(),
     wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0), wait: counters.reduce(function (a, c) { return a + trayValue(c); }, 0),
-    next: isMarketDay(day.n + 1), auc: auc, wx: day.st.wx ? 1 : 0, combo: day.st.combo | 0   /* v2.26: lodos/yağmur günü · v2.28: en uzun seri */
+    yz: day.st.yz || [], next: isMarketDay(day.n + 1), auc: auc, wx: day.st.wx ? 1 : 0, combo: day.st.combo | 0   /* v2.26: lodos/yağmur günü · v2.28: en uzun seri */
   };
   day.last.dj = djDayEnd();                        /* v2.28: Günün İşleri (sakin gün işi gün sonunda biter) */
   day.last.pet = petDayEnd();                      /* v2.18-deneme: hayvanların mama ücreti */
@@ -5143,7 +5143,7 @@ function updateCounter(c, dt) {
       if (WX.on) cu.umb = 1;                         /* v2.26: yağmurda gelen şemsiyesiyle gelir */
       perAssign(cu);                                 /* v2.29: dünyadan yolcu */
       c.slots[freeIdx] = cu; customers.push(cu);
-      S.custSeen = S.custSeen || {}; if (S.custSeen[type.id] === undefined) { S.custSeen[type.id] = 0; custNew(); }   /* v2.5: defterde tip açılır */
+      S.custSeen = S.custSeen || {}; if (S.custSeen[type.id] === undefined) { S.custSeen[type.id] = 0; custNew(type.id); }   /* v2.5: defterde tip açılır */
       day.normals = (day.normals || 0) + 1;           /* v0.9: özel müşteri zamanlaması için */
       if (dist2(player.x, player.y, c.x, c.y) < 90) sfxFrom({ x: c.x, y: c.y }, function () { sfx.cust(); });
     }
@@ -5226,7 +5226,7 @@ function finishOrder(c, cu) {
   if (cu.spec && specById(cu.spec)) specDone(cu, c, happy);
   if (cu.spec && specById(cu.spec) && !specById(cu.spec).hidden) {
     if (S.names.indexOf(cu.spec) < 0) {                              /* v2.4: işi bitince adı artık bilinir → deftere */
-      S.names.push(cu.spec); custNew();
+      S.names.push(cu.spec); custNew('s:' + cu.spec);
       toast(T('custNewName', { n: NM(specById(cu.spec).n) }));
     }
     var spn = NM(specById(cu.spec).n), spl = day.st.spec = day.st.spec || [];
@@ -5309,7 +5309,7 @@ function updateCustomers(dt) {
       if (cu.spec) cu.sayT = (cu.sayT || 0) + dt;
       if (cu.spec) cu.waitT = (cu.waitT || 0) + dt;
       if (cu.spec && !cu.jobK && cu.spec.indexOf('st_') !== 0 && !(specById(cu.spec) || {}).hidden && cu.sayT >= specHiDur(cu)) {    /* v2.8: konuştu → mesleği bilinir */
-        cu.jobK = true; S.jobs = S.jobs || []; if (S.jobs.indexOf(cu.spec) < 0) { S.jobs.push(cu.spec); custNew(); }
+        cu.jobK = true; S.jobs = S.jobs || []; if (S.jobs.indexOf(cu.spec) < 0) { S.jobs.push(cu.spec); custNew('s:' + cu.spec); }
       }
       if (!specTalking(cu)) cu.pat -= dt * custDrain(cu) * (emek() && cu.c && !cu.c._att ? EMEK_IDLE_PAT : 1) / petPat(cu.c);   /* v2.18-deneme: kedili tezgâhta sabır +%15 */   /* v2.18-deneme: satıcısız tezgâhta sabır %60 hızla azalır */   /* konuşurken sabrı azalmaz; v2.9: aura, horon, yorgunluk */
       cu.mood = clamp(cu.pat / cu.patMax, 0, 1);
@@ -5804,6 +5804,46 @@ var ICONS = {
   itibar: ['.....kk.....','....kyyk....','....kyyk....','kkkkyyyykkkk','kyyyyyyyyyyk','.kyyyyyyyyk.','..kyyyyyyk..','..kyykkyyk..','.kyyk..kyyk.','.kk......kk.','............','............'],
   gun:    ['............','....kkkk....','..kkyyyykk..','.kyyyyyyyyk.','kyyyyyyyyyyk','kyyyyyyyyyyk','.kyyyyyyyyk.','..kkyyyykk..','....kkkk....','kkkkkkkkkkkk','.oooooooooo.','............'],
   pazar:  ['............','.kkkkkkkkkk.','.krrwwrrwwk.','.kkkkkkkkkk.','..kaaaaaak..','..kacccak...','..kaaaaaak..','..ka...ak...','..ka...ak...','..kkk.kkk...','............','............'],
+  /* v2.31: emojilerin yerine çizilen simgeler (telefona göre değişen renkli emoji görünmesin) */
+  ates: ['.....kk.....', '....krrk....', '....krrk.k..', '...krrrkkrk.', '..krroorkrk.', '.krroooorrk.', '.krooyyoork.', 'krroyyyyorrk', 'kroyywwyyork', 'krooywwyoork', '.kroyywyork.', '..kkkkkkkk..'],
+  pano: ['....kkkk....', '.kkkkiikkkk.', '.kakkkkkkak.', '.kawwwwwwak.', '.kawkkkkwak.', '.kawwwwwwak.', '.kawkkkkwak.', '.kawwwwwwak.', '.kawkkkwwak.', '.kawwwwwwak.', '.kaaaaaaaak.', '.kkkkkkkkkk.'],
+  kupa: ['............', '..kkkkkkkk..', 'kkkyyyyyykkk', 'kykyyywyykyk', 'kykyyywyykyk', '.kkyyywyykk.', '...kyyyyk...', '....kyyk....', '.....kk.....', '....kook....', '...kooook...', '...kkkkkk...'],
+  tomar: ['............', '.kkkkkkkkk..', 'kcckccccccck', 'kcckcccccck.', '.kkkcmmmcck.', '..kcccccck..', '..kcmmmmck..', '..kcccccck..', '..kcmmmcckkk', '.kccccckccck', 'kccccckcccck', '.kkkkkkkkkk.'],
+  kravat: ['....kkkk....', '...kddddk...', '...kppppk...', '...kppppk...', '..kkkppkkk..', '.kbbwwwwbbk.', 'kbbbwrrwbbbk', 'kbbbbrrbbbbk', 'kbbbbrrbbbbk', 'kbbkbrrbkbbk', 'kbbkbbbbkbbk', 'kkkkkkkkkkkk'],
+  gazete: ['............', '.kkkkkkkkkk.', '.kwwwwwwwwkk', '.kwkkkkkkwkk', '.kwwwwwwwwkk', '.kwkkkwiiwkk', '.kwwwwwiiwkk', '.kwkkkwiiwkk', '.kwwwwwwwwkk', '.kwkkkkkkwkk', '.kwwwwwwwwkk', '..kkkkkkkkk.'],
+  tencere: ['...w..w.....', '....w..w....', '...w..w.....', '.....kk.....', '..kkkaakkk..', '.kddddddddk.', 'kkkkkkkkkkkk', 'komoooooomok', 'kkmoooooomkk', '.kmmoooommk.', '.kmmmmmmmmk.', '..kkkkkkkk..'],
+  kitap: ['............', '.kkkk..kkkk.', 'kwwwwkkwwwwk', 'kwiiwwwwiiwk', 'kwwwwiiwwwwk', 'kwiiwiiwiiwk', 'kwwwwiiwwwwk', 'kwiiwiiwiiwk', 'kwwwwiiwwwwk', 'kkkkwiiwkkkk', 'krrrkkkkrrrk', '.kkkkkkkkkk.'],
+  hediye: ['..kkk..kkk..', '.kyykkkkyyk.', '.kykyyyykyk.', '..kkkyykkk..', 'kkkkkkkkkkkk', 'krrrryyrrrrk', 'kkkkkkkkkkkk', '.krrryyrrrk.', '.krrryyrrrk.', '.krrryyrrrk.', '.krrryyrrrk.', '.kkkkkkkkkk.'],
+  cicek: ['....kkk.....', '...krrrk....', '.kkkrrrkkk..', 'krrkrrrkrrk.', 'krrrkyykrrk.', 'krrrkyykrrk.', '.kkkrrrkkk..', '...krrrkk...', '....kkkeek..', '..kkkekeek..', '.keekekkk...', '..kkkek.....'],
+  silindir: ['............', '...kkkkkk...', '...knnnnk...', '...knnnnk...', '...knnnnk...', '...knnnnk...', '...krrrrk...', '...krrrrk...', 'kkkknnnnkkkk', 'knnnnnnnnnnk', '.kkkkkkkkkk.', '............'],
+  disli: ['....kkkk....', '.kk.kiik.kk.', 'kiikkiikkiik', 'kiiiiiiiiiik', '.kiikkkkiik.', 'kkiik..kiikk', 'kkiik..kiikk', '.kiikkkkiik.', 'kiiiiiiiiiik', 'kiikkiikkiik', '.kk.kiik.kk.', '....kkkk....'],
+  ampul: ['...kkkkkk...', '..kyyyyyyk..', '.kyywyyyyyk.', '.kywyyyyyyk.', '.kywyyyyyyk.', '.kyyyyyyyyk.', '..kyyooyyk..', '...kyooyk...', '...kiiiik...', '...knnnnk...', '...kiiiik...', '....kkkk....'],
+  yagmur: ['...kkkk.....', '..kiiiikkk..', '.kiwwiikiik.', 'kiiiiiiiiiik', 'kiiiiiiiiiik', '.kkkkkkkkkk.', '............', '..t..t..t...', '.t..t..t....', '....t..t..t.', '..t..t..t...', '.t..........'],
+  yuzuk: ['....kkkk....', '...kllllk...', '...klwllk...', '....kllk....', '...kkkkkk...', '..kyykkyyk..', '.kyyk..kyyk.', '.kyk....kyk.', '.kyk....kyk.', '.kyyk..kyyk.', '..kyyyyyyk..', '...kkkkkk...'],
+  madalya: ['.kkk....kkk.', '.krrk..krrk.', '..krrkkrrk..', '...krwwrk...', '...kkwwkk...', '..kyyyyyyk..', '.kyyykkyyyk.', '.kyykyyyyyk.', '.kyyykkyyyk.', '.kyyyyykyyk.', '..kyykkyyk..', '...kkkkkk...'],
+  capa: ['....kkkk....', '....kiik....', '....kkkk....', '..kkkiikkk..', '..kiiiiiik..', '..kkkiikkk..', 'kk..kiik..kk', 'kik.kiik.kik', 'kiikkiikkiik', '.kiiiiiiiik.', '..kkiiiikk..', '....kkkk....'],
+  dunya: ['....kkkk....', '..kkttttkk..', '.ktggttttgk.', '.ktgggttggk.', 'kttggggtttgk', 'kttggggttttk', 'ktttggttgttk', 'kttttgttggtk', '.kttttttggk.', '.kttttttttk.', '..kkttttkk..', '....kkkk....'],
+  artis: ['kkkkkkkkkkkk', 'kbbbbbbbggbk', 'kbbbbbbbbggk', 'kbbbbbbbgbgk', 'kbbbbbbgbbbk', 'kbbgbbgbbbbk', 'kbgbggbbbbbk', 'kbgbbbbbbbbk', 'kgbbbbbbbbbk', 'kbbbbbbbbbbk', 'kbbbbbbbbbbk', 'kkkkkkkkkkkk'],
+  dusus: ['kkkkkkkkkkkk', 'kbbbbbbbbbbk', 'krbbbbbbbbbk', 'kbrbbbbbbbbk', 'kbrbrrbbbbbk', 'kbbrbbrbbbbk', 'kbbbbbbrbbbk', 'kbbbbbbbrbrk', 'kbbbbbbbbrrk', 'kbbbbbbbrrrk', 'kbbbbbbbbbbk', 'kkkkkkkkkkkk'],
+  sikke: ['............', '...kkkkkk...', '..kyyyyyyk..', '.kywwyyyyok.', '.kkyyyyyokk.', '.kykkkkkkok.', '.kkyyyyyokk.', '.kykkkkkkok.', '.kkyyyyyokk.', '.kykkkkkkok.', '..kyyyyook..', '...kkkkkk...'],
+  fotr: ['............', '...kkkkkk...', '..kaaaaaak..', '..kaaaaaak..', '..kddddddk..', 'kkkkkkkkkkkk', 'kaaaaaaaaaak', '.kkkppppkkk.', '..kkkkkkkk..', '..klkkkklk..', '..kppppppk..', '...kkkkkk...'],
+  harita: ['............', 'kkk..kkk....', 'kcckkeeckkkk', 'kcccceecccck', 'kcrccctccrck', 'kccrcctcrcck', 'kcccrrtrcccc', 'kecccctccrck', 'keeccttcccck', 'kccckttkcccc', 'kkkkkkkkkkkk', '............'],
+  pusula: ['....kkkk....', '..kkyyyykk..', '.kyywwwwyyk.', '.kywwwwrwyk.', 'kywwwwrrwwyk', 'kywwwkrwwwyk', 'kywwwikwwwyk', 'kywwiiwwwwyk', '.kywiwwwwyk.', '.kyywwwwyyk.', '..kkyyyykk..', '....kkkk....'],
+  kartane: ['.....ll.....', '.l...ww...l.', '..l.lwwl.l..', '...lwwwwl...', '.l.lwllwl.l.', 'lwwwlwwlwwwl', 'lwwwlwwlwwwl', '.l.lwllwl.l.', '...lwwwwl...', '..l.lwwl.l..', '.l...ww...l.', '.....ll.....'],
+  yaprak: ['..........k.', '.....kkk.kok', '...kkooookok', '..kooooyokk.', '.koooyoyook.', '.kooyyyoook.', 'koooyyooook.', 'koyyyoooook.', 'koyoooooook.', '.kkoooookk..', '.kokkkkk....', 'kok.........'],
+  filiz: ['............', '.kkk....kkk.', 'kgggk..kgggk', 'kgeggkkggegk', '.kgeggkgegk.', '..kkgekegk..', '....kekkk...', '....kek.....', '....kek.....', '..kkkekkk...', '.kddddddddk.', '..kkkkkkkk..'],
+  saz: ['..........kk', '.........kak', '........kak.', '.......kak..', '......kak...', '.....kak....', '..kkkak.....', '.kaaaak.....', 'kaaccak.....', 'kaacckk.....', 'kaaaak......', '.kkkk.......'],
+  kadeh: ['............', '...kkkkkk...', '...kwwwwk...', '...kmmmmk...', '...kmmmmk...', '...kmmmmk...', '....kmmk....', '.....kk.....', '.....kk.....', '.....kk.....', '...kwwwwk...', '...kkkkkk...'],
+  sandalye: ['...kk....kk.', '...kakkkkak.', '...kaaaaaak.', '...kakkkkak.', '...kaaaaaak.', '...kkkkkkkk.', '..kooooooook', '..kkkkkkkkkk', '..kakk..kkak', '..kak....kak', '..kak....kak', '..kkk....kkk'],
+  merdiven: ['..kk....kk..', '..kakkkkak..', '..kaaaaaak..', '..kakkkkak..', '..kak..kak..', '..kaaaaaak..', '..kakkkkak..', '..kak..kak..', '..kaaaaaak..', '..kakkkkak..', '..kak..kak..', '..kkk..kkk..'],
+  vapur: ['......kkk...', '......kyk...', '......kkk...', '....kkkkkk..', '....kwwwwk..', '..kkkkkkkkk.', '..kwtwtwtwk.', 'kkkkkkkkkkkk', 'kwwwwwwwwwwk', '.kbbbbbbbbk.', '..kkkkkkkk..', '.tt.tt.tt.tt'],
+  kamyon: ['............', '............', '.kkkkkkk....', '.kwwwwwkkkk.', '.kwwwwwkllkk', '.kwwwwwkllrk', '.kwwwwwkrrrk', '.kiiiiikrrrk', '.kkkkkkkkkkk', '..knnk..knnk', '..knnk..knnk', '...kk....kk.'],
+  bavul: ['............', '....kkkk....', '....k..k....', '.kkkkkkkkkk.', '.kaaaaaaaak.', '.kyaaaaaayk.', '.kaaaaaaaak.', '.kaaaaaaaak.', '.kaaaaaaaak.', '.kyaaaaaayk.', '.kkkkkkkkkk.', '............'],
+  kumsaat: ['.kkkkkkkkkk.', '.kaaaaaaaak.', '..kkkkkkkk..', '..kwyyyywk..', '..kwwyywwk..', '...kwwwwk...', '....kyyk....', '...kwyywk...', '..kwwyywwk..', '..kkkkkkkk..', '.kaaaaaaaak.', '.kkkkkkkkkk.'],
+  cayb: ['....w..w....', '.....w..w...', '....w..w....', '............', '...kkkkkk...', '...korrok...', '....krrk....', '...krrrrk...', '...krrrrk...', '....kkkk....', '..kwwwwwwk..', '...kkkkkk...'],
+  kalp: ['............', '..kkk..kkk..', '.krrrkkrrrk.', 'krwwrrrrrrrk', 'krwrrrrrrrrk', 'krrrrrrrrrrk', '.krrrrrrrrk.', '..krrrrrrk..', '...krrrrk...', '....krrk....', '.....kk.....', '............'],
+  evler: ['...kk.......', '..krrk..kk..', '.krrrrkkook.', 'krrrrrrkoook', 'kkkkkkkkkkkk', '.kcccckkwwwk', '.kckkckkwkwk', '.kckkckkwwwk', '.kckkckkwkwk', '.kckkckkwwwk', '.kkkkkkkkkkk', '............'],
+  ok_ust: ['............', '.kkkkkkkkkk.', '.kggggggggk.', '.kkkkkkkkkk.', '.....kk.....', '....kggk....', '...kggggk...', '..kggggggk..', '.kkkkggkkkk.', '....kggk....', '....kggk....', '....kkkk....'],
   /* --- balıklar --- */
   hamsi:  ['............','............','.....kkk....','...kkfffk...','.kkffffffkkk','kfffffffffdk','.kkffffffkkk','...kkfffk...','.....kkk....','............','............','............'],
   uskumru:['............','......kk....','....kkffkk..','..kkffffffk.','.kffffbbfffk','kffffffffdkk','.kffffbbffk.','..kkffffkk..','....kkkk....','............','............','............'],
@@ -5880,16 +5920,17 @@ function iconURL(name, sc) {
 var EMO_MAP = {
   '💰': 'para', '🧺': 'kufe', '⭐': 'itibar', '🔪': 'kesim',
   '🧊': 'buzhane', '🛠️': 'tamir', '🛠': 'tamir', '🏪': 'hal', '🍽️': 'restoran', '🍽': 'restoran',
-  '📋': 'nakliye', '⛽': 'yakit', '🚢': 'tersane', '🏬': 'depo', '🏛️': 'proje', '🏛': 'proje',
+  '📋': 'pano', '⛽': 'yakit', '🚢': 'tersane', '🏬': 'depo', '🏛️': 'proje', '🏛': 'proje',
   '🔓': 'alan', '⬆️': 'yukselt', '⬆': 'yukselt', '🔨': 'yapi', '🏭': 'bina', '🔒': 'kilit',
   '⚠️': 'uyari', '⚠': 'uyari', '🏗️': 'yapi', '🏗': 'yapi', '🏝️': 'alan', '🏝': 'alan',
-  '🧾': 'pazar', '👟': 'yukselt', '📦': 'kufe', '🏆': 'itibar', '🚶': 'hamal',
-  '🏚️': 'bina', '🏚': 'bina', '🫖': 'restoran', '📣': 'hal', '🗿': 'proje', '🕹️': 'yukselt', '🕹': 'yukselt',
+  '🧾': 'pazar', '👟': 'yukselt', '📦': 'kufe', '🏆': 'kupa', '🚶': 'hamal',
+  '🏚️': 'bina', '🏚': 'bina', '🫖': 'cayb', '📣': 'hal', '🗿': 'proje', '🕹️': 'yukselt', '🕹': 'yukselt',
   '🎣': 'levrek', '🍣': 'somon', '🐠': 'uskumru', '🐡': 'palamut', '🐋': 'ton', '🐟': 'hamsi',
-  '🔥': 'kesim', '👷': 'hamal', '💸': 'para', '✔': 'ok', '↔️': 'yapi', '↔': 'yapi', '💾': 'kasa',
+  '🔥': 'ates', '👷': 'hamal', '💸': 'para', '✔': 'ok', '↔️': 'yapi', '↔': 'yapi', '💾': 'kasa',
   '🌅': 'gun', '☀️': 'gun', '☀': 'gun', '🌇': 'gun', '🎪': 'pazar', '⏸': 'sure',
   '🤝': 'koop', '🔔': 'mezat', '🕸️': 'ag', '🕸': 'ag', '⚖️': 'kantar', '⚖': 'kantar', '⛵': 'cekek',
-  '🧿': 'nazar', '⛲': 'cesme', '🧶': 'kilim', '🗼': 'fener'
+  '🧿': 'nazar', '⛲': 'cesme', '🧶': 'kilim', '🗼': 'fener',
+  '📜': 'tomar', '👔': 'kravat', '📰': 'gazete', '🍲': 'tencere', '🥘': 'tencere', '📖': 'kitap', '📕': 'kitap', '🎁': 'hediye', '🌺': 'cicek', '🌷': 'cicek', '🎩': 'silindir', '⚙️': 'disli', '⚙': 'disli', '💡': 'ampul', '🌧️': 'yagmur', '💍': 'yuzuk', '🎖️': 'madalya', '🎖': 'madalya', '🏅': 'madalya', '⚓': 'capa', '🌍': 'dunya', '📈': 'artis', '📉': 'dusus', '🪙': 'sikke', '🕵️': 'fotr', '🗺️': 'harita', '🧭': 'pusula', '❄️': 'kartane', '❄': 'kartane', '🍂': 'yaprak', '🌱': 'filiz', '🌿': 'filiz', '🪕': 'saz', '🍷': 'kadeh', '🪑': 'sandalye', '🪜': 'merdiven', '⛴️': 'vapur', '🚚': 'kamyon', '🧳': 'bavul', '⏳': 'kumsaat', '☕': 'cayb', '❤️': 'kalp', '❤': 'kalp', '🏘️': 'evler', '🔝': 'ok_ust', '🔧': 'tamir'
 };
 var _emoRe = null;
 function PX(html) {
@@ -5898,6 +5939,13 @@ function PX(html) {
     _emoRe = new RegExp(keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g');
   }
   return String(html).replace(_emoRe, function (m) { return ICO(EMO_MAP[m]); });
+}
+
+/* v2.31: düz yazıyla basılan başlık ve düğmelerdeki emojiler de çizim simge olur (dil değişince bir kez taranır) */
+function pixSweep(root) {
+  var w = document.createTreeWalker(root, 4), L = [], n, i, s, h;
+  while ((n = w.nextNode())) if (n.nodeValue.length > 1 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) L.push(n);
+  for (i = 0; i < L.length; i++) { h = escH(L[i].nodeValue); s = PX(h); if (s === h) continue; n = document.createElement('span'); n.innerHTML = s; while (n.firstChild) L[i].parentNode.insertBefore(n.firstChild, L[i]); L[i].parentNode.removeChild(L[i]); }
 }
 
 /* v2.29.3 — BALIK SİMGESİ: listelerde her balık kendi çizimiyle (eskiden hepsi aynı beyaz balıktı) */
@@ -6783,7 +6831,7 @@ function perQ() { return S.per || (S.per = {}); }
 function perMet(cu) {
   var pq = perOf(cu), q = perQ(), k; if (!pq || q[pq.id]) return;
   var yeni = true; for (k in q) if (k.split('.')[1] === pq.l.id) { yeni = false; break; }
-  q[pq.id] = 1; if (yeni) custNew();                                          /* defter düğmesi yalnız yeni kılıkta parlar */
+  q[pq.id] = 1; if (yeni) custNew(pq.id);                                          /* defter düğmesi yalnız yeni kılıkta parlar */
 }
 function perById(id) {
   var p2 = String(id || '').split('.'), c = -1, l = -1, i;
@@ -9417,7 +9465,7 @@ var el = {};
   el[id] = document.getElementById(id);
 });
 var toastT = 0;
-function toast(msg) { if (CHS.on) return; el.toast.textContent = msg; el.toast.classList.add('on'); toastT = 2.6; }
+function toast(msg) { if (CHS.on) return; el.toast.innerHTML = PX(escH(msg)); el.toast.classList.add('on'); toastT = 2.6; }
 
 function applyLang() {
   document.documentElement.lang = lang;
@@ -9496,6 +9544,7 @@ function applyLang() {
   });
   if (!el.menuScreen.classList.contains('hidden')) renderTab();
   if (barTab) renderBar();
+  pixSweep(document.body);
 }
 
 function urgentOrder() {
@@ -10243,6 +10292,13 @@ function renderDayGoal() {
     '<div class="dgP">' + (g.ready ? escH(T('dgReady')) : g.parts.map(escH).join(' · ')) + '</div>';
   el.dayGoal.classList.toggle('ready', !!g.ready);
 }
+/* v2.31: bugün deftere ilk kez giren müşterilerin yüzleri */
+function yuzSerit(L) {
+  if (!L || !L.length) return '';
+  var n = 0, h = '', i, w, u;
+  for (i = 0; i < L.length && n < 7; i++) { w = lastWho(L[i]); u = w && w.o && facePic('m' + L[i], w.o, 24); if (u) { h += '<span title="' + escH(w.n) + '">' + u + '</span>'; n++; } }
+  return n ? '<div class="yzs"><small>' + T('dayYz', { n: L.length }) + '</small><div>' + h + (L.length > n ? '<b>+' + (L.length - n) + '</b>' : '') + '</div></div>' : '';
+}
 function showDayCard() {
   var L = day.last, h = '';
   el.dayTitle.textContent = (L.market ? T('mktClose', { d: L.n }) : T('dayClose', { d: L.n }));
@@ -10285,7 +10341,7 @@ function showDayCard() {
       });
     }, 1500);
   }
-  el.dayRows.innerHTML = PX(h);
+  el.dayRows.innerHTML = yuzSerit(L.yz) + PX(h);
   renderDayGoal();                                 /* v2.29 */
   el.dayNext.classList.toggle('hidden', !L.next);
   if (L.next) el.dayNext.innerHTML = T('mktTomorrow') + '<br><small>' + T('mktExpect') + '</small>';
@@ -15766,7 +15822,7 @@ function mkCustomer(c, type, slot, ord, spec) {
   } else if (type && type.id) {
     perAssign(cu);                                   /* v2.29.1: vapur yolcusu da tekrarsız */
     S.custSeen = S.custSeen || {};
-    if (!S.custSeen[type.id]) { S.custSeen[type.id] = 0; custNew(); }
+    if (!S.custSeen[type.id]) { S.custSeen[type.id] = 0; custNew(type.id); }
   }
   if (WX.on) cu.umb = 1;                             /* v2.26: yağmurda şemsiyeli */
   c.slots[slot] = cu; customers.push(cu);
@@ -15950,7 +16006,7 @@ function mxInspect() {
   var good = day.insp === 1 && ratio <= SPEC_CFG.inspLostOk, o = { good: good, v: good ? SPEC_CFG.inspCash : SPEC_CFG.inspFine, r: Math.round(ratio * 100) };
   if (good) { S.cash += o.v; mxRep(SPEC_CFG.inspRep); } else S.cash = Math.max(0, S.cash - o.v);
   ['met', 'names', 'jobs'].forEach(function (f) { S[f] = S[f] || []; if (S[f].indexOf('mufettis') < 0) S[f].push('mufettis'); });
-  custNew(); day.insp = 0;
+  custNew('s:mufettis'); day.insp = 0;
   return o;
 }
 
@@ -16410,14 +16466,14 @@ function helpClose() {
    ========================================================= */
 var custTab = window.HK_PER_OFF ? 'spec' : 'type';   /* v2.29.1: defter müşteri sekmesiyle açılır */
 function numMap(d) { var o = {}; if (d && typeof d === 'object') for (var k in d) if (/^[a-z0-9_]+$/.test(k) && isFinite(+d[k])) o[k] = Math.max(0, Math.min(1e7, +d[k] | 0)); return o; }
-function custNew() { S.custNewF = true; }
+function custNew(id) { S.custNewF = true; if (id && day.st) { var L = day.st.yz || (day.st.yz = []); if (L.indexOf(id) < 0) L.push(id); } }   /* v2.31: gün sonu kartında bugünün yeni yüzleri */
 /* v2.31: listelerde yüz resmi (baş ve omuz); kişi başına bir kez çizilir, sonra hazır resimdir */
 var FACES = {}, FACEN = 0;
-function facePic(key, o) {
-  key += '|' + FK;
+function facePic(key, o, H) {                       /* H: resmin boyu; uzun başlıklılar kesilmesin diye müşterilerde 24 */
+  H = H || 17; key += '|' + FK + '|' + H;
   if (!FACES[key]) {
     var c = document.createElement('canvas'), old = ctx, oldK = curK, u = '';
-    c.width = 18 * FK; c.height = 17 * FK; ctx = c.getContext('2d'); curK = FK; ctx.setTransform(FK, 0, 0, FK, 9 * FK, 27 * FK);
+    c.width = 18 * FK; c.height = H * FK; ctx = c.getContext('2d'); curK = FK; ctx.setTransform(FK, 0, 0, FK, 9 * FK, (H + 10) * FK);
     try { drawPerson({ x: 0, y: 0, z: 0, vx: 0, vy: 0, bob: 0, act: 0, carry: [] }, o); u = c.toDataURL(); } catch (e) { }
     ctx = old; curK = oldK;
     if (!u) return '';
