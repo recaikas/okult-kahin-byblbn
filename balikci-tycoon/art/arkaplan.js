@@ -177,6 +177,7 @@ function buildYol(ay, f) {                              /* suya vuran ışık yo
 }
 function gokHal() {                                     /* { b: gün batımı 0-1, g: gece 0-1, s: güneşin yolu 0-1 } */
   var H = G(), d = H.day, DL = DLN || (DLN = H.v('DAY_LEN') || 300), p = d.phase === 'intro' ? 0 : d.t / DL;
+  if (H.gate) return { b: 1, g: 0, s: 0.5 };
   if (!H.started) return { b: 0, g: 0, s: 0 };
   if (d.phase === 'closing' || d.phase === 'summary') return { b: 1, g: d.phase === 'summary' ? 1 : Math.min(1, (d.ph || 0) / 7), s: 1 };
   if (p < 0.1) return { b: 0.7 * (1 - p / 0.1), g: 0, s: 0 };

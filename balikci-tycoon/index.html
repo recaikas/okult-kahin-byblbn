@@ -607,6 +607,14 @@
   #langPick button.sug{border-color:var(--gold);color:var(--gold)}
   #langPick button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a0604}
   #introScr.gate .isub,#introScr.gate #introDots,#introScr.gate #introCv{visibility:hidden}
+  /* v2.31: kapı ekranı: arkada akşam ışıklarıyla liman, üstte oyunun tahta tabelası */
+  #introScr.gate.liman{background:linear-gradient(180deg,rgba(8,10,26,.1) 0,rgba(8,10,26,0) 35%,rgba(8,10,26,.12) 58%,rgba(8,10,26,.82) 100%)}
+  #introScr.gate.liman::before{display:none}
+  #introScr.gate.liman #introGate{top:auto;bottom:calc(9vh + env(safe-area-inset-bottom,0px));transform:translateX(-50%)}
+  #introScr.gate.liman #introGate b{display:none}
+  #introScr.gate.liman #introGate small{color:#f4e9d2;text-shadow:2px 2px 0 #000;margin:0 0 18px}
+  #gateCv{display:none;position:absolute;left:50%;top:calc(max(9vh,64px) + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(352px,88vw,62vh);height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+  #introScr.gate.liman #gateCv{display:block}
   #introSkip{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:2;
     background:rgba(10,8,6,.7);border:2px solid #6b4a2a;color:var(--ink);font-family:inherit;font-size:13px;
     padding:7px 12px;cursor:pointer;letter-spacing:1px}
@@ -1475,6 +1483,7 @@
   <div id="introLang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
   <button id="introSkip">ATLA ▶▶</button>
   <canvas id="introCv" width="216" height="272"></canvas>
+  <canvas id="gateCv" width="352" height="184" role="img" aria-label="HAMSİ KOYU"></canvas>
   <div id="introGate"><b>HAMSİ<br>KOYU</b><small id="introTag">KÜÇÜK İSKELEDEN BÜYÜK LİMANA</small><span id="introTap">▶ BAŞLAMAK İÇİN DOKUN</span></div>
   <div id="introDots"></div>
   <div class="isub"><span id="introSub"></span><button id="introShare" class="hidden">PAYLAŞ</button><span id="introNext" class="hidden">▶</span></div>

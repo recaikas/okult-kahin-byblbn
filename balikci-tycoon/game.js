@@ -5504,7 +5504,7 @@ function clampCam() {
 /* v2.28 — başlık ekranı kamerası: iskele ekranın üst üçte birinde, deniz ve kasaba görünür; çok yavaş yatay süzülme */
 function titleCam(dt) {
   if (!projOK()) return;
-  var tx = pX(player.x, player.y) + Math.sin(gameT * 0.12) * W * 0.07, ty = pY(player.x, player.y, 0) + H * 0.07;
+  var tx = pX(player.x, player.y) + Math.sin(gameT * 0.12) * W * 0.07, ty = pY(player.x, player.y, 0) + H * (gateLiman() ? -0.12 : 0.07);      /* kapı ekranında ufuk tabelanın altında görünür */
   var k = 1 - Math.pow(0.25, dt || 0.016);
   camX = isFinite(camX) ? lerp(camX, tx, k) : tx; camY = isFinite(camY) ? lerp(camY, ty, k) : ty; camTX = camX; camTY = camY;
 }
@@ -8769,6 +8769,7 @@ var TINT = { safak: [255, 222, 196], aksam: [208, 168, 194], gece: [130, 142, 20
 function dayTint() {
   var p = clamp(day.t / DAY_LEN, 0, 1), a = 0, c = TINT.safak, b;
   if (day.phase === 'intro') p = 0;
+  if (!S.started) p = 0.94;
   if (day.phase === 'closing' || day.phase === 'summary') { b = day.phase === 'summary' ? 1 : clamp((day.ph || 0) / 7, 0, 1); a = 1; c = [0, 1, 2].map(function (i) { return TINT.aksam[i] + (TINT.gece[i] - TINT.aksam[i]) * b; }); }
   else if (p < 0.12) a = 1 - p / 0.12;
   else if (p > 0.70) { a = (p - 0.70) / 0.30; c = TINT.aksam; }
@@ -9375,7 +9376,7 @@ function render() {
   drawHasmetFx();                           /* v2.22 — Haşmet Bey giriş (kırmızı) / çıkış (parıltı) */
   if (S.started) drawSeason();              /* v2.29.3 — kar, yaprak, çiçek yaprağı */
   if (S.started) drawWeather();             /* v2.26 — lodos: yağmur çizgileri + koyu ton */
-  if (S.started) dayTint();                 /* v1.2 — sabah/gündüz/akşam tonu */
+  if (S.started || gateLiman()) dayTint();                 /* v1.2 — sabah/gündüz/akşam tonu */
   if (FINE && window.HKA && HKA.litCiz && !paused) { camT(camOX, camOY); HKA.litCiz(); camT(0, 0); }      /* v2.31 — akşam ışıkları */
   if (tg) drawTutEdge(tg);                  /* v1.9 — hedef ekran dışındaysa kenarda ok */
   camT(camOX, camOY);
@@ -10905,6 +10906,9 @@ function frame(ts) {
   last = ts;
   seaBedSet(!!(S.started && !intro.on && !paused && !document.hidden && volLvl >= 2 && soundOn && audioReady));   /* v2.1: deniz yatağı */
   rainBedSet(!!(S.started && !intro.on && !paused && !document.hidden && volLvl >= 1 && soundOn && audioReady && WX.vis > 0.05));   /* v2.26: yağmur sesi */
+  if (gateLiman()) {                                /* v2.31: kapı ekranının arkasında akşam ışıklarıyla liman yaşar */
+    gameT += dt; updateFx(dt); titleCam(dt); render(); drawLogo(document.getElementById('gateCv'), gameT);
+  }
   if (intro.on) { updateIntro(dt); return; }
   if (!S.started) {
     gameT += dt; updateFx(dt);
@@ -13108,7 +13112,7 @@ function openIntro(then, list) {
   intro.on = true; intro.i = 0; intro.t = 0; intro.ph = 'gate'; intro.typed = 0;
   el.introSub.textContent = ''; el.introNext.classList.add('hidden');
   el.introGate.classList.remove('hidden');
-  el.introScr.classList.add('gate');
+  el.introScr.classList.add('gate'); el.introScr.classList.toggle('liman', !S.started && !window.HK_GATE_OFF);
   el.introDots.innerHTML = intro.list.map(function () { return '<i></i>'; }).join('');
   syncIntroDots();
 }
@@ -13130,6 +13134,7 @@ function introAdvance() {
   if (intro.typed < full.length) { intro.typed = full.length; el.introSub.textContent = full; el.introNext.classList.remove('hidden'); return; }
   if (intro.ph === 'hold') { intro.ph = 'out'; intro.out = 0; sfx.drop(); }
 }
+function gateLiman() { return intro.on && intro.ph === 'gate' && !S.started && el.introScr.classList.contains('liman'); }
 function closeIntro() {
   intro.on = false; introSeen = true;
   el.introScr.classList.add('hidden');
@@ -22866,7 +22871,7 @@ window.HKG = {
   get t() { return gameT; }, get W() { return W; }, get H() { return H; }, get PXS() { return PXS; },
   get VW() { return VW; }, get VH() { return VH; },
   get camOX() { return camOX; }, get camOY() { return camOY; }, get camX() { return camX; }, get camY() { return camY; },
-  get horizonY() { return horizonY; }, get sea() { var e = S.started ? season() : null; return e ? e.id : ''; }, get started() { return S.started; },
+  get horizonY() { return horizonY; }, get sea() { var e = S.started ? season() : null; return e ? e.id : ''; }, get started() { return S.started; }, get gate() { return gateLiman(); },
   get day() { return day; }, get S() { return S; }, get player() { return player; },
   TW: TW, TH: TH, PAL: PAL, WALK: WALK, ANIM: ANIM, FISH: FISH, LANDX: LANDX, LANDY: LANDY,
   pX: pX, pY: pY, R: R, clamp: clamp, lerp: lerp, px: px, dot: dot, quad: quad, isoQuad: isoQuad, isoBox: isoBox, isoLine: isoLine,
