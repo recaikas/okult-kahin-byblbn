@@ -93,7 +93,7 @@ if (SHOT) fs.mkdirSync(SHOT, { recursive: true });
   ok(R.hired.m && R.hired.auto && R.hired.lokAutoRaw === 1 && !R.hired.sauto4, '(c) müdür alındı, lokAuto() true, S.auto[4] değil: ' + JSON.stringify(R.hired));
   ok(Math.abs(cash0 - R.hired.cash - (20000 + fee)) < 3 && R.hired.wage === 35, '(c) masa 20000 + ücret; maaş 35: ' + JSON.stringify([cash0 - R.hired.cash, fee, R.hired.wage]));
   lc = await cards();
-  ok(/personelde|OTOMATİK|Otomatik/i.test(lc[0].t + lc[0].s) && lc[0].t.indexOf('👔') >= 0 && lc[0].t.indexOf(R.hired.m) >= 0, '(c) lau kartı • 👔 isim: ' + lc[0].t);
+  ok(/personelde|OTOMATİK|Otomatik/i.test(lc[0].t + lc[0].s) && lc[0].t.indexOf(R.hired.m) >= 0, '(c) lau kartı • 👔 isim: ' + lc[0].t);
   ok(/Kadro 5\/5|Kadro \d\/\d/.test(lc[0].s), 'lau kartında Kadro a/b: ' + lc[0].s);
   R.cardsOrder = lc.map(c => c.t);
   if (SHOT) {

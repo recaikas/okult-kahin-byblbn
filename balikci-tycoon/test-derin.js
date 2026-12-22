@@ -38,7 +38,7 @@ const { chromium, openGame, sleep } = require('./store/tools/scene');
   ok(R.un.join() === '0,0,1,2,3,4', 'ün ' + R.un); ok(!R.pCift && R.adKalir && R.tot === 77, 'personel adı ' + JSON.stringify([R.pCift, R.adKalir, R.tot, R.isim])); ok(R.eski, 'eski kayıt');
   ok(R.last && R.last.length === 3 && R.last[0] === 'de.astronot' && st.son.length === 3, 'son gelenler ' + JSON.stringify([R.last, st.son])); ok(R.sicil.join() === '4,1' && R.ih > 5, 'sicil/endeks ' + JSON.stringify([R.sicil, R.ih]));
   ok(/yetişir/.test(R.iyi) && /eksik/.test(R.kotu) && /Henüz/.test(R.sifir) && /hazır/.test(R.depo), 'antlaşma hızı ' + JSON.stringify([R.iyi, R.kotu, R.sifir, R.depo]));
-  ok(ui.market.logo === 12 && ui.co.logo === 13 && ui.ctr.logo > 0 && ui.news.nday > 2 && ui.toptan.raf === 2 && ui.toptan.ekip >= 2, 'ofis ' + JSON.stringify([ui.news, ui.toptan, ui.ctr]));
+  ok(ui.market.logo === 14 && ui.co.logo === 13 && ui.ctr.logo > 0 && ui.news.nday > 2 && ui.toptan.raf === 2 && ui.toptan.ekip >= 2, 'ofis ' + JSON.stringify([ui.news, ui.toptan, ui.ctr]));
   ok(Object.keys(ui).every(t => !ui[t].tasma && !ui[t].undef), 'taşma/undefined ' + JSON.stringify(ui)); ok(st.fame && st.pips === 4, 'ün kartı ' + JSON.stringify(st)); ok(!errs.length, errs[0]);
   console.log(JSON.stringify(R).slice(0, 700)); console.log(fail.length ? 'DERIN_FAIL\n - ' + fail.join('\n - ') : 'DERIN_OK'); await b.close(); process.exit(fail.length ? 1 : 0);
 })();
