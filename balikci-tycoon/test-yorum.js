@@ -8,7 +8,7 @@ const { chromium, openGame, sleep } = require('./store/tools/scene');
   const R = await p.evaluate(() => {
     window.HK_PER_OFF = 0; const S = BT.S, o = {}; S.tut = 99; S.ctrl = 2; BT.achMute(true); document.querySelectorAll('.overlay').forEach(e => e.classList.add('hidden')); BT.day.phase = 'play'; BT.day.t = 20;
     const c = BT.counters.find(q => q.fish), k = c.key, C = BT.per.C, L = BT.per.L;
-    o.metin = Object.keys(BT.say.S).every(g => ['tr', 'en'].every(l => BT.say.S[g][l].length === 3 && BT.say.S[g][l].every(Boolean))); o.thx = C.filter(q => !BT.say.thx[q.id]).map(q => q.id);
+    o.metin = Object.keys(BT.say.S).every(g => ['tr', 'en'].every(l => BT.say.S[g][l].length === 3 && BT.say.S[g][l].every(Boolean))); o.balik = Object.values(BT.say.F).every(f => Object.values(f).every(g => ['tr', 'en'].every(l => g[l].length === 3 && g[l].every(q => q.length > 5 && q.length < 46)))); o.thx = C.filter(q => !BT.say.thx[q.id]).map(q => q.id);
     const sat = (mood, per) => { const cu = { type: Object.assign({}, BT.CUST[0]), ord: { k: 'fileto', f: c.fish, need: 5, got: 5 }, pat: 40 * mood, patMax: 40, mood, slot: 0, c, x: BT.player.x + 1, y: BT.player.y, tone: 0, hair: 0, face: 1, state: 'wait', per }; BT.customers.push(cu); S.rep = 0; const a = BT.stallSt(k).tot; BT.finishOrder(c, cu); cu.odedi = BT.stallSt(k).tot - a; return cu; };
     const grup = (tag, mood) => { BT.stallTag(k, tag); BT.stallSt(k).fb = null; BT.stallSt(k).lc = []; const g = {}; for (let i = 0; i < 80; i++) { const q = sat(mood); g[q.sayC[0]] = (g[q.sayC[0]] || 0) + 1; } BT.customers.length = 0; return [g, BT.stallSt(k).fb.slice()]; };
     o.bekle = grup(1, 0.2); o.pahali = grup(2, 0.7); o.ucuz = grup(0, 1); o.normal = grup(1, 1);
@@ -24,7 +24,7 @@ const { chromium, openGame, sleep } = require('./store/tools/scene');
   });
   await p.evaluate(() => document.querySelector('#stallRows .srow').click()); await sleep(150);
   const u = await p.evaluate(() => { const q = document.querySelector('.lastc'); return { say: [...q.querySelectorAll('.says p')].map(e => e.textContent), bar: q.querySelectorAll('u.fb i').length, yazi: q.lastElementChild.textContent, tasma: q.scrollWidth > q.clientWidth + 1 }; });
-  ok(R.metin && !R.thx.length, 'eksik söz/teşekkür ' + R.thx); ok(R.bekle[0].b === 80 && R.bekle[1][2] === 80, 'bekleyen ' + JSON.stringify(R.bekle)); ok(R.pahali[0].p > 25 && R.pahali[1][1] === R.pahali[0].p, 'pahalı ' + JSON.stringify(R.pahali));
+  ok(R.balik, 'balık sözleri'); ok(R.metin && !R.thx.length, 'eksik söz/teşekkür ' + R.thx); ok(R.bekle[0].b === 80 && R.bekle[1][2] === 80, 'bekleyen ' + JSON.stringify(R.bekle)); ok(R.pahali[0].p > 25 && R.pahali[1][1] === R.pahali[0].p, 'pahalı ' + JSON.stringify(R.pahali));
   ok(R.ucuz[0].u > 20 && !R.ucuz[0].p, 'ucuz ' + JSON.stringify(R.ucuz)); ok(!R.normal[0].p && !R.normal[0].u && !R.normal[0].b, 'normal ' + JSON.stringify(R.normal)); ok(!R.ayni, 'aynı söz üst üste ' + R.ayni); ok(R.ayniAnda > 0 && R.ayniAnda <= 2, 'aynı anda ' + R.ayniAnda);
   ok(R.para[0] === R.para[1] && R.para[0] > 0, 'para ' + R.para); ok(JSON.stringify(R.kayit) === '[["de.astronot","isci","jp.dede"],["h0","","b2"],[7,3,2]]' && R.eski === 3, 'kayıt ' + JSON.stringify([R.kayit, R.eski]));
   ok(u.say.length === 2 && /^Danke! Elin çabukmuş\./.test(u.say[0]) && /^Arigato! Çok bekledim|^Arigato! Buraya/.test(u.say[1]) && u.bar === 3 && /7 memnun · 3 pahalı buldu · 2 çok bekledi/.test(u.yazi) && !u.tasma, 'ekran ' + JSON.stringify(u)); ok(!errs.length, errs[0]);

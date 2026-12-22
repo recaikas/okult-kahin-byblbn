@@ -6934,8 +6934,8 @@ function drawCustomer(cu) {
   if (cu.umb) drawUmbrella(cu, o);          /* v2.26: yağmurda şemsiye (ince modda HKA.drawUmbrella) */
   if (cu.spec) drawSpecialTag(cu);
   if (cu.state === 'leave') {                                    /* mutlu ayrılış */
-    if ((cu.leaveT = (cu.leaveT || 0) + FDT) < 1.2) drawEmote(cu.x, cu.y, 34, cu.happyLeave === false ? 'angry' : 'love');
-    if (cu.say && cu.leaveT < SAY_DUR) uiLabel(cu.x, cu.y, 52, '“' + sayTxt(cu.say, perOf(cu) ? perOf(cu).c.id : '') + '”', cu.happyLeave === false ? '#ffb0a0' : '#f4e9d2', clamp((SAY_DUR - cu.leaveT) * 4, 0, 1));
+    if ((cu.leaveT = (cu.leaveT || 0) + FDT) < 1.2 && !cu.say) drawEmote(cu.x, cu.y, 34, cu.happyLeave === false ? 'angry' : 'love');
+    if (cu.say && cu.leaveT < SAY_DUR) uiLabel(cu.x, cu.y, 37, '“' + sayTxt(cu.say, perOf(cu) ? perOf(cu).c.id : '', cu.c && cu.c.fish) + '”', cu.happyLeave === false ? '#ffb0a0' : '#f4e9d2', clamp((SAY_DUR - cu.leaveT) * 4, 0, 1));
     return;
   }
   if (cu.state !== 'wait') return;
@@ -8803,17 +8803,35 @@ function ctrPalPos(i) { return { x: office.x + office.w / 2 + 0.95 + (i % 2) * 0
 function pushCtrPals(push) {
   if (!officeBuilt() || !M || !M.active || window.HK_PAL_OFF) return;
   M.active.forEach(function (a) { var s = ctrPalSlot(a); if (s > 5) return; var p = ctrPalPos(s); push(p.x + p.y, function () { drawCtrPal(p.x, p.y, a.co, Math.ceil(a.got / Math.max(1, a.need) * 6), 1); if (dist2(player.x, player.y, p.x, p.y) < 3) uiBadge(p.x, p.y, 17, a.got + '/' + a.need, '#ffe9b8'); }); });
-  for (var i = CTR_OUT.length - 1; i >= 0; i--) (function (q) {
-    q.t += FDT; if (q.t > 1.8) { CTR_OUT.splice(i, 1); return; }
-    var k = clamp((q.t - 0.5) / 1.3, 0, 1), y = q.y + k * k * 1.6; push(q.x + y, function () { drawCtrPal(q.x, y, q.co, 6, 1 - k); });
-  })(CTR_OUT[i]);
+  ctrTruck(push);
   var bx = office.x - office.w / 2 - 0.2, by = office.y + office.h / 2 + 0.5; push(bx + by, function () { drawBorsaTahta(bx, by); });
 }
-function drawCtrPal(x, y, co, n, al) {
+/* biten antlaşmanın paletini şirketin kamyoneti alır: güneyden gelir, ofisin önünde durur, palet kasaya atlar, kuzeye gider. Sırayla, tek kamyonet */
+var CTRK = { on: 0, y: 0, t: 0 }, CTRK_X = 13.95, CTRK_V = 6.2;
+function ctrTruck(push) {
+  var q = CTR_OUT[0], k = CTRK, dur = office.y - 0.2; if (!q) { k.on = 0; return; }
+  if (!k.on) { k.on = 1; k.y = ROAD_Y1 - 0.4; k.t = 0; }
+  if (k.on === 1) { k.y = Math.max(dur, k.y - FDT * Math.min(CTRK_V, 0.8 + (k.y - dur) * 2.2)); if (k.y <= dur + 0.03) { k.on = 2; k.t = 0; } }
+  else if (k.on === 2) { k.t += FDT; if (k.t > 0.35 && !q.s) { q.s = 1; } if (k.t > 1.05 && q.s === 1) { q.s = 2; sfxFrom({ x: CTRK_X, y: k.y }, function () { sfx.drop(); }); addPuff(CTRK_X, k.y + 0.4, '#d8c8a0'); } if (k.t > 1.5) { k.on = 3; k.t = 0; } }
+  else { k.t += FDT; k.y -= FDT * Math.min(CTRK_V, 0.8 + k.t * 5); if (k.y < 0) { CTR_OUT.shift(); k.on = 0; return; } }
+  var al = clamp(Math.min((ROAD_Y1 - 0.4 - k.y) / 1.2 + 0.15, k.y / 1.2), 0, 1), h = q.s === 1 ? clamp((k.t - 0.35) / 0.7, 0, 1) : 0, y = k.y;
+  push(CTRK_X + y, function () { drawCtrTruck(CTRK_X, y, q.co, q.s === 2 ? 1 : 0, al); });
+  if (q.s !== 2) { var px0 = lerp(q.x, CTRK_X, h), py0 = lerp(q.y, y + 0.35, h), pz = Math.sin(h * Math.PI) * 14 + h * 5; push(px0 + py0 + 0.05, function () { drawCtrPal(px0, py0, q.co, 6, 1, pz); }); }
+  for (var i = 1; i < CTR_OUT.length; i++) (function (w) { push(w.x + w.y, function () { drawCtrPal(w.x, w.y, w.co, 6, 1); }); })(CTR_OUT[i]);
+}
+function drawCtrTruck(x, y, co, full, al) {
+  var g0 = ctx.globalAlpha, col = cdef(co).col; ctx.globalAlpha = g0 * al; shadow(x, y, 0.8);
+  isoBox(x - 0.34, y - 0.78, 0.68, 1.56, 2, 4, '#3c4650', '#2a3138', '#333c44');
+  isoBox(x - 0.36, y - 0.8, 0.72, 0.6, 3, 13, shade(col, 16), shade(col, -18), col);
+  if (full) drawCtrPal(x, y + 0.35, co, 6, 1, 4);
+  isoBox(x - 0.36, y + 0.72, 0.72, 0.06, 3, 7, shade(col, 16), shade(col, -18), col); isoBox(x + 0.3, y - 0.18, 0.06, 0.94, 3, 7, shade(col, 16), shade(col, -18), col);
+  ctx.globalAlpha = g0;
+}
+function drawCtrPal(x, y, co, n, al, z) {
   var g0 = ctx.globalAlpha, col = cdef(co).col; ctx.globalAlpha = g0 * al;
-  isoBox(x - 0.24, y - 0.2, 0.48, 0.4, 0, 2, '#b8895a', '#7a4e2a', '#9a6a3d');
-  for (var k = 0; k < n; k++) crate(x - 0.11 + (k % 2) * 0.22, y - 0.08 + (k % 4 > 1 ? 0.18 : 0), 2 + Math.floor(k / 4) * 4, k % 2 ? '#c9a15e' : '#a8793e');
-  var sx = R(pX(x - 0.24, y + 0.2)), sy = R(pY(x - 0.24, y + 0.2, 0)); px(sx, sy - 9, 1, 9, '#4a2f1c'); px(sx - 3, sy - 15, 7, 7, '#0a1a27'); px(sx - 2, sy - 14, 5, 5, col); ctx.globalAlpha = g0;
+  z = z || 0; isoBox(x - 0.24, y - 0.2, 0.48, 0.4, z, z + 2, '#b8895a', '#7a4e2a', '#9a6a3d');
+  for (var k = 0; k < n; k++) crate(x - 0.11 + (k % 2) * 0.22, y - 0.08 + (k % 4 > 1 ? 0.18 : 0), z + 2 + Math.floor(k / 4) * 4, k % 2 ? '#c9a15e' : '#a8793e');
+  var sx = R(pX(x - 0.24, y + 0.2)), sy = R(pY(x - 0.24, y + 0.2, z)); px(sx, sy - 9, 1, 9, '#4a2f1c'); px(sx - 3, sy - 15, 7, 7, '#0a1a27'); px(sx - 2, sy - 14, 5, 5, col); ctx.globalAlpha = g0;
 }
 /* ofisin önündeki borsa tahtası: endeksin son 8 günü, artıda yeşil, ekside kırmızı */
 function borsaPts() { var L = (M && M.ih || []).slice(-8), a = Math.min.apply(0, L), b = Math.max.apply(0, L); return L.map(function (v) { return b > a ? Math.round((v - a) / (b - a) * 5) : 2; }); }
@@ -10323,9 +10341,19 @@ var SAYS = {
   n: { tr: ['Namınızı duyup geldim.', 'Dedikleri kadar varmış.', 'Herkes bu tezgâhı anlatıyor.'], en: ['I came because of your name.', 'As good as they say.', 'Everyone talks about this stall.'] },
   k: { tr: ['Bekleyemem, gidiyorum.', 'Yarın erken gelirim artık.', 'Sıra bana gelmedi.'], en: ['I can\'t wait any longer.', 'I\'ll come earlier next time.', 'My turn never came.'] }
 };
+/* her tezgâhın balığına özgü sözler (t: taze balık, d: füme) */
+var SAYF = {
+  hamsi: { t: { tr: ['Akşama hamsi tava var.', 'Hamsili pilav yapacağım.', 'Kılçığıyla yenir bu.'], en: ['Fried anchovies tonight.', 'I\'m making anchovy pilaf.', 'You can eat these bones and all.'] },
+    d: { tr: ['Füme hamsi, bunu duymamıştım.', 'Ekmeğin arasına tam olur.', 'İsi tam kararında.'], en: ['Smoked anchovy, that\'s new to me.', 'Perfect between two slices of bread.', 'Smoked just right.'] } },
+  uskumru: { t: { tr: ['Bunu közde yaparım.', 'Balık ekmeğin hakkı uskumru.', 'Derisi pırıl pırıl.'], en: ['This one goes over coals.', 'Nothing beats mackerel in a fish sandwich.', 'Look at that shiny skin.'] },
+    d: { tr: ['Çiroz gibi, ellerine sağlık.', 'Limonla ne güzel gider.', 'Füme kokusu yola kadar geliyor.'], en: ['Like the old days. Well done.', 'Lovely with a bit of lemon.', 'I smelled it from the road.'] } },
+  levrek: { t: { tr: ['Fırında levrek, misafire tam olur.', 'Tuzda pişireceğim.', 'Gözleri cam gibi, taptaze.'], en: ['Baked sea bass for my guests.', 'I\'ll bake it in salt.', 'Clear eyes, so it\'s fresh.'] },
+    d: { tr: ['İnce ince dilimlerim.', 'Kahvaltıya yakışır.', 'Bunu eve de götürürüm.'], en: ['I\'ll slice it thin.', 'Good enough for breakfast.', 'I\'m taking this home too.'] } },
+  ton: { t: { tr: ['Orkinosu her yerde bulamazsın.', 'Bir dilimi yeter de artar.', 'Izgarası biftek gibi.'], en: ['You can\'t find tuna just anywhere.', 'One slice is plenty.', 'Grills up like a steak.'] } }
+};
 var SAY_DUR = 2.6, sayBusy = [];
-function sayTxt(code, per) {                          /* 'u1' → söz; yolcuysa başına kendi dilinde teşekkür */
-  var g = SAYS[String(code).charAt(0)], v = g && (NM(g) || [])[+String(code).charAt(1)]; if (!v) return '';
+function sayTxt(code, per, f) {                          /* 'u1' → söz; yolcuysa başına kendi dilinde teşekkür */
+  var c0 = String(code).charAt(0), g = SAYF[f] && SAYF[f][c0] || SAYS[c0], v = g && (NM(g) || [])[+String(code).charAt(1)]; if (!v) return '';
   return (per && THX[per] && code.charAt(0) !== 'k' ? THX[per] + '! ' : '') + v;
 }
 function sayPick(c, cu) {
@@ -10357,9 +10385,9 @@ function lastWho(id) {
   if (id.indexOf('.') > 0) { var pi = perById(id), pq = pi && perOf({ per: pi }); return pq ? { n: NM(perName(pq)), o: perFit(pq, 1) } : null; }
   var t = custById(id); return t ? { n: NM(t.n), o: custOutfit({ type: t, tone: 1, hair: 0, face: 1, hs: 0, ht: 2 }) } : null;
 }
-function lastH(st) {
+function lastH(st, f) {
   var L = (st.last || []).map(lastWho).filter(Boolean), fb = st.fb || [0, 0, 0], tot = fb[0] + fb[1] + fb[2], h = '', say = []; if (!L.length) return '';
-  (st.last || []).forEach(function (id, i) { var c = st.lc && st.lc[i], w; if (c && say.length < 2 && (w = lastWho(id))) say.push('<q>' + escH(sayTxt(c, id.indexOf('.') > 0 ? id.split('.')[0] : '')) + '</q> <i>' + escH(w.n) + '</i>'); });
+  (st.last || []).forEach(function (id, i) { var c = st.lc && st.lc[i], w; if (c && say.length < 2 && (w = lastWho(id))) say.push('<q>' + escH(sayTxt(c, id.indexOf('.') > 0 ? id.split('.')[0] : '', f)) + '</q> <i>' + escH(w.n) + '</i>'); });
   if (tot) h = '<small>' + T('stSay') + '</small><u class="fb">' + [0, 1, 2].map(function (i) { return fb[i] ? '<i class="fb' + i + '" style="flex:' + fb[i] + '"></i>' : ''; }).join('') + '</u><em>' + [0, 1, 2].map(function (i) { return fb[i] ? '<b class="fb' + i + '">' + T('stFb' + i, { n: fb[i] }) + '</b>' : ''; }).filter(Boolean).join(' · ') + '</em>';
   return '<div class="lastc"><small>' + T('stLast') + '</small><span>' + L.map(function (q) { return '<figure><canvas width="40" height="46"></canvas><figcaption>' + escH(q.n) + '</figcaption></figure>'; }).join('') + '</span>' +
     (say.length ? '<div class="says">' + say.map(function (q) { return '<p>' + q + '</p>'; }).join('') + '</div>' : '') + h + '</div>';
@@ -10433,7 +10461,7 @@ function stallDetailH(c) {
     cell(T('stLost'), st.lost, y ? T('stVsY', { v: y.lost }) : '') +
     cell(T('stAvg'), money(avg), T('stItems', { n: st.items })) +
     cell(T('stTotal'), money(st.tot), st.totN === 1 && lang === 'en' ? '1 sale' : T('stTotN', { n: st.totN })) +
-    cell(T('stNow'), T('nowStock', { n: c.buffer.length }), T('stQueue', { n: stallQueue(c) })) + lastH(st) + tagH(c) +
+    cell(T('stNow'), T('nowStock', { n: c.buffer.length }), T('stQueue', { n: stallQueue(c) })) + lastH(st, c.fish) + tagH(c) +
     '</div>';
 }
 
@@ -22655,7 +22683,7 @@ function hookLok(name, f0) {
   drawTray = hook('drawTray', drawTray);
   drawHalCounter = hook('drawHalCounter', drawHalCounter);
   drawBin = hook('drawBin', drawBin);
-  drawCtrPal = hook('drawCtrPal', drawCtrPal); drawBorsaTahta = hook('drawBorsaTahta', drawBorsaTahta);     /* v2.29.3 */
+  drawCtrPal = hook('drawCtrPal', drawCtrPal); drawCtrTruck = hook('drawCtrTruck', drawCtrTruck); drawBorsaTahta = hook('drawBorsaTahta', drawBorsaTahta);     /* v2.29.3 */
   drawSafe = hook('drawSafe', drawSafe);
   drawNetBox = hook('drawNetBox', drawNetBox);       /* v2.18-deneme: Emekçi Mod ağ sandığı */
   drawEmekFx = hook('drawEmekFx', drawEmekFx);
@@ -23033,7 +23061,7 @@ window.BT = {
   zoneChain: function (z) { return zoneChain(z); }, setZoneAuto: function (z, on) { setZoneAuto(z, on); }, reassignWorkers: function () { reassignWorkers(); }, player: player, spots: spots, tables: tables, smoker: smoker, counters: counters,
   pads: PADS, areas: AREAS, slots: SLOTS, project: project, decor: DECOR, workers: workers,
   help: function () { return { seen: Object.keys(S.help || {}), open: !el.helpScr.classList.contains('hidden'), title: el.helpT.textContent, keys: Object.keys(HELP) }; },
-  updateCounter: updateCounter, fame: function (k) { return stallFame(counterByKey(k)); }, pace: ctrPace, stallTag: function (k, t) { var c = counterByKey(k); if (c && t !== undefined) setTag(c, t); return c ? stallTag(c) : null; }, tagTip: function (k) { return tagTip(counterByKey(k)); }, say: { S: SAYS, thx: THX, txt: sayTxt }, stallSt: function (k) { var c = counterByKey(k); return c ? stSt(c) : null; }, stallExpPM: function (k) { var c = counterByKey(k); return c ? stallExpPM(c) : 0; }, stallTick: stallTick, stallNewDay: stallNewDay,
+  updateCounter: updateCounter, fame: function (k) { return stallFame(counterByKey(k)); }, pace: ctrPace, stallTag: function (k, t) { var c = counterByKey(k); if (c && t !== undefined) setTag(c, t); return c ? stallTag(c) : null; }, tagTip: function (k) { return tagTip(counterByKey(k)); }, say: { S: SAYS, F: SAYF, thx: THX, txt: sayTxt }, stallSt: function (k) { var c = counterByKey(k); return c ? stSt(c) : null; }, stallExpPM: function (k) { var c = counterByKey(k); return c ? stallExpPM(c) : 0; }, stallTick: stallTick, stallNewDay: stallNewDay,
   terms: function () { return { ok: termsOK, consent: consent, hidden: hiddenRuns.slice() }; }, setTerms: function (v) { consent = v ? 1 : -1; termsOK = !!v; }, openReport: openReport, doReport: doReport, hideRun: hideRun,
   roleBlock: roleBlock, roleCount: roleCount,
   mx: function () { return { cfg: SPEC_CFG, st: S.mx, horonT: horonT, liveT: liveT, force: S.specForce, insp: day.insp, mxRep: day.mxRep || 0 }; }, mxInspect: mxInspect, mxNewDay: mxNewDay, custDrain: custDrain, specArrive: specArrive,
@@ -23054,7 +23082,7 @@ window.BT = {
     y0: pY(0, 0, 0) - 46, y1: pY(10, maxOpenY(), 0) + 42 }; },
   snapshot: function () { return JSON.stringify(M); },
   restore: function (j) { M = JSON.parse(j); }, openOffice: openOffice, closeDay: function () { closeDay(); },
-  buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, completeContract: completeContract, completeContract: completeContract, ctrPal: { out: CTR_OUT, slot: ctrPalSlot, pts: borsaPts, up: borsaUp }, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
+  buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, completeContract: completeContract, completeContract: completeContract, ctrPal: { truck: CTRK, out: CTR_OUT, slot: ctrPalSlot, pts: borsaPts, up: borsaUp }, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
   setEvent: function (id) { event = EVENTS.filter(function (e) { return e.id === id; })[0]; eventT = event.dur; },
   /* v0.4 hizmet binaları */
   SERV: SERV, PLOTS: PLOTS,

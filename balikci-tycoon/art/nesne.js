@@ -1833,8 +1833,8 @@ HKA.drawOffice = function () {
 };
 
 /* v2.29.3: antlaşma paleti (amblemli levha, biriken sandık) ve borsa tahtası */
-HKA.drawCtrPal = function (x, y, co, n, al) {
-  var K0 = G().K, sh = gf('shadow'); if (al > 0.9) sh(x, y, 0.42);
+HKA.drawCtrPal = function (x, y, co, n, al, z) {
+  var K0 = G().K, sh = gf('shadow'); if (al > 0.9 && !(z > 3 && z < 5)) sh(x, y, 0.42);
   at(spr('ctrpal|' + co + '|' + n + '|' + K0, 0, 0, function (b) {
     for (var k = 0; k < 3; k++) box(b, -0.24, -0.2 + k * 0.16, 0.48, 0.08, 0, 1, '#8a5a33', '#5d3c1c', '#6f4526');
     box(b, -0.26, -0.22, 0.52, 0.44, 1, 2, woodT(), '#7a4e2a', '#9a6a3d');
@@ -1842,6 +1842,26 @@ HKA.drawCtrPal = function (x, y, co, n, al) {
     var X = R(fx(-0.26, 0.24)), Y = R(fy(-0.26, 0.24, 0)), m = gv('CO_LOGO')[co] || '', i; b.rect(X, Y - 14, 2, 14, '#4a2f1c');
     b.rect(X - 6, Y - 28, 14, 14, '#0a1a27'); b.rect(X - 5, Y - 27, 12, 12, gf('cdef')(co).col); b.rect(X - 5, Y - 27, 12, 1, shd(gf('cdef')(co).col, 40));
     for (i = 0; i < 100; i++) if (m[i] && m[i] !== '.') b.set(X - 4 + i % 10, Y - 26 + Math.floor(i / 10), m[i] === 'g' ? '#ffd24a' : '#fffaf0');
+    b.outline(0.55);
+  }), x, y, z || 0, al);
+};
+/* şirketin kamyoneti (kuzeye gider: arkası ve sağ yanı görünür); kasa kapağı paletin önünde durur */
+HKA.drawCtrTruck = function (x, y, co, full, al) {
+  var K0 = G().K, col = gf('cdef')(co).col;
+  gf('shadow')(x, y, 0.85);
+  at(spr('kamyon|' + co + '|' + K0, 0, 0, function (b) {
+    [[-0.4, -0.5], [-0.4, 0.5]].forEach(function (w) { box(b, w[0], w[1] - 0.14, 0.12, 0.28, 0, 5, '#22242a', '#15161a', '#1c1e24'); });
+    box(b, -0.36, -0.8, 0.72, 1.6, 2, 4, '#4a525a', '#262c32', '#333a42');
+    box(b, -0.36, -0.82, 0.72, 0.62, 4, 15, shd(col, 26), shd(col, -26), col);
+    wall(b, -0.28, -0.2, 0.28, -0.2, 9, 13.5, '#8fd0e4'); wall(b, 0.36, -0.7, 0.36, -0.36, 9, 13.5, '#a8def0'); wall(b, 0.361, -0.32, 0.361, -0.28, 4, 14, shd(col, -40));
+    quadW(b, -0.34, -0.18, 0.68, 0.94, 4, function (X, Y) { return (Y & 3) === 0 ? '#7a4e2a' : '#a8743a'; }); box(b, -0.36, -0.18, 0.05, 0.98, 4, 8, shd(col, 30), shd(col, -20), shd(col, -8));
+    [-0.52, 0.48].forEach(function (yy) { pr(b, 0.37, yy, 0, -2, -5, 4, 5, '#1c1e24'); pr(b, 0.37, yy, 0, -3, -4, 6, 3, '#1c1e24'); pr(b, 0.37, yy, 0, -1.5, -3.5, 3, 2, '#9aa4ac'); pr(b, 0.37, yy, 0, -1.5, -3.5, 1, 0.5, '#e0e8ec'); });
+    b.outline(0.55);
+  }), x, y, 0, al);
+  if (full) HKA.drawCtrPal(x, y + 0.32, co, 6, al, 4);
+  at(spr('kamyonk|' + co + '|' + K0, 0, 0, function (b) {
+    box(b, 0.3, -0.18, 0.06, 0.98, 4, 8.5, shd(col, 30), shd(col, -20), col); box(b, -0.36, 0.76, 0.72, 0.06, 4, 8.5, shd(col, 30), shd(col, -24), col);
+    pr(b, -0.3, 0.82, 5, 0, 0, 2, 1.5, '#ff5a4a'); pr(b, 0.24, 0.82, 5, 0, 0, 2, 1.5, '#ff5a4a');
     b.outline(0.55);
   }), x, y, 0, al);
 };
