@@ -495,6 +495,36 @@ function isikKiyi(s) {
   }
   g.putImageData(id, 0, 0); return { cv: cv, ox: s.ox, oy: s.oy, w: s.w, h: s.h };
 }
+/* v2.31 — HAVAİ FİŞEK: Balık Pazarı gününün akşamında karşı kıyıdan atılır. Durum tutulmaz: her fişeğin yeri ve rengi sırasından
+   hesaplanır. Patlamalar hazır resim (4 renk x 9 kare); karede en çok 3-4 kopyalama. */
+var FIS_C = [['#ffd86a', '#fff4c8', '#e89a2a'], ['#a8f07a', '#f0ffd8', '#4aa84a'], ['#6ae0d0', '#d8fff4', '#2a9aa8'], ['#d89aff', '#f8e0ff', '#8a4ac8']], FIS_D = 0.85;
+function buildFisek(c, f) {
+  var K = G().K, R0 = 25 * K, r = new Ras(R0 * 2 + 1, R0 * 2 + 9 * K, -R0, -R0), q = (f + 1) / 9, i, k, C0 = FIS_C[c], n = 22;
+  for (i = 0; i < n; i++) {
+    var a = i / n * TAU + (i & 1) * 0.12, len = (i & 1 ? 1 : 0.68) * R0 * (1 - Math.pow(1 - q, 2.2));
+    for (k = 8; k >= 0; k--) {                                                    /* kıvılcım kuyruğu: uçta parlak, içe doğru sönük */
+      var d = len - k * (0.9 + q) * K; if (d < 1) continue;
+      var x = round(Math.cos(a) * d), y = round(sin(a) * d + q * q * 8 * K * (d / R0)), al = (1 - k * 0.1) * (q < 0.6 ? 1 : 1 - (q - 0.6) / 0.52);
+      if (q > 0.55 && k > 0 && hash(i * 7 + k, f) > 0.55) continue;
+      if (k === 0) r.rect(x - 1, y - 1, 3, 3, C0[0], al * 0.7);
+      r.rect(x, y, 2, k < 4 ? 2 : 1, k < 2 ? C0[1] : k < 5 ? C0[0] : C0[2], al);
+    }
+  }
+  if (f < 3) r.circ(0, 0, (3 - f) * K, '#ffffff', 0.85);
+  return r.sprite();
+}
+function fisekler(h0) {
+  var H = G(), d = H.day, p = d.t / (DLN || 300), g = H.ctx, K = H.K, n, i;
+  if (window.HK_LIT_OFF || !H.started || !d.market || !(d.phase === 'closing' || (d.phase === 'play' && p > 0.88))) return;
+  if (WXO && WXO.vis > 0.3) return;
+  for (n = floor(H.t / FIS_D), i = n - 2; i <= n; i++) {
+    var ag = H.t - i * FIS_D, h1 = hash(i, 501), h2 = hash(i, 502); if (hash(i, 503) > 0.86) continue;
+    var x = round((0.1 + h1 * 0.8) * H.W), y = h0 - 34 - round(h2 * 44);
+    if (ag < 0.55) { var q = ag / 0.55, yy = h0 - 8 + (y - h0 + 8) * (1 - (1 - q) * (1 - q)); g.fillStyle = '#ffe8a8'; g.fillRect(x, round(yy), 1, 2); g.fillStyle = 'rgba(255,190,110,.5)'; g.fillRect(x, round(yy) + 2, 1, 4); }
+    else { var f = floor((ag - 0.55) / 1.15 * 9); if (f > 8) continue; var c = i % 4; put(need('fis' + c + f + K, buildFisek.bind(null, c, f)), x * K - 25 * K, y * K - 25 * K); if (f === 0 && HKA._fis !== i) { HKA._fis = i; if (H.fisSes) H.fisSes(); } }
+  }
+}
+HKA.fisCiz = function () { var H = G(), h0 = round(H.horizonY) + SHORE; if (h0 > 30) { budgetEnd = now() + 3; fisekler(h0); } };      /* tonun üstüne: parlak kalsın */
 HKA.drawVillage = function () {
   var H = G(), K = H.K;
   H.camT(0, 0);

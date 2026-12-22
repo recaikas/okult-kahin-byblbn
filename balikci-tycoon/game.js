@@ -9377,6 +9377,7 @@ function render() {
   if (S.started) drawSeason();              /* v2.29.3 — kar, yaprak, çiçek yaprağı */
   if (S.started) drawWeather();             /* v2.26 — lodos: yağmur çizgileri + koyu ton */
   if (S.started || gateLiman()) dayTint();                 /* v1.2 — sabah/gündüz/akşam tonu */
+  if (FINE && S.started && window.HKA && HKA.fisCiz && !paused) HKA.fisCiz();                                          /* v2.31 — pazar akşamı havai fişek */
   if (FINE && window.HKA && HKA.litCiz && !paused) { camT(camOX, camOY); HKA.litCiz(); camT(0, 0); }      /* v2.31 — akşam ışıkları */
   if (tg) drawTutEdge(tg);                  /* v1.9 — hedef ekran dışındaysa kenarda ok */
   camT(camOX, camOY);
@@ -22872,6 +22873,7 @@ window.HKG = {
   get VW() { return VW; }, get VH() { return VH; },
   get camOX() { return camOX; }, get camOY() { return camOY; }, get camX() { return camX; }, get camY() { return camY; },
   get horizonY() { return horizonY; }, get sea() { var e = S.started ? season() : null; return e ? e.id : ''; }, get started() { return S.started; }, get gate() { return gateLiman(); },
+  fisSes: function () { if (volLvl < 2 || !soundOn || !audioReady) return; noise(0.35, 0.03, { f: 420, to: 90, q: 0.5, at: 0.12, dst: ambBus }); noise(0.5, 0.008, { f: 4200, q: 0.6, type: 'highpass', at: 0.3, dst: ambBus }); },
   get day() { return day; }, get S() { return S; }, get player() { return player; },
   TW: TW, TH: TH, PAL: PAL, WALK: WALK, ANIM: ANIM, FISH: FISH, LANDX: LANDX, LANDY: LANDY,
   pX: pX, pY: pY, R: R, clamp: clamp, lerp: lerp, px: px, dot: dot, quad: quad, isoQuad: isoQuad, isoBox: isoBox, isoLine: isoLine,
