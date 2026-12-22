@@ -1179,13 +1179,16 @@ HKA.drawBoat = function (bt) {
 };
 /* v2.27 — Sefer Teknesi donanımı: Sv2 motor bacası (seferde duman), Sv3 gırgır ağ makarası + bumba, dönüşte dolu balık sandıkları.
    Tekne sprite'ıyla aynı çapa ve sallantı; ince piksel, koyu dış hat, sol-üstten ışık. */
-function boatGearSpr(lv, full, gr, cap) {
-  return L.sprite('bgear|' + lv + '|' + (full ? 1 : 0) + '|' + (gr | 0) + '|' + (cap | 0) + '|' + G().K, function (b) {
+function boatGearSpr(lv, full, gr, cap, m) {
+  return L.sprite('bgear|' + lv + '|' + (full ? 1 : 0) + '|' + (gr | 0) + '|' + (cap | 0) + '|' + (m ? m.s + m.c + m.k : '') + '|' + G().K, function (b) {
     var i;
     if (cap) {                                                                       /* v2.31: dümen evinin önünde kaptan: kasket, sakal, sarı muşamba */
       b.rect(-1, -21, 5, 7, '#e0a52a'); b.rect(-1, -21, 1, 7, '#f6cf6a'); b.rect(3, -21, 1, 7, '#a8741a'); b.rect(0, -25, 4, 4, '#e8b98a'); b.rect(0, -22, 4, 2, cap > 1 ? '#e8e4da' : '#5a3a22');
       b.rect(-1, -27, 6, 2, '#22303c'); b.rect(0, -28, 4, 1, '#3a4a58'); b.set(3, -24, '#101820');
       if (cap > 2) b.rect(1, -27, 2, 1, '#ffd24a');
+    }
+    if (m) {                                                                         /* v2.31: tayfa pruvada, kendi rengiyle */
+      b.rect(-20, -19, 5, 6, m.k); b.rect(-20, -19, 1, 6, '#ffffff', 0.25); b.rect(-16, -19, 1, 6, '#0a1a27', 0.25); b.rect(-19, -23, 4, 4, m.s); b.rect(-20, -25, 6, 2, m.c); b.set(-19, -22, '#101820'); b.rect(-15, -17, 2, 1, m.s);
     }
     if (gr === 1) {                                                                  /* paraketa sepeti ve turuncu şamandıralar */
       b.rect(-13, -17, 8, 4, '#c9a15e'); b.rect(-13, -17, 8, 1, '#e8cd94'); for (i = 0; i < 4; i++) b.set(-12 + i * 2, -15, '#8a6a3a');
@@ -1228,11 +1231,11 @@ HKA.drawCayTepsi = function (x, y) {
   }), sx, sy);
   for (i = 0; i < 2; i++) { var p = (t * 0.5 + i * 0.5) % 1; L.fr(sx, sy, 1 + Math.round(Math.sin(p * 6 + i * 2)), -17 - Math.round(p * 8), 1, 2, 'rgba(240,246,250,' + (0.55 * (1 - p)).toFixed(2) + ')'); }
 };
-HKA.drawBoatGear = function (bt, lv, full, sea, gr, cap) {
-  if (!(lv >= 2) && !full && !gr && !cap) return;
+HKA.drawBoatGear = function (bt, lv, full, sea, gr, cap, m) {
+  if (!(lv >= 2) && !full && !gr && !cap && !m) return;
   var t = T(), rock = Math.sin(t * 1.1 + bt.x) * 1.3;
   var sx = R(pX(bt.x, bt.y)), sy = R(pY(bt.x, bt.y, 0)) + R(rock);
-  L.blit(boatGearSpr(Math.min(3, lv | 0), !!full, gr, cap), sx, sy);
+  L.blit(boatGearSpr(Math.min(3, lv | 0), !!full, gr, cap, m), sx, sy);
   if (lv >= 2 && sea) for (var i = 0; i < 3; i++) {                                 /* motor dumanı: yukarı süzülür, solar */
     var ph = (t * 0.9 + i / 3) % 1, a = 0.55 * (1 - ph);
     L.fr(sx, sy, -5 + Math.round(ph * 8), -40 - Math.round(ph * 14), 3 + Math.round(ph * 3), 2 + Math.round(ph * 2), 'rgba(190,196,200,' + a.toFixed(2) + ')');
