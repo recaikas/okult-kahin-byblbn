@@ -77,6 +77,9 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   const bx = await p.locator('#haulBtn').boundingBox(); const pr0 = await p.evaluate(() => BT.sea.haul().pr); await p.mouse.move(bx.x + 40, bx.y + 30); await p.mouse.down(); await sleep(1200); const mid = await p.evaluate(() => ({ pr: BT.sea.haul().pr, r: BT.sea.haul().reel, p: BT.paused() })); await p.mouse.up(); await sleep(80);
   ok(mid.r && mid.pr > pr0 + 2 && mid.p && !(await p.evaluate(() => BT.sea.haul().reel)), 'basılı tutma ' + pr0 + ' ' + JSON.stringify(mid)); await p.screenshot({ path: '/tmp/deniz-hal.png' });
   await p.evaluate(() => BT.sea.haulClose()); await sleep(150); ok(!(await p.evaluate(() => BT.paused())), 'kapanınca oyun duruyor');
+  /* SEFERE HAZIR etiketine dokununca harita açılır */
+  await p.evaluate(() => { BT.boat.set({ sea: 0, t: 0 }); BT.player.x = 0.8; BT.player.y = 3.2; }); await sleep(900);
+  const hr = await p.evaluate(() => HKG.v('UIHIT').sea || null); ok(!!hr, 'tekne etiketi yok'); if (hr) { await p.touchscreen.tap(hr.x + hr.w / 2, hr.y + hr.h / 2); await sleep(250); ok(await p.isVisible('#seaScr'), 'etikete dokununca harita açılmadı'); }
   console.log(JSON.stringify({ ham: A.ham, mul: A.mul, y: [A.y0, A.y1, A.y2], good: A.good.slice(0, 5), mid: A.mid.slice(0, 5), dumb: A.dumb.slice(0, 4), auto: A.auto }));
   if (errs.length) fail.push('hatalar: ' + errs.join(' | '));
   console.log(fail.length ? 'HATALAR:\n - ' + fail.join('\n - ') : 'TAMAM: Deniz Haritası testi geçti'); await b.close(); process.exit(fail.length ? 1 : 0);

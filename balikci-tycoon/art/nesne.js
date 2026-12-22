@@ -1179,9 +1179,18 @@ HKA.drawBoat = function (bt) {
 };
 /* v2.27 — Sefer Teknesi donanımı: Sv2 motor bacası (seferde duman), Sv3 gırgır ağ makarası + bumba, dönüşte dolu balık sandıkları.
    Tekne sprite'ıyla aynı çapa ve sallantı; ince piksel, koyu dış hat, sol-üstten ışık. */
-function boatGearSpr(lv, full) {
-  return L.sprite('bgear|' + lv + '|' + (full ? 1 : 0) + '|' + G().K, function (b) {
+function boatGearSpr(lv, full, gr, cap) {
+  return L.sprite('bgear|' + lv + '|' + (full ? 1 : 0) + '|' + (gr | 0) + '|' + (cap | 0) + '|' + G().K, function (b) {
     var i;
+    if (cap) {                                                                       /* v2.31: dümen evinin önünde kaptan: kasket, sakal, sarı muşamba */
+      b.rect(-1, -21, 5, 7, '#e0a52a'); b.rect(-1, -21, 1, 7, '#f6cf6a'); b.rect(3, -21, 1, 7, '#a8741a'); b.rect(0, -25, 4, 4, '#e8b98a'); b.rect(0, -22, 4, 2, cap > 1 ? '#e8e4da' : '#5a3a22');
+      b.rect(-1, -27, 6, 2, '#22303c'); b.rect(0, -28, 4, 1, '#3a4a58'); b.set(3, -24, '#101820');
+      if (cap > 2) b.rect(1, -27, 2, 1, '#ffd24a');
+    }
+    if (gr === 1) {                                                                  /* paraketa sepeti ve turuncu şamandıralar */
+      b.rect(-13, -17, 8, 4, '#c9a15e'); b.rect(-13, -17, 8, 1, '#e8cd94'); for (i = 0; i < 4; i++) b.set(-12 + i * 2, -15, '#8a6a3a');
+      b.rect(-12, -19, 2, 2, '#ff7a3a'); b.rect(-9, -20, 3, 3, '#ff7a3a'); b.set(-9, -20, '#ffc09a'); b.set(-12, -19, '#ffc09a');
+    }
     if (lv >= 2) {                                                                   /* baca: dümen evinin arkası */
       b.rect(-6, -36, 4, 9, '#3f454b'); b.rect(-6, -36, 1, 9, '#5d656c'); b.rect(-3, -36, 1, 9, '#2a2f34');
       b.rect(-7, -37, 6, 2, '#2a2f34'); b.rect(-6, -33, 4, 2, '#c2492f'); b.rect(-6, -33, 1, 2, '#e0664a');
@@ -1204,11 +1213,26 @@ function boatGearSpr(lv, full) {
     b.outline(0.5);
   });
 }
-HKA.drawBoatGear = function (bt, lv, full, sea) {
-  if (!(lv >= 2) && !full) return;
+/* v2.31 — çay molası: ahşap ayaklı bakır tepsi, çift katlı çaydanlık, iki ince belli bardak (molaya çıkan çalışanın yanında) */
+HKA.drawCayTepsi = function (x, y) {
+  var sx = R(pX(x, y)), sy = R(pY(x, y, 0)), t = T(), i;
+  L.blit(L.sprite('caytepsi|' + G().K, function (b) {
+    b.rect(-7, 0, 15, 2, '#0a1a27', 0.22); b.rect(-5, 1, 11, 1, '#0a1a27', 0.16);
+    var q = L.buf();
+    q.rect(-5, -5, 1, 6, '#6a4424'); q.rect(5, -5, 1, 6, '#4a2e16'); q.rect(-1, -4, 2, 6, '#7d5330'); q.rect(-4, -2, 9, 1, '#5a3a1e');
+    q.rect(-7, -7, 15, 2, '#c9782f'); q.rect(-7, -7, 15, 1, '#e8a45a'); q.rect(6, -7, 2, 2, '#a05a20');                                              /* bakır tepsi */
+    q.rect(-3, -11, 6, 4, '#c3ccd2'); q.rect(-3, -11, 2, 4, '#eef4f7'); q.rect(2, -11, 1, 4, '#8b949c'); q.rect(3, -10, 2, 1, '#8b949c'); q.rect(-5, -10, 2, 1, '#8b949c'); q.rect(-5, -11, 1, 1, '#8b949c');   /* su haznesi */
+    q.rect(-2, -14, 4, 3, '#c8442f'); q.rect(-2, -14, 1, 3, '#e8705a'); q.rect(-1, -15, 2, 1, '#8e2f1f'); q.set(2, -13, '#8e2f1f');                    /* demlik */
+    q.rect(4, -9, 2, 2, '#b5402a'); q.set(4, -9, '#f0d8c8'); q.rect(-7, -9, 2, 2, '#b5402a'); q.set(-7, -9, '#f0d8c8');                              /* bardaklar */
+    q.outline(0.5); b.put(q, 0, 0);
+  }), sx, sy);
+  for (i = 0; i < 2; i++) { var p = (t * 0.5 + i * 0.5) % 1; L.fr(sx, sy, 1 + Math.round(Math.sin(p * 6 + i * 2)), -17 - Math.round(p * 8), 1, 2, 'rgba(240,246,250,' + (0.55 * (1 - p)).toFixed(2) + ')'); }
+};
+HKA.drawBoatGear = function (bt, lv, full, sea, gr, cap) {
+  if (!(lv >= 2) && !full && !gr && !cap) return;
   var t = T(), rock = Math.sin(t * 1.1 + bt.x) * 1.3;
   var sx = R(pX(bt.x, bt.y)), sy = R(pY(bt.x, bt.y, 0)) + R(rock);
-  L.blit(boatGearSpr(Math.min(3, lv | 0), !!full), sx, sy);
+  L.blit(boatGearSpr(Math.min(3, lv | 0), !!full, gr, cap), sx, sy);
   if (lv >= 2 && sea) for (var i = 0; i < 3; i++) {                                 /* motor dumanı: yukarı süzülür, solar */
     var ph = (t * 0.9 + i / 3) % 1, a = 0.55 * (1 - ph);
     L.fr(sx, sy, -5 + Math.round(ph * 8), -40 - Math.round(ph * 14), 3 + Math.round(ph * 3), 2 + Math.round(ph * 2), 'rgba(190,196,200,' + a.toFixed(2) + ')');

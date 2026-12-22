@@ -582,7 +582,7 @@ function drawJoystick(jx, jy, dx, dy, a) {
 }
 /* v2.29.3: yazı katmanı yalnız değişince temizlenip çizilir (oyuncu dururken yazılar da duruyorsa bu tuval hiç ellenmez);
    yazı tipi de yalnız boy değişince atanır */
-var uiSig = '';
+var uiSig = '', UIHIT = {};                          /* UIHIT: dokunulabilen etiketlerin ekrandaki yeri */
 /* v2.29.3: aynı yazı (×3, Ambar, 12/18 …) her karede harf harf yeniden çizilmez; bir kez küçük resme dökülür, sonra tek kopyalama */
 var UIP = new Map();
 function uiPic(q) {
@@ -634,7 +634,7 @@ function renderUI() {
   uiSig = sg;
   uctx.setTransform(1, 0, 0, 1, 0, 0);
   uctx.clearRect(0, 0, ucv.width, ucv.height);
-  var taken = [];
+  var taken = []; UIHIT = {};
   function hits(r) {
     for (var k = 0; k < taken.length; k++) {
       var o = taken[k];
@@ -652,7 +652,7 @@ function renderUI() {
       if (VW && w < VW - 8) rect.x = clamp(rect.x, 4, VW - w - 4);                       /* v0.9: ekrandan taşmasın */
       for (var tr = 0; tr < 5 && hits(rect); tr++) rect.y -= h + 2;
       if (hits(rect)) continue;                       /* yer yoksa hiç çizme */
-      taken.push(rect);
+      taken.push(rect); if (q.hit) UIHIT[q.hit] = rect;
       uctx.drawImage(P.cv, Math.round(rect.x * DPR2), Math.round(rect.y * DPR2));
     } else {
       P = uiPic(q);
@@ -6499,6 +6499,7 @@ function crewDraw(w) {
     if (w._to !== o) { var k, c = {}; for (k in o) c[k] = o[k]; c.el = 'cay'; w._tc = fitSabit(c); w._to = o; }
     w._tc.face = o.face; o = w._tc;
   }
+  if (w.br > 0 && tea && window.HKA && HKA.drawCayTepsi && curK > 1) HKA.drawCayTepsi(w.x + 0.35, w.y - 0.3);   /* v2.31: mola tepsisi */
   drawPersonAt(w, o);
   if (tea && window.HKA && HKA.perAnim && curK > 1 && yardScale(w.x, w.y) >= 0.999 && !goPt(w.x, w.y, 40, 80, 10)) HKA.perAnim(w, 'buhar', o.face > 0 ? 1 : -1, o.tall, o.short);
   drawRoleTag(w); ekDrawFx(w, o);
@@ -14213,7 +14214,8 @@ function drawMyBoat() {
   if (!boatVisible()) return;
   var q = S.boat, b = { x: BOAT.x, y: BOAT.y, r: 0 }, full = q.sea && q.t < BOAT_GO_T || BOAT.catchN > 0;
   drawBoat(b);
-  drawBoatGear(b, q.lv, full, !!q.sea);
+  var sg = seaOn() && q.s, cp = sg ? seaCap().l : 0;       /* v2.31: takım ve kaptan teknede görünür */
+  drawBoatGear(b, q.lv, full, !!q.sea, sg ? sg.gr : 0, cp && (q.sea || sg.auto) ? (cp >= 6 ? 3 : cp >= 3 ? 2 : 1) : 0);
   if (q.sea && q.t < BOAT_GO_T)                            /* dönüş: martılar avın peşinde */
     for (var g = 0; g < 2; g++) drawGull({ x: BOAT.x + 0.6 - g * 1.2, y: BOAT.y - 0.4 + g * 0.5, f: BOAT.f + g * 2 });
 }
@@ -14228,7 +14230,7 @@ function boatLabel() {
   if (!boatOwned()) return;
   var q = S.boat, d = boatDock();
   if (dist2(player.x, player.y, d.x + 3.4, d.y + 0.6) > 30) return;
-  if (!q.sea) uiLabel(d.x, d.y, 34, '⛵ ' + T('boatReady'), '#ffe9a8');
+  if (!q.sea) { uiLabel(d.x, d.y, 34, '⛵ ' + T('boatReady') + (seaOn() ? ' ›' : ''), '#ffe9a8'); uiQ[uiQ.length - 1].hit = 'sea'; }
   else if (boatVisible()) uiLabel(BOAT.x, BOAT.y, 34, '⛵ ' + (q.t < BOAT_GO_T ? T('boatComing') : T('boatT_' + q.k)), '#d7f0ff');
 }
 function boatSave() { var q = S.boat; return q && q.lv ? [q.lv, q.sea ? 1 : 0, q.k || '', Math.round(q.t || 0), Math.round(q.tot || 0), q.st ? 1 : 0, q.n | 0, seaSave()] : null; }
@@ -14620,7 +14622,9 @@ var seaTap0 = null;
 function seaTapStart(e) { seaTap0 = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() }; }
 function seaTapEnd(e) {
   var t = seaTap0; seaTap0 = null;
-  if (!t || t.id !== e.pointerId || paused || !S.started || !seaOn() || !boatVisible() || Date.now() - t.t > 450 || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return;
+  if (!t || t.id !== e.pointerId || paused || !S.started || !seaOn() || Date.now() - t.t > 450 || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return;
+  var hr = UIHIT.sea; if (hr && !S.boat.sea && e.clientX > hr.x - 6 && e.clientX < hr.x + hr.w + 6 && e.clientY > hr.y - 12 && e.clientY < hr.y + hr.h + 12) { openSea(); return; }   /* SEFERE HAZIR etiketi */
+  if (!boatVisible()) return;
   var v = arrVirt(e.clientX, e.clientY), sx = pX(BOAT.x, BOAT.y) + camOX, sy = pY(BOAT.x, BOAT.y, 0) + camOY;
   if (Math.abs(v.x - sx) < Math.max(24, 34 / v.k) && v.y > sy - Math.max(44, 60 / v.k) && v.y < sy + 10) openSea();
 }
@@ -19745,9 +19749,14 @@ function ekStep(w, sp, dt) {
   }
   w.en = Math.max(0, w.en - dt * EK_CFG.tire * (h.ti || 1) * (EK_ROLE_T[w.role] || 1) * (1 - 0.05 * HUT.lvl));
   if (wLv(w) < 3 && w.xp < 1) { w._us = (w._us || 0) - dt; if (w._us <= 0) { w._us = 5; w._um = ekNear(w, function (o) { return wLv(o) >= 3; }) ? 1.5 : 1; } w.xp = Math.min(1, w.xp + dt / (EK_CFG.days * DAY_LEN) * (h.xp || 1) * w._um); }
-  if (w.en < EK_POL[ekS().pol] && !w.carry.length && day.t < DAY_LEN - 12 && !ekNear(w, function (o) { return o.br > 0; })) {
+  if (w.en < EK_POL[ekS().pol] && !w.carry.length && day.t < DAY_LEN - 12 && !ekNear(w, function (o) { return o.br > 0; }) && !(w.en > EK_CFG.very && ekBusy(w))) {
     w.br = EK_CFG.brk; w.mode = 'load'; w._dur = 9; ekSpot(w); return true;
   }
+  return false;
+}
+function ekBusy(w) {                                               /* tezgâhtar: önünde müşteri varken molaya çıkmaz (iyice yorulmadıysa) */
+  if (w.role !== 'tezgahtar') return false;
+  for (var i = 0; i < customers.length; i++) if (customers[i].state === 'wait' && customers[i].c && customers[i].c.key === w.stall) return true;
   return false;
 }
 function ekSpot(w) {                                               /* mola yeri: bölgenin kenarında, işin yanında */
