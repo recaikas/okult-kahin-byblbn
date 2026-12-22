@@ -7,7 +7,7 @@ const SIZES = { 'google-play': [1080, 1920, 'play'], 'app-store-6.9': [1320, 286
 const CAP = {
   tr: [
     ['liman', 'Küçük iskeleden büyük limana', 'Balığı tut, kes, sat. Koyunu büyüt.'],
-    ['yolcu', '237 müşteri tipi, tek koy', '33 ülkeden yolcular kendi dilinde selam verir.'],
+    ['yolcu', '300 müşteri tipi, tek koy', '33 ülkeden yolcular kendi dilinde selam verir.'],
     ['lokanta', 'Sahil Lokantası', 'Aşçı pişirir, garson koşar, masalar dolar.'],
     ['ozel', '90 tuhaf müşteri', 'Siparişini bitir, adını öğren.'],
     ['nadir', 'Nadir balığın peşinde', 'Ağlardan altı nadir balık çıkar, biri Altın Hamsi.'],
@@ -17,7 +17,7 @@ const CAP = {
   ],
   en: [
     ['liman', 'From a tiny pier to a grand harbor', 'Catch, fillet, sell. Grow your cove.'],
-    ['yolcu', '237 customer types, one cove', 'Travelers from 33 countries greet you in their own language.'],
+    ['yolcu', '300 customer types, one cove', 'Travelers from 33 countries greet you in their own language.'],
     ['lokanta', 'The Seaside Restaurant', 'Cooks cook, waiters run, tables fill up.'],
     ['ozel', '90 quirky customers', 'Finish their order to learn their name.'],
     ['nadir', 'On the trail of rare fish', 'Six rare fish hide in your nets. One is golden.'],

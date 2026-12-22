@@ -49,7 +49,7 @@ async function run(b, mode) {
     const t = performance.now(); kart().click(); o.ms = Math.round(performance.now() - t); o.ac = q('.ccpan').length; o.ulke = q('.uc').length; o.gelen = q('.uc:not(.no)').length; o.bas = document.querySelector('.uhd span').textContent; return o; });
   await sleep(500); if (process.env.SC) await p.screenshot({ path: process.env.SC + '/tekrarsiz-' + mode + '-acik.png' });
   Object.assign(R.pan, await p.evaluate(() => { const q = s => document.querySelectorAll(s); q('.uc')[0].click(); const hi = document.querySelector('.uhi').textContent; q('#custGrid .cc')[1].click(); const iki = q('.ccpan').length; q('#custGrid .cc')[1].click(); return { hi, iki, kapali: q('.ccpan').length, over: document.querySelector('#custScr .card').scrollWidth > document.querySelector('#custScr .card').clientWidth }; }));
-  for (let i = 0; i < 5 && await p.$('.ccmore'); i++) { await p.evaluate(() => document.querySelector('.ccmore').click()); await sleep(150); }
+  for (let i = 0; i < 12 && await p.$('.ccmore'); i++) { await p.evaluate(() => document.querySelector('.ccmore').click()); await sleep(150); }
   R.book.cards2 = await p.evaluate(() => document.querySelectorAll('#custGrid .cc').length); R.book.tot = await p.evaluate(() => BT.CUST ? BT.CUST.length + BT.per.L.length : BT.custBook().type.length + BT.per.L.length);
   await ctx.close(); R.errs = errs;
   R.ok = !errs.length && R.n > 50 && R.rep === 0 && R.komsu === 0 && R.save.ayni && R.save.n === R.save.n2 && R.book.cards === 40 && R.book.cards2 === R.book.tot && R.book.tab.endsWith('/' + R.book.tot) && !R.pan.once && R.pan.ac === 1 && R.pan.ulke === 33 && R.pan.bas === R.pan.gelen + '/33' && R.pan.iki === 1 && !R.pan.kapali && !R.pan.over && R.days.every(x => x > 5);
