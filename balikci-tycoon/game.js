@@ -14472,7 +14472,7 @@ function seaLoad(x) {
    Denizdeyken limandaki işi durur; karşılığında huyuna göre sefere katkı verir. w.tf = tayfa seçildi, w.at = şu an denizde. */
 var TF_FX = {
   caliskan: { n: 0.1 }, sakin: { rope: 0.3 }, erken: { seg: 0 }, gece: { seg: 2 }, guclu: { n: 0.15 }, cabuk: { xp: 1.5 }, kanaat: { fu: 0.6 },
-  turkucu: { mo: 0.06 }, kedici: { pet: 12 }, dalgin: { rare: 2 }, cayci: { tire: 0 }, pratik: { t: 0.88 }
+  turkucu: { mo: 0.03 }, kedici: { pet: 12 }, dalgin: { rare: 2 }, cayci: { tire: 0 }, pratik: { t: 0.88 }
 };
 var TF_CFG = { n: 0.1, lv: 0.04, seg: 0.18, tire: 0.24, min: 0.15, xp: 0.1, mo: 0.03 };
 function tfOn() { return seaOn() && ekOn(); }
@@ -14498,9 +14498,9 @@ function tfBack() {
   workers.forEach(function (w) {
     if (!w.at) return; tfShow(w); if (!ekHas(w)) return; ekInit(w);
     var h = TF_FX[ekHuy(w).id] || {}, H = ekHuy(w), L = T('tfBack');
-    w.en = Math.max(0, w.en - TF_CFG.tire * (H.ti || 1) * (h.tire === undefined ? 1 : h.tire)); w.mo = Math.min(1, w.mo + TF_CFG.mo);
+    w.en = Math.max(0, w.en - TF_CFG.tire * (H.ti || 1) * (h.tire === undefined ? 1 : h.tire)); if (w.mo < 0.85) w.mo += TF_CFG.mo;
     if (wLv(w) < 3) w.xp = Math.min(1, w.xp + TF_CFG.xp * (H.xp || 1));
-    if (h.mo) workers.forEach(function (o) { if (ekHas(o)) o.mo = Math.min(1, ekInit(o).mo + h.mo); });
+    if (h.mo) workers.forEach(function (o) { if (ekHas(o) && ekInit(o).mo < 0.85) o.mo = Math.min(0.85, o.mo + h.mo); });
     if (h.pet && petsOn() && S.pet && S.pet.l) S.pet.l.forEach(function (p) { p.m = Math.min(100, p.m + h.pet); });
     w.sayS = Array.isArray(L) ? L[(ekHash(w.name) + S.boat.n) % L.length] : L; w.sayT = 4;
   });
@@ -19839,7 +19839,7 @@ function ekStep(w, sp, dt) {
   if (!ekOn() || !ekHas(w) || day.phase !== 'play' || S.tut < tutN()) { if (w.br) w.br = 0; return false; }
   var h = ekHuy(w);
   if (w.br > 0) {
-    w.br -= dt; w.en = Math.min(1, w.en + dt * EK_CFG.rest * (h.rest || 1) * (1 + 0.12 * HUT.lvl)); w.mo = Math.min(1, w.mo + dt * 0.002);
+    w.br -= dt; w.en = Math.min(1, w.en + dt * EK_CFG.rest * (h.rest || 1) * (1 + 0.12 * HUT.lvl)); if (w.mo < 0.8) w.mo += dt * 0.002;
     if (w.br <= 0 || w.en >= EK_CFG.full) { w.br = 0; return false; }
     w.vx = 0; w.vy = 0; w.mvReq = 0; if (w._bx !== undefined) goTo(w, w._bx, w._by, sp * 0.8, dt, 0.3);
     return true;
