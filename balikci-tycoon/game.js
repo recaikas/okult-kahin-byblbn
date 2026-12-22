@@ -74,7 +74,7 @@ var STR = {
     autoMinN: '{m} dk', auto5: 'Sık kayıt — en güvenlisi', auto10: 'Önerilen', auto30: 'Seyrek kayıt',
     autoLbl: 'OTOMATİK KAYIT', autoSaved: '💾 Otomatik kaydedildi • {t}', autoSet: '💾 Otomatik kayıt: {m} dakikada bir',
     autoNext: 'Otomatik kayıt: {m} dk • sonraki {t}',
-    musicLbl: 'MÜZİK', volMus: 'Müzik', volSfx: 'Efektler', volAmb: 'Ortam (dalga, martı)', musOn: '♪ AÇIK', musOff: 'KAPALI', musList: 'ÇALMA LİSTESİ', musAuto: 'Sırayla çal (hepsi)', musAutoD: 'Menüde İskele Türküsü, oyunda tüm parçalar sırayla (yoğun saatte davul katmanı)',
+    musicLbl: 'MÜZİK', volMus: 'Müzik', volSfx: 'Efektler', volAmb: 'Ortam (dalga, martı)', musOn: '♪ AÇIK', musOff: 'KAPALI', musList: 'ÇALMA LİSTESİ', musAuto: 'Sırayla çal (hepsi)', musAutoD: 'Menüde İskele Türküsü, oyunda tüm parçalar sırayla. Yağmurda Gurbet Yeli, yoğun saatte Vardiya, lokantada Göbek Taşı, hafta sonu Dalga Horonu, akşam Son Vapur öne geçer',
     meydan: 'LİMAN MEYDANI', hutName: 'Personel Kulübesi', depotName: 'Depo', whall: 'Balık Hali', buildAt: 'YAPI › Meydan',
     hutD: 'Her bölgede +1 personel yeri / seviye (şu an +{n})', depotD: 'Fazla fileto/fümeyi türüne göre raflarda saklar; kendi personeli var',
     depotD2: 'Raf {a}/{b} → {n} • depo personeli +1', whallD: 'Depodaki malı günün fiyatıyla sat, toptan al; alınan mal Hal paletinden depoya taşınır (Depo gerekir)',
@@ -293,7 +293,7 @@ var STR = {
     autoMinN: '{m} min', auto5: 'Frequent — safest', auto10: 'Recommended', auto30: 'Occasional',
     autoLbl: 'AUTOSAVE', autoSaved: '💾 Autosaved • {t}', autoSet: '💾 Autosave every {m} minutes',
     autoNext: 'Autosave: every {m} min • next in {t}',
-    musicLbl: 'MUSIC', volMus: 'Music', volSfx: 'Effects', volAmb: 'Ambience (waves, gulls)', musOn: '♪ ON', musOff: 'OFF', musList: 'PLAYLIST', musAuto: 'Play all in turn', musAutoD: 'Pier Folk Song in the menu, every track in turn in game (drums join at rush hour)',
+    musicLbl: 'MUSIC', volMus: 'Music', volSfx: 'Effects', volAmb: 'Ambience (waves, gulls)', musOn: '♪ ON', musOff: 'OFF', musList: 'PLAYLIST', musAuto: 'Play all in turn', musAutoD: 'Pier Folk Song in the menu, every track in turn in game. Wind from Home comes first in the rain, Shift Change at rush hour, Warm Marble in the restaurant, Wave Horon at the weekend, The Last Ferry in the evening',
     meydan: 'HARBOR SQUARE', hutName: 'Staff Hut', depotName: 'Depot', whall: 'Fish Hall', buildAt: 'BUILD › Square',
     hutD: '+1 staff slot in every zone per level (now +{n})', depotD: 'Stores surplus fillet/smoked fish on shelves by type; has its own staff',
     depotD2: 'Shelves {a}/{b} → {n} • +1 depot staff', whallD: 'Sell depot stock at today\'s price, buy wholesale (needs Depot)',
@@ -1001,7 +1001,71 @@ var SONG_ARABESK = {
   ],
   bass: [38, 39, 38, 34,  38, 38, 39, 38,  34, 36, 34, 38,  36, 38, 39, 38]
 };
-var SONGS = [SONG, SONG_LIMAN, SONG_YESILCAM, SONG_ROCK, SONG_KARADENIZ, SONG_TANGO, SONG_ZEYBEK, SONG_CIFTETELLI, SONG_SHANTY, SONG_ARABESK];   /* oyun içi sıra; menü 0 */
+/* v2.31 — beş yeni parça. Hepsi bu oyun için yazılmış kendi bestemizdir; hiçbir türküden, şarkıdan ezgi, söz ya da bölüm alınmadı.
+   n[2]: süs. 'c' = çarpma (üst komşudan kısa vuruş), 't' = tril (ilk yarıda üst komşuyla titreme).
+   "Gurbet Yeli": ağır bozlak havası, Mi Kürdi, tiz başlayıp iner; tezene vuruşlu saz ve dem sesi, davul ikinci yarıda girer.
+   "Son Vapur": üç vuruşlu akşam parçası, Sol Nihavend; ney ve kırık akor.
+   "Vardiya": Anadolu rock, Mi Dorian, 104 BPM; sustuğu yerde çekiç sesi cevap verir.
+   "Göbek Taşı": hamam oyun havası, Sol Hicaz; zurna, kaşık, yankılı su damlası.
+   "Dalga Horonu": 7 zamanlı (2+2+3) horon, La Hüseyni; tulum demi ve davul. */
+var SONG_BOZLAK = {
+  id: 'bozlak', n: { tr: 'Gurbet Yeli', en: 'Wind from Home' }, d: { tr: 'Bozlak havası • Mi Kürdi • 72 BPM', en: 'Slow Anatolian lament • E Kurdi • 72 BPM' }, bpm: 72, style: 'bozlak',
+  lead: [
+    [76,5,'t'],[74,1],[76,2],  [77,1],[76,1],[74,1],[72,1],[74,4,'c'],  [74,2],[72,1],[71,1],[72,3],[71,1],  [69,1],[71,1],[71,4,'c'],[0,2],
+    [71,2,'c'],[72,1],[74,1],[72,2],[71,1],[69,1],  [71,1],[69,1],[67,1],[69,1],[69,4],  [69,1],[67,1],[65,2],[67,1],[69,1],[67,1],[65,1],  [64,6],[0,2],
+    [71,1],[76,5,'t'],[79,2],  [77,2],[76,1],[74,1],[76,4,'c'],  [74,1],[76,1],[77,1],[76,1],[74,2],[72,2],  [71,6],[0,2],
+    [72,2,'c'],[71,1],[69,1],[71,2],[69,1],[67,1],  [69,3],[67,1],[65,2],[67,2],  [65,1],[67,1],[69,1],[67,1],[65,2],[65,1],[67,1],  [64,6],[0,2]
+  ],
+  bass: [40, 38, 45, 40,  40, 45, 41, 40,  40, 38, 45, 40,  40, 45, 41, 40]
+};
+var SONG_VAPUR = {
+  id: 'vapur', n: { tr: 'Son Vapur', en: 'The Last Ferry' }, d: { tr: 'Akşam valsi • Sol nihavend • 88 BPM', en: 'Evening waltz • G Nahawand • 88 BPM' }, bpm: 88, bar: 6, acc: [0], style: 'vapur',
+  mj: [1, 2, 3, 6, 8, 9, 11, 14],                                      /* büyük üçlü akor ölçüleri */
+  lead: [
+    [74,3],[72,1],[70,2],  [69,2],[70,1],[72,3],  [70,3],[69,1],[67,2],  [66,4],[69,2],
+    [67,2],[70,2],[74,2],  [75,3,'c'],[74,1],[72,2],  [74,1],[72,1],[70,2],[69,2],  [67,5],[0,1],
+    [79,3],[77,1],[75,2],  [77,2],[75,1],[74,3],  [75,3,'c'],[74,1],[72,2],  [74,5],[0,1],
+    [72,2],[74,1],[75,3],  [74,2],[70,2],[67,2],  [69,2],[66,2],[69,2],  [67,5],[0,1]
+  ],
+  bass: [43, 41, 39, 38,  43, 36, 38, 43,  39, 46, 36, 38,  36, 43, 38, 43]
+};
+var SONG_VARDIYA = {
+  id: 'vardiya', n: { tr: 'Vardiya', en: 'Shift Change' }, d: { tr: 'Anadolu rock • iş havası • 104 BPM', en: 'Anatolian rock • work song • 104 BPM' }, bpm: 104, style: 'vardiya',
+  lead: [
+    [64,1],[64,1],[0,1],[67,1],[69,1],[67,1],[64,2],  [62,1],[64,1],[0,1],[67,1],[64,4],
+    [64,1],[64,1],[0,1],[69,1],[71,1],[69,1],[67,2],  [69,1],[67,1],[64,1],[62,1],[64,4],
+    [64,1],[64,1],[0,1],[67,1],[69,1],[67,1],[64,2],  [71,1],[73,1],[0,1],[71,1],[69,4,'c'],
+    [71,1],[69,1],[67,1],[69,1],[67,1],[64,1],[62,1],[64,1],  [64,4],[0,4],
+    [76,3,'c'],[74,1],[73,2],[71,2],  [73,1],[74,1],[73,1],[71,1],[69,4],  [71,3],[69,1],[67,2],[69,2],  [71,6],[0,2],
+    [76,2],[78,1],[79,1],[78,2],[76,2],  [74,2],[73,1],[71,1],[73,4,'t'],  [71,1],[69,1],[67,1],[69,1],[71,1],[67,1],[64,1],[62,1],  [64,6],[0,2]
+  ],
+  bass: [40, 38, 40, 40,  40, 45, 43, 40,  40, 45, 43, 47,  40, 38, 43, 40]
+};
+var SONG_HAMAM = {
+  id: 'hamam', n: { tr: 'Göbek Taşı', en: 'Warm Marble' }, d: { tr: 'Hamam oyun havası • Sol hicaz • 132 BPM', en: 'Hammam dance • G Hijaz • 132 BPM' }, bpm: 132, style: 'hamam',
+  lead: [
+    [74,1],[74,1],[75,1],[74,1],[72,1],[74,1],[72,1],[71,1],  [72,1],[71,1],[68,1],[71,1],[72,4,'t'],
+    [71,1],[71,1],[72,1],[71,1],[68,1],[71,1],[68,1],[67,1],  [68,2],[71,1],[68,1],[67,4],
+    [74,1],[74,1],[75,1],[74,1],[72,1],[74,1],[72,1],[71,1],  [72,1],[74,1],[75,1],[77,1],[74,4,'t'],
+    [75,1],[74,1],[72,1],[71,1],[72,1],[71,1],[68,1],[71,1],  [67,3],[67,1],[67,2],[0,2],
+    [79,2,'c'],[77,1],[75,1],[77,2],[75,1],[74,1],  [75,1],[77,1],[75,1],[74,1],[72,4],
+    [77,2,'c'],[75,1],[74,1],[75,2],[74,1],[72,1],  [74,1],[75,1],[74,1],[72,1],[71,4,'t'],
+    [71,1],[72,1],[74,1],[71,1],[72,1],[74,1],[75,1],[72,1],  [74,1],[77,1],[75,1],[74,1],[72,2],[71,2],
+    [72,1],[71,1],[68,1],[71,1],[68,1],[71,1],[68,2],  [67,3],[67,1],[67,2],[0,2]
+  ],
+  bass: [43, 48, 43, 43,  43, 48, 44, 43,  43, 48, 41, 43,  48, 43, 44, 43]
+};
+var SONG_DALGA = {
+  id: 'dalga', n: { tr: 'Dalga Horonu', en: 'Wave Horon' }, d: { tr: 'Karadeniz horonu • 7 zamanlı • La hüseyni', en: 'Black Sea horon • seven-beat • A Huseyni' }, bpm: 184, bar: 7, acc: [0, 4], style: 'dalga',
+  lead: [
+    [69,1],[69,1],[72,1],[74,1],[76,2],[74,1],  [72,1],[74,1],[72,1],[71,1],[69,3],  [69,1],[69,1],[72,1],[74,1],[76,1],[78,1],[79,1],  [76,2],[74,2],[76,3,'t'],
+    [69,1],[69,1],[72,1],[74,1],[76,2],[74,1],  [72,1],[71,1],[69,1],[67,1],[69,3],  [64,1],[67,1],[69,1],[71,1],[72,1],[71,1],[69,1],  [69,4],[69,3],
+    [81,2,'c'],[79,2],[78,1],[76,2],  [79,2],[78,1],[76,1],[74,3],  [76,2],[74,2],[72,1],[71,2],  [74,2],[72,1],[71,1],[69,3],
+    [81,2,'c'],[79,2],[81,3,'t'],  [79,1],[78,1],[76,1],[74,1],[76,3],  [72,1],[74,1],[72,1],[71,1],[69,1],[67,1],[69,1],  [69,4],[69,3]
+  ],
+  bass: [45, 45, 45, 43,  45, 43, 40, 45,  45, 43, 48, 43,  45, 40, 43, 45]
+};
+var SONGS = [SONG, SONG_LIMAN, SONG_YESILCAM, SONG_ROCK, SONG_KARADENIZ, SONG_TANGO, SONG_ZEYBEK, SONG_CIFTETELLI, SONG_SHANTY, SONG_ARABESK, SONG_BOZLAK, SONG_VAPUR, SONG_VARDIYA, SONG_HAMAM, SONG_DALGA];   /* oyun içi sıra; menü 0 */
 var SONG_CREDITS = 9;                                                   /* v2.1: "Oyunu bitir" jeneriği — Gün Batımı Arabeski */
 var music = { on: false, timer: 0, next: 0, li: 0, lt: 0, bar: 0, step: 0, gain: null, wantOn: false, mode: 'menu', si: 0, loops: 0 };
 var musicEnabled = true;                       /* ayarlar › müzik (tercihlere yazılır) */
@@ -1009,7 +1073,7 @@ var musicPick = -1;                            /* v1.9.5 ayarlar › çalma list
 var MUSIC_VOL = { menu: 0.55, game: 0.2 };
 /* v2.13 — ses dengesi: menü kipinde parçalar farklı enstrümanlarla ~5 dB açılıyordu (ölçüm: müzik kanalı RMS, 7 sn).
    Parça başına kazanç hepsini ~-33.5 dBFS'e çeker. Oyun kipi (mırıldanma) zaten ±1 dB içinde, dokunulmaz. */
-var SONG_GAIN = { iskele: 0.98, liman: 1.05, yesilcam: 0.72, rock: 0.93, karadeniz: 0.97, tango: 0.97, zeybek: 1.02, ciftetelli: 1.17, shanty: 0.83, arabesk: 1.26 };
+var SONG_GAIN = { iskele: 0.98, liman: 1.05, yesilcam: 0.72, rock: 0.93, karadeniz: 0.97, tango: 0.97, zeybek: 1.02, ciftetelli: 1.17, shanty: 0.83, arabesk: 1.26, bozlak: 1, vapur: 0.82, vardiya: 1.14, hamam: 1.2, dalga: 0.95 };
 function musicTarget() { var sg = SONGS[music.si]; return MUSIC_VOL[music.mode] * (music.mode === 'menu' && sg ? (SONG_GAIN[sg.id] || 1) : 1); }
 /* v2.13 — yumuşak parça geçişi: önce kıs (0.5 sn), sessizlikte parçayı değiştir, sonra aç (0.9 sn). Eskiden yeni parça
    notanın ortasında başlıyordu. */
@@ -1035,10 +1099,84 @@ var SIG = {
   baglama:  { type: 'triangle', v: 0.1,   lp: 2400, atk: 0.004, len: 0.45 },
   klarnet:  { type: 'square',   v: 0.04,  lp: 1700, atk: 0.05,  len: 0.95 },
   koro:     { type: 'triangle', v: 0.06,  lp: 1400, atk: 0.1,   len: 1, det: 1.003 },
-  yayli:    { type: 'sawtooth', v: 0.035, lp: 1300, atk: 0.2,   len: 1 }
+  yayli:    { type: 'sawtooth', v: 0.035, lp: 1300, atk: 0.2,   len: 1 },
+  ney:      { type: 'triangle', v: 0.1,   lp: 1500, atk: 0.09,  len: 0.98 },
+  zurna:    { type: 'square',   v: 0.035, lp: 2300, atk: 0.012, len: 0.9 },
+  tulum:    { type: 'sawtooth', v: 0.045, lp: 2000, atk: 0.01,  len: 0.95, det: 1.004 }
 };
 var STYLE_SIG = { iskele: 'kemence', karadeniz: 'kemence', liman: 'ud', yesilcam: 'keman', rock: 'saz', tango: 'akordeon',
-  zeybek: 'baglama', ciftetelli: 'klarnet', shanty: 'koro', arabesk: 'yayli' };
+  zeybek: 'baglama', ciftetelli: 'klarnet', shanty: 'koro', arabesk: 'yayli',
+  bozlak: 'baglama', vapur: 'ney', vardiya: 'saz', hamam: 'zurna', dalga: 'tulum' };
+/* v2.31 — süsler ve parçanın anı */
+function songUp(SG, m) { var b = 99, i, v; if (!SG.sc) { SG.sc = {}; for (i = 0; i < SG.lead.length; i++) SG.sc[SG.lead[i][0]] = 1; } for (v = m + 1; v <= m + 3; v++) if (SG.sc[v]) { b = v; break; } return b < 99 ? b : m + 2; }
+function ornament(SG, m, len, at, orn, type, v, lp) {                  /* ana sesin başladığı anı döner */
+  var u = songUp(SG, m), i, k;
+  if (orn === 'c') { tone(midiF(u), 0.07, type, v * 0.8, { at: at, lp: lp, atk: 0.006, dst: music.gain }); return 0.06; }
+  if (orn === 't') { k = 4; for (i = 0; i < k; i++) tone(midiF(i % 2 ? u : m), 0.1, type, v * 0.8, { at: at + i * 0.085, lp: lp, atk: 0.008, dst: music.gain }); return k * 0.085 < len * 0.6 ? k * 0.085 : 0; }
+  return 0;
+}
+/* yeni beş parçanın tam düzenleme sesleri: [dalga, seviye, süzgeç, atak, uzunluk, ikinci ses aralığı, ikinci dalga, ikinci seviye] */
+var LEAD5 = { bozlak: ['sawtooth', 0.1, 1700, 0.012, 0.97, 12, 'triangle', 0.05], vapur: ['triangle', 0.26, 1700, 0.08, 0.98, 12, 'sine', 0.04],
+  vardiya: ['sawtooth', 0.095, 1500, 0.008, 0.9, -12, 'square', 0.055], hamam: ['square', 0.085, 2400, 0.012, 0.9, -12, 'triangle', 0.05], dalga: ['sawtooth', 0.095, 2700, 0.012, 0.88, -5, 'sawtooth', 0.04] };
+function lead5(SG, n, len, at) {
+  var L = LEAD5[SG.style], o = ornament(SG, n[0], len, at, n[2], L[0], L[1], L[2]);
+  tone(midiF(n[0]), Math.max(0.08, (len - o) * L[4]), L[0], L[1], { at: at + o, lp: L[2], atk: L[3], dst: music.gain });
+  tone(midiF(n[0] + L[5]), len * L[4] * 0.9, L[6], L[7], { at: at + o, lp: L[2] * 0.8, atk: L[3] + 0.01, dst: music.gain });
+}
+function back5(SG, sty, st, root, e8, at) {
+  var d = music.gain, b = music.bar % SG.bass.length, dolu = b >= 8;
+  function dum(v, f) { tone(f || 105, 0.13, 'sine', v, { at: at, to: 45, dst: d }); }
+  function tek(v, f) { noise(0.045, v, { f: f || 3200, q: 1.1, type: 'bandpass', at: at, dst: d }); }
+  function zil(v) { noise(0.03, v, { f: 7200, type: 'highpass', at: at, dst: d }); }
+  if (sty === 'bozlak') {
+    if (st === 0) { tone(midiF(root), e8 * 7.6, 'triangle', 0.26, { at: at, lp: 520, atk: 0.06, dst: d }); tone(midiF(root + 7), e8 * 7.6, 'triangle', 0.1, { at: at, lp: 700, atk: 0.12, dst: d }); }
+    if (st === 2 || st === 3 || st === 5 || st === 6) tone(midiF(root + (st === 5 ? 19 : 12)), 0.22, 'triangle', st === 2 || st === 5 ? 0.12 : 0.07, { at: at, lp: 2300, atk: 0.004, dst: d });   /* tezene */
+    if (st === 6) tone(midiF(root + 12), 0.16, 'triangle', 0.06, { at: at + e8 / 2, lp: 2300, atk: 0.004, dst: d });
+    if (dolu && st === 0) dum(0.26, 85); if (dolu && st === 5) dum(0.14, 95);
+  } else if (sty === 'vapur') {
+    var ch = (SG.mj || []).indexOf(b) >= 0 ? 4 : 3, ar = [0, 7, 12, 12 + ch, 12, 7][st];
+    tone(midiF(root + 12 + ar - (st ? 0 : 12)), st ? e8 * 1.7 : e8 * 5.4, 'triangle', st ? 0.085 : 0.26, { at: at, lp: st ? 1700 : 600, atk: st ? 0.008 : 0.04, dst: d });
+    if (dolu && st === 0) { tone(midiF(root + 12), e8 * 5.7, 'sawtooth', 0.022, { at: at, lp: 900, atk: 0.35, dst: d }); tone(midiF(root + 12 + ch), e8 * 5.7, 'sawtooth', 0.02, { at: at, lp: 900, atk: 0.35, dst: d }); }
+    if (b === 15 && st === 0) tone(98, e8 * 5, 'triangle', 0.07, { at: at, lp: 260, atk: 0.4, dst: d });                       /* uzaktan vapur düdüğü */
+  } else if (sty === 'vardiya') {
+    if (st === 0 || st === 3 || st === 4 || st === 6) tone(midiF(root), e8 * 0.9, 'triangle', 0.3, { at: at, lp: 750, dst: d });
+    if (st === 0 || st === 4 || (dolu && st % 2 === 0)) { tone(midiF(root + 12), e8 * 1.4, 'sawtooth', 0.045, { at: at, lp: 1000, dst: d }); tone(midiF(root + 19), e8 * 1.4, 'sawtooth', 0.035, { at: at, lp: 1000, dst: d }); }
+    if (st === 0 || st === 3 || st === 5) dum(0.34);
+    if (st === 4) { noise(0.15, 0.09, { f: 1700, q: 0.7, type: 'bandpass', at: at, dst: d }); tone(175, 0.08, 'triangle', 0.12, { at: at, to: 130, dst: d }); }
+    if (st === 2 && !dolu) { tone(1870, 0.16, 'triangle', 0.045, { at: at, dst: d }); tone(2790, 0.09, 'sine', 0.03, { at: at, dst: d }); }   /* çekiç */
+    zil(st % 2 ? 0.018 : 0.028);
+  } else if (sty === 'hamam') {
+    if (st === 0 || st === 4 || (dolu && st === 5)) dum(0.3, 115);
+    if (st === 1 || st === 3 || st === 6) tek(0.055); if (st === 7 && b % 2) { tek(0.04); noise(0.04, 0.035, { f: 3600, q: 1.1, type: 'bandpass', at: at + e8 / 2, dst: d }); }
+    if (dolu && (st === 2 || st === 6)) { tone(1250, 0.03, 'square', 0.03, { at: at, lp: 3000, dst: d }); tone(1480, 0.03, 'square', 0.025, { at: at + e8 / 2, lp: 3000, dst: d }); }   /* kaşık */
+    var hb = st === 0 ? root : st === 3 ? root + 12 : st === 4 ? root + 7 : st === 6 ? root + 12 : 0; if (hb) tone(midiF(hb), e8 * 0.9, 'triangle', 0.27, { at: at, lp: 900, dst: d });
+    if (b % 4 === 3 && st === 6) for (var i = 0; i < 3; i++) tone(1100 + i * 40, 0.07, 'sine', 0.05 / (i + 1), { at: at + i * 0.16, to: 1700, dst: d });   /* su damlası ve yankısı */
+  } else {                                                                                                                      /* dalga: 2+2+3 */
+    if (st === 0) { tone(midiF(57), e8 * 7, 'sawtooth', 0.02, { at: at, lp: 1100, atk: 0.02, dst: d }); tone(midiF(root), e8 * 3.6, 'triangle', 0.3, { at: at, lp: 800, dst: d }); dum(0.34, 100); }
+    if (st === 4) { tone(midiF(root + 7), e8 * 2.6, 'triangle', 0.24, { at: at, lp: 800, dst: d }); dum(0.28, 110); }
+    if (st === 2 || st === 6) noise(0.06, 0.06, { f: 1500, q: 0.9, type: 'bandpass', at: at, dst: d });                          /* el çırpma */
+    if (dolu && (st === 1 || st === 3 || st === 5)) zil(0.028);
+  }
+}
+/* sırayla çalarken: günün anına uyan yeni parça öne geçer (her biri günde bir kez) */
+var songDay = { n: -1, on: {} };
+function songMoment() {
+  if (!S.started || day.phase === 'summary') return '';
+  var f = (day.t || 0) / DAY_LEN;
+  if (WX.vis > 0.3) return 'bozlak';
+  if (day.phase === 'closing' || f > 0.84) return 'vapur';
+  if (rushNow()) return 'vardiya';
+  if (lokOpen() && inRect(player.x, player.y, AREAS[LOK_Z])) return 'hamam';
+  if (((day.n - 1) % 7) >= 5) return 'dalga';
+  return '';
+}
+function songNext(i) {
+  var m = '', k; try { m = songMoment(); } catch (e) { }
+  if (songDay.n !== day.n) { songDay.n = day.n; songDay.on = {}; }
+  if (m && !songDay.on[m]) for (k = 0; k < SONGS.length; k++) if (SONGS[k].id === m && k !== i) { songDay.on[m] = 1; if (!(songDay.back >= 0)) songDay.back = i; return k; }
+  if (songDay.back >= 0) { i = songDay.back; songDay.back = -1; }        /* ara verilen sıra kaldığı yerden sürer */
+  return i + 1;
+}
 function sigVoice(sty, m, len, at) {
   var g = SIG[STYLE_SIG[sty]]; if (!g) return;
   music.sigN = (music.sigN || 0) + 1; music.sigLast = STYLE_SIG[sty];
@@ -1058,7 +1196,7 @@ function musicTick() {
     if (music.lt <= 0) {
       if (music.li === 0 && music.step > 0) {                 /* parça bir tur döndü */
         music.loops++;
-        if (hum && musicPick < 0) { musicSwap(music.si + 1); return; }   /* v2.13: sıradaki parçaya yumuşak geçiş */
+        if (hum && musicPick < 0) { musicSwap(songNext(music.si)); return; }   /* v2.13: sıradaki parçaya yumuşak geçiş */
       }
       var n = SG.lead[music.li];
       music.li = (music.li + 1) % SG.lead.length;
@@ -1068,8 +1206,10 @@ function musicTick() {
         if (hum) {
           tone(midiF(n[0]), len * 0.98, 'sine', 0.2, { at: at, atk: sty === 'yesilcam' || sty === 'tango' || sty === 'arabesk' ? 0.09 : 0.05, dst: music.gain });
           tone(midiF(n[0] - 12), len * 0.98, 'triangle', 0.08, { at: at, atk: 0.06, lp: 900, dst: music.gain });
+          if (n[2] === 'c') tone(midiF(songUp(SG, n[0])), 0.07, 'triangle', 0.06, { at: at, lp: 1800, dst: music.gain });   /* v2.31 */
           sigVoice(sty, n[0], len, at);                                 /* v2.1: imza tını */
-        } else if (sty === 'yesilcam') {
+        } else if (LEAD5[sty]) lead5(SG, n, len, at);
+        else if (sty === 'yesilcam') {
           tone(midiF(n[0]), len * 0.97, 'triangle', 0.3, { at: at, lp: 2000, atk: 0.06, dst: music.gain });
           tone(midiF(n[0] + 12), len * 0.9, 'sine', 0.05, { at: at, atk: 0.1, dst: music.gain });   /* ince üst ses */
         } else if (sty === 'rock') {                                   /* elektro saz: testere + alt oktav */
@@ -1113,7 +1253,8 @@ function musicTick() {
         if ((SG.acc || [0, Math.floor(BL / 2)]).indexOf(st) >= 0) tone(100, 0.11, 'sine', 0.16, { at: at, to: 45, dst: music.gain });
         if (st % 2 === 1) noise(0.025, 0.016, { f: 7000, type: 'highpass', at: at, dst: music.gain });
       }
-    } else if (sty === 'zeybek') {                                      /* 9/8: 2+2+2+3 */
+    } else if (LEAD5[sty]) back5(SG, sty, st, root, e8, at);
+    else if (sty === 'zeybek') {                                      /* 9/8: 2+2+2+3 */
       if (st === 0) { tone(80, 0.22, 'sine', 0.36, { at: at, to: 40, dst: music.gain }); tone(midiF(root), e8 * 3.8, 'triangle', 0.28, { at: at, lp: 700, atk: 0.02, dst: music.gain }); }
       if (st === 6) { tone(95, 0.16, 'sine', 0.3, { at: at, to: 45, dst: music.gain }); tone(midiF(root), e8 * 2.7, 'triangle', 0.24, { at: at, lp: 700, dst: music.gain }); }
       if (st === 4) tone(midiF(root + 7), e8 * 1.8, 'triangle', 0.18, { at: at, lp: 800, dst: music.gain });
@@ -8924,7 +9065,7 @@ function ctrPalSlot(a) {
 function ctrPalPos(i) { return { x: office.x + office.w / 2 + 0.95 + (i % 2) * 0.66, y: office.y - office.h / 2 + 0.42 + Math.floor(i / 2) * 0.62 }; }
 function pushCtrPals(push) {
   if (!officeBuilt() || !M || !M.active || window.HK_PAL_OFF) return;
-  M.active.forEach(function (a) { var s = ctrPalSlot(a); if (s > 5) return; var p = ctrPalPos(s); push(p.x + p.y, function () { drawCtrPal(p.x, p.y, a.co, Math.ceil(a.got / Math.max(1, a.need) * 6), 1); if (dist2(player.x, player.y, p.x, p.y) < 3) uiBadge(p.x, p.y, 17, a.got + '/' + a.need, '#ffe9b8'); }); });
+  M.active.forEach(function (a) { var s = ctrPalSlot(a); if (s > 5) return; var p = ctrPalPos(s); push(p.x + p.y, function () { drawCtrPal(p.x, p.y, a.co + '|' + brandIx(a), Math.ceil(a.got / Math.max(1, a.need) * 6), 1); if (dist2(player.x, player.y, p.x, p.y) < 3) uiBadge(p.x, p.y, 17, a.got + '/' + a.need, '#ffe9b8'); }); });
   ctrTruck(push);
   var bx = office.x - office.w / 2 - 0.2, by = office.y + office.h / 2 + 0.5; push(bx + by, function () { drawBorsaTahta(bx, by); });
 }
@@ -8942,7 +9083,7 @@ function ctrTruck(push) {
   for (var i = 1; i < CTR_OUT.length; i++) (function (w) { push(w.x + w.y, function () { drawCtrPal(w.x, w.y, w.co, 6, 1); }); })(CTR_OUT[i]);
 }
 function drawCtrTruck(x, y, co, full, al) {
-  var g0 = ctx.globalAlpha, col = cdef(co).col; ctx.globalAlpha = g0 * al; shadow(x, y, 0.8);
+  var g0 = ctx.globalAlpha, col = cdef(String(co).split('|')[0]).col; ctx.globalAlpha = g0 * al; shadow(x, y, 0.8);
   isoBox(x - 0.34, y - 0.78, 0.68, 1.56, 2, 4, '#3c4650', '#2a3138', '#333c44');
   isoBox(x - 0.36, y - 0.8, 0.72, 0.6, 3, 13, shade(col, 16), shade(col, -18), col);
   if (full) drawCtrPal(x, y + 0.35, co, 6, 1, 4);
@@ -8950,7 +9091,7 @@ function drawCtrTruck(x, y, co, full, al) {
   ctx.globalAlpha = g0;
 }
 function drawCtrPal(x, y, co, n, al, z) {
-  var g0 = ctx.globalAlpha, col = cdef(co).col; ctx.globalAlpha = g0 * al;
+  var g0 = ctx.globalAlpha, col = cdef(String(co).split('|')[0]).col; ctx.globalAlpha = g0 * al;
   z = z || 0; isoBox(x - 0.24, y - 0.2, 0.48, 0.4, z, z + 2, '#b8895a', '#7a4e2a', '#9a6a3d');
   for (var k = 0; k < n; k++) crate(x - 0.11 + (k % 2) * 0.22, y - 0.08 + (k % 4 > 1 ? 0.18 : 0), z + 2 + Math.floor(k / 4) * 4, k % 2 ? '#c9a15e' : '#a8793e');
   var sx = R(pX(x - 0.24, y + 0.2)), sy = R(pY(x - 0.24, y + 0.2, z)); px(sx, sy - 9, 1, 9, '#4a2f1c'); px(sx - 3, sy - 15, 7, 7, '#0a1a27'); px(sx - 2, sy - 14, 5, 5, col); ctx.globalAlpha = g0;
@@ -11745,7 +11886,7 @@ function completeContract(ct) {
   c.health = clamp(c.health + (ty.id === 'proj' || ty.id === 'frame' ? 3 : 1), 0, 100);
   if (ty.rescue) { c.health = clamp(c.health + 25, 0, 100); c.resc = 0; c.rel = clamp(c.rel + 3, 0, 100); }
   S.rep += 1;
-  var ps = ctrPalSlot(ct), pp = ctrPalPos(ps); M.active.splice(M.active.indexOf(ct), 1); M.done++; if (ps < 6) CTR_OUT.push({ x: pp.x, y: pp.y, co: ct.co, t: 0 });
+  var ps = ctrPalSlot(ct), pp = ctrPalPos(ps); M.active.splice(M.active.indexOf(ct), 1); M.done++; if (ps < 6) CTR_OUT.push({ x: pp.x, y: pp.y, co: ct.co + '|' + brandIx(ct), t: 0 });
   addFloat(office.x, office.y - 0.5, '+' + money(pay), '#ffe27a');
   notify(T('ctrDone', { n: NM(d.n), v: money(pay) }), 'mid');
   sfx.coin(); checkRepLevel(); save();
@@ -11915,6 +12056,131 @@ var CO_LOGO = {
   mercan: '....#.......#####....#######..#########.#.#.#.#.#.....#.........#...g.....#..ggg....#...g.gggggggggg'
 };
 
+/* =========================================================
+   v2.31 — ŞİRKET KÜNYELERİ VE MARKALAR
+   12 şirket, 24 marka; hepsi uydurma. Amblem 16×16: biçim (o yuvarlak, r köşeli, s kalkan, d baklava, h altıgen, p flama, t etiket, b fıçı),
+   zemin, çizgi (#), vurgu (g) ve 8×8 motif. Şirket sayfası, kontrat, haber, palet ve kamyonet aynı amblemi kullanır.
+   Marka kayda yazılmaz: antlaşmanın malından bulunur, eski kayıtlar etkilenmez.
+   ========================================================= */
+var CO_INFO = {
+  kuzey: { y: 1958, f: 'Hurşit Dalyan', h: { tr: 'Sis İskelesi', en: 'Mist Pier' }, n: 214, s: { tr: 'Düğümü bizden, balığı denizden.', en: 'We tie the knot, the sea brings the fish.' },
+    t: { tr: 'Hurşit Dalyan ilk ağını evinin bahçesinde, iki ceviz ağacının arasına gerip ördü. Bugün kırk teknelik filo aynı düğümü atıyor.', en: 'Hurşit Dalyan knotted his first net between two walnut trees in his garden. A fleet of forty boats still uses the same knot.' }, br: [
+      { n: 'Sıkıdüğüm', p: { tr: 'Ağ ve halat', en: 'Nets and rope' }, e: ['r', '#1f4f78', '#f4efe0', '#ffc94a', '##....##.##..##...####....#gg#....#gg#....####...##..##.##....##'],
+        t: { tr: 'Hurşit\'in kızı Nazlı 1974\'te ıslanınca sıkışan bir ip denedi. Balıkçılar "bu düğüm açılmıyor" diye söylenince adı da belli oldu.', en: 'In 1974 his daughter Nazlı tried a rope that tightens when wet. Fishermen grumbled that the knot would not open, and the name stuck.' } },
+      { n: 'Şamandır', p: { tr: 'Şamandıra ve mantar', en: 'Buoys and floats' }, e: ['o', '#d8452e', '#fff6e6', '#1f3a5a', '...##......##.....####...gggggg..######..gggggg...####..#..##..#'],
+        t: { tr: 'Bir fırtınada kaybolan ağları bulmak için boyanan turuncu kabaklarla başladı. İlk yıl 300 kabak boyandı, kabak kalmayınca plastiğe geçildi.', en: 'It began with gourds painted orange to find nets lost in a storm. After 300 gourds the village ran out, so they moved to plastic.' } } ] },
+  mavihat: { y: 1983, f: 'Sadiye Yolaç', h: { tr: 'Liman Kavşağı', en: 'Port Junction' }, n: 168, s: { tr: 'Geç kalan bizden değildir.', en: 'If it is late, it is not ours.' },
+    t: { tr: 'Sadiye Yolaç tek minibüsle köylere gazete taşırdı. Dönüşte boş gelmemek için balık kasası almaya başladı, minibüs bir yılda filoya döndü.', en: 'Sadiye Yolaç carried newspapers to villages in one minibus. She filled the empty way back with fish crates, and within a year it was a fleet.' }, br: [
+      { n: 'Vardıbile', p: { tr: 'Aynı gün teslimat', en: 'Same-day delivery' }, e: ['p', '#ffc42e', '#16324a', '#d8452e', '...#####gg.##g##...##g##ggg#####...##g##gg.##g##...#####........'],
+        t: { tr: 'Adını bir müşteriden aldı: "Yola çıktı mı?" sorusuna depocu "vardı bile" dedi. O paket hâlâ duvarda çerçeveli duruyor.', en: 'A customer asked if the parcel had left. "Already there," said the clerk. That parcel still hangs framed on the wall.' } },
+      { n: 'Koliköy', p: { tr: 'Köy teslim noktaları', en: 'Village pick-up points' }, e: ['h', '#3f8fbf', '#f8f4ea', '#a8743a', '...##.....####...######.########.gggggg..gg##gg..gg##gg..gggggg.'],
+        t: { tr: 'Kargo dağa çıkamayınca muhtarın kahvesi teslim noktası oldu. Şimdi 62 köyde aynı mavi kapı var.', en: 'When trucks could not climb the mountain, the village coffee house took the parcels. Now 62 villages have the same blue door.' } } ] },
+  buzmar: { y: 1967, f: 'Kirkor Buzcu', h: { tr: 'Eski Buzhane', en: 'Old Ice House' }, n: 97, s: { tr: 'Soğuk başlar, taze biter.', en: 'Starts cold, ends fresh.' },
+    t: { tr: 'Kirkor Buzcu yayladan samana sarıp kar indirir, limanda satardı. Elektrik gelince karı bıraktı, samanı duvar yalıtımı yaptı.', en: 'Kirkor Buzcu brought snow down from the highlands wrapped in straw. When electricity came he dropped the snow and kept the straw for insulation.' }, br: [
+      { n: 'Buzdede', p: { tr: 'Kalıp buz', en: 'Block ice' }, e: ['s', '#2f9ab8', '#ffffff', '#bfeef8', '..####..##gggg###.g##g.#########.######.#.####.#..####.....##...'],
+        t: { tr: 'Kalıbın üstündeki sakallı dede Kirkor\'un babasıdır; kışın sakalı gerçekten donardı. Kalıplar hâlâ 12 kilo, ne eksik ne fazla.', en: 'The bearded man on the block is Kirkor\'s father, whose beard really froze in winter. The blocks still weigh exactly 12 kilos.' } },
+      { n: 'Ayazkutu', p: { tr: 'Soğuk taşıma kutusu', en: 'Cold boxes' }, e: ['d', '#1d3f66', '#9fe0f0', '#ffffff', '...gg....#.gg.#...#gg#..gggggggggggggggg..#gg#...#.gg.#....gg...'],
+        t: { tr: 'İlk örnek bir düğüne dondurma yetiştirmek için yapıldı. Dondurma dört saat dayandı, gelinle damat ortak oldu.', en: 'The first one was built to get ice cream to a wedding. It lasted four hours, and the couple became partners.' } } ] },
+  okyanus: { y: 1976, f: 'Leylifer Tuzcu', h: { tr: 'Sanayi Yolu', en: 'Factory Road' }, n: 326, s: { tr: 'Kılçığını biz ayıklarız.', en: 'We take care of the bones.' },
+    t: { tr: 'Leylifer Tuzcu komşularının hamsisini ücretsiz ayıklardı. Kuyruk kapıyı geçince küçük bir tezgâh kurdu, tezgâh da fabrikaya dönüştü.', en: 'Leylifer Tuzcu used to clean her neighbours\' anchovies for free. When the queue passed the gate she set up a table, and the table became a factory.' }, br: [
+      { n: 'Pulsuz', p: { tr: 'Temiz fileto', en: 'Clean fillets' }, e: ['o', '#e0793a', '#fff6e6', '#5a2a1a', '..........###..#.#####.##g#########.######.#####.#..###..#......'],
+        t: { tr: 'Hattın sonunda hep aynı kural vardır: tek pul bulan işçiye o gün çay bedava. Çay parası yılda iki bardağı geçmiyor.', en: 'One rule on the line: whoever finds a single scale drinks free tea that day. It costs about two glasses a year.' } },
+      { n: 'Fıçıbaşı', p: { tr: 'Tuzlu hamsi', en: 'Salted anchovy' }, e: ['b', '#8a4a24', '#ffe0a0', '#d8452e', '.######.########gggggggg##.##.####.##.##gggggggg########.######.'],
+        t: { tr: 'Tarif bir fıçının kapağına kazınmıştı. Fıçı yanınca Leylifer kapağı kurtardı, tuzu da ezberinden ölçtü.', en: 'The recipe was carved on a barrel lid. When the barrel burned, Leylifer saved the lid and measured the salt from memory.' } } ] },
+  tersane: { y: 1947, f: 'Hamza Omurgacı', h: { tr: 'Kızak Mahallesi', en: 'Slipway Quarter' }, n: 142, s: { tr: '47 yılından beri yüzüyor.', en: 'Afloat since 47.' },
+    t: { tr: 'Adını kurulduğu yıldan alır. İlk teknesi bir kapı, iki masa ve komşunun çitinden yapıldı; çitin parası ancak on yıl sonra ödendi.', en: 'Named after its founding year. The first boat used a door, two tables and a neighbour\'s fence, which was paid for ten years later.' }, br: [
+      { n: 'Omurga 47', p: { tr: 'Ahşap tekne', en: 'Wooden boats' }, e: ['s', '#7a4420', '#ffdf9a', '#4fb0d8', '...#.......##......###.....####.....#...########.######.gggggggg'],
+        t: { tr: 'Her tekneye bir kestane omurga ve ustanın gizli imzası konur. İmzayı bulan sahibine ilk bakım bedava.', en: 'Every boat gets a chestnut keel and the builder\'s hidden signature. Owners who find it get the first service free.' } },
+      { n: 'Çifteçapa', p: { tr: 'Tekne boyası', en: 'Boat paint' }, e: ['r', '#176b5f', '#ffffff', '#ffc94a', '.#....#.###..###.#....#..#.gg.#.##.gg.####.gg.##.######...#..#..'],
+        t: { tr: 'Hamza\'nın yeğeni Perihan, midyenin tutmadığı yeşil boyayı 1971\'de buldu. Limandaki yeşil teknelerin sebebi budur.', en: 'In 1971 his niece Perihan mixed a green paint that mussels will not grip. That is why so many boats here are green.' } } ] },
+  kiyi: { y: 1991, f: 'Despina Kıyıcı', h: { tr: 'Sahil Caddesi', en: 'Shore Street' }, n: 203, s: { tr: 'Sofra kurulur, dert unutulur.', en: 'Set the table, forget the trouble.' },
+    t: { tr: 'Despina Kıyıcı üç masayla açtı. Dördüncü masayı bir müşteri evinden getirdi, o masa hâlâ hiç kiralanmaz.', en: 'Despina Kıyıcı opened with three tables. A customer brought the fourth from home, and that one is never booked.' }, br: [
+      { n: 'Tavabaşı', p: { tr: 'Balık ekmek büfesi', en: 'Fish sandwich kiosks' }, e: ['o', '#c8352a', '#1a1210', '#ffc94a', '.####...######..##gg##..#gggg#..##gg##...######....#.###.......#'],
+        t: { tr: 'Büfe önce maç çıkışlarında açıldı. Tava kapağına vurulan üç tıkırtı "yeni parti hazır" demektir.', en: 'The kiosk first opened after football matches. Three taps on the pan lid still mean a new batch is ready.' } },
+      { n: 'Defne Masa', p: { tr: 'Akşam lokantaları', en: 'Evening restaurants' }, e: ['t', '#2f6b3a', '#f4efe0', '#b8e08a', '....gg....ggg....ggg.g...g.ggg....ggg.....g.gg...#.......#......'],
+        t: { tr: 'Her masada bir defne dalı durur. Dallar, Despina\'nın açılış günü sokağa kendi diktiği on iki ağaçtan toplanır.', en: 'Each table has a bay branch, picked from the twelve trees Despina planted on the street on opening day.' } } ] },
+  atlas: { y: 1969, f: 'Vartan Katlar', h: { tr: 'Depolar Sokağı', en: 'Warehouse Lane' }, n: 118, s: { tr: 'İyi kutu iki kere açılır.', en: 'A good box opens twice.' },
+    t: { tr: 'Vartan Katlar ayakkabı kutusu katlardı. Bir balıkçı kutusunu ödünç alıp geri getirmeyince balık kutusu işine girdi.', en: 'Vartan Katlar folded shoe boxes. When a fisherman borrowed one and never returned it, he moved into fish boxes.' }, br: [
+      { n: 'Kutukuş', p: { tr: 'Katlanır karton kutu', en: 'Folding cartons' }, e: ['r', '#c9a15e', '#3a2614', '#fff6e6', '#......###...##.####.#..#######..gg###...ggg#......##......#....'],
+        t: { tr: 'Vartan\'ın torunu Arda artan kartondan kuş katlardı. Kuşu gören ustalar aynı kıvrımla yapıştırıcısız kutu yaptı.', en: 'His grandson Arda folded birds from spare card. The workers used the same fold to make a box with no glue.' } },
+      { n: 'Sızmazkap', p: { tr: 'Balık kasası', en: 'Fish crates' }, e: ['h', '#3d6f8c', '#ffffff', '#7fd0ee', '########.#....#..#.gg.#..#gggg#..#gggg#..#.gg.#..######.........'],
+        t: { tr: 'Denemesi basitti: kasaya su doldurup patronun masasına koydular. Masa üç gün kuru kaldı, üretim başladı.', en: 'The test was simple: fill the crate with water and leave it on the boss\'s desk. The desk stayed dry for three days.' } } ] },
+  marti: { y: 1952, f: 'Kaptan Zehra Yelken', h: { tr: 'Fener Rıhtımı', en: 'Lighthouse Quay' }, n: 291, s: { tr: 'Rıhtım bekler, biz geliriz.', en: 'The quay waits, and we arrive.' },
+    t: { tr: 'Zehra Yelken babasından kalan vapuru satmadı, karşı kıyıya sefer koydu. İlk gün üç yolcu ve bir keçi bindi.', en: 'Zehra Yelken kept her father\'s steamer and opened a line across the bay. Three passengers and a goat came on the first day.' }, br: [
+      { n: 'Üçdüdük', p: { tr: 'Yolcu vapuru', en: 'Passenger ferries' }, e: ['p', '#1f3a5a', '#ffffff', '#e5533d', '...gg......##.....####..#.####.#########.######..####...#.##.##.'],
+        t: { tr: 'Kalkıştan önce üç kısa düdük çalınır: biri yolcuya, biri martılara, biri geç kalan Kâmil Bey\'e.', en: 'Three short whistles before leaving: one for passengers, one for the gulls and one for Kâmil, who is always late.' } },
+      { n: 'Gagayük', p: { tr: 'Kuru yük', en: 'Dry cargo' }, e: ['s', '#d9e2e8', '#1f3a5a', '#f0a020', '..###....#####...##.##gg.#####gg######..#####...###......#......'],
+        t: { tr: 'Yük gemilerinin burnu sarıya boyanır. Sis bastığında liman onları gagasından tanır.', en: 'The bows are painted yellow, so the harbour can tell them by the beak even in fog.' } } ] },
+  derinsu: { y: 1964, f: 'Yorgi Kulaç', h: { tr: 'Dalgakıran Ucu', en: 'Breakwater End' }, n: 76, s: { tr: 'Dibi görmeyen dönmez.', en: 'We go down before we go home.' },
+    t: { tr: 'Yorgi Kulaç ipine her kulaçta bir düğüm atardı. Kırkıncı düğümde olta çekilince açık deniz filosu kuruldu.', en: 'Yorgi Kulaç tied a knot at every fathom. A bite at the fortieth knot started the deep sea fleet.' }, br: [
+      { n: 'Kırk Kulaç', p: { tr: 'Açık deniz avı', en: 'Deep sea catch' }, e: ['d', '#0f2a3d', '#7fd0ee', '#ffc94a', '...##......##.....g##.....##......##g.....##....#.##.#...####...'],
+        t: { tr: 'Tekneler ipte kırk düğüm görmeden ağ atmaz. Bu yüzden az çıkar, ama çıkan balık bir tezgâhı doldurur.', en: 'No net goes in before forty knots of line. They land few fish, but one of them fills a stall.' } },
+      { n: 'Gececi', p: { tr: 'Gece avı feneri', en: 'Night fishing lamps' }, e: ['o', '#2a1f4a', '#ffe27a', '#fff6d8', '..####...#....#..######.##gggg####gggg##.######...####...##..##.'],
+        t: { tr: 'İlk fener bir bisiklet farıydı. Yorgi\'nin eşi Eleni pedalı çevirdi, o da istavriti topladı.', en: 'The first lamp came off a bicycle. His wife Eleni pedalled while Yorgi gathered the mackerel.' } } ] },
+  makina: { y: 1973, f: 'Süheyla Çark', h: { tr: 'Atölyeler Arası', en: 'Workshop Row' }, n: 187, s: { tr: 'Ses çıkarıyorsa bize getir.', en: 'If it rattles, bring it to us.' },
+    t: { tr: 'Süheyla Çark limanın ilk kadın motor ustasıydı. Bir hafta bedava tamir yaptı, sonraki yıl herkes sıraya girdi.', en: 'Süheyla Çark was the harbour\'s first woman mechanic. She fixed engines free for a week, and the next year everyone queued.' }, br: [
+      { n: 'Tıkırında', p: { tr: 'Tekne motoru', en: 'Boat engines' }, e: ['h', '#c8451f', '#fff6e6', '#2a2a30', '.##..##..######.##gggg##.#g##g#..#g##g#.##gggg##.######..##..##.'],
+        t: { tr: 'Motor, fincandaki çayı titretmeden çalışırsa satışa çıkar. Süheyla\'nın fincanı atölyede camekânda durur.', en: 'An engine is sold only if it does not shake a cup of tea. Süheyla\'s cup is kept in a glass case.' } },
+      { n: 'Yeditonluk', p: { tr: 'Liman vinci', en: 'Harbour cranes' }, e: ['t', '#ffc42e', '#22242a', '#c8352a', '######..#....#..##...#..#.#..#..#....g..#...ggg.#....g..###.....'],
+        t: { tr: 'Yedi ton dediler, on iki ton kaldırdı. Adını değiştirmediler, çünkü sürpriz hoşlarına gitti.', en: 'They promised seven tons and it lifted twelve. They kept the name because they liked the surprise.' } } ] },
+  ada: { y: 1955, f: 'Mişel Tartan', h: { tr: 'Hal Meydanı', en: 'Market Hall Square' }, n: 154, s: { tr: 'Tartısı doğru, sözü kısa.', en: 'Honest scales, short talk.' },
+    t: { tr: 'Mişel Tartan adadan sandalla zeytin getirirdi. Dönüşte balık götürünce iki kıyının da toptancısı oldu.', en: 'Mişel Tartan rowed olives in from the island. Taking fish back made him wholesaler to both shores.' }, br: [
+      { n: 'Kantarcık', p: { tr: 'Toptan kuru gıda', en: 'Bulk dry goods' }, e: ['r', '#6a3f8f', '#ffe9b0', '#ffc94a', '...##....######..#.##.#.g.g##g.gggg##ggg...##.....####...######.'],
+        t: { tr: 'Dükkânın kantarı 1955\'ten beri aynı. Her sabah önce bir kilo tuzla denenir, sonra kapı açılır.', en: 'The shop scale is the same one from 1955. Every morning it is tested with a kilo of salt before the door opens.' } },
+      { n: 'Zeytinkeçi', p: { tr: 'Ada zeytini ve peyniri', en: 'Island olives and cheese' }, e: ['o', '#7f9a3a', '#fffaf0', '#2f4a1a', '#......###....##.######..#g##g#..######...####....g##g.....##...'],
+        t: { tr: 'Bir keçi çuvalı yırtıp en iyi zeytinleri seçti. O günden beri seçim işini ustalar yapar, keçi etikette kaldı.', en: 'A goat tore a sack open and picked the best olives. People do the picking now, and the goat stayed on the label.' } } ] },
+  mercan: { y: 1988, f: 'Feraye Gezgin', h: { tr: 'Kumsal Yolu', en: 'Beach Road' }, n: 129, s: { tr: 'Gelen misafir, dönen dost.', en: 'Come as a guest, leave as a friend.' },
+    t: { tr: 'Feraye Gezgin otobüsü bozulan bir turist grubunu evinde ağırladı. Ertesi yaz aynı kişiler, yanlarında kırk kişiyle geldi.', en: 'Feraye Gezgin hosted a tour group whose bus broke down. Next summer the same people came back with forty more.' }, br: [
+      { n: 'Turuncu Şemsiye', p: { tr: 'Tekne turu', en: 'Boat tours' }, e: ['o', '#1fa0a8', '#ff8a2a', '#fff6e6', '...##.....####...######.##g##g##...gg......gg......gg.....ggg...'],
+        t: { tr: 'Rehber kalabalıkta kaybolmasın diye turuncu şemsiye taşırdı. Yağmur yağınca şemsiyenin altına on dört kişi sığdı.', en: 'The guide carried an orange umbrella to be seen in crowds. When it rained, fourteen people fitted under it.' } },
+      { n: 'Cumbalıkat', p: { tr: 'Pansiyon', en: 'Guesthouses' }, e: ['b', '#e8b84a', '#7a2a1e', '#8fd0e4', '...##.....####...######.########.#gg#gg..#gg#gg..######..##..##.'],
+        t: { tr: 'Her odanın cumbası denize bakar. Bakmayan tek oda satılmaz, orada Feraye\'nin kedisi yaşar.', en: 'Every room has a bay window over the sea. The one that does not is never let, because Feraye\'s cat lives there.' } } ] }
+};
+function brandIx(o) { var k = (o.ty || '') + (o.k || '') + (o.f || ''), h = 0, i; for (i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return (h >>> 3) % 2; }
+function coBrand(co, i) { return (CO_INFO[co] || CO_INFO.kuzey).br[i | 0]; }
+function brandIn(sh, x, y) {                                          /* 16×16 amblem biçimi */
+  var dx = Math.abs(x - 7.5), dy = Math.abs(y - 7.5);
+  if (sh === 'o') return dx * dx + dy * dy <= 60;
+  if (sh === 'd') return dx + dy * 0.86 <= 9.6;
+  if (sh === 'h') return dx <= 7.5 && dy <= 7.5 && dx + dy * 0.55 <= 8.9;
+  if (sh === 's') return y < 9 ? !(y === 0 && (x === 0 || x === 7 || x === 8 || x === 15)) : dx <= 7.5 - (y - 8) * 0.85;
+  if (sh === 'p') return !(x > 12 && Math.abs(y - 7.5) < (x - 12) * 1.7) && !(y > 13 || y < 2);
+  if (sh === 't') return !(y + x < 4) && !(y + 15 - x < 4) && !((y === 1 || y === 2) && (x === 7 || x === 8));
+  if (sh === 'b') return dx <= 7.5 - (dy > 6 ? 2 : dy > 4 ? 1 : 0);
+  return !(dx > 7 && dy > 7);
+}
+/* i. pikselin rengi ('' = boş); hem arayüz resmi hem palet/kamyonet çizimi buradan okur */
+function brandPx(b, x, y) {
+  var e = b.e, m;
+  if (x < 0 || y < 0 || x > 15 || y > 15 || !brandIn(e[0], x, y)) return '';
+  if (x > 3 && x < 12 && y > 3 && y < 12) { m = e[4][(y - 4) * 8 + x - 4]; if (m === '#') return e[2]; if (m === 'g') return e[3]; }
+  if (!brandIn(e[0], x - 1, y) || !brandIn(e[0], x + 1, y) || !brandIn(e[0], x, y - 1) || !brandIn(e[0], x, y + 1) || x === 0 || y === 0 || x === 15 || y === 15) return '#0f1c28';
+  if (!brandIn(e[0], x, y - 2)) return 'L'; if (!brandIn(e[0], x, y + 2)) return 'D';
+  return e[1];
+}
+var BR_LG = {};
+function brandPic(co, i, cls) {
+  var k = co + (i | 0), b, c, g, x, y, p;
+  if (!BR_LG[k]) {
+    b = coBrand(co, i); c = document.createElement('canvas'); c.width = c.height = 16; g = c.getContext('2d');
+    for (y = 0; y < 16; y++) for (x = 0; x < 16; x++) {
+      p = brandPx(b, x, y); if (!p) continue;
+      g.fillStyle = p === 'L' || p === 'D' ? b.e[1] : p; g.fillRect(x, y, 1, 1);
+      if (p === 'L') { g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(x, y, 1, 1); } else if (p === 'D') { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x, y, 1, 1); }
+    }
+    BR_LG[k] = c.toDataURL();
+  }
+  return '<img class="brl' + (cls ? ' ' + cls : '') + '" alt="" src="' + BR_LG[k] + '">';
+}
+function ofBrands(id) {
+  var I = CO_INFO[id], h = '<div class="knY"><div class="ldh"><b>' + T('ofKun') + '</b><span>' + T('ofSince', { y: I.y }) + '</span></div><p>' + escH(NM(I.t)) + '</p>' +
+    '<div class="stat"><div>' + T('ofFounder') + '<b>' + I.f + '</b></div><div>' + T('ofHq') + '<b>' + NM(I.h) + '</b></div><div>' + T('ofCrew') + '<b>' + T('ofCrewN', { n: I.n }) + '</b></div></div><q>' + escH(NM(I.s)) + '</q></div>';
+  h += '<div class="nday">' + T('ofBrT') + '</div>';
+  I.br.forEach(function (b, i) { h += '<div class="brc" style="border-left-color:' + b.e[1] + '">' + brandPic(id, i, 'xl') + '<div><b>' + escH(b.n) + '</b><small>' + NM(b.p) + '</small><p>' + escH(NM(b.t)) + '</p></div></div>'; });
+  return h;
+}
+function brandTag(co, i) { return '<div class="brt">' + brandPic(co, i) + '<b>' + escH(coBrand(co, i).n) + '</b><span>' + NM(coBrand(co, i).p) + '</span></div>'; }
+function newsBrand(n) { return n.c && n.c.length === 1 && CO_INFO[n.c[0]] ? brandIx({ ty: n.t, f: String(n.d) }) : -1; }
 var CO_LG = {};
 function coLogo(id, cls) {
   if (!CO_LG[id]) {
@@ -11931,8 +12197,8 @@ function coNews(id) { return (M.news || []).filter(function (n) { return n.c && 
 function newsMarks(c) { var o = []; coNews(c.id).forEach(function (n) { var k = c.hist.length - 1 - (M.day - n.d); if (k >= 0) o.push({ k: k, up: n.imp >= 0 }); }); return o; }
 function dayAgo(d) { var n = M.day - d; return n <= 0 ? T('dToday') : n === 1 ? T('dYest') : T('dAgo', { n: n }); }
 function newsRow(n, tap) {
-  return '<div class="newsr' + (tap ? ' tap" data-nc="' + tap : '') + '" style="border-color:' + (n.imp >= 0 ? '#5fd37a' : '#e5533d') + '">' + (tap ? coLogo(tap, 'xs') : '') +
-    '<b>' + escH(n.t) + '</b>' + (tap === undefined ? '' : ' — ' + escH(n.w)) + ' <span class="' + chgCls(n.imp * 100) + '">' + fmtPct(n.imp * 100) + '</span>' + (tap === undefined ? '<small>' + dayAgo(n.d) + '</small>' : '') + '</div>';
+  return '<div class="newsr' + (tap ? ' tap" data-nc="' + tap : '') + '" style="border-color:' + (n.imp >= 0 ? '#5fd37a' : '#e5533d') + '">' + (tap ? coLogo(tap, 'xs') + brandPic(tap, newsBrand(n), 'xs') : '') +
+    '<b>' + escH(n.t) + '</b>' + (tap === undefined ? '' : ' • ' + escH(n.w) + (tap ? ' (' + escH(coBrand(tap, newsBrand(n)).n) + ')' : '')) + ' <span class="' + chgCls(n.imp * 100) + '">' + fmtPct(n.imp * 100) + '</span>' + (tap === undefined ? '<small>' + dayAgo(n.d) + '</small>' : '') + '</div>';
 }
 /* antlaşma bu hızla yetişir mi: kabulden beri verilen mal ÷ geçen süre */
 function ctrPace(a) {
@@ -11956,7 +12222,7 @@ Object.assign(STR.tr, {
   ofSum: 'Teslim {a} • Kaçan {b}', ofUnit: 'tanesi {a}', ofShop: 'tezgâhta {a}', ofTime: 'Süre', ofPay: 'Ödül', ofRelP: 'İlişki', ofReady: 'Depoda hazır', ofHave: 'Depoda {a}/{b}', ofActT: 'SÜREN KONTRATLAR', ofOffT: 'TEKLİFLER',
   ofPfT: 'Portföyün değeri', ofBestS: 'En iyi hissen', ofWorstS: 'En zayıf hissen', ofDivE: 'temettü {v}', ofDay2: 'bugün {v}',
   ofPaper: 'LİMAN BORSASI', ofPaperN: '{d}. gün sayısı', ofLog: 'OFİS DEFTERİ', ofEff: 'Etkisi {p}', ofNewsL: 'ÖNCEKİ HABERLER',
-  ofNext: 'Sıradaki: {n}', ofNextV: '{v} kaldı', ofTop: 'En üst basamaktasın', ofComp: 'Değer neyden oluşuyor', ofPerkT: 'Çalışan avantajlar', ofPerk0: 'Bir şirkette payın %5 olunca ilk avantaj açılır.', ofPrivT: 'İŞLETMELERİN', ofOfferT: 'SATILIK İŞLETME', ofSubsT: 'BAĞLI ORTAKLIKLAR', ofBack: '{n} günde kendini öder', ofGun: 'Bugün', of30: 'Son 30 gün', ofOpen: 'Açılış {a} • dünkü kapanış {b} (kesik çizgi)', ofFacT: 'Fiyatı ne itiyor', ofVolH: 'Çok oynak', ofVolM: 'Oynak', ofVolL: 'Sakin', fac_haber: 'Haber', fac_guven: 'Güven', fac_gelisme: 'Gelişme', fac_talep: 'Talep', fac_likidite: 'Bol hisse'
+  ofNext: 'Sıradaki: {n}', ofNextV: '{v} kaldı', ofTop: 'En üst basamaktasın', ofComp: 'Değer neyden oluşuyor', ofPerkT: 'Çalışan avantajlar', ofPerk0: 'Bir şirkette payın %5 olunca ilk avantaj açılır.', ofPrivT: 'İŞLETMELERİN', ofOfferT: 'SATILIK İŞLETME', ofSubsT: 'BAĞLI ORTAKLIKLAR', ofBack: '{n} günde kendini öder', ofKun: 'Şirketin hikayesi', ofSince: '{y} yılından beri', ofFounder: 'Kurucu', ofHq: 'Merkez', ofCrew: 'Çalışan', ofCrewN: '{n} kişi', ofBrT: 'MARKALARI', ofNewsBr: 'Gözler {b} markasında.', ofGun: 'Bugün', of30: 'Son 30 gün', ofOpen: 'Açılış {a} • dünkü kapanış {b} (kesik çizgi)', ofFacT: 'Fiyatı ne itiyor', ofVolH: 'Çok oynak', ofVolM: 'Oynak', ofVolL: 'Sakin', fac_haber: 'Haber', fac_guven: 'Güven', fac_gelisme: 'Gelişme', fac_talep: 'Talep', fac_likidite: 'Bol hisse'
 });
 Object.assign(STR.en, {
   ofAll: 'All', ofOwn: 'Mine', ofUp: 'Rising', ofDn: 'Falling', ofRdy: 'In depot', ofBest: 'Best paid', ofNo: 'Nothing to show here.',
@@ -11968,7 +12234,7 @@ Object.assign(STR.en, {
   ofSum: 'Delivered {a} • Missed {b}', ofUnit: '{a} each', ofShop: '{a} at the stall', ofTime: 'Time', ofPay: 'Reward', ofRelP: 'Relation', ofReady: 'Ready in depot', ofHave: 'In depot {a}/{b}', ofActT: 'RUNNING CONTRACTS', ofOffT: 'OFFERS',
   ofPfT: 'Portfolio value', ofBestS: 'Your best share', ofWorstS: 'Your weakest share', ofDivE: 'dividend {v}', ofDay2: 'today {v}',
   ofPaper: 'HARBOR EXCHANGE', ofPaperN: 'Day {d} issue', ofLog: 'OFFICE LOG', ofEff: 'Effect {p}', ofNewsL: 'EARLIER NEWS',
-  ofNext: 'Next: {n}', ofNextV: '{v} to go', ofTop: 'You are at the top step', ofComp: 'What your worth is made of', ofPerkT: 'Active perks', ofPerk0: 'The first perk opens at a 5% stake in a company.', ofPrivT: 'YOUR BUSINESSES', ofOfferT: 'BUSINESS FOR SALE', ofSubsT: 'SUBSIDIARIES', ofBack: 'pays back in {n} days', ofGun: 'Today', of30: 'Last 30 days', ofOpen: 'Open {a} • last close {b} (dashed)', ofFacT: 'What moves the price', ofVolH: 'Very jumpy', ofVolM: 'Jumpy', ofVolL: 'Calm', fac_haber: 'News', fac_guven: 'Trust', fac_gelisme: 'Growth', fac_talep: 'Demand', fac_likidite: 'Free shares'
+  ofNext: 'Next: {n}', ofNextV: '{v} to go', ofTop: 'You are at the top step', ofComp: 'What your worth is made of', ofPerkT: 'Active perks', ofPerk0: 'The first perk opens at a 5% stake in a company.', ofPrivT: 'YOUR BUSINESSES', ofOfferT: 'BUSINESS FOR SALE', ofSubsT: 'SUBSIDIARIES', ofBack: 'pays back in {n} days', ofKun: 'Company story', ofSince: 'since {y}', ofFounder: 'Founder', ofHq: 'Head office', ofCrew: 'Crew', ofCrewN: '{n} people', ofBrT: 'BRANDS', ofNewsBr: 'All eyes are on {b}.', ofGun: 'Today', of30: 'Last 30 days', ofOpen: 'Open {a} • last close {b} (dashed)', ofFacT: 'What moves the price', ofVolH: 'Very jumpy', ofVolM: 'Jumpy', ofVolL: 'Calm', fac_haber: 'News', fac_guven: 'Trust', fac_gelisme: 'Growth', fac_talep: 'Demand', fac_likidite: 'Free shares'
 });
 /* her şirketin temsilcisi: adı, işi, kıyafeti ve ağzından düşmeyen sözü (hepsi kurgu) */
 var REP = {
@@ -12056,6 +12322,7 @@ function ofCo() {
   h += '<div class="ldc"><div class="ldh"><b>' + T('ofFacT') + '</b><span>' + T('ofVol' + (volMag(c) >= 0.7 ? 'H' : volMag(c) >= 0.5 ? 'M' : 'L')) + '</span></div>' + ofFac(c) + '</div>';
   var cn = coNews(c.id).slice(0, 3);
   if (cn.length) h += '<div class="cnews">' + cn.map(function (n) { return newsRow(n); }).join('') + '</div>';
+  h += ofBrands(c.id);
   h += '<div class="ldc"><div class="ldh"><b>' + T('ofOwnT') + '</b><span>' + pct(Math.round(ownPct(c) * 1000) / 10) + '</span></div>' + ofLadder(ownPct(c) * 100, [[5, pct(5), NM(d.p5.t)], [15, pct(15), NM(d.p15.t)], [30, pct(30), T('ofP30')], [51, pct(51), T('ofP51', { n: NM(d.ctrl) })], [100, pct(100), T('ofP100')]]) + '</div>';
   h += '<div class="ldc"><div class="ldh"><b>' + T('ofRelT') + '</b><span>' + Math.round(c.rel) + ' • ' + T('relLv')[relLevel(c.rel)] + '</span></div>' + ofLadder(c.rel, [[20, 20, T('ofR20')], [40, 40, T('ofR40')], [60, 60, T('ofR60', { a: fmtPct(5) })], [80, 80, T('ofR80', { b: fmtPct(10) })], [95, 95, T('ofR95', { c: fmtPct(15) })]]) + '</div>';
   h += '<div class="lgrow">';
@@ -12076,7 +12343,7 @@ function ofCtr() {
     a = M.active[i]; c = cst(a.co);
     var tc = a.left >= a.dur * 0.5 ? 'e' : a.left < a.dur * 0.2 ? 'l' : '';
     h += '<div class="ctrc act"><b class="lg">' + coLogo(a.co) + '<span>' + NM(cdef(a.co).n) + '<em>' + NM(ctype(a.ty).n) + '</em></span><u class="tm ' + tc + '">' + mmss(a.left) + '</u></b>' +
-      '<div class="gds">' + FICO(a.f) + '<div>' + prodName(a.k, a.f) + ' <b>' + a.got + '/' + a.need + '</b><div class="pbar2"><i style="width:' + Math.round(a.got / a.need * 100) + '%"></i></div></div><strong>' + money(ctrPay(a)) + '</strong></div>' +
+      brandTag(a.co, brandIx(a)) + '<div class="gds">' + FICO(a.f) + '<div>' + prodName(a.k, a.f) + ' <b>' + a.got + '/' + a.need + '</b><div class="pbar2"><i style="width:' + Math.round(a.got / a.need * 100) + '%"></i></div></div><strong>' + money(ctrPay(a)) + '</strong></div>' +
       '<div class="tbar"><i style="width:' + Math.round(clamp(a.left / a.dur, 0, 1) * 100) + '%" class="' + tc + '"></i></div>' +
       '<small>' + ctrStock(a) + ctrRoad(a) + (tc === 'e' ? ' • ' + T('ctrEarly') : '') + ctrSerTxt(c) + '</small>' + (ctrPace(a) ? '<small>' + ctrPace(a) + '</small>' : '') + '</div>';
   }
@@ -12090,7 +12357,7 @@ function ofCtr() {
   for (i = 0; i < L.length; i++) {
     o = L[i]; c = cst(o.co); var st = ofSt(o), pay = Math.round(o.rew * ctrSerMul(c)), rdy = st >= o.need;
     h += '<div class="ctrc' + (rdy ? ' rdy' : '') + '"><b class="lg">' + coLogo(o.co) + '<span>' + NM(cdef(o.co).n) + '<em>' + NM(ctype(o.ty).n) + ' • ' + ctrRec(c) + '</em></span>' + (rdy ? '<u class="tm e">' + T('ofReady') + '</u>' : '') + '</b>' +
-      '<div class="gds">' + FICO(o.f) + '<div>' + prodName(o.k, o.f) + ' <b>×' + o.need + '</b><em>' + T('ofHave', { a: Math.min(st, o.need), b: o.need }) + '</em></div></div>' +
+      brandTag(o.co, brandIx(o)) + '<div class="gds">' + FICO(o.f) + '<div>' + prodName(o.k, o.f) + ' <b>×' + o.need + '</b><em>' + T('ofHave', { a: Math.min(st, o.need), b: o.need }) + '</em></div></div>' +
       '<div class="stat"><div>' + T('ofTime') + '<b>' + mmss(o.dur) + '</b></div><div>' + T('ofPay') + '<b>' + money(pay) + '</b><small>' + T('ofUnit', { a: fmtDec1(pay / o.need) }) + '</small></div><div>' + T('ofRelP') + '<b class="up">+' + o.rel + '</b><small>' + T('ofShop', { a: fmtDec1(prodValue(o.k, o.f)) }) + '</small></div></div>' +
       (ctrSerTxt(c) ? '<small>' + ctrSerTxt(c).replace(/^ • /, '') + '</small>' : '') +
       '<div class="crow2"><button class="go2" data-o="' + o.id + '">' + T('accept') + ': ' + money(pay) + '</button>' +
@@ -12119,7 +12386,7 @@ function ofPort() {
 function ofNews() {
   if (!M.news.length) return '<div class="empty">' + T('noNews') + '</div>';
   var h = '', i, nd = -1, d0 = M.news[0].d, F = M.news.filter(function (n) { return n.d === d0; }).sort(function (a, b) { return Math.abs(b.imp) - Math.abs(a.imp); })[0], one = F.c && F.c.length === 1 ? F.c[0] : '';
-  h += '<div class="ppr"' + (one ? ' data-nc="' + one + '"' : '') + '><div class="pph"><b>' + T('ofPaper') + '</b><span>' + T('ofPaperN', { d: d0 }) + '</span></div><div class="ppb">' + (one ? coLogo(one, 'xl') : '') + '<div><h3>' + escH(F.t) + '</h3><p>' + escH(F.w) + '</p><em class="' + (F.imp >= 0 ? 'u' : 'd') + '">' + T('ofEff', { p: fmtPct(F.imp * 100) }) + '</em></div>' + (one ? repPic(one) : '') + '</div></div>';
+  h += '<div class="ppr"' + (one ? ' data-nc="' + one + '"' : '') + '><div class="pph"><b>' + T('ofPaper') + '</b><span>' + T('ofPaperN', { d: d0 }) + '</span></div><div class="ppb">' + (one ? coLogo(one, 'xl') : '') + '<div><h3>' + escH(F.t) + '</h3><p>' + escH(F.w) + (one ? '. ' + T('ofNewsBr', { b: '<b>' + escH(coBrand(one, newsBrand(F)).n) + '</b>' }) : '') + '</p><em class="' + (F.imp >= 0 ? 'u' : 'd') + '">' + T('ofEff', { p: fmtPct(F.imp * 100) }) + '</em></div>' + (one ? repPic(one) : '') + '</div></div>';
   for (i = 0; i < Math.min(M.news.length, 18); i++) {
     var nw = M.news[i]; if (nw === F) continue;
     if (nw.d !== nd) { nd = nw.d; h += '<div class="nday">' + dayAgo(nd) + '</div>'; }
@@ -16069,7 +16336,7 @@ var SPEC_CFG = {
   strictGood: 2, strictBad: 0.7, strictRep: 2,   /* cimri: hızlıysa ×2, değilse ×0.7 ve itibar −2 */
   nightMul: 1.5,                   /* gece taksicileri: kapanışta servis */
   recLike: 1.5, recHateDrain: 1.7, /* plakçı: sevdiği müzik / rock */
-  recLikes: ['iskele', 'yesilcam', 'tango', 'arabesk', 'shanty', 'karadeniz', 'zeybek'], recHates: ['rock'],
+  recLikes: ['iskele', 'yesilcam', 'tango', 'arabesk', 'shanty', 'karadeniz', 'zeybek', 'bozlak', 'vapur', 'dalga'], recHates: ['rock', 'vardiya'],
   fcastNet: 0.05,                  /* kaptan: ertesi gün ağlar */
   souvCash: 600,                   /* gurbetçi: verilecek süs kalmadıysa para */
   inspLostOk: 0.15, inspCash: 450, inspRep: 2, inspFine: 300   /* müfettiş: kaçan oranı, ödül, ceza */
@@ -16110,7 +16377,7 @@ function specArrive(cu) {
   var sp = specById(cu.spec); if (!sp || !sp.mech) return;
   if (sp.mech === 'horon') {
     horonT = SPEC_CFG.horonSec; toast(T('mxHoron'));
-    var kd = -1; for (var i = 0; i < SONGS.length; i++) if (SONGS[i].style === 'karadeniz') kd = i;
+    var kd = -1, hs = day.n % 2 ? 'karadeniz' : 'dalga'; for (var i = 0; i < SONGS.length; i++) if (SONGS[i].style === hs) kd = i;   /* v2.31: gün aşırı Dalga Horonu */
     if (kd >= 0 && music.on && music.si !== kd) { horonPrev = music.si; musicPlay(music.mode, kd); }
   } else if (sp.mech === 'live') { liveT = SPEC_CFG.liveSec; toast(T('mxLive')); }
   else if (sp.mech === 'records') {

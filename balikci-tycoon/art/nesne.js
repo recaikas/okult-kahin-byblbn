@@ -1926,21 +1926,25 @@ HKA.drawOffice = function () {
 };
 
 /* v2.29.3: antlaşma paleti (amblemli levha, biriken sandık) ve borsa tahtası */
+function brOf(co) { var q = String(co).split('|'); return gf('coBrand')(q[0], +q[1] || 0); }
+function marka(b, br, X, Y) { var i, p, f = gf('brandPx'); for (i = 0; i < 256; i++) { p = f(br, i % 16, i >> 4); if (p) b.set(X + i % 16, Y + (i >> 4), p === 'L' ? shd(br.e[1], 40) : p === 'D' ? shd(br.e[1], -36) : p); } }
+function marka8(b, br, X, Y) { var i, m = br.e[4]; b.rect(X, Y, 10, 10, '#0f1c28'); b.rect(X + 1, Y + 1, 8, 8, br.e[1]); for (i = 0; i < 64; i++) if (m[i] !== '.') b.set(X + 1 + i % 8, Y + 1 + (i >> 3), m[i] === 'g' ? br.e[3] : br.e[2]); }   /* kamyonetin kapağında */
+function damga(b, br, X, Y) { b.rect(X, Y, 4, 3, br.e[1]); b.rect(X + 1, Y + 1, 2, 1, br.e[2]); }      /* sandık üstünde marka etiketi */
 HKA.drawCtrPal = function (x, y, co, n, al, z) {
   var K0 = G().K, sh = gf('shadow'); if (al > 0.9 && !(z > 3 && z < 5)) sh(x, y, 0.42);
   at(spr('ctrpal|' + co + '|' + n + '|' + K0, 0, 0, function (b) {
     for (var k = 0; k < 3; k++) box(b, -0.24, -0.2 + k * 0.16, 0.48, 0.08, 0, 1, '#8a5a33', '#5d3c1c', '#6f4526');
     box(b, -0.26, -0.22, 0.52, 0.44, 1, 2, woodT(), '#7a4e2a', '#9a6a3d');
     for (k = 0; k < n; k++) crateK(b, -0.11 + (k % 2) * 0.22, -0.09 + (k % 4 > 1 ? 0.2 : 0), 2 + Math.floor(k / 4) * 4, k % 3 === 1 ? '#c9a15e' : k % 3 ? '#b0824a' : '#a8793e');
-    var X = R(fx(-0.26, 0.24)), Y = R(fy(-0.26, 0.24, 0)), m = gv('CO_LOGO')[co] || '', i; b.rect(X, Y - 14, 2, 14, '#4a2f1c');
-    b.rect(X - 6, Y - 28, 14, 14, '#0a1a27'); b.rect(X - 5, Y - 27, 12, 12, gf('cdef')(co).col); b.rect(X - 5, Y - 27, 12, 1, shd(gf('cdef')(co).col, 40));
-    for (i = 0; i < 100; i++) if (m[i] && m[i] !== '.') b.set(X - 4 + i % 10, Y - 26 + Math.floor(i / 10), m[i] === 'g' ? '#ffd24a' : '#fffaf0');
+    var X = R(fx(-0.26, 0.24)), Y = R(fy(-0.26, 0.24, 0)), br = brOf(co); b.rect(X, Y - 14, 2, 14, '#4a2f1c');
+    marka(b, br, X - 7, Y - 29);                       /* v2.31: levhada malın markası */
+    for (k = 0; k < Math.min(n, 2); k++) damga(b, br, R(fx(-0.11 + k * 0.22, 0.02)) - 1, R(fy(-0.11 + k * 0.22, 0.02, 4)) - 1);
     b.outline(0.55);
   }), x, y, z || 0, al);
 };
 /* şirketin kamyoneti (kuzeye gider: arkası ve sağ yanı görünür); kasa kapağı paletin önünde durur */
 HKA.drawCtrTruck = function (x, y, co, full, al) {
-  var K0 = G().K, col = gf('cdef')(co).col;
+  var K0 = G().K, col = gf('cdef')(String(co).split('|')[0]).col;
   gf('shadow')(x, y, 0.85);
   at(spr('kamyon|' + co + '|' + K0, 0, 0, function (b) {
     [[-0.4, -0.5], [-0.4, 0.5]].forEach(function (w) { box(b, w[0], w[1] - 0.14, 0.12, 0.28, 0, 5, '#22242a', '#15161a', '#1c1e24'); });
@@ -1954,6 +1958,7 @@ HKA.drawCtrTruck = function (x, y, co, full, al) {
   if (full) HKA.drawCtrPal(x, y + 0.32, co, 6, al, 4);
   at(spr('kamyonk|' + co + '|' + K0, 0, 0, function (b) {
     box(b, 0.3, -0.18, 0.06, 0.98, 4, 8.5, shd(col, 30), shd(col, -20), col); box(b, -0.36, 0.76, 0.72, 0.06, 4, 8.5, shd(col, 30), shd(col, -24), col);
+    marka8(b, brOf(co), R(fx(0, 0.82)) - 5, R(fy(0, 0.82, 8.5)) - 1);
     pr(b, -0.3, 0.82, 5, 0, 0, 2, 1.5, '#ff5a4a'); pr(b, 0.24, 0.82, 5, 0, 0, 2, 1.5, '#ff5a4a');
     b.outline(0.55);
   }), x, y, 0, al);
