@@ -8,7 +8,7 @@ const { chromium, openGame, richCove, sleep } = require('./store/tools/scene');
   await richCove(p, 6);
   const R = await p.evaluate(async () => {
     window.HK_PER_OFF = 0; BT.day.t = BT.DAY_LEN * 0.45; document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden'));
-    const o = { total: BT.per.total(), israel: BT.per.C.some(c => /srail/i.test(c.n.tr + c.n.en)) };
+    const o = { total: BT.per.total(), nc: BT.per.C.length, nl: BT.per.L.length, israel: BT.per.C.some(c => /srail/i.test(c.n.tr + c.n.en)) };
     /* her görünüşü sırayla müşterilere giydir (iki çizim modunda da hatasız çizilsin) */
     const cus = BT.customers; o.cust = cus.length;
     for (let li = 0; li < BT.per.L.length; li++) { cus.forEach((cu, i) => { cu.spec = null; cu.per = [(li + i) % BT.per.C.length, li]; cu.hiT = 0; }); await new Promise(r => setTimeout(r, 120)); }
@@ -20,7 +20,7 @@ const { chromium, openGame, richCove, sleep } = require('./store/tools/scene');
   if (process.env.SC) await p.screenshot({ path: process.env.SC + '/yolcu.png' });
   await p.evaluate(() => { document.querySelector('#visSeg button[data-v="0"]') && 0; });
   await b.close();
-  const ok = R.total === 1089 && !R.israel && R.cust > 0 && R.count > 0 && R.saved === R.count && R.loaded === '{"tr.gezgin":1}' && !errs.length;
+  const ok = R.total === R.nc * R.nl && !R.israel && R.cust > 0 && R.count > 0 && R.saved === R.count && R.loaded === '{"tr.gezgin":1}' && !errs.length;
   console.log(JSON.stringify({ R, YOLCU_OK: ok, errs }));
   process.exit(ok ? 0 : 1);
 })();
