@@ -11409,40 +11409,40 @@ var SEC = {
 };
 /* §3 kurgusal şirket evreni + §9 perkler + §18.1 başlangıç değerleri */
 var COMPANIES = [
-  { id: 'kuzey', n: { tr: 'Kuzey Ağları A.Ş.', en: 'North Nets Co.' }, sec: 'fleet', risk: 72, price: 32, fl: 0.60, div: 0.25, col: '#2f6f9e',
+  { id: 'kuzey', n: { tr: 'Ayva Ağları A.Ş.', en: 'Quince Nets Inc.' }, sec: 'fleet', risk: 72, price: 32, fl: 0.60, div: 0.25, col: '#2f6f9e',
     p5: { k: 'netstock', v: 1, t: { tr: 'Ağ stok +1', en: 'Net stock +1' } }, p15: { k: 'netrate', v: 0.08, t: { tr: 'Ağ üretimi +%8', en: 'Net output +8%' } },
     ctrl: { tr: 'Filo İskelesi', en: 'Fleet Pier' } },
-  { id: 'mavihat', n: { tr: 'MaviHat Lojistik', en: 'BlueLine Logistics' }, sec: 'log', risk: 38, price: 48, fl: 0.55, div: 0.30, col: '#3f8fbf',
+  { id: 'mavihat', n: { tr: 'Koca Irmak Lojistik', en: 'Big River Logistics' }, sec: 'log', risk: 38, price: 48, fl: 0.55, div: 0.30, col: '#3f8fbf',
     p5: { k: 'wspeed', v: 0.05, t: { tr: 'Personel taşıma +%5', en: 'Staff speed +5%' } }, p15: { k: 'ctrslot', v: 1, t: { tr: 'Toplu teslim slotu +1', en: 'Bulk slot +1' } },
     ctrl: { tr: 'Yükleme Koridoru', en: 'Loading Corridor' } },
-  { id: 'buzmar', n: { tr: 'BuzMar Soğuk Zincir', en: 'IceMar Cold Chain' }, sec: 'cold', risk: 30, price: 42, fl: 0.50, div: 0.35, col: '#58b7c9',
+  { id: 'buzmar', n: { tr: 'Sırköpük Soğuk Zincir', en: 'Secret Fizz Cold Chain' }, sec: 'cold', risk: 30, price: 42, fl: 0.50, div: 0.35, col: '#58b7c9',
     p5: { k: 'stock', v: 10, t: { tr: 'Depo kapasitesi +10', en: 'Storage +10' } }, p15: { k: 'upcost', v: 0.10, t: { tr: 'Yükseltme -%10', en: 'Upgrades -10%' } },
     ctrl: { tr: 'Merkezi Depo', en: 'Central Depot' } },
-  { id: 'okyanus', n: { tr: 'Okyanus Gıda', en: 'Ocean Foods' }, sec: 'proc', risk: 58, price: 65, fl: 0.55, div: 0.25, col: '#d98455',
+  { id: 'okyanus', n: { tr: 'Bosfor Ton', en: 'Bosfor Tuna' }, sec: 'proc', risk: 58, price: 65, fl: 0.55, div: 0.25, col: '#d98455',
     p5: { k: 'procspeed', v: 0.05, t: { tr: 'İşleme hızı +%5', en: 'Processing +5%' } }, p15: { k: 'value', v: 0.08, t: { tr: 'İşlenmiş ürün +%8', en: 'Processed value +8%' } },
     ctrl: { tr: 'İşleme Tesisi', en: 'Processing Plant' } },
-  { id: 'tersane', n: { tr: 'Tersane 47', en: 'Shipyard 47' }, sec: 'yard', risk: 70, price: 95, fl: 0.40, div: 0.20, col: '#b8763a',
+  { id: 'tersane', n: { tr: 'Teslim Tersanesi', en: 'Teslim Shipyard' }, sec: 'yard', risk: 70, price: 95, fl: 0.40, div: 0.20, col: '#b8763a',
     p5: { k: 'upcost', v: 0.05, t: { tr: 'Yükseltme -%5', en: 'Upgrades -5%' } }, p15: { k: 'rate', v: 0.06, t: { tr: 'Ağ + işleme +%6', en: 'Nets + cutting +6%' } },
     ctrl: { tr: 'Büyük Tersane', en: 'Grand Shipyard' } },
-  { id: 'kiyi', n: { tr: 'Kıyı Sofrası', en: 'Shore Table' }, sec: 'resto', risk: 50, price: 38, fl: 0.65, div: 0.30, col: '#c8553d',
+  { id: 'kiyi', n: { tr: 'Memduh\'s', en: 'Memduh\'s' }, sec: 'resto', risk: 50, price: 38, fl: 0.65, div: 0.30, col: '#2f7f78',
     p5: { k: 'custval', v: 0.03, t: { tr: 'Müşteri harcaması +%3', en: 'Customer spend +3%' } }, p15: { k: 'premium', v: 0.08, t: { tr: 'Premium müşteri +%8', en: 'Premium customers +8%' } },
     ctrl: { tr: 'Restoran Meydanı', en: 'Restaurant Square' } },
-  { id: 'atlas', n: { tr: 'Atlas Ambalaj', en: 'Atlas Packaging' }, sec: 'pack', risk: 32, price: 28, fl: 0.60, div: 0.30, col: '#8a7f5c',
+  { id: 'atlas', n: { tr: 'KUTÜ Ambalaj', en: 'KUTÜ Packaging' }, sec: 'pack', risk: 32, price: 28, fl: 0.60, div: 0.30, col: '#8a7f5c',
     p5: { k: 'ctrcap', v: 5, t: { tr: 'Kontrat teslim kapasitesi +5', en: 'Contract capacity +5' } }, p15: { k: 'ctrmul', v: 0.05, t: { tr: 'Hacimli kontrat +%5', en: 'Bulk contracts +5%' } },
     ctrl: { tr: 'Paketleme Merkezi', en: 'Packaging Center' } },
-  { id: 'marti', n: { tr: 'Martı Denizcilik', en: 'Gull Maritime' }, sec: 'marine', risk: 60, price: 72, fl: 0.50, div: 0.25, col: '#5f7f9c',
+  { id: 'marti', n: { tr: 'Kanat Deniz Yolları', en: 'Kanat Sea Lines' }, sec: 'marine', risk: 60, price: 72, fl: 0.50, div: 0.25, col: '#5f7f9c',
     p5: { k: 'flow', v: 0.05, t: { tr: 'Müşteri akışı +%5', en: 'Customer flow +5%' } }, p15: { k: 'ctrslot', v: 1, t: { tr: 'Gemi kontrat slotu +1', en: 'Ship contract slot +1' } },
     ctrl: { tr: 'Derin Su Rıhtımı', en: 'Deepwater Quay' } },
-  { id: 'derinsu', n: { tr: 'DerinSu Avcılık', en: 'DeepBlue Fishing' }, sec: 'deep', risk: 85, price: 120, fl: 0.35, div: 0.15, col: '#1f4e6b',
+  { id: 'derinsu', n: { tr: 'Bulgur Derin Arama', en: 'Bulgur Deep Search' }, sec: 'deep', risk: 85, price: 120, fl: 0.35, div: 0.15, col: '#1f4e6b',
     p5: { k: 'rare', v: 0.03, t: { tr: 'Nadir av şansı +%3', en: 'Rare catch +3%' } }, p15: { k: 'netrate', v: 0.10, t: { tr: 'Açık deniz ağları +%10', en: 'Deep sea nets +10%' } },
     ctrl: { tr: 'Açık Deniz Üssü', en: 'Deep Sea Base' } },
-  { id: 'makina', n: { tr: 'Liman Makina', en: 'Port Machinery' }, sec: 'mach', risk: 48, price: 54, fl: 0.50, div: 0.25, col: '#8d8156',
+  { id: 'makina', n: { tr: 'Pencere Makina', en: 'Window Machinery' }, sec: 'mach', risk: 48, price: 54, fl: 0.50, div: 0.25, col: '#8d8156',
     p5: { k: 'upcost', v: 0.04, t: { tr: 'Mekanik yükseltme -%4', en: 'Mech upgrades -4%' } }, p15: { k: 'upcost', v: 0.08, t: { tr: 'İstasyon yükseltme -%8', en: 'Station upgrades -8%' } },
     ctrl: { tr: 'Bakım Atölyesi', en: 'Maintenance Shop' } },
-  { id: 'ada', n: { tr: 'Ada Pazarlama', en: 'Isle Trading' }, sec: 'whole', risk: 52, price: 44, fl: 0.60, div: 0.30, col: '#7b5ea7',
+  { id: 'ada', n: { tr: 'Üç Harf Toptan', en: 'Three Letter Wholesale' }, sec: 'whole', risk: 52, price: 44, fl: 0.60, div: 0.30, col: '#7b5ea7',
     p5: { k: 'flow', v: 0.05, t: { tr: 'Toptan müşteri +%5', en: 'Wholesale customers +5%' } }, p15: { k: 'ctrmul', v: 0.06, t: { tr: 'Büyük alıcı siparişleri', en: 'Big buyer orders' } },
     ctrl: { tr: 'Toptan Balık Hali', en: 'Wholesale Hall' } },
-  { id: 'mercan', n: { tr: 'Mercan Turizm', en: 'Coral Tourism' }, sec: 'tour', risk: 68, price: 80, fl: 0.45, div: 0.20, col: '#d4a029',
+  { id: 'mercan', n: { tr: 'Son Oda Turizm', en: 'Last Room Travel' }, sec: 'tour', risk: 68, price: 80, fl: 0.45, div: 0.20, col: '#d4a029',
     p5: { k: 'vip', v: 0.03, t: { tr: 'VIP müşteri +%3', en: 'VIP customers +3%' } }, p15: { k: 'custval', v: 0.06, t: { tr: 'Kruvaziyer dalgası +%6', en: 'Cruise wave +6%' } },
     ctrl: { tr: 'Turistik İskele', en: 'Tourist Pier' } }
 ];
@@ -12042,99 +12042,99 @@ function stockSvg(hist, w, h, avg, big, marks, len) {   /* len: gün dolmadıysa
 }
 /* v2.29.3 — ŞİRKET AMBLEMLERİ: 10×10 piksel motif (# beyaz, g altın), zemin şirketin rengi. Bir kez çizilip resme çevrilir. */
 var CO_LOGO = {
-  kuzey: '#..#..#..#.##.##.##..##.##.##.#..#..#..##..#..#..#.##.##.##..##.##.##.#..#..#..#.#.#..#.#...##..##..',
-  mavihat: '..........######....######....######.##.######.#.#######.#############.gg...gg...gg...gg............',
-  buzmar: '....##.....#..##..#...#.##.#.....####...####################...####.....#.##.#...#..##..#.....##....',
-  okyanus: '.............####..#.######.###g#######.#########.#g#######..######.##...####..#..........gggggggggg',
-  tersane: '...####......#..#......####.......##.....########.....##....#...##...###..##..##.########....####...',
-  kiyi: '#.#....##.#.#....##.#.#....##.###....##..#.....##..#......#..#......#..#......#..#......#...........',
-  atlas: '...........########.#..####..##...gg...#####gg#####...gg...##...gg...##........###########..........',
-  marti: '..........##......##.##....##...##..##.....####.......##........gg..............##..##..##..##..##..',
-  derinsu: '....##........##.....#..##..#..#..##..#..########.....##........##....#.#.##.#.#.#.#..#.#...........',
-  makina: '....##.....#.####.#...######...###..###.###....######....###.###..###...######...#.####.#.....##....',
-  ada: '..##.##....#######..#..###..#....#g##......#..#......#........##........##.......######...gggggggggg',
-  mercan: '....#.......#####....#######..#########.#.#.#.#.#.....#.........#...g.....#..ggg....#...g.gggggggggg'
+  kuzey: '...##.##......##......gg#ggg...gg#gg#gg..g#gg#ggg..#gg#gg#g..gg#gg#gg..g#gg#ggg...gg#ggg.....g..g...',
+  mavihat: '..######....#gg#g#....#gg#g#....######.............##...##..#..#.#..#.....#....#.##...##..#..##...##',
+  buzmar: '....##........##.......####.g....####.....######....#gggg#g...#gggg#....######....######.....####...',
+  okyanus: '..######...########..#......#..#.##.#.#..#####..#..#.##.#.#..#......#..########...gggggg............',
+  tersane: '......gg.......gg.......gggg........gg.......g....#.......###########.########...######.............',
+  kiyi: '..######...########..#.####.#...........gggggggggg.########....####.############.########...........',
+  atlas: '##.........#.........#.######..#.#gg###..#.#gg###..#.######..#.######..########.....................',
+  marti: '.........#.......###.....#####...######..#######.....#####...####........##.....gggggggggg..........',
+  derinsu: '..####.....#....#...#.g..g.#..#.gggg.#..#.g..g.#...#....#.....#####.........##........##.........##.',
+  makina: '..######...#......#.#..gggg..##.g....g.##.g....g.##.g....g.##.g....g.##..gggg..#.#......#...######..',
+  ada: '.......###.......#g#.......###....###.......#g#.......###....###.......#g#.......###................',
+  mercan: '..###......#...#....#..g..#...#..g..#....#...#......###........#.........###.......#.........###....'
 };
 
 /* =========================================================
    v2.31 — ŞİRKET KÜNYELERİ VE MARKALAR
-   12 şirket, 24 marka; hepsi uydurma. Amblem 16×16: biçim (o yuvarlak, r köşeli, s kalkan, d baklava, h altıgen, p flama, t etiket, b fıçı),
+   12 şirket, 24 marka; hepsi tanıdık şirket huylarının parodisi. Gerçek ad, logo, slogan ya da kurucu adı yok; şirket kimlikleri (id) eskisiyle aynı. Amblem 16×16: biçim (o yuvarlak, r köşeli, s kalkan, d baklava, h altıgen, p flama, t etiket, b fıçı),
    zemin, çizgi (#), vurgu (g) ve 8×8 motif. Şirket sayfası, kontrat, haber, palet ve kamyonet aynı amblemi kullanır.
    Marka kayda yazılmaz: antlaşmanın malından bulunur, eski kayıtlar etkilenmez.
    ========================================================= */
 var CO_INFO = {
-  kuzey: { y: 1958, f: 'Hurşit Dalyan', h: { tr: 'Sis İskelesi', en: 'Mist Pier' }, n: 214, s: { tr: 'Düğümü bizden, balığı denizden.', en: 'We tie the knot, the sea brings the fish.' },
-    t: { tr: 'Hurşit Dalyan ilk ağını evinin bahçesinde, iki ceviz ağacının arasına gerip ördü. Bugün kırk teknelik filo aynı düğümü atıyor.', en: 'Hurşit Dalyan knotted his first net between two walnut trees in his garden. A fleet of forty boats still uses the same knot.' }, br: [
-      { n: 'Sıkıdüğüm', p: { tr: 'Ağ ve halat', en: 'Nets and rope' }, e: ['r', '#1f4f78', '#f4efe0', '#ffc94a', '##....##.##..##...####....#gg#....#gg#....####...##..##.##....##'],
-        t: { tr: 'Hurşit\'in kızı Nazlı 1974\'te ıslanınca sıkışan bir ip denedi. Balıkçılar "bu düğüm açılmıyor" diye söylenince adı da belli oldu.', en: 'In 1974 his daughter Nazlı tried a rope that tightens when wet. Fishermen grumbled that the knot would not open, and the name stuck.' } },
-      { n: 'Şamandır', p: { tr: 'Şamandıra ve mantar', en: 'Buoys and floats' }, e: ['o', '#d8452e', '#fff6e6', '#1f3a5a', '...##......##.....####...gggggg..######..gggggg...####..#..##..#'],
-        t: { tr: 'Bir fırtınada kaybolan ağları bulmak için boyanan turuncu kabaklarla başladı. İlk yıl 300 kabak boyandı, kabak kalmayınca plastiğe geçildi.', en: 'It began with gourds painted orange to find nets lost in a storm. After 300 gourds the village ran out, so they moved to plastic.' } } ] },
-  mavihat: { y: 1983, f: 'Sadiye Yolaç', h: { tr: 'Liman Kavşağı', en: 'Port Junction' }, n: 168, s: { tr: 'Geç kalan bizden değildir.', en: 'If it is late, it is not ours.' },
-    t: { tr: 'Sadiye Yolaç tek minibüsle köylere gazete taşırdı. Dönüşte boş gelmemek için balık kasası almaya başladı, minibüs bir yılda filoya döndü.', en: 'Sadiye Yolaç carried newspapers to villages in one minibus. She filled the empty way back with fish crates, and within a year it was a fleet.' }, br: [
-      { n: 'Vardıbile', p: { tr: 'Aynı gün teslimat', en: 'Same-day delivery' }, e: ['p', '#ffc42e', '#16324a', '#d8452e', '...#####gg.##g##...##g##ggg#####...##g##gg.##g##...#####........'],
-        t: { tr: 'Adını bir müşteriden aldı: "Yola çıktı mı?" sorusuna depocu "vardı bile" dedi. O paket hâlâ duvarda çerçeveli duruyor.', en: 'A customer asked if the parcel had left. "Already there," said the clerk. That parcel still hangs framed on the wall.' } },
-      { n: 'Koliköy', p: { tr: 'Köy teslim noktaları', en: 'Village pick-up points' }, e: ['h', '#3f8fbf', '#f8f4ea', '#a8743a', '...##.....####...######.########.gggggg..gg##gg..gg##gg..gggggg.'],
-        t: { tr: 'Kargo dağa çıkamayınca muhtarın kahvesi teslim noktası oldu. Şimdi 62 köyde aynı mavi kapı var.', en: 'When trucks could not climb the mountain, the village coffee house took the parcels. Now 62 villages have the same blue door.' } } ] },
-  buzmar: { y: 1967, f: 'Kirkor Buzcu', h: { tr: 'Eski Buzhane', en: 'Old Ice House' }, n: 97, s: { tr: 'Soğuk başlar, taze biter.', en: 'Starts cold, ends fresh.' },
-    t: { tr: 'Kirkor Buzcu yayladan samana sarıp kar indirir, limanda satardı. Elektrik gelince karı bıraktı, samanı duvar yalıtımı yaptı.', en: 'Kirkor Buzcu brought snow down from the highlands wrapped in straw. When electricity came he dropped the snow and kept the straw for insulation.' }, br: [
-      { n: 'Buzdede', p: { tr: 'Kalıp buz', en: 'Block ice' }, e: ['s', '#2f9ab8', '#ffffff', '#bfeef8', '..####..##gggg###.g##g.#########.######.#.####.#..####.....##...'],
-        t: { tr: 'Kalıbın üstündeki sakallı dede Kirkor\'un babasıdır; kışın sakalı gerçekten donardı. Kalıplar hâlâ 12 kilo, ne eksik ne fazla.', en: 'The bearded man on the block is Kirkor\'s father, whose beard really froze in winter. The blocks still weigh exactly 12 kilos.' } },
-      { n: 'Ayazkutu', p: { tr: 'Soğuk taşıma kutusu', en: 'Cold boxes' }, e: ['d', '#1d3f66', '#9fe0f0', '#ffffff', '...gg....#.gg.#...#gg#..gggggggggggggggg..#gg#...#.gg.#....gg...'],
-        t: { tr: 'İlk örnek bir düğüne dondurma yetiştirmek için yapıldı. Dondurma dört saat dayandı, gelinle damat ortak oldu.', en: 'The first one was built to get ice cream to a wedding. It lasted four hours, and the couple became partners.' } } ] },
-  okyanus: { y: 1976, f: 'Leylifer Tuzcu', h: { tr: 'Sanayi Yolu', en: 'Factory Road' }, n: 326, s: { tr: 'Kılçığını biz ayıklarız.', en: 'We take care of the bones.' },
-    t: { tr: 'Leylifer Tuzcu komşularının hamsisini ücretsiz ayıklardı. Kuyruk kapıyı geçince küçük bir tezgâh kurdu, tezgâh da fabrikaya dönüştü.', en: 'Leylifer Tuzcu used to clean her neighbours\' anchovies for free. When the queue passed the gate she set up a table, and the table became a factory.' }, br: [
-      { n: 'Pulsuz', p: { tr: 'Temiz fileto', en: 'Clean fillets' }, e: ['o', '#e0793a', '#fff6e6', '#5a2a1a', '..........###..#.#####.##g#########.######.#####.#..###..#......'],
-        t: { tr: 'Hattın sonunda hep aynı kural vardır: tek pul bulan işçiye o gün çay bedava. Çay parası yılda iki bardağı geçmiyor.', en: 'One rule on the line: whoever finds a single scale drinks free tea that day. It costs about two glasses a year.' } },
-      { n: 'Fıçıbaşı', p: { tr: 'Tuzlu hamsi', en: 'Salted anchovy' }, e: ['b', '#8a4a24', '#ffe0a0', '#d8452e', '.######.########gggggggg##.##.####.##.##gggggggg########.######.'],
-        t: { tr: 'Tarif bir fıçının kapağına kazınmıştı. Fıçı yanınca Leylifer kapağı kurtardı, tuzu da ezberinden ölçtü.', en: 'The recipe was carved on a barrel lid. When the barrel burned, Leylifer saved the lid and measured the salt from memory.' } } ] },
-  tersane: { y: 1947, f: 'Hamza Omurgacı', h: { tr: 'Kızak Mahallesi', en: 'Slipway Quarter' }, n: 142, s: { tr: '47 yılından beri yüzüyor.', en: 'Afloat since 47.' },
-    t: { tr: 'Adını kurulduğu yıldan alır. İlk teknesi bir kapı, iki masa ve komşunun çitinden yapıldı; çitin parası ancak on yıl sonra ödendi.', en: 'Named after its founding year. The first boat used a door, two tables and a neighbour\'s fence, which was paid for ten years later.' }, br: [
-      { n: 'Omurga 47', p: { tr: 'Ahşap tekne', en: 'Wooden boats' }, e: ['s', '#7a4420', '#ffdf9a', '#4fb0d8', '...#.......##......###.....####.....#...########.######.gggggggg'],
-        t: { tr: 'Her tekneye bir kestane omurga ve ustanın gizli imzası konur. İmzayı bulan sahibine ilk bakım bedava.', en: 'Every boat gets a chestnut keel and the builder\'s hidden signature. Owners who find it get the first service free.' } },
-      { n: 'Çifteçapa', p: { tr: 'Tekne boyası', en: 'Boat paint' }, e: ['r', '#176b5f', '#ffffff', '#ffc94a', '.#....#.###..###.#....#..#.gg.#.##.gg.####.gg.##.######...#..#..'],
-        t: { tr: 'Hamza\'nın yeğeni Perihan, midyenin tutmadığı yeşil boyayı 1971\'de buldu. Limandaki yeşil teknelerin sebebi budur.', en: 'In 1971 his niece Perihan mixed a green paint that mussels will not grip. That is why so many boats here are green.' } } ] },
-  kiyi: { y: 1991, f: 'Despina Kıyıcı', h: { tr: 'Sahil Caddesi', en: 'Shore Street' }, n: 203, s: { tr: 'Sofra kurulur, dert unutulur.', en: 'Set the table, forget the trouble.' },
-    t: { tr: 'Despina Kıyıcı üç masayla açtı. Dördüncü masayı bir müşteri evinden getirdi, o masa hâlâ hiç kiralanmaz.', en: 'Despina Kıyıcı opened with three tables. A customer brought the fourth from home, and that one is never booked.' }, br: [
-      { n: 'Tavabaşı', p: { tr: 'Balık ekmek büfesi', en: 'Fish sandwich kiosks' }, e: ['o', '#c8352a', '#1a1210', '#ffc94a', '.####...######..##gg##..#gggg#..##gg##...######....#.###.......#'],
-        t: { tr: 'Büfe önce maç çıkışlarında açıldı. Tava kapağına vurulan üç tıkırtı "yeni parti hazır" demektir.', en: 'The kiosk first opened after football matches. Three taps on the pan lid still mean a new batch is ready.' } },
-      { n: 'Defne Masa', p: { tr: 'Akşam lokantaları', en: 'Evening restaurants' }, e: ['t', '#2f6b3a', '#f4efe0', '#b8e08a', '....gg....ggg....ggg.g...g.ggg....ggg.....g.gg...#.......#......'],
-        t: { tr: 'Her masada bir defne dalı durur. Dallar, Despina\'nın açılış günü sokağa kendi diktiği on iki ağaçtan toplanır.', en: 'Each table has a bay branch, picked from the twelve trees Despina planted on the street on opening day.' } } ] },
-  atlas: { y: 1969, f: 'Vartan Katlar', h: { tr: 'Depolar Sokağı', en: 'Warehouse Lane' }, n: 118, s: { tr: 'İyi kutu iki kere açılır.', en: 'A good box opens twice.' },
-    t: { tr: 'Vartan Katlar ayakkabı kutusu katlardı. Bir balıkçı kutusunu ödünç alıp geri getirmeyince balık kutusu işine girdi.', en: 'Vartan Katlar folded shoe boxes. When a fisherman borrowed one and never returned it, he moved into fish boxes.' }, br: [
-      { n: 'Kutukuş', p: { tr: 'Katlanır karton kutu', en: 'Folding cartons' }, e: ['r', '#c9a15e', '#3a2614', '#fff6e6', '#......###...##.####.#..#######..gg###...ggg#......##......#....'],
-        t: { tr: 'Vartan\'ın torunu Arda artan kartondan kuş katlardı. Kuşu gören ustalar aynı kıvrımla yapıştırıcısız kutu yaptı.', en: 'His grandson Arda folded birds from spare card. The workers used the same fold to make a box with no glue.' } },
-      { n: 'Sızmazkap', p: { tr: 'Balık kasası', en: 'Fish crates' }, e: ['h', '#3d6f8c', '#ffffff', '#7fd0ee', '########.#....#..#.gg.#..#gggg#..#gggg#..#.gg.#..######.........'],
-        t: { tr: 'Denemesi basitti: kasaya su doldurup patronun masasına koydular. Masa üç gün kuru kaldı, üretim başladı.', en: 'The test was simple: fill the crate with water and leave it on the boss\'s desk. The desk stayed dry for three days.' } } ] },
-  marti: { y: 1952, f: 'Kaptan Zehra Yelken', h: { tr: 'Fener Rıhtımı', en: 'Lighthouse Quay' }, n: 291, s: { tr: 'Rıhtım bekler, biz geliriz.', en: 'The quay waits, and we arrive.' },
-    t: { tr: 'Zehra Yelken babasından kalan vapuru satmadı, karşı kıyıya sefer koydu. İlk gün üç yolcu ve bir keçi bindi.', en: 'Zehra Yelken kept her father\'s steamer and opened a line across the bay. Three passengers and a goat came on the first day.' }, br: [
-      { n: 'Üçdüdük', p: { tr: 'Yolcu vapuru', en: 'Passenger ferries' }, e: ['p', '#1f3a5a', '#ffffff', '#e5533d', '...gg......##.....####..#.####.#########.######..####...#.##.##.'],
-        t: { tr: 'Kalkıştan önce üç kısa düdük çalınır: biri yolcuya, biri martılara, biri geç kalan Kâmil Bey\'e.', en: 'Three short whistles before leaving: one for passengers, one for the gulls and one for Kâmil, who is always late.' } },
-      { n: 'Gagayük', p: { tr: 'Kuru yük', en: 'Dry cargo' }, e: ['s', '#d9e2e8', '#1f3a5a', '#f0a020', '..###....#####...##.##gg.#####gg######..#####...###......#......'],
-        t: { tr: 'Yük gemilerinin burnu sarıya boyanır. Sis bastığında liman onları gagasından tanır.', en: 'The bows are painted yellow, so the harbour can tell them by the beak even in fog.' } } ] },
-  derinsu: { y: 1964, f: 'Yorgi Kulaç', h: { tr: 'Dalgakıran Ucu', en: 'Breakwater End' }, n: 76, s: { tr: 'Dibi görmeyen dönmez.', en: 'We go down before we go home.' },
-    t: { tr: 'Yorgi Kulaç ipine her kulaçta bir düğüm atardı. Kırkıncı düğümde olta çekilince açık deniz filosu kuruldu.', en: 'Yorgi Kulaç tied a knot at every fathom. A bite at the fortieth knot started the deep sea fleet.' }, br: [
-      { n: 'Kırk Kulaç', p: { tr: 'Açık deniz avı', en: 'Deep sea catch' }, e: ['d', '#0f2a3d', '#7fd0ee', '#ffc94a', '...##......##.....g##.....##......##g.....##....#.##.#...####...'],
-        t: { tr: 'Tekneler ipte kırk düğüm görmeden ağ atmaz. Bu yüzden az çıkar, ama çıkan balık bir tezgâhı doldurur.', en: 'No net goes in before forty knots of line. They land few fish, but one of them fills a stall.' } },
-      { n: 'Gececi', p: { tr: 'Gece avı feneri', en: 'Night fishing lamps' }, e: ['o', '#2a1f4a', '#ffe27a', '#fff6d8', '..####...#....#..######.##gggg####gggg##.######...####...##..##.'],
-        t: { tr: 'İlk fener bir bisiklet farıydı. Yorgi\'nin eşi Eleni pedalı çevirdi, o da istavriti topladı.', en: 'The first lamp came off a bicycle. His wife Eleni pedalled while Yorgi gathered the mackerel.' } } ] },
-  makina: { y: 1973, f: 'Süheyla Çark', h: { tr: 'Atölyeler Arası', en: 'Workshop Row' }, n: 187, s: { tr: 'Ses çıkarıyorsa bize getir.', en: 'If it rattles, bring it to us.' },
-    t: { tr: 'Süheyla Çark limanın ilk kadın motor ustasıydı. Bir hafta bedava tamir yaptı, sonraki yıl herkes sıraya girdi.', en: 'Süheyla Çark was the harbour\'s first woman mechanic. She fixed engines free for a week, and the next year everyone queued.' }, br: [
-      { n: 'Tıkırında', p: { tr: 'Tekne motoru', en: 'Boat engines' }, e: ['h', '#c8451f', '#fff6e6', '#2a2a30', '.##..##..######.##gggg##.#g##g#..#g##g#.##gggg##.######..##..##.'],
-        t: { tr: 'Motor, fincandaki çayı titretmeden çalışırsa satışa çıkar. Süheyla\'nın fincanı atölyede camekânda durur.', en: 'An engine is sold only if it does not shake a cup of tea. Süheyla\'s cup is kept in a glass case.' } },
-      { n: 'Yeditonluk', p: { tr: 'Liman vinci', en: 'Harbour cranes' }, e: ['t', '#ffc42e', '#22242a', '#c8352a', '######..#....#..##...#..#.#..#..#....g..#...ggg.#....g..###.....'],
-        t: { tr: 'Yedi ton dediler, on iki ton kaldırdı. Adını değiştirmediler, çünkü sürpriz hoşlarına gitti.', en: 'They promised seven tons and it lifted twelve. They kept the name because they liked the surprise.' } } ] },
-  ada: { y: 1955, f: 'Mişel Tartan', h: { tr: 'Hal Meydanı', en: 'Market Hall Square' }, n: 154, s: { tr: 'Tartısı doğru, sözü kısa.', en: 'Honest scales, short talk.' },
-    t: { tr: 'Mişel Tartan adadan sandalla zeytin getirirdi. Dönüşte balık götürünce iki kıyının da toptancısı oldu.', en: 'Mişel Tartan rowed olives in from the island. Taking fish back made him wholesaler to both shores.' }, br: [
-      { n: 'Kantarcık', p: { tr: 'Toptan kuru gıda', en: 'Bulk dry goods' }, e: ['r', '#6a3f8f', '#ffe9b0', '#ffc94a', '...##....######..#.##.#.g.g##g.gggg##ggg...##.....####...######.'],
-        t: { tr: 'Dükkânın kantarı 1955\'ten beri aynı. Her sabah önce bir kilo tuzla denenir, sonra kapı açılır.', en: 'The shop scale is the same one from 1955. Every morning it is tested with a kilo of salt before the door opens.' } },
-      { n: 'Zeytinkeçi', p: { tr: 'Ada zeytini ve peyniri', en: 'Island olives and cheese' }, e: ['o', '#7f9a3a', '#fffaf0', '#2f4a1a', '#......###....##.######..#g##g#..######...####....g##g.....##...'],
-        t: { tr: 'Bir keçi çuvalı yırtıp en iyi zeytinleri seçti. O günden beri seçim işini ustalar yapar, keçi etikette kaldı.', en: 'A goat tore a sack open and picked the best olives. People do the picking now, and the goat stayed on the label.' } } ] },
-  mercan: { y: 1988, f: 'Feraye Gezgin', h: { tr: 'Kumsal Yolu', en: 'Beach Road' }, n: 129, s: { tr: 'Gelen misafir, dönen dost.', en: 'Come as a guest, leave as a friend.' },
-    t: { tr: 'Feraye Gezgin otobüsü bozulan bir turist grubunu evinde ağırladı. Ertesi yaz aynı kişiler, yanlarında kırk kişiyle geldi.', en: 'Feraye Gezgin hosted a tour group whose bus broke down. Next summer the same people came back with forty more.' }, br: [
-      { n: 'Turuncu Şemsiye', p: { tr: 'Tekne turu', en: 'Boat tours' }, e: ['o', '#1fa0a8', '#ff8a2a', '#fff6e6', '...##.....####...######.##g##g##...gg......gg......gg.....ggg...'],
-        t: { tr: 'Rehber kalabalıkta kaybolmasın diye turuncu şemsiye taşırdı. Yağmur yağınca şemsiyenin altına on dört kişi sığdı.', en: 'The guide carried an orange umbrella to be seen in crowds. When it rained, fourteen people fitted under it.' } },
-      { n: 'Cumbalıkat', p: { tr: 'Pansiyon', en: 'Guesthouses' }, e: ['b', '#e8b84a', '#7a2a1e', '#8fd0e4', '...##.....####...######.########.#gg#gg..#gg#gg..######..##..##.'],
-        t: { tr: 'Her odanın cumbası denize bakar. Bakmayan tek oda satılmaz, orada Feraye\'nin kedisi yaşar.', en: 'Every room has a bay window over the sea. The one that does not is never let, because Feraye\'s cat lives there.' } } ] }
+  kuzey: { y: 1984, f: 'Selim İşbilir', h: { tr: 'Halka Bina', en: 'The Round Office' }, n: 214, s: { tr: 'Aynı ağ, bu sefer mavisi.', en: 'Same net, now in blue.' },
+    t: { tr: 'Her eylül aynı ağın yenisini çıkarır, limanda geceden kuyruk olur. Ağın ipi kutudan çıkmaz, ayrıca satılır.', en: 'Every September it launches the same net again and people queue overnight. The rope is not in the box, it is sold separately.' }, br: [
+      { n: 'ayvaAğ Pro', p: { tr: 'Ağ', en: 'Nets' }, e: ['r', '#e9e4d8', '#2a2a30', '#8fa3b0', '.####...#g#g#...##g#g#..#g#g##...####.#......#.#......#........#'],
+        t: { tr: 'Geçen yılkinden bir milim ince. Köşesi yuvarlak diye balığın daha mutlu yakalandığı söylenir.', en: 'One millimetre thinner than last year. They say the round corners make fish happier to be caught.' } },
+      { n: 'ayvaKova', p: { tr: 'Uzaktaki kova', en: 'Remote bucket' }, e: ['o', '#5b8fc9', '#ffffff', '#cfe4f7', '..gg.g...gggggg.########.######..#....#..######...####..........'],
+        t: { tr: 'Balığını uzakta bir kovada saklar. Kova hep dolu görünür, yer açmak için her ay küçük bir ücret ödenir.', en: 'Keeps your fish in a bucket far away. It always says it is full, and a little more room costs a little every month.' } } ] },
+  mavihat: { y: 1994, f: 'Cevdet Kolibaşı', h: { tr: 'Garaj', en: 'The Garage' }, n: 868, s: { tr: 'Aklından geçti, kapında.', en: 'You thought it, it is here.' },
+    t: { tr: 'Cevdet Bey garajda kitap satarak başladı, şimdi olta da satıyor, vapur da. Hafta sonları kendi roketine binip on dakikada geri geliyor.', en: 'Cevdet started by selling books from a garage. Now he sells hooks and steamships, and at weekends he rides his own rocket for ten minutes.' }, br: [
+      { n: 'Irmak Ayrıcalık', p: { tr: 'Üyelik', en: 'Membership' }, e: ['h', '#1c4e63', '#ffd98f', '#7fd0ee', '#..##..###.##.##################.........gg..gg.g..gg..g........'],
+        t: { tr: 'Kargo bedava olsun diye yılda bir para verilir. Sonra o para boşa gitmesin diye üç kova daha alınır.', en: 'You pay once a year so delivery is free. Then you buy three more buckets so the fee is not wasted.' } },
+      { n: 'Kapgel', p: { tr: 'On dakikada teslimat', en: 'Ten-minute delivery' }, e: ['p', '#2f9a5a', '#ffffff', '#ffd24a', '....##.......#..gggg.#..gggg.##.########.##..##..##..##.........'],
+        t: { tr: 'On dakikada gelir, dokuz dakikası zili aramakla geçer. Kurye her seferinde "abi aşağıdayım" der.', en: 'Comes in ten minutes, nine of them spent looking for the bell. The rider always calls to say he is downstairs.' } } ] },
+  buzmar: { y: 1967, f: 'Eczacı Cemal', h: { tr: 'Kilitli Oda', en: 'The Locked Room' }, n: 97, s: { tr: 'Buz gibi iç, sorma ne var.', en: 'Drink it cold, do not ask.' },
+    t: { tr: 'Formülü iki kişi bilir, o ikisi aynı kayığa binmez. Kış reklamlarında bir kutup ayısı oynar, kaşesini balıkla alır.', en: 'Two people know the recipe and they never share a boat. A polar bear stars in the winter adverts and is paid in fish.' }, br: [
+      { n: 'Sırköpük', p: { tr: 'Gizli formüllü gazoz', en: 'Secret recipe soda' }, e: ['s', '#0f6e6a', '#e8fff8', '#0a2f30', '..####...######..##gg##..##gg##..###g##..###g##..######...####..'],
+        t: { tr: 'Formül kasada, kasa denizde, anahtar eczacının torununda. Torun anahtarı geçen yıl akvaryuma düşürdü.', en: 'The recipe is in a safe, the safe is in the sea and the key was with a grandson who dropped it in an aquarium.' } },
+      { n: 'Mavi Manda', p: { tr: 'Enerji içeceği', en: 'Energy drink' }, e: ['o', '#dfe6ea', '#2f5fa8', '#e8a020', '#......###....##.######..#g##g#...####....#gg#....####.....##...'],
+        t: { tr: 'İçen uçmaz, kutunun altında küçük harfle yazar. Yine de uçurtma, kayık ve kızak yarışlarının hepsinde afişi vardır.', en: 'It does not make you fly, says the small print. Still, its banner hangs at every kite, boat and sledge race.' } } ] },
+  okyanus: { y: 1984, f: 'Nihat Halkalı', h: { tr: 'Fabrika Yolu', en: 'Factory Road' }, n: 326, s: { tr: 'Aç, kaşıkla, otur.', en: 'Open, spoon, sit.' },
+    t: { tr: 'Öğrenci evlerinin yarısını tek başına doyurur. Dolapta tek kutu kaldıysa ay sonu gelmiş demektir.', en: 'Feeds half the student flats on its own. When one can is left in the cupboard, it must be the end of the month.' }, br: [
+      { n: 'Bosfor Klasik', p: { tr: 'Ton balığı konservesi', en: 'Canned tuna' }, e: ['b', '#c9a23a', '#1f3f66', '#ffffff', '..####...######...####..........##..##.##g#####.##..##..........'],
+        t: { tr: 'Ton, mısır, makarna: ay sonunun resmî üçlüsü. Halkasını düzgün çeken kişi evin ustası sayılır.', en: 'Tuna, corn, pasta: the official end-of-month trio. Whoever pulls the ring cleanly is the head of the house.' } },
+      { n: 'Üçdakka Erişte', p: { tr: 'Hazır erişte', en: 'Instant noodles' }, e: ['d', '#d8582e', '#fff2d0', '#ffe08a', '..g..g...g..g.....g..g..#########g#g#g##.######...####..........'],
+        t: { tr: 'Üç dakikada olur, bir dakikada biter, gece ikide yine canın çeker. Suyunu herkes biraz fazla koyar.', en: 'Ready in three minutes, gone in one and craved again at 2 am. Everyone adds a little too much water.' } } ] },
+  tersane: { y: 2003, f: 'İlyas Göklü', h: { tr: 'Şarj İskelesi', en: 'Charging Pier' }, n: 142, s: { tr: 'Seneye kendi gidecek.', en: 'Next year it drives itself.' },
+    t: { tr: 'İlyas Bey, kendi giden kayık seneye hazır diyor. Bunu her sene, gece üçte, limanın duyuru duvarına yazıyor.', en: 'İlyas says the self-sailing boat is coming next year. He writes it every year, at 3 am, on the harbour notice wall.' }, br: [
+      { n: 'Model Kayık', p: { tr: 'Elektrikli kayık', en: 'Electric boats' }, e: ['r', '#4a5560', '#ffffff', '#ffd24a', '...g......gg.....gggg......gg......g...#########.######.........'],
+        t: { tr: 'Kapı kolu gömülüdür, binmek için önce düşünmek gerekir. Son güncellemeyle kornası keçi sesi çıkarıyor.', en: 'The door handle is hidden, so boarding takes some thought. After the last update the horn sounds like a goat.' } },
+      { n: 'Yıldızkayık', p: { tr: 'Roket kayık', en: 'Rocket boats' }, e: ['t', '#1a2448', '#f4f4f8', '#ff9a3a', '...##.....####....#gg#....#gg#....####...######..#.gg.#....gg...'],
+        t: { tr: 'Göğe çıkar, iskeleye dik iner. İlk yedisi denize indi, İlyas Bey buna "harika bilgi" dedi.', en: 'It flies up and lands upright on the pier. The first seven landed in the sea, which İlyas called excellent data.' } } ] },
+  kiyi: { y: 1955, f: 'Memduh Susamlı', h: { tr: 'Her Köşe Başı', en: 'Every Corner' }, n: 950, s: { tr: 'Her limanda aynı tat.', en: 'Same taste in every port.' },
+    t: { tr: 'Dünyanın her limanında aynı ekmeği aynı boyda keser. Dondurma makinesi bozuk, ustası yarın geliyor. Hep yarın.', en: 'It cuts the same bun to the same size in every port on earth. The ice cream machine is broken. The repairman comes tomorrow, always tomorrow.' }, br: [
+      { n: 'Hamsi Menü', p: { tr: 'Balık burger', en: 'Fish burgers' }, e: ['o', '#7a3f8f', '#ffdf9a', '#8fd05a', '..####...######.########gggggggg.##.##.#########.######.........'],
+        t: { tr: '"Büyük boy olsun mu?" diye sorarlar, kimse hayır diyemez. Çocuk menüsündeki oyuncak kayık menüden uzun yaşar.', en: 'They ask if you want it large and nobody can say no. The toy boat in the kids menu outlives the menu.' } },
+      { n: 'Yanlış İsim', p: { tr: 'Kahve', en: 'Coffee' }, e: ['t', '#6a4630', '#fff6e6', '#c8553d', '.######.########.#gggg#..####g#..##gg##..######..##gg##...####..'],
+        t: { tr: 'Bardağa adını yazarlar ama hiç tutturamazlar. Hurşit "Kurşun" oldu, Nazlı "Nasıl". En küçük boyun adı büyük.', en: 'They write your name on the cup and never get it right. Hurşit became Horseshoe and Nazlı became Nasal. The smallest size is called large.' } } ] },
+  atlas: { y: 1969, f: 'Sven Vidasöken', h: { tr: 'Sarı Oklar Yolu', en: 'Follow The Arrows' }, n: 118, s: { tr: 'Taşı, kur, tartış.', en: 'Carry it, build it, argue.' },
+    t: { tr: 'Kutu düz gelir, onu kutu yapan sensin. İçinden hep bir vida artar. Çıkışı bulmak için bütün mağazayı gezersin.', en: 'The box arrives flat and you make it a box. One screw is always left over. To find the exit you must walk the whole shop.' }, br: [
+      { n: 'HAMSÖ', p: { tr: 'Düz gelen sandık', en: 'Flat-pack crates' }, e: ['r', '#c98a3a', '#ffffff', '#5a2f14', '..g..g...........######.#......##......##......#.######.........'],
+        t: { tr: 'Kılavuzunda yazı yok, gülümseyen bir adam var. Üç saat sonra adam hâlâ gülümser, sen gülümsemezsin.', en: 'The manual has no words, only a smiling man. Three hours later he is still smiling and you are not.' } },
+      { n: 'Ninekap', p: { tr: 'Saklama kabı', en: 'Food boxes' }, e: ['h', '#c85a86', '#fff0f6', '#ffd24a', '##........###........###.........######..#....#..#....#...####..'],
+        t: { tr: 'Her evde kırk kap, otuz yedi kapak vardır, hiçbiri birbirine uymaz. Komşuya giden kap geri gelmez.', en: 'Every home has forty boxes and thirty-seven lids, and none of them match. A box lent to a neighbour never returns.' } } ] },
+  marti: { y: 1952, f: 'Kaptan Zehra Yelken', h: { tr: 'Büyük İskele', en: 'Grand Pier' }, n: 291, s: { tr: 'Nereye? Oraya da gideriz.', en: 'Where to? We go there too.' },
+    t: { tr: 'En çok limana uğrayan şirket olmakla övünür. On beş dakikalık seferde bile aşçı şapkalı görevli sıcak yemek dağıtır.', en: 'Proud to call at more ports than anyone. Even on a fifteen-minute crossing, a steward in a chef hat serves a hot meal.' }, br: [
+      { n: 'Kanat Güverte', p: { tr: 'Yolcu vapuru', en: 'Passenger ferries' }, e: ['p', '#8a2f4a', '#ffffff', '#ffd98f', '..##.##...#####....###............g##...########.######.........'],
+        t: { tr: 'Güvenlik filminde her yıl başka bir ünlü oynar. Yolcular can yeleğini değil, filmin devamını sorar.', en: 'A different star plays in the safety film each year. Passengers ask for the sequel, not the life vest.' } },
+      { n: 'Ucuzkatır', p: { tr: 'Ucuz sefer', en: 'Low-cost trips' }, e: ['s', '#e8a83a', '#4a2f1c', '#ffffff', '.#...#...##..##...####....#g##....####.....####....#gg#.....##..'],
+        t: { tr: 'Bilet bir simit parası. Koltuk ayrı, çanta ayrı, su ayrı. Manzara şimdilik bedava.', en: 'The ticket costs a simit. The seat is extra, the bag is extra, the water is extra. The view is free for now.' } } ] },
+  derinsu: { y: 1998, f: 'Nadir Arayan', h: { tr: 'Bilgi Çukuru', en: 'The Data Pit' }, n: 176, s: { tr: 'Aradığın bu muydu?', en: 'Was this what you were after?' },
+    t: { tr: 'Denizde ne ararsan bulur, aramadığını da önerir. Bir kere çizme sorarsın, üç ay her dalgada çizme görürsün.', en: 'Finds anything you look for in the sea and suggests things you did not. Ask about boots once and you see boots on every wave for three months.' }, br: [
+      { n: 'Bulgur Harita', p: { tr: 'Deniz haritası', en: 'Sea maps' }, e: ['d', '#2f7a4a', '#fff6e6', '#e8b83a', '..####...######..##gg##..##gg##..######...####.....##......##...'],
+        t: { tr: 'Kestirme diye kayalığa götürür, sonra sakince yeniden hesaplar. Yine de yolu herkes ona sorar.', en: 'Its shortcut leads to the rocks, then it calmly works out a new route. Everyone still asks it the way.' } },
+      { n: 'ÇeneBaz', p: { tr: 'Konuşan sonar', en: 'Talking sonar' }, e: ['r', '#3a3f58', '#c8f0dc', '#2a2f44', '.######.##########g##g##########.######...##.....##.....#.......'],
+        t: { tr: 'Her soruya güzel cümlelerle cevap verir. Arada istavrite hamsi der, düzeltince "çok haklısın" diye söze başlar.', en: 'It answers everything in lovely sentences. Now and then it calls a mackerel an anchovy, then says you are absolutely right.' } } ] },
+  makina: { y: 1975, f: 'Bilal Kapılı', h: { tr: 'Güncelleme Sokağı', en: 'Update Street' }, n: 187, s: { tr: 'Kapatıp aç, düzelir.', en: 'Turn it off and on again.' },
+    t: { tr: 'Motoru tam ağ çekerken "güncelleniyor, kapatma" yazar. Yüzde 99\'da beklerken çay demlenir, içilir, bardak yıkanır.', en: 'Its engine says "updating, do not switch off" just as you haul the net. At 99 percent there is time to brew tea, drink it and wash the glass.' }, br: [
+      { n: 'Pencere Motor', p: { tr: 'Tekne motoru', en: 'Boat engines' }, e: ['h', '#3a5fa0', '#ffffff', '#8fe08a', '..####...#....#.#......##ggggg.##......#.#....#...####..........'],
+        t: { tr: 'Ekranı mavi olunca kaptan denize bakar, o da mavidir. Kapatıp açınca hiçbir şey olmamış gibi çalışır.', en: 'When the screen turns blue the captain looks at the sea, which is also blue. Off and on again, and all is forgotten.' } },
+      { n: 'Takoz 33', p: { tr: 'Kırılmaz telsiz', en: 'Unbreakable radio' }, e: ['r', '#2f4a5a', '#d8e4ea', '#9fd06a', '...#......####....#gg#....#gg#....####....#.##....##.#....####..'],
+        t: { tr: 'Vapurdan düştü, iskele çatladı. Şarjı bir hafta gider, içindeki yılan oyununu dede de torun da oynar.', en: 'It fell off a ferry and cracked the pier. The battery lasts a week, and three generations play its snake game.' } } ] },
+  ada: { y: 1995, f: 'Kadir Ucuzcu', h: { tr: 'Her Mahalle', en: 'Every Street' }, n: 954, s: { tr: 'Poşet ister misin?', en: 'Would you like a bag?' },
+    t: { tr: 'Kasadaki kişi aynı anda raf dizer, kapı açar, ekmek pişirir. Peynir almaya girersin, elinde matkapla çıkarsın.', en: 'The person at the till also stacks shelves, opens the door and bakes the bread. You go in for cheese and come out with a drill.' }, br: [
+      { n: 'Cuma Rafı', p: { tr: 'Haftanın sürprizi', en: 'Surprise of the week' }, e: ['t', '#d8b23a', '#2a2a30', '#c8352a', '..###.....#..gg.########.........##..#...##.###.########........'],
+        t: { tr: 'Şişme bot, kaynak maskesi ve yoğurt yan yana durur. Kapı açılmadan sıraya giren amcalar rafı ezbere bilir.', en: 'An inflatable boat, a welding mask and yoghurt share one shelf. The uncles waiting at the door know it by heart.' } },
+      { n: 'Sepetköy', p: { tr: 'İnternet pazarı', en: 'Online bazaar' }, e: ['o', '#5a3a8a', '#fff0d8', '#ff8aa0', '.g....g...g..g..#########.#..#.#########.#.##.#..######.........'],
+        t: { tr: 'Fiyatı düşsün diye ürün sepette bekletilir, ürün de seni bekler. En üst yorum hep "anneme aldım, çok beğendi".', en: 'You leave things in the basket until the price drops, and they wait for you too. The top review is always "bought it for my mum, she loved it".' } } ] },
+  mercan: { y: 1996, f: 'Feraye Gezgin', h: { tr: 'Valiz Durağı', en: 'Suitcase Stop' }, n: 129, s: { tr: 'Bakıyorlar, acele et.', en: 'They are looking, hurry.' },
+    t: { tr: 'Feraye Hanım her şeyi son dakikada yapar. Valizini vapur kalkarken kapatır, müşterisini de öyle heyecanlandırır.', en: 'Feraye does everything at the last minute. She shuts her suitcase as the ferry leaves and likes her guests to feel the same thrill.' }, br: [
+      { n: 'Son Oda', p: { tr: 'Otel bulucu', en: 'Hotel finder' }, e: ['d', '#1f5f8a', '#ffffff', '#ff9a3a', '..####...#....#.#..g...##..g...##..ggg.#.#....#...####..........'],
+        t: { tr: 'Sayfasında yanıp sönen bir saat vardır. Saat durunca bir şey olmaz, ama sen çoktan yer ayırtmışsındır.', en: 'A clock blinks on its page. Nothing happens when it stops, but by then you have already booked.' } },
+      { n: 'Yengemin Evi', p: { tr: 'Ev pansiyonu', en: 'Home stays' }, e: ['h', '#e0785a', '#fff6e6', '#7a2a1e', '...##.....####...######.########.#gg###..#gg#g#..#gg###.........'],
+        t: { tr: 'Kahvaltıyı kendin yapar, çarşafı kendin toplar, çöpü de atarsın. Yine de "evimiz gibi" diye beş yıldız verirsin.', en: 'You make the breakfast, strip the bed and take out the rubbish. Then you give five stars because it felt like home.' } } ] }
 };
 function brandIx(o) { var k = (o.ty || '') + (o.k || '') + (o.f || ''), h = 0, i; for (i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return (h >>> 3) % 2; }
 function coBrand(co, i) { return (CO_INFO[co] || CO_INFO.kuzey).br[i | 0]; }
@@ -12238,18 +12238,18 @@ Object.assign(STR.en, {
 });
 /* her şirketin temsilcisi: adı, işi, kıyafeti ve ağzından düşmeyen sözü (hepsi kurgu) */
 var REP = {
-  kuzey:   { n: 'Rıfkı', r: { tr: 'Filo müdürü', en: 'Fleet manager' }, o: { cap: '#0f2a3d', beard: true, coat: '#2f6f9e', coat2: '#4a8fc0', skin: 1, hair: '#c8c8c2' }, s: { tr: 'Ağ denizde, akıl karada olacak.', en: 'Nets at sea, wits on shore.' } },
-  mavihat: { n: 'Sevda', r: { tr: 'Sefer planlayıcı', en: 'Route planner' }, o: { bas: 'kulaklik', elC: '#ffc94a', coat: '#3f8fbf', coat2: '#6fb4dc', hairStyle: 2, skin: 0, hair: '#4a2a1a' }, s: { tr: 'Yük beklemez, yol bekler.', en: 'Cargo never waits, roads do.' } },
-  buzmar:  { n: 'Nejat', r: { tr: 'Soğuk oda şefi', en: 'Cold room chief' }, o: { beanie: '#e8f4f8', knit: '#58b7c9', coat: '#58b7c9', coat2: '#8ad4e2', must: true, skin: 0, hair: '#2a1c12' }, s: { tr: 'Zincir kırılmasın, balık bozulmasın.', en: 'Keep the chain cold, keep the fish fresh.' } },
-  okyanus: { n: 'Leman', r: { tr: 'Üretim müdürü', en: 'Production manager' }, o: { coat: '#f4f8fa', coat2: '#dce8ee', glasses: true, hairStyle: 6, skin: 1, hair: '#1a1210' }, s: { tr: 'Temiz fileto, temiz hesap.', en: 'Clean fillets, clean books.' } },
-  tersane: { n: 'Hamit', r: { tr: 'Tersane ustabaşı', en: 'Shipyard foreman' }, o: { bas: 'kask', elC: '#ffc42e', coat: '#b8763a', coat2: '#d89a5a', must: true, skin: 2, hair: '#1a1210', hairStyle: 0 }, s: { tr: 'İyi tekne acele sevmez.', en: 'A good boat hates a rush.' } },
-  kiyi:    { n: 'Rana', r: { tr: 'Mutfak şefi', en: 'Head chef' }, o: { chefHat: true, coat: '#f8f4ea', coat2: '#e8dcc8', apron: '#c8553d', hairStyle: 2, skin: 0, hair: '#8a3a1c' }, s: { tr: 'Balık tazeyse tarif kısadır.', en: 'Fresh fish needs a short recipe.' } },
-  atlas:   { n: 'Cemil', r: { tr: 'Paketleme şefi', en: 'Packing chief' }, o: { cap: '#8a7f5c', apron: '#c9a15e', coat: '#6a6246', coat2: '#8a7f5c', must: true, skin: 1, hair: '#3a2a1c' }, s: { tr: 'İyi paket yolda belli olur.', en: 'A good box shows on the road.' } },
-  marti:   { n: 'Melis', r: { tr: 'Gemi kaptanı', en: 'Ship captain' }, o: { cap: '#f4f0e6', coat: '#1f3a5a', coat2: '#f4f0e6', hairStyle: 2, skin: 2, hair: '#1a1210' }, s: { tr: 'Rüzgâr değişir, rota değişmez.', en: 'Winds change, the course does not.' } },
-  derinsu: { n: 'Orhun', r: { tr: 'Açık deniz reisi', en: 'Deep sea skipper' }, o: { beanie: '#1f4e6b', knit: '#e8dcc0', coat: '#1f4e6b', coat2: '#3a7a9e', beard: true, skin: 2, hair: '#5a4a3a' }, s: { tr: 'Derine inmeyen büyük balık görmez.', en: 'No deep water, no big fish.' } },
-  makina:  { n: 'Tülin', r: { tr: 'Başmühendis', en: 'Chief engineer' }, o: { headband: '#e8762a', coat: '#8d8156', coat2: '#b0a47a', glasses: true, hairStyle: 6, skin: 0, hair: '#5a2a1a' }, s: { tr: 'Yağlanan çark ses çıkarmaz.', en: 'An oiled gear makes no noise.' } },
-  ada:     { n: 'Vahap', r: { tr: 'Toptancı', en: 'Wholesaler' }, o: { fez: '#8a1e28', vest: '#7b5ea7', coat: '#f0e6d0', coat2: '#d8c8a8', must: true, belly: 1, skin: 1, hair: '#2a1c12' }, s: { tr: 'Çok alan az öder, az alan çok konuşur.', en: 'Buy a lot, pay less. Buy little, talk more.' } },
-  mercan:  { n: 'Bahar', r: { tr: 'Turizm müdürü', en: 'Tourism manager' }, o: { sunHat: '#f4e8c8', shades: true, coat: '#d4a029', coat2: '#f0c860', hairStyle: 2, skin: 1, hair: '#6a3a1c' }, s: { tr: 'Misafir manzaraya gelir, balığa döner.', en: 'Guests come for the view and return for the fish.' } }
+  kuzey:   { n: 'Rıfkı', r: { tr: 'Filo müdürü', en: 'Fleet manager' }, o: { cap: '#0f2a3d', beard: true, coat: '#2f6f9e', coat2: '#4a8fc0', skin: 1, hair: '#c8c8c2' }, s: { tr: 'Yenisi eylülde. Eskisi de yenisi gibi.', en: 'The new one is out in September. So was the old one.' } },
+  mavihat: { n: 'Sevda', r: { tr: 'Sefer planlayıcı', en: 'Route planner' }, o: { bas: 'kulaklik', elC: '#ffc94a', coat: '#3f8fbf', coat2: '#6fb4dc', hairStyle: 2, skin: 0, hair: '#4a2a1a' }, s: { tr: 'Siparişini gördük. Vermeden önce.', en: 'We saw your order. Before you placed it.' } },
+  buzmar:  { n: 'Nejat', r: { tr: 'Soğuk oda şefi', en: 'Cold room chief' }, o: { beanie: '#e8f4f8', knit: '#58b7c9', coat: '#58b7c9', coat2: '#8ad4e2', must: true, skin: 0, hair: '#2a1c12' }, s: { tr: 'Formülü sorma, buzunu getirdim.', en: 'Do not ask the recipe. Here is your ice.' } },
+  okyanus: { n: 'Leman', r: { tr: 'Üretim müdürü', en: 'Production manager' }, o: { coat: '#f4f8fa', coat2: '#dce8ee', glasses: true, hairStyle: 6, skin: 1, hair: '#1a1210' }, s: { tr: 'Bir kutu ton, bir kutu dert çözer.', en: 'One can of tuna solves one can of trouble.' } },
+  tersane: { n: 'Hamit', r: { tr: 'Tersane ustabaşı', en: 'Shipyard foreman' }, o: { bas: 'kask', elC: '#ffc42e', coat: '#b8763a', coat2: '#d89a5a', must: true, skin: 2, hair: '#1a1210', hairStyle: 0 }, s: { tr: 'Teslim tarihi mi? Seneye konuşalım.', en: 'Delivery date? Let us talk next year.' } },
+  kiyi:    { n: 'Rana', r: { tr: 'Mutfak şefi', en: 'Head chef' }, o: { chefHat: true, coat: '#f8f4ea', coat2: '#e8dcc8', apron: '#c8553d', hairStyle: 2, skin: 0, hair: '#8a3a1c' }, s: { tr: 'Yanına patates ister misin?', en: 'Do you want fries with that?' } },
+  atlas:   { n: 'Cemil', r: { tr: 'Paketleme şefi', en: 'Packing chief' }, o: { cap: '#8a7f5c', apron: '#c9a15e', coat: '#6a6246', coat2: '#8a7f5c', must: true, skin: 1, hair: '#3a2a1c' }, s: { tr: 'Bir vida eksikse, o vida sende.', en: 'If a screw is missing, you have it.' } },
+  marti:   { n: 'Melis', r: { tr: 'Gemi kaptanı', en: 'Ship captain' }, o: { cap: '#f4f0e6', coat: '#1f3a5a', coat2: '#f4f0e6', hairStyle: 2, skin: 2, hair: '#1a1210' }, s: { tr: 'Sıcak havlu, sıcak çorba, hoş geldiniz.', en: 'Hot towel, hot soup, welcome aboard.' } },
+  derinsu: { n: 'Orhun', r: { tr: 'Açık deniz reisi', en: 'Deep sea skipper' }, o: { beanie: '#1f4e6b', knit: '#e8dcc0', coat: '#1f4e6b', coat2: '#3a7a9e', beard: true, skin: 2, hair: '#5a4a3a' }, s: { tr: 'Ne arayacağını biliyordum, buyur.', en: 'I knew what you would look for. Here.' } },
+  makina:  { n: 'Tülin', r: { tr: 'Başmühendis', en: 'Chief engineer' }, o: { headband: '#e8762a', coat: '#8d8156', coat2: '#b0a47a', glasses: true, hairStyle: 6, skin: 0, hair: '#5a2a1a' }, s: { tr: 'Yüzde 99. Az kaldı, az.', en: '99 percent. Nearly there. Nearly.' } },
+  ada:     { n: 'Vahap', r: { tr: 'Toptancı', en: 'Wholesaler' }, o: { fez: '#8a1e28', vest: '#7b5ea7', coat: '#f0e6d0', coat2: '#d8c8a8', must: true, belly: 1, skin: 1, hair: '#2a1c12' }, s: { tr: 'Matkap yanında peynir de alır mısın?', en: 'Some cheese with that drill?' } },
+  mercan:  { n: 'Bahar', r: { tr: 'Turizm müdürü', en: 'Tourism manager' }, o: { sunHat: '#f4e8c8', shades: true, coat: '#d4a029', coat2: '#f0c860', hairStyle: 2, skin: 1, hair: '#6a3a1c' }, s: { tr: 'Bir oda kaldı! Şaka. Belki de değil.', en: 'One room left! Just kidding. Maybe not.' } }
 };
 var OFF = { market: 'all', ctr: 'all', co: 'gun' };
 function repPic(id) { var q = REP[id], o = { pants: '#2a3442' }, k; for (k in q.o) o[k] = q.o[k]; o.skin = PAL.skin[q.o.skin]; o.face = 1; return facePic('r' + id, o, 26).replace('class="yuz"', 'class="yuz rep"'); }
