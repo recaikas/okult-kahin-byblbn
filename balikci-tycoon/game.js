@@ -14522,7 +14522,7 @@ function seaPanelOpen() { var e = seaScr(); return !!e && !e.classList.contains(
 function openSea(i) {
   if (!seaOn()) return false;
   var s = seaQ(); if (i !== undefined) SEAUI.g = i; else if (S.boat.sea) SEAUI.g = s.g; else { var b = seaBest(); if (b < 0) b = seaBest(true); SEAUI.g = b >= 0 ? b : 0; }
-  renderSea(); seaScr().classList.remove('hidden'); syncPause(); sfx.tap(); return true;
+  renderSea(); seaScr().classList.remove('hidden'); syncPause(); sfx.tap(); helpOnce('sea'); return true;
 }
 function closeSea() { seaScr().classList.add('hidden'); syncPause(); }
 function seaStock(y) { return y > 0.75 ? ['bol', '#5fd37a'] : y > 0.45 ? ['orta', '#ffc94a'] : y > 0.2 ? ['az', '#ff9a4a'] : ['yok', '#ff6a5a']; }
@@ -17623,6 +17623,10 @@ var HELP = {
   day: { ic: '🌙', tr: ['GÜN SONU', 'Günün özeti: gelir, satış, kaçan müşteri, en çok satan ve en çok tükenen ürün. Yarına ne yapacağını buradan anlarsın.'], en: ['END OF DAY', 'The day in numbers: income, sales, lost customers, best seller and what ran out. Use it to plan tomorrow.'] },
   board: { ic: '🏅', tr: ['SKOR TABLOSU', 'Diğer oyuncuların işletmeleriyle karşılaştırma. Sıralama toplam kazanca göre.'], en: ['LEADERBOARD', 'Compare with other players\' businesses. Ranked by total earnings.'] }
 };
+HELP.sea = { ic: '🗺️', tr: ['DENİZ HARİTASI', 'Haritadan bir av yeri seç. Alttaki çubuk orada ne kadar balık kaldığını gösterir: hep aynı yere gidersen azalır, dinlenince geri gelir.', 'Her balığın sevdiği saat ayrı. Ağı doğru saatte atarsan av artar.', 'Takım avın türünü değiştirir. Ekipten birini tayfa alırsan huyu sefere yarar, ama dönene kadar limandaki işi durur.', 'Sefer ortasında AĞ DOLDU düğmesi çıkar. Kendin çekersen daha çok balık gelir; çekmezsen tayfa çeker, bir şey kaybetmezsin.'],
+  en: ['SEA MAP', 'Pick a fishing ground on the map. The bar shows how many fish are left there: visit the same spot too often and it runs low, rest it and they return.', 'Every fish has its favourite hours. Cast at the right time for a bigger catch.', 'The gear changes what you catch. Take someone from the crew as a deckhand and their character helps the trip, but their harbor work stops until they return.', 'Halfway through, a NET IS FULL button appears. Haul it yourself for more fish; if you don\'t, the crew does it and you lose nothing.'] };
+HELP.ekip = { ic: '👷', tr: ['EKİP', 'Her çalışanın bir huyu var; işe alırken karttaki ⟳ ile üç adaydan birini seçersin.', 'Enerjisi biten yavaşlar. Çay molası düzenini yukarıdan ayarla.', 'Keyfi kaçan zam ister: zam ver, prim ver ya da şimdilik hayır de.', 'Çalıştıkça tecrübe kazanır, ustalaştırması ucuzlar. Limanda birine dokunursan halini söyler.'],
+  en: ['YOUR CREW', 'Everyone has a character. When you hire, use ⟳ on the card to choose between three applicants.', 'Tired workers slow down. Set the tea break policy at the top.', 'Unhappy ones ask for a raise: give it, pay a bonus, or say not now.', 'They gain skill as they work, which makes promotions cheaper. Tap someone in the harbor and they tell you how they feel.'] };
 var helpQ = [];
 function helpOff() { return !!window.HK_HELP_OFF; }
 function helpOnce(key) {
@@ -19910,7 +19914,7 @@ function ekHire(w, c) { if (w && c && ekOn()) { w.name = c.n; w.hy = c.hy; ekIni
 /* ---------- panel ---------- */
 function ekScr() { return document.getElementById('ekipScr'); }
 function ekPanelOpen() { var e = ekScr(); return !!e && !e.classList.contains('hidden'); }
-function openEkip(i) { if (!ekOn()) return false; EKUI.open = i === undefined ? -1 : i; if (EKUI.open < 0) workers.forEach(function (w, k) { if (w.rq) EKUI.open = k; }); renderEkip(); ekScr().classList.remove('hidden'); syncPause(); sfx.tap(); if (EKUI.open >= 0) { var e = document.querySelector('#ekBody .ekc.on'); if (e) e.scrollIntoView({ block: 'center' }); } return true; }
+function openEkip(i) { if (!ekOn()) return false; EKUI.open = i === undefined ? -1 : i; if (EKUI.open < 0) workers.forEach(function (w, k) { if (w.rq) EKUI.open = k; }); renderEkip(); ekScr().classList.remove('hidden'); syncPause(); sfx.tap(); if (EKUI.open >= 0) { var e = document.querySelector('#ekBody .ekc.on'); if (e) e.scrollIntoView({ block: 'center' }); } helpOnce('ekip'); return true; }
 function closeEkip() { ekScr().classList.add('hidden'); syncPause(); }
 function ekCol(v) { return v > 0.6 ? '#5fd37a' : v > 0.32 ? '#ffc94a' : '#ff7a5a'; }
 function ekBar(k, v) { return '<div class="ekb"><span>' + T(k) + '</span><u><i style="width:' + Math.round(v * 100) + '%;background:' + (k === 'ekXp' ? '#5fb8ff' : ekCol(v)) + '"></i></u></div>'; }
@@ -24425,7 +24429,7 @@ Object.assign(STR.en, {
   forgetDone: 'Online data deleted; a new anonymous ID was created'
 });
 var FB_OUTBOX = 'balikci_feedback_outbox', FB_MAX = 20, FB_LEN = 500, FB_GAP = 61000, FB_CATS = ['bug', 'idea', 'love'];
-var FB_VER = '2.28';                                    /* görüşle birlikte giden oyun sürümü */
+var FB_VER = '2.31';                                    /* görüşle birlikte giden oyun sürümü */
 var fbScr = document.getElementById('fbScr'), fbCard = document.getElementById('fbCard'), fbText = document.getElementById('fbText'),
   fbCount = document.getElementById('fbCount'), fbErrEl = document.getElementById('fbErr'), fbSendBtn = document.getElementById('fbSend');
 var fb = { stars: 0, cat: '', busy: false, lastSent: 0, flushBusy: false, stop: false, timer: 0, toastTm: 0 };
