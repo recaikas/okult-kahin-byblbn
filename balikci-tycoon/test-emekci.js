@@ -22,7 +22,7 @@ if (SHOT) fs.mkdirSync(SHOT, { recursive: true });
   const ok = (c, m) => { if (!c) fail.push(m); };
   const page = async (on) => {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    if (on) await ctx.addInitScript(() => { window.HK_EMEK_OFF = 0; });     /* test-offline kapatıyor: bu test açar */
+    if (on) await ctx.addInitScript(() => { window.HK_EMEK_OFF = 0; window.HK_EK_OFF = 1; });     /* test-offline kapatıyor: bu test açar */
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push('PE: ' + e.message));
     p.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errs.push('C: ' + m.text()); });
