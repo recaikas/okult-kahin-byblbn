@@ -365,7 +365,7 @@ function glowSpr() {
 /* v2.31 — AKŞAM IŞIKLARI: lamba, pencere, ocak ve fenerler çizilirken yerlerini bırakır; akşam tonundan sonra hepsinin
    üstüne sıcak bir hale basılır (ışık tonun altında kalıp sönmesin). Yalnız akşam, kapanış ve şafakta çalışır; ekran dışı
    nesneler zaten çizilmediği için halesi de çizilmez. window.HK_LIT_OFF = 1 kapatır. */
-var LIT = [], LITK = 0, LIT_MAX = 26;
+var LIT = [], LITK = 0, LIT_MAX = 40;
 function litNow() {
   var d = G().day, p = d.phase === 'intro' ? 0 : clamp(d.t / (gv('DAY_LEN') || 300), 0, 1);
   if (d.phase === 'closing' || d.phase === 'summary') return 1;
@@ -390,6 +390,7 @@ function haleSpr(r, yer) {
   });
 }
 HKA.litK = function () { return LITK; };
+HKA.lit = lit;                                          /* lokanta gibi öbür çizim dosyaları da ışık bırakabilir */
 HKA.litCiz = function () {
   if (LITK <= 0.03 || !LIT.length) return;
   var g = G().ctx, op = g.globalCompositeOperation, i, fl = 0.94 + Math.sin(T() * 5.3) * 0.03 + Math.sin(T() * 11.7) * 0.03;

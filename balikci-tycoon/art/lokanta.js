@@ -232,6 +232,7 @@ HKA.drawLokTable = function (o) {
   gf('shadow')(x, y, 0.85);
   var tier = clamp(o.tier | 0 || 2, 1, 4);
   at(tableSpr(o.seats === 2 ? 2 : 4, occ, tier), x, y, 0);
+  if (live) HKA.lit(x, y, 9, 15, tier === 4 ? 0.8 : 0.5);              /* akşam: dolu masada sıcak ışık */
   var PP = o.seats === 2 ? PL2 : PL4;
   if (tier === 4) {                                                  /* mumluk hep masada (arka orta); alev titrer, gece hale */
     var cX = R(pX(x, y - 0.32)), cY = R(pY(x, y - 0.32, 8)), fl = Math.floor((o.t || T()) * 7 + o.i) % 3, nt = lokNightNow();
@@ -563,6 +564,7 @@ HKA.drawLokStation = function (o) {
   gf('shadow')(x, y, 0.55 + stW(o.id, lv) * 0.3);
   at(stationSpr(o.id, lv, busy, fr, busy ? o.dish : ''), x, y, 0);
   if (busy) {
+    HKA.lit(x, y, 9, 17, 0.8);
     var pts = (STFX[o.id] || STFX.tava)[lv - 1];
     for (j = 0; j < pts.length; j++) {
       var cx = R(pX(x + pts[j][0], y + pts[j][1])), cy = R(pY(x + pts[j][0], y + pts[j][1], pts[j][2]));
@@ -1189,7 +1191,7 @@ HKA.drawLokFix = function (o) {
   } else if (k === 'sign' && o.v2) {                                 /* v2: ad + yıldız evin tabelasında; burada giriş kapısı */
     var gt = clamp(o.tier | 0 || 2, 1, 3);
     at(gateSpr(x, y, gt), x, y, 0);
-    gateLamp(x, y, !!o.night, gt);
+    gateLamp(x, y, !!o.night, gt); HKA.lit(x, y, 20, 16, 0.9);
     if (typeof o.open === 'boolean') doorSign(x, y, gt, o.open);
     if (o.res) gf('uiBadge')(x, y, gt === 3 ? 48 : 40, gf('T')(o.res.kind === 'nisan' ? 'lkResBN' : 'lkResBD') + ' ' + o.res.got + '/' + o.res.n, '#ffd0e8');
   } else if (k === 'sign') {
@@ -1763,7 +1765,7 @@ HKA.drawLokHouse = function (o) {
   var nm = houseName(), t = o.t || T(), g = hGeo(o), k;
   at(houseFrontSpr(o, nm), o.x0, o.y0, 0);
   if (o.night) {                                                    /* gece: pencere, köşk, tabela ışığı + mutfak zemininde ocak ışığı */
-    for (k = 0; k < g.glow.length; k++) { var q = g.glow[k]; L.fr(R(pX(q[0], q[1])), R(pY(q[0], q[1], q[2])), -q[3] - 4, -(q[4] >> 1) - 4, q[3] * 2 + 8, q[4] + 8, 'rgba(255,214,140,.13)'); }
+    for (k = 0; k < g.glow.length; k++) { var q = g.glow[k]; if (k % 2 === 0) HKA.lit(q[0], q[1], q[2] + 3, 16, 0.5); L.fr(R(pX(q[0], q[1])), R(pY(q[0], q[1], q[2])), -q[3] - 4, -(q[4] >> 1) - 4, q[3] * 2 + 8, q[4] + 8, 'rgba(255,214,140,.13)'); }
     var S = g.sign, sg = signGeom(nm, S), sx = R(pX(S.x, S.y)), sy = R(pY(S.x, S.y, S.z)), hw = (sg.W >> 1) + (g.dc.fenertab ? 16 : 8);
     L.fr(sx, sy, -hw, -S.lift - sg.H - 6, hw * 2, sg.H + 8, 'rgba(255,220,150,' + (g.dc.fenertab ? '.17' : '.11') + ')');
     var fl = gv('LOK_STX') || [18.6, 20.4, 22.2, 24.0];

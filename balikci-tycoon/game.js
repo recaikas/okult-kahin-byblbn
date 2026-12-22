@@ -20433,7 +20433,7 @@ var LOK_G = {
 var LOK_GK = ['aile', 'turist', 'kahve', 'is'];
 /* kadro (belge §4); fiyat/maaş mevcut ölçeğe uyduruldu: Emekçi Mod fiyatı ×0,75 (emekCost), usta maaşı USTA_WAGE */
 ROLES.lk_asci   = { id: 'lk_asci',   n: { tr: 'Aşçı', en: 'Cook' },             icon: '🍳', wage: 18, speed: 2.3, cap: 2, price: 1200, zone: false, lok: 1, d: { tr: 'Ocak başında pişirir (her ocak yerine bir aşçı)', en: 'Cooks at a stove (one cook per stove slot)' } };
-ROLES.lk_garson = { id: 'lk_garson', n: { tr: 'Garson', en: 'Waiter' },          icon: '🍽', wage: 14, speed: 2.6, cap: 4, price: 900,  zone: false, lok: 1, d: { tr: 'Pass\'ten masaya tabak taşır (4 tabak)', en: 'Carries plates from the pass to tables (4)' } };
+ROLES.lk_garson = { id: 'lk_garson', n: { tr: 'Garson', en: 'Waiter' },          icon: '🍽', wage: 14, speed: 2.6, cap: 4, price: 900,  zone: false, lok: 1, d: { tr: 'Servis tezgâhından masaya tabak taşır (4 tabak)', en: 'Carries plates from the pass to tables (4)' } };
 ROLES.lk_bulasik = { id: 'lk_bulasik', n: { tr: 'Bulaşıkçı', en: 'Dishwasher' },   icon: '🧽', wage: 10, speed: 2.4, cap: 4, price: 700,  zone: false, lok: 1, d: { tr: 'Kirli masayı toplar, bulaşık tezgâhına götürür', en: 'Clears dirty tables to the sink' } };
 ROLES.lk_sef    = { id: 'lk_sef',    n: { tr: 'Şef Garson', en: 'Head Waiter' }, icon: '🎩', wage: 25, speed: 2.7, cap: 6, price: 2000, zone: false, lok: 1, d: { tr: 'Kasayı toplar; eksik rolü yarım hızla doldurur', en: 'Collects the till; covers a missing role at half speed' } };
 ROLES.lk_komi   = { id: 'lk_komi',   n: { tr: 'Tedarikçi', en: 'Supplier' },     icon: '🧺', wage: 12, speed: 2.4, cap: 6, price: 800,  zone: false, lok: 1, d: { tr: 'Dolabı ve kileri doldurur: önce Soğuk Oda, hasır, mutfağın güveci; stok yoksa Hal\'den alır (kasadan öder)', en: 'Fills the cooler and pantry: Cold Room, mats and the kitchen\'s stew first; buys from the Hall if out (paid from the till)' } };
@@ -22577,7 +22577,7 @@ Object.assign(STR.tr, {
   lkDolap: 'DOLAP', lkPass: 'PASS', lkKasa: 'KASA', lkSink: 'BULAŞIK', lkMenuB: 'MENÜ',
   lkDolapT: 'SOĞUK DOLAP {d}/{c}', lkDolapD: 'Aşçılar filetoyu dolaptan alır. Hasırdan fileto getir (elindekini dolaba bırak), bir Tedarikçi kirala (dolabı ve kileri o doldurur) ya da acil: Hal\'den al.', lkDolapNone: 'Önce menüye bir tarif koy: dolap menüdeki balıkların filetosunu kabul eder.',
   lkHal: 'Hal\'den fileto al: {f} ×{n} • {p}', lkHalOK: '🐟 Hal\'den {n} {f} filetosu dolaba geldi ({p})', lkDolapFull: 'Soğuk dolap dolu',
-  lkWFil: 'Fileto yok', lkWKil: 'Kiler boş', lkWPass: 'Pass dolu', lkTip: 'bahşiş', lkLeft: '{g} kızıp kalktı!',
+  lkWFil: 'Fileto yok', lkWKil: 'Kiler boş', lkWPass: 'Servis dolu', lkTip: 'bahşiş', lkLeft: '{g} kızıp kalktı!',
   /* Aşama 2: yükseltmeler + olaylar */
   lkSecUp: 'GELİŞTİRMELER', lkSecEv: 'OLAYLAR', lkUpDone: '✨ {n} hazır!', lkTabSus: 'SÜSLER', lkSecSus: 'SÜSLER — her biri ayrı alınır, etkileri toplanır', lkDcDone: '✨ {n} yerleşti!',
   lkSusSum: 'Toplam: müşteri +%{f} · memnuniyet +%{p} · bahşiş +%{t} · ödeme +%{o}', lkEffF: 'Müşteri', lkEffP: 'Memnuniyet', lkEffT: 'Bahşiş', lkEffO: 'Ödeme',
