@@ -25,7 +25,7 @@ const { chromium, openGame, richCove, sleep } = require('./store/tools/scene');
   ok(!R.a.kilit && R.a.req0 === 0 && R.a.req.every(Boolean) && R.a.acik === 1 && R.a.kam === 1, 'kilit ' + JSON.stringify(R.a));
   ok(R.a.pay === 10, 'antlaşma payı gitti ' + R.a.pay);
   ok(R.a.para > 50 && R.a.sefer >= 1 && R.a.log.n >= 6 && R.a.m1 < R.a.m0 && R.a.doymus < 0.65, 'satış ' + JSON.stringify(R.a));
-  ok(!R.a.yol0 && R.a.yol1 === 1 && R.a.yolc === 60000 && R.a.kam2 === 2 && R.a.lv.join() === '1,1' && R.a.fakir === false, 'alım ' + JSON.stringify(R.a));
+  ok(!R.a.yol0 && R.a.yol1 === 1 && R.a.yolc === 40000 && R.a.kam2 === 2 && R.a.lv.join() === '1,1' && R.a.fakir === false, 'alım ' + JSON.stringify(R.a));
   /* kayıt */
   R.k = await p.evaluate(() => {
     const X = BT.mkt, n = X.net(); n.tr[0].st = 'go'; n.tr[0].t0 = 'ova'; n.tr[0].ld = { 'fileto|hamsi': 5 }; n.tr[0].n = 5; n.tr[0].p = 3; n.tr[0].dur = 50; n.pol = 'ag';

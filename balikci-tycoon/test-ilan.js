@@ -1,6 +1,6 @@
 /* v2.18-deneme — İLAN BÜROSU / Ad Bureau (DEPO_REKLAM_RESTORAN_TASARIM.md Bölüm C)
    1) YAPI › Meydan kartından kurulum + inşaat (Sv1 1 gün, yükseltme 2 gün; eski seviye çalışır)   2) yerleşim (çakışma yok, kapıya yürünür)
-   3) seviye kilitleri   4) yayınlama: para, fiyat = taban × (1 + 0,4 × itibar seviyesi), panel düğmesi   5) aynı anda en çok Sv1 2 / Sv2 4 / Sv3 6 (her tür bir kez)
+   3) seviye kilitleri   4) yayınlama: para, fiyat = 110 × seviye^2,4 × pay × gün, panel düğmesi   5) aynı anda en çok Sv1 2 / Sv2 4 / Sv3 6 (her tür bir kez)
    6) etki: müşteri gelme hızı ölçümü (tellal +15, kahve +10 & sabır +10, gazete +25, dolmuş +30 yol, radyo +40, panayır ×2 + turist)
    7) gün sonunda süre azalır, biten reklam toast + kalkar   8) billboard metni (afiş / İLAN VERİN)   9) tellal / gazeteci / dolmuş görünür, 12 replik
    10) HUD rozeti, kapıda düğme, binaya dokunma   11) kayıt/yükleme (eski ve bozuk kayıt güvenli)   12) TR/EN.   Ekran görüntüsü: screenshots/ilan/ (390x844). */
@@ -104,13 +104,14 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
     const out = [], S = BT.S;
     [[0, 'a'], [20, 'b'], [150, 'c'], [700, 'd'], [1e6, 'e']].forEach(([rep]) => {
       S.rep = rep; const rl = BT.repLevel();
-      const exp = BT.ilan.LIST.map(d => Math.round(d.base * (1 + 0.4 * rl)));
+      const nice = v => { const m = v >= 5000 ? 500 : v >= 1000 ? 100 : 50; return Math.max(m, Math.round(v / m) * m); };
+      const exp = BT.ilan.LIST.map(d => nice(110 * Math.pow(rl, 2.4) * d.base * d.days));
       out.push({ rep, rl, ok: BT.ilan.LIST.every((d, i) => BT.ilan.price(d.id) === exp[i]), tellal: BT.ilan.price('tellal') });
     });
     S.rep = 1e6; return out;
   });
   ok(R.price.every(r => r.ok), 'fiyat formülü yanlış ' + JSON.stringify(R.price));
-  ok(R.price[0].tellal === 1500 * 1.4 && R.price[0].rl === 1, 'seviye-1 fiyatı 2100 değil ' + JSON.stringify(R.price[0]));
+  ok(R.price[0].tellal === 50 && R.price[0].rl === 1 && R.price[4].tellal > R.price[2].tellal, 'seviye-1 fiyatı 50 değil ' + JSON.stringify(R.price[0]));
   ok(new Set(R.price.map(r => r.rl)).size >= 4, 'itibar seviyeleri farklılaşmadı ' + JSON.stringify(R.price));
   R.pub = await q(() => {
     const S = BT.S, p = BT.ilan.price('tellal'), before = S.cash, r = BT.ilan.buy('tellal');
@@ -219,7 +220,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   ok(R.radio.obj.radio === true && R.radio.obj.fair === true && R.radio.obj.lv === 3, 'büro nesnesi radyo/panayır işaretlemiyor ' + JSON.stringify(R.radio));
 
   /* ---- 10) panel, kapıda düğme, binaya dokunma ---- */
-  await q(() => { BT.S.ads = []; BT.S.cash = 9e6; BT.player.x = BT.ilan.AD.door.x - 0.6; BT.player.y = BT.ilan.AD.door.y - 0.25; BT.player.vx = 0; BT.player.vy = 0; });
+  await q(() => { BT.S.ads = []; BT.ilan.x().f = {}; BT.S.cash = 9e6; BT.player.x = BT.ilan.AD.door.x - 0.6; BT.player.y = BT.ilan.AD.door.y - 0.25; BT.player.vx = 0; BT.player.vy = 0; });
   await sleep(700);
   R.btn = await q(() => { const b = document.getElementById('actBtn'); return { hid: b.classList.contains('hidden'), txt: b.innerText, a: b.dataset.a }; });
   ok(!R.btn.hid && R.btn.a === 'ad' && /İLAN VER/.test(R.btn.txt), 'kapıda İLAN VER düğmesi yok ' + JSON.stringify(R.btn));
@@ -274,7 +275,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
 
   /* ---- 12) TR / EN ---- */
   R.lang = await q(() => {
-    const out = {}; BT.S.adLv = 3; BT.S.cash = 9e6; BT.S.ads = [];
+    const out = {}; BT.S.adLv = 3; BT.S.cash = 9e6; BT.S.ads = []; BT.ilan.x().f = {};
     ['tr', 'en'].forEach(l => {
       BT.setLang(l); const T = BT.T;
       BT.ilan.open();
@@ -287,10 +288,32 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   ok(R.lang.tr.name === 'İlan Bürosu' && R.lang.en.name === 'Ad Bureau', 'ad TR/EN yanlış ' + JSON.stringify([R.lang.tr.name, R.lang.en.name]));
   ok(R.lang.tr.pub === 'YAYINLA' && R.lang.en.pub === 'PUBLISH' && R.lang.tr.close === 'KAPAT' && R.lang.en.close === 'CLOSE', 'panel düğme metinleri ' + JSON.stringify([R.lang.tr.pub, R.lang.en.pub, R.lang.tr.close, R.lang.en.close]));
   ok(/Yayında 0\/6/.test(R.lang.tr.sub) && /Running 0\/6/.test(R.lang.en.sub), 'panel alt yazı ' + JSON.stringify([R.lang.tr.sub, R.lang.en.sub]));
-  ok(R.lang.en.rows.some(r => /Town Crier.*Duration: 1 day.*Customers \+15%/.test(r)) && R.lang.en.rows.some(r => /Fair Stand.*Customers ×2 • Tourists arrive/.test(r)), 'EN satırlar ' + JSON.stringify(R.lang.en.rows));
+  ok(R.lang.en.rows.some(r => /Town Crier.*Duration: 1 day.*Customers \+15%/.test(r)) && R.lang.en.rows.some(r => /Fair Stand.*Customers \+100% • Tourists arrive/.test(r)), 'EN satırlar ' + JSON.stringify(R.lang.en.rows));
   ok(R.lang.tr.names && R.lang.en.names && R.lang.tr.effs && R.lang.en.effs, 'reklam adı/etki/dünya metni eksik');
   R.en = await q(() => { BT.setLang('en'); const T = BT.T; const o = { b: T('adBuilt'), u: T('adUp', { l: 2 }), e: T('adEnded', { n: 'Town Crier' }), p: T('adPublished', { n: 'Town Crier', d: '2 days' }), idle: T('adBbIdle'), lock: T('adLockLv', { l: 2 }), full: T('adFull') }; BT.setLang('tr'); return o; });
   ok(!Object.values(R.en).some(v => /[ğşıöüçİĞŞÖÜÇ]/.test(v)), 'EN metinde Türkçe karakter ' + JSON.stringify(R.en));
+
+  /* ---- 13) v2.31: hedef kitle, kanıksama, İlan Karnesi, kayıt ---- */
+  R.aud = await q(() => {
+    const S = BT.S, I = BT.ilan, o = {}, n = BT.day.n, C = HKG.v('CUST'); S.adLv = 3; S.cash = 9e6; S.ads = []; S.adX = { h: [], f: {} };
+    o.bos = I.draw(); o.ort = C.filter(t => I.AUD.slice(1).filter(a => I.in(a.id, t)).length !== 1).map(t => t.id);        /* her tip tek bir kitlede (emekli/amca hariç: yalnız Herkes) */
+    I.buy('gazete', 'sik'); const a = S.ads[0]; o.a = [a.tg, a.w, a.c === I.price('gazete')]; o.cust = Math.round(I.cust() * 1000) / 1000;
+    let g = 0; for (let i = 0; i < 4000; i++) if (I.draw()) g++; o.pay = g / 4000;
+    const c = BT.counters.find(x => x.fish === 'levrek') || BT.counters[2]; o.tip = Array.from({ length: 60 }, () => HKG.v('custTypeFor')(c, 'sik')).every(t => t && I.in('sik', t));
+    a.n = 7; a.v = 900; I.dayEnd(); I.dayEnd(); o.h = JSON.stringify(S.adX.h[0].slice(0, 4)); o.bitti = S.ads.length;
+    BT.day.n = n + 2; o.w1 = I.worn('gazete', 'sik'); o.wb = I.worn('gazete', 'aile'); BT.day.n = n + 3; o.w0 = I.worn('gazete', 'sik'); BT.day.n = n;
+    S.adX.f.tellal = ['aile', 3, n]; I.buy('tellal', 'aile'); o.w3 = S.ads[0].w; o.kotu = I.buy('kahve', 'yok') && S.ads[1].tg;
+    const k = JSON.parse(JSON.stringify([I.save(), S.adX])); I.load(3, k[0], k[1]); o.geri = JSON.stringify([I.save(), S.adX.h]) === JSON.stringify([k[0], k[1].h]) && Object.keys(k[1].f).every(q => S.adX.f[q].join() === k[1].f[q].join());
+    I.load(3, [{ id: 'tellal', left: 1, tg: 9, w: 'x', c: -4, v: null }], { h: [['x'], 5, ['radyo', 'q', 'a', 1e99, 3]], f: { tellal: 4, radyo: ['aile', 77, 'z'] } }); o.bozuk = JSON.stringify([I.save()[0], S.adX]);
+    I.load(3, [{ id: 'tellal', left: 1 }]); o.eski = I.save()[0].tg + S.adX.h.length + (Math.abs(I.cust() - 1.15) < 1e-9);
+    return o;
+  });
+  const A = R.aud;
+  ok(A.bos === null && !A.ort.filter(x => !/^(amca|emekli)/.test(x)).length, 'kitle tanımı ' + JSON.stringify(A.ort));
+  ok(A.a.join() === 'sik,0,true' && A.cust === 1.304 && Math.abs(A.pay - 0.304 / 1.304) < 0.03 && A.tip, 'hedef kitle etkisi ' + JSON.stringify(A));
+  ok(A.h === '["gazete","sik",7,900]' && A.bitti === 0, 'karne ' + JSON.stringify(A));
+  ok(A.w1 === 1 && A.wb === 0 && A.w0 === 0 && A.w3 === 3 && A.kotu === 'hep', 'kanıksama ' + JSON.stringify(A));
+  ok(A.geri && A.bozuk === '[{"id":"tellal","left":1,"tg":"hep","w":0,"c":0,"n":0,"v":0},{"h":[["radyo","hep",0,1000000000000,3,0]],"f":{"radyo":["aile",3,0]}}]' && A.eski === 'hep0true', 'ilan kaydı ' + JSON.stringify(A));
 
   /* ---- ekran görüntüsü: büro + yayında tellal (390x844) ---- */
   await q(() => {

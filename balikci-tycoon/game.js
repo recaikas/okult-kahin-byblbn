@@ -3906,7 +3906,7 @@ function buildSave() {
     dpos: S.dpos || {}, dbox: S.dbox || [],           /* v2.17: taşınmış süslerin yeri + Süs Sandığı */
     proj: [Math.round(project.inv), project.stage, project.done ? 1 : 0],
     serv: servSave(),
-    adLv: adLvl(), ads: adSave(),                     /* v2.18-deneme: İlan Bürosu seviyesi + yayındaki reklamlar [{id, left}] */
+    adLv: adLvl(), ads: adSave(), adX: adXSave(),                     /* v2.18-deneme: İlan Bürosu seviyesi + yayındaki reklamlar [{id, left}] */
     insaat: insSave(),                                /* v2.18-deneme: sürmekte olan inşaatlar {bina: {lv, left}} */
     day: [day.n, Math.round(day.t), day.market ? 1 : 0, day.feat || '', (day.spec || []).join(','), day.sp || 0, day.normals || 0, day.phase === 'summary' ? 1 : 0, day.sp3 || 0],
     dst: { inc: Math.round(day.st.inc || 0), served: day.st.served | 0, lost: day.st.lost | 0, fish: day.st.fish | 0, by: day.st.by || {}, out: day.st.out || {}, spec: (day.st.spec || []).slice(0, 40), wage: Math.round(day.st.wage || 0), tax: Math.round(day.st.tax || 0), fume: day.st.fume | 0, boat: day.st.boat | 0 },   /* v2.21: gün istatistiği (v2.28: füme + sefer) */
@@ -4102,7 +4102,7 @@ function loadFrom(d) {
     decorLoad(d.dpos, d.dbox);                     /* v2.17: eski kayıtta yok → süsler varsayılan yerinde; geçersiz yer → varsayılan */
     if (d.proj) { project.inv = d.proj[0] || 0; project.stage = d.proj[1] || 0; project.done = !!d.proj[2]; }
     servLoad(d.serv);   /* v0.4 §41 — yoksa hiçbir bina kurulmaz, para kesilmez */
-    adLoad(d.adLv, d.ads);                         /* v2.18-deneme: eski kayıtta yok → büro yok, reklam yok */
+    adLoad(d.adLv, d.ads, d.adX);                         /* v2.18-deneme: eski kayıtta yok → büro yok, reklam yok */
     lokLoad(d.lok);     /* v2.19-deneme: eski kayıtta yok → boş lokanta (kadro/masa yükü işçilerden sonra) */
     insLoad(d.insaat);  /* v2.18-deneme: eski kayıtta yok → boş; bozuk kayıt güvenle elenir */
     if (servRefund > 0) { S.cash += servRefund; var rf = servRefund; servRefund = 0; setTimeout(function () { toast(T('servRefund', { n: money(rf) })); save(); }, 1200); }
@@ -5280,8 +5280,9 @@ function updateCounter(c, dt) {
     if (acikTezgah && toplamBekleyen > acikTezgah * 2) c.spawnT *= 1 + (toplamBekleyen / (acikTezgah * 2) - 1) * 0.9;
     /* tezgâh kullanılamıyorsa bu türe müşteri gelmez */
     if (!c.fish || !fishReady(c.fish)) return;
-    var type = custTypeFor(c);                       /* v2.26: tip seçimi ayrı fonksiyonda (vapur yolcuları da kullanır) */
+    var adQ = adDraw(), type = (adQ && adQ.tg && adQ.tg !== 'hep' && custTypeFor(c, adQ.tg)) || custTypeFor(c);   /* v2.31: ilanın getirdiği müşteri hedef kitleden seçilir */                       /* v2.26: tip seçimi ayrı fonksiyonda (vapur yolcuları da kullanır) */
     if (!type) return;
+    if (adQ && !adIn(adQ.tg, type)) adQ = null;      /* bu tezgâha o kitleden kimse gelmiyorsa sıradan müşteridir */
     var ord = makeOrderFor(c, type);
     /* son güvenlik: üretilemeyen/işlenemeyen/satılamayan ürünle müşteri doğmaz */
     if (ord && (!canProduce(ord.f) || !canProcess(ord.k, ord.f) || !canSell(ord.f))) ord = null;
@@ -5292,6 +5293,7 @@ function updateCounter(c, dt) {
         state: 'walk', slot: freeIdx, c: c, pat: type.pat * patienceMul(c.z) * tagMul(c, 'pat'), patMax: type.pat * patienceMul(c.z) * tagMul(c, 'pat'),
         mood: 1, hair: irnd(0, 2), tone: irnd(0, 2)
       };
+      if (adQ) cu.ad = adQ;                          /* v2.31: elinde ilanın kâğıdıyla gelir; ödediği karneye yazılır */
       if (WX.on) cu.umb = 1;                         /* v2.26: yağmurda gelen şemsiyesiyle gelir */
       perAssign(cu);                                 /* v2.29: dünyadan yolcu */
       c.slots[freeIdx] = cu; customers.push(cu);
@@ -5322,9 +5324,10 @@ function updateCounter(c, dt) {
   }
 }
 /* v2.26: bu tezgâha gelecek normal müşteri tipi (CUST ağırlıkları, seviye, saat, prim, panayır, günün müşterisi); uygun tip yoksa null */
-function custTypeFor(c) {
+function custTypeFor(c, tg) {
   var lvl = repLevel();
   var pool = CUST.filter(function (t) { return (t.lvl <= lvl || (t.id === 'turist' && adLive('panayir'))) && (!t.serv || servUnlock(t.serv)) && custFits(t, c); });   /* Panayır günü turist seviyeden önce de gelir */
+  if (tg) pool = pool.filter(function (t) { return adIn(tg, t); });
   if (!pool.length) return null;
   var todP = pool.filter(function (t) { return !t.tod || todIn(t.tod) || Math.random() < 0.25; });   /* v2.9: saatine uymayan tip seyrek gelir */
   if (todP.length) pool = todP;
@@ -5334,6 +5337,7 @@ function custTypeFor(c) {
     if (hi.length) pool = hi;
   }
   var type = pickCust(pool);
+  if (tg) return type;
   if (adLive('panayir') && Math.random() < 0.3) { var tou = pool.filter(function (t) { return t.id === 'turist'; }); if (tou.length) type = tou[0]; }   /* v2.18-deneme: Panayır → turist gelir */
   if (day.feat && Math.random() < 0.25) {           /* günün müşterisi daha sık gelir; v2.26.3: %45 → %25 (bir tezgâhın günü tek tipe kalıyordu, B7) */
     var ft = pool.filter(function (t) { return t.id === day.feat; });
@@ -5370,6 +5374,7 @@ function finishOrder(c, cu) {
   pay = specPay(cu, c, pay, happy);
   var cmb = comboServe(happy); if (cmb > 1 && pay > 0) pay = Math.round(pay * cmb);   /* v2.28: Bereket Serisi */                 /* v2.9: özel müşteri mekaniği (selfie, acele, cimri, gece, plak, veresiye) */
   if (pay > 0) payout(c, pay, cu.slot);
+  if (cu.ad && pay > 0) { cu.ad.n = (cu.ad.n | 0) + 1; cu.ad.v = (cu.ad.v || 0) + pay; }   /* v2.31: İlan Karnesi */
   noteFishIncome(pay); noteDayIncome(pay); noteDaySale(cu);
   taxNote(cu.ord.need, unit, c.key);                /* v2.14: haftalık vergi (ürün başı, tezgâh tezgâh) */
   retSale(c, cu, pay);                              /* bölge gelir ortalaması + satış başarımları */
@@ -6047,6 +6052,7 @@ var ICONS = {
   zfume:  ['.....k......','....kyk.....','....kyyk..k.','...kyyyk.kok','..kkyoyykkok','..kyooyyyok.','.kyoorryyok.','.kyorrrryyk.','.kyorrrroyk.','..kyorrroyk.','..kkyooyykk.','....kkkk....'],
   zmut:   ['...l..l.....','....l..l....','....kkkk....','...kddddk...','.kkkkkkkkkk.','.kooooooook.','kooooyoooook','kooooooooook','.kooooooook.','..kkooookk..','...kkkkkk...','............'],
   yelken: ['.....d......','....wdr.....','...wwdrr....','...wwdrr....','..wwwdrrr...','..wwwdrrrr..','.wwwwdrrrr..','.....d......','kaaaaaaaaak.','.kaaaaaaak..','..kkkkkkk...','ttwtttwtttw.'],
+  radyo: ['.........w..','........w...','.......w....','.kkkkkkkkkk.','krrrrrrrrrrk','krwwwwryyyrk','krwkkwrrrrrk','krwkkwryyyrk','krwwwwrrrrrk','krrrrrrykyrk','.kkkkkkkkkk.','............'],
   megafon: ['............','........yy..','......yyyy..','....yyyyyy.w','.rryyyyyyy..','.rryyyyyyyww','.rryyyyyyy..','....yyyyyy.w','.....dyyyy..','.....dd.yy..','......dd....','............'],
   yunus: ['............','.....kk.....','....knnkkk..','...knnnnnnk.','..knnnnnnknk','.knnnnnnnnnn','.knnlllllkk.','knnkkkkkk...','knk.........','.kk.kk......','............','ltlltltlltlt'],
   konfeti: ['..r....y..g.','.....t......','.g..y..r..t.','...kk.......','..kyyk..y..r','..kyoyk.....','.kyyoyyk..g.','.kyoyyoyk...','kyyyoyykk.t.','kyoyykkk....','kyykk.......','kkk.........'],
@@ -6111,7 +6117,7 @@ var EMO_MAP = {
   '🔓': 'alan', '⬆️': 'yukselt', '⬆': 'yukselt', '🔨': 'yapi', '🏭': 'bina', '🔒': 'kilit',
   '⚠️': 'uyari', '⚠': 'uyari', '🏗️': 'yapi', '🏗': 'yapi', '🏝️': 'alan', '🏝': 'alan',
   '🧾': 'pazar', '👟': 'yukselt', '📦': 'kufe', '🏆': 'kupa', '🚶': 'hamal',
-  '🏚️': 'bina', '🏚': 'bina', '🫖': 'cayb', '📣': 'megafon', '🗿': 'proje', '🕹️': 'yukselt', '🕹': 'yukselt',
+  '🏚️': 'bina', '🏚': 'bina', '🫖': 'cayb', '📣': 'megafon', '📻': 'radyo', '🗿': 'proje', '🕹️': 'yukselt', '🕹': 'yukselt',
   '🎣': 'levrek', '🍣': 'somon', '🐠': 'uskumru', '🐡': 'palamut', '🐋': 'ton', '🐟': 'hamsi',
   '🗺️': 'harita', '🗺': 'harita', '⚓': 'capa', '💬': 'soz', '🔥': 'ates', '👷': 'hamal', '💸': 'para', '✔': 'ok', '↔️': 'yapi', '↔': 'yapi', '💾': 'kasa',
   '🌅': 'gun', '☀️': 'gun', '☀': 'gun', '🌇': 'gun', '🎪': 'pazar', '⏸': 'sure',
@@ -7238,6 +7244,7 @@ function drawCustomer(cu) {
   if (pan && window.HKA && HKA.perAnim && curK > 1 && yardScale(cu.x, cu.y) >= 0.999 && !goPt(cu.x, cu.y, 40, 80, 10)) HKA.perAnim(cu, pan, o.face > 0 ? 1 : -1, o.tall, o.short);
   cu.z = z0;
   if (cu.umb) drawUmbrella(cu, o);          /* v2.26: yağmurda şemsiye (ince modda HKA.drawUmbrella) */
+  else if (cu.ad && cu.state === 'walk' && !cu.spec) { var afx = R(pX(cu.x, cu.y)) + (cu.face > 0 ? 6 : -9), afy = R(pY(cu.x, cu.y, cu.z || 0)) - 16; px(afx, afy, 4, 5, '#f7f0dc'); px(afx, afy, 4, 2, adDef(cu.ad.id).bg); }   /* v2.31: elinde ilan kâğıdı */
   if (cu.spec) drawSpecialTag(cu);
   if (cu.state === 'leave') {                                    /* mutlu ayrılış */
     if ((cu.leaveT = (cu.leaveT || 0) + FDT) < 1.2 && !cu.say) drawEmote(cu.x, cu.y, 34, cu.happyLeave === false ? 'angry' : 'love');
@@ -14162,14 +14169,14 @@ function renderHal() {
    YAPI › Meydan'dan alınır (Sv2). Rıhtımdaki ilk süs teknesinin yerine bağlanır (r:0, Hamsi Koyu bayraklı).
    Üç sefer: Yakın (hamsi/uskumru), Açık Deniz (palamut/levrek; lodosta erken döner, yarı av), Uzak Sefer (orkinos/somon, Sv5).
    Av, o balığın ağına (kendi ağı ya da bölgenin ana ağı) yığılır; ağ dolunca ya da hattı açık değilse kalanı Hal'e %70 fiyatla satılır.
-   Tekne Sv: Kayık → Motorlu Tekne (+%40 av, −%20 süre) → Gırgır (+%80 av, −%30 süre). Yakıt sefer başına peşin ödenir.
+   Tekne Sv: Kayık → Motorlu Tekne (+%60 av, −%20 süre) → Gırgır (+%130 av, −%30 süre). Yakıt sefer başına peşin ödenir.
    Kayıt: boat = [lv, deniz mi, sefer, kalan sn, toplam sn, lodos]. Test: window.HK_BOAT_OFF = 1 → hiç görünmez (eski testler).
    ========================================================= */
-var BOAT_LV = [{ c: 1500, l: 2, cap: 1, spd: 1 }, { c: 7000, l: 4, cap: 1.4, spd: 0.8 }, { c: 20000, l: 6, cap: 1.8, spd: 0.7 }];
+var BOAT_LV = [{ c: 2500, l: 2, cap: 1, spd: 1 }, { c: 7000, l: 4, cap: 1.6, spd: 0.8 }, { c: 20000, l: 6, cap: 2.3, spd: 0.7 }];
 var BOAT_TRIPS = [
-  { k: 'yakin', ic: '🎣', dur: 70, fuel: 150, l: 2, fish: ['hamsi', 'uskumru'], n: [40, 60], storm: 0 },
-  { k: 'acik', ic: '🌊', dur: 150, fuel: 400, l: 3, fish: ['palamut', 'levrek', 'uskumru'], n: [45, 60], storm: 1 },
-  { k: 'uzak', ic: '🧭', dur: 240, fuel: 700, l: 5, fish: ['ton', 'somon', 'levrek'], n: [40, 55], storm: 1 }
+  { k: 'yakin', ic: '🎣', dur: 70, fuel: 70, l: 2, fish: ['hamsi', 'uskumru'], n: [24, 36], storm: 0 },
+  { k: 'acik', ic: '🌊', dur: 150, fuel: 300, l: 3, fish: ['palamut', 'levrek', 'uskumru'], n: [27, 36], storm: 1 },
+  { k: 'uzak', ic: '🧭', dur: 240, fuel: 550, l: 5, fish: ['ton', 'somon', 'levrek'], n: [24, 33], storm: 1 }
 ];
 var BOAT_GO_T = 7, BOAT_HAL = 0.7;                       /* rıhtımdan ufka / ufuktan rıhtıma süzülme (sn) */
 var BOAT = { x: 0, y: 0, f: 0, catchN: 0 };
@@ -14361,7 +14368,7 @@ var SEA_GEAR = [
   { id: 'par', c: 2500, lv: 1, n: 0.8, p: 0.4, big: 1.0, rare: 2, b: { levrek: 2.2, somon: 2.2, ton: 2.4, hamsi: 0.4 } },
   { id: 'gir', c: 9000, lv: 3, n: 1.5, p: 2.1, big: 2.2, rare: 0.7, b: { hamsi: 1.5, palamut: 1.5, uskumru: 1.2, ton: 0.6 } }
 ];
-var SEA_CFG = { grow: 2.4, take: 0.24, min: 0.06, off: 0.32, season: 1.5, xpBase: 70, xpPow: 1.4, max: 8, autoLv: 3, rare: 0.1, win: 28 };
+var SEA_CFG = { grow: 2.4, take: 0.24, min: 0.06, off: 0.32, season: 1.5, xpBase: 46, xpPow: 1.4, max: 8, autoLv: 3, rare: 0.1, win: 28 };
 var SEAUI = { g: -1, dep: 0 };
 function seaOn() { return !window.HK_SEA_OFF && boatOwned(); }
 function seaNew() { return { y: SEA_G.map(function () { return 1; }), gr: 0, own: [1, 0, 0], xp: 0, rec: {}, g: 0, sel: { yakin: 0, acik: 2, uzak: 4 }, h: 0, ht: 0, hm: 1, auto: 0, n: 0 }; }
@@ -15503,12 +15510,12 @@ function toptanHtml() {
 var NET_T = [
   { id: 'ova', x: 50, y: 88, d: 50, m: 1.5, cap: 40, c: 0, n: { tr: 'Ovaköy', en: 'Plainville' }, lk: { tr: 'fileto sever', en: 'likes fillets' }, like: function (it) { return it.k === 'fileto'; }, road: [[24, 46], [30, 64], [50, 86]] },
   { id: 'yayla', x: 62, y: 48, d: 70, m: 1.7, cap: 28, c: 0, n: { tr: 'Karlı Yayla', en: 'Snow Highland' }, lk: { tr: 'füme sever', en: 'likes smoked fish' }, like: function (it) { return it.k === 'fume'; }, road: [[24, 46], [38, 52], [46, 48], [60, 50]] },
-  { id: 'baca', x: 96, y: 106, d: 90, m: 1.75, cap: 60, c: 15000, n: { tr: 'Bacalı', en: 'Chimney Town' }, lk: { tr: 'ucuz balık sever', en: 'likes cheap fish' }, like: function (it) { return FISH[it.f].val < 22; }, road: [[24, 46], [30, 64], [50, 86], [72, 104], [94, 104]] },
-  { id: 'gar', x: 104, y: 66, d: 110, m: 2, cap: 40, c: 30000, n: { tr: 'Gar Kavşağı', en: 'Junction' }, lk: { tr: 'fileto sever', en: 'likes fillets' }, like: function (it) { return it.k === 'fileto'; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66]] },
-  { id: 'kent', x: 146, y: 94, d: 150, m: 2.4, cap: 90, c: 60000, n: { tr: 'Büyükşehir', en: 'Big City' }, lk: { tr: 'pahalı balık sever', en: 'likes fine fish' }, like: function (it) { return FISH[it.f].val >= 30; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66], [124, 82], [144, 92]] },
-  { id: 'sinir', x: 152, y: 42, d: 190, m: 2.9, cap: 34, c: 110000, n: { tr: 'Sınır Kapısı', en: 'Border Gate' }, lk: { tr: 'füme sever', en: 'likes smoked fish' }, like: function (it) { return it.k === 'fume'; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66], [122, 52], [150, 44]] }
+  { id: 'baca', x: 96, y: 106, d: 80, m: 2, cap: 60, c: 10000, n: { tr: 'Bacalı', en: 'Chimney Town' }, lk: { tr: 'ucuz balık sever', en: 'likes cheap fish' }, like: function (it) { return FISH[it.f].val < 22; }, road: [[24, 46], [30, 64], [50, 86], [72, 104], [94, 104]] },
+  { id: 'gar', x: 104, y: 66, d: 95, m: 2.5, cap: 40, c: 20000, n: { tr: 'Gar Kavşağı', en: 'Junction' }, lk: { tr: 'fileto sever', en: 'likes fillets' }, like: function (it) { return it.k === 'fileto'; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66]] },
+  { id: 'kent', x: 146, y: 94, d: 115, m: 3.2, cap: 90, c: 40000, n: { tr: 'Büyükşehir', en: 'Big City' }, lk: { tr: 'pahalı balık sever', en: 'likes fine fish' }, like: function (it) { return FISH[it.f].val >= 30; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66], [124, 82], [144, 92]] },
+  { id: 'sinir', x: 152, y: 42, d: 140, m: 4, cap: 34, c: 70000, n: { tr: 'Sınır Kapısı', en: 'Border Gate' }, lk: { tr: 'füme sever', en: 'likes smoked fish' }, like: function (it) { return it.k === 'fume'; }, road: [[24, 46], [38, 52], [46, 48], [60, 50], [80, 66], [102, 66], [122, 52], [150, 44]] }
 ];
-var NET_CFG = { truck: [0, 40000, 80000, 150000], cap: [10, 16, 24], up: [14000, 32000], cool: 18000, long: 100, spoil: 0.12, fuel: 0.45, wait: 40, loy: [80, 250, 600], keep: { tez: 6, den: 2, ag: 0 }, want: { tez: 0, den: 6, ag: 14 } };
+var NET_CFG = { truck: [0, 25000, 50000, 90000], cap: [10, 16, 24], up: [10000, 22000], cool: 12000, long: 85, spoil: 0.12, fuel: 0.45, wait: 40, loy: [80, 250, 600], keep: { tez: 6, den: 2, ag: 0 }, want: { tez: 0, den: 6, ag: 14 }, wantC: { den: 0.25, ag: 0.5 } };
 var NET = netNew(), NETUI = { t: 'ova', k: 0 };
 function netNew() { return { on: 0, tr: [], tw: {}, pol: 'den', wish: null, dn: 0, trips: 0, cash: 0, all: 0, log: [] }; }
 function netTown(id) { for (var i = 0; i < NET_T.length; i++) if (NET_T[i].id === id) return NET_T[i]; return NET_T[0]; }
@@ -15538,10 +15545,16 @@ function netUnit(q, id, k) {                                            /* kasab
 function netFuel(id) { return Math.round(netTown(id).d * NET_CFG.fuel); }
 function netAvail(k) { return Math.max(0, (DEPOT.cold[k] | 0) - ctrReserve(k) - NET_CFG.keep[NET.pol]); }
 /* Depo Hamalı ağ için ne kadar fazladan yedek tutsun (reserveWant buraya bakar) */
-function netWant(k) { if (!NET.on) return 0; for (var i = 0; i < NET.tr.length; i++) if (NET.tr[i].st === 'home' && (NET.tr[i].k === 'auto' || NET.tr[i].k === k)) return NET_CFG.want[NET.pol]; return 0; }
+function netWant(k) {                                                    /* kamyonet yoldayken de biriktirir (yoksa dönünce boş depo bulur); filo büyüdükçe hedef büyür */
+  if (!NET.on || NET.pol === 'tez') return 0;
+  var c = 0, i; for (i = 0; i < NET.tr.length; i++) if (NET.tr[i].k === 'auto' || NET.tr[i].k === k) c += netCap(NET.tr[i]);
+  if (!c) return 0;
+  var it = keyItem(k), v = FISH[it.f] ? FISH[it.f].val * (it.k === 'fume' ? FUME_MUL : 1) : 0;                                            /* pahalı maldan çok, ucuzdan az */
+  return Math.max(NET_CFG.want[NET.pol], Math.round(c * NET_CFG.wantC[NET.pol] * clamp(v / 30, 0.5, 1.5)));
+}
 function netPick(q) {                                                    /* yüklenecek mal: seçilen ürün ya da kasabada en çok edenler */
-  var cap = netCap(q), o = {}, n = 0, L = [], k;
-  for (k in DEPOT.cold) if (netAvail(k) > 0 && FISH[keyItem(k).f] && (q.k === 'auto' || q.k === k)) L.push(k);
+  var cap = netCap(q), o = {}, n = 0, L = [], k, it;
+  for (k in DEPOT.cold) if (netAvail(k) > 0 && FISH[(it = keyItem(k)).f] && (q.k === k || (q.k === 'auto' && netUnit(q, q.t, k) >= prodValue(it.k, it.f)))) L.push(k);   /* otomatik yük: kasaba tezgâhtan ucuza alıyorsa mal harcanmaz, beklenir */
   L.sort(function (a, b) { return netUnit(q, q.t, b) - netUnit(q, q.t, a); });
   for (var i = 0; i < L.length && n < cap; i++) { var a = Math.min(cap - n, netAvail(L[i])); o[L[i]] = a; n += a; }
   return { o: o, n: n };
@@ -15850,19 +15863,43 @@ function pushMeydan(push) {
 var AD = { x: mgX(2), y: mgY(MG.fB, 1.1), w: 1.4, h: 1.1, door: { x: mgX(2), y: mgY(MG.fB, 1.1) + 0.7 } };   /* v2.23: meydan ızgarası */
 var AD_LV = [{ c: 3000, l: 3 }, { c: 9000, l: 5 }, { c: 24000, l: 7 }];
 var AD_LIST = [
-  { id: 'tellal',  lv: 1, days: 1, base: 1500,  cust: 0.15, ic: '🔔', bg: '#e9c46a', ink: '#7a4a12', n: { tr: 'Tellal', en: 'Town Crier' },
+  { id: 'tellal',  lv: 1, days: 1, base: 0.045, cust: 0.15, ic: '🔔', bg: '#e9c46a', ink: '#7a4a12', n: { tr: 'Tellal', en: 'Town Crier' },
     d: { tr: 'Müşteri +%15', en: 'Customers +15%' }, w: { tr: 'Yolda zilli tellal dolaşır, bağırır', en: 'A bell-ringing crier walks the road' } },
-  { id: 'kahve',   lv: 1, days: 2, base: 3000,  cust: 0.10, pat: 0.10, ic: '☕', bg: '#a84a2f', ink: '#f4ead6', n: { tr: 'Kahvehane Afişi', en: 'Coffeehouse Poster' },
+  { id: 'kahve',   lv: 1, days: 2, base: 0.04,  cust: 0.10, pat: 0.10, ic: '☕', bg: '#a84a2f', ink: '#f4ead6', n: { tr: 'Kahvehane Afişi', en: 'Coffeehouse Poster' },
     d: { tr: 'Müşteri +%10 • Sabır +%10', en: 'Customers +10% • Patience +10%' }, w: { tr: 'Yol panosunda afiş', en: 'Poster on the road billboard' } },
-  { id: 'gazete',  lv: 2, days: 2, base: 6000,  cust: 0.25, ic: '📰', bg: '#d9d3c1', ink: '#2c231a', n: { tr: 'Liman Gazetesi İlanı', en: 'Harbor Gazette Ad' },
+  { id: 'gazete',  lv: 2, days: 2, base: 0.08,  cust: 0.25, ic: '📰', bg: '#d9d3c1', ink: '#2c231a', n: { tr: 'Liman Gazetesi İlanı', en: 'Harbor Gazette Ad' },
     d: { tr: 'Müşteri +%25', en: 'Customers +25%' }, w: { tr: 'Gazeteci çocuk ilan dağıtır', en: 'A newsboy hands out the ad' } },
-  { id: 'vapur',   lv: 2, days: 3, base: 8000,  road: 0.30, ic: '⛴️', bg: '#2a6f97', ink: '#f4f0e6', n: { tr: 'Vapur İlanı', en: 'Ferry Ad' },
+  { id: 'vapur',   lv: 2, days: 3, base: 0.065, road: 0.30, ic: '⛴️', bg: '#2a6f97', ink: '#f4f0e6', n: { tr: 'Vapur İlanı', en: 'Ferry Ad' },
     d: { tr: 'Yol müşterisi +%30', en: 'Road customers +30%' }, w: { tr: 'Açıkta pankartlı yolcu vapuru geçer', en: 'A passenger ferry with a banner sails by offshore' } },
-  { id: 'radyo',   lv: 3, days: 3, base: 18000, cust: 0.40, ic: '📻', bg: '#3d3a4b', ink: '#e8c35a', n: { tr: 'Bölge Radyosu', en: 'Regional Radio' },
+  { id: 'radyo',   lv: 3, days: 3, base: 0.12,  cust: 0.40, ic: '📻', bg: '#3d3a4b', ink: '#e8c35a', n: { tr: 'Bölge Radyosu', en: 'Regional Radio' },
     d: { tr: 'Müşteri +%40', en: 'Customers +40%' }, w: { tr: 'Büro çatısında hoparlör, kısa cıngıl', en: 'Loudspeaker on the roof, a short jingle' } },
-  { id: 'panayir', lv: 3, days: 1, base: 12000, mul: 2, tourist: 1, ic: '🎪', bg: '#c4553d', ink: '#f4e9d2', n: { tr: 'Panayır Standı', en: 'Fair Stand' },
+  { id: 'panayir', lv: 3, days: 1, base: 0.3,   mul: 2, tourist: 1, ic: '🎪', bg: '#c4553d', ink: '#f4e9d2', n: { tr: 'Panayır Standı', en: 'Fair Stand' },
     d: { tr: 'Müşteri ×2 • Turist gelir', en: 'Customers ×2 • Tourists arrive' }, w: { tr: 'Meydanda bayraklar', en: 'Flags across the square' } }
 ];
+/* v2.31 — HEDEF KİTLE: ilan herkese ya da bir kitleye seslenir. Kitle, var olan müşteri tiplerinden oluşur (yeni tip yok).
+   k: gelen kişi sayısı çarpanı; t: tipler ('_x' ekli renk kardeşleri köküne bakar). AD_FIT: hangi ilan kime iyi gider.
+   Aynı ilan ara vermeden aynı kitleye tekrarlanırsa kanıksanır (AD_WORN). Her ilanın getirdiği müşteri ve para sayılır → İlan Karnesi. */
+var AD_AUD = [
+  { id: 'hep', k: 1, c: '#c9b27a', f: 'amca', n: { tr: 'Herkes', en: 'All' }, d: { tr: 'Kim olursa gelsin. Sürprizi yok, boşa da gitmez.', en: 'Anyone may come. No surprises, never wasted.' } },
+  { id: 'aile', k: 1, c: '#5fae6a', f: 'aile', n: { tr: 'Aileler', en: 'Families' }, d: { tr: 'Sepeti dolu, sabrı bol. Sofra kuran alır.', en: 'Full baskets and plenty of patience.' },
+    t: 'aile teyze evhanimi gencanne nine hizmetci hemsire' },
+  { id: 'esnaf', k: 0.6, c: '#c98a3a', f: 'esnaf', n: { tr: 'Esnaf', en: 'Trade' }, d: { tr: 'Az kişi gelir ama toptan alır. Tezgâh dolu olsun.', en: 'Few people, big orders. Keep the stalls stocked.' },
+    t: 'esnaf garson sef otelci toptanci kaptan komsu isci tulumbey tulumhan zabita' },
+  { id: 'sik', k: 0.9, c: '#a06ad0', f: 'takimhan', n: { tr: 'Şık Konuklar', en: 'Smart Set' }, d: { tr: 'İyi öder, beklemeyi sevmez. Pahalı balık ister.', en: 'Pays well, hates waiting, wants the fine fish.' },
+    t: 'takimbey takimhan doktor ressam muhtar gangbey ganghan mafbey mafhan vip gazeteci' },
+  { id: 'genc', k: 1.5, c: '#4a9ad8', f: 'sporcu', n: { tr: 'Gençler', en: 'Youth' }, d: { tr: 'Öğrenci, sporcu, gezgin. Kalabalık gelir, azar azar alır.', en: 'Students, joggers, travelers. Big crowds, small orders.' },
+    t: 'ogrenci sporcu bisiklet hippibey hippihan sarisinbey sarisinhan esmerbey esmerhan turist fan dalgic avcibey avcihan kopekli' }
+];
+var AD_FIT = { tellal: { aile: 1.3, esnaf: 1, sik: 0.6, genc: 0.8 }, kahve: { aile: 0.8, esnaf: 1.4, sik: 0.6, genc: 1 }, gazete: { aile: 1, esnaf: 1, sik: 1.35, genc: 0.6 },
+  vapur: { aile: 1, esnaf: 0.6, sik: 1, genc: 1.4 }, radyo: { aile: 1.2, esnaf: 0.8, sik: 1, genc: 1.2 }, panayir: { aile: 1.3, esnaf: 0.6, sik: 0.8, genc: 1.2 } };
+var AD_WORN = [1, 0.85, 0.7, 0.55], ADUI = { tg: 'hep' };
+function adAud(id) { for (var i = 0; i < AD_AUD.length; i++) if (AD_AUD[i].id === id) return AD_AUD[i]; return AD_AUD[0]; }
+function adIn(tg, type) { var a = adAud(tg); if (!a.t) return true; if (!a._t) { a._t = {}; a.t.split(' ').forEach(function (q) { a._t[q] = 1; }); } return !!a._t[String(type.id).split('_')[0]]; }
+function adFit(id, tg) { return tg && tg !== 'hep' && AD_FIT[id] ? AD_FIT[id][tg] || 1 : 1; }
+function adX() { var x = S.adX; if (!x || typeof x !== 'object') x = S.adX = { h: [], f: {} }; return x; }
+/* bu ilan bu kitleye arka arkaya kaçıncı kez: bir gün ara verince sıfırlanır */
+function adWorn(id, tg) { var f = adX().f[id]; return f && f[0] === tg && day.n - f[2] <= 1 ? Math.min(AD_WORN.length - 1, f[1] + 1) : 0; }
+function adEff(a) { return adFit(a.id, a.tg) * adAud(a.tg).k * AD_WORN[a.w | 0]; }
 var AD_NEWS = { tr: 'İlan! İlan! Hamsi Koyu Liman Gazetesi\'nde!', en: 'Extra! Hamsi Cove is in the Harbor Gazette!' };
 var AD_BUS = { tr: 'HAMSİ KOYU • TAZE BALIK!', en: 'HAMSI COVE • FRESH FISH!' };
 var AD_LINES = [
@@ -15883,18 +15920,22 @@ Object.assign(STR.tr, {
   adName: 'İlan Bürosu', adD: 'Reklam ver: yola tellal, gazete, radyo… Müşteri akışı artar. Yol panosu ilanı gösterir.',
   adLvD1: 'Sv1: Tellal, Kahvehane Afişi • aynı anda 2 ilan', adLvD2: 'Sv2: Liman Gazetesi İlanı, Vapur İlanı • aynı anda 4 ilan', adLvD3: 'Sv3: Bölge Radyosu, Panayır Standı • aynı anda 6 ilan',
   adBuilt: 'İlan Bürosu kuruldu 📣', adUp: 'İlan Bürosu Sv{l} oldu 📣', adOpen: 'İLAN VER', adOpenT: 'Reklam Ver', adOpenD: 'Yayınlanacak reklamı seç; fiyat itibar seviyesiyle artar.',
-  adBtn: 'İLAN VER', adNeed: 'Önce İlan Bürosu kur', adSub: 'Yayında {n}/{m} • fiyat ×{x} (itibar Sv{l})', adDur: 'Süre: {d}', adPub: 'YAYINLA',
+  adBtn: 'İLAN VER', adNeed: 'Önce İlan Bürosu kur', adSub: 'Yayında {n}/{m} • fiyat itibarınla artar (Sv{l})', adDur: 'Süre: {d}', adPub: 'YAYINLA',
   adLive: 'Yayında', adLeft: '{d} kaldı', adLockLv: '🔒 Büro Sv{l}', adFull: 'Reklam yeri dolu', adOwned: 'Zaten yayında',
   adPublished: '📣 {n} yayında · {d}', adEnded: '📣 {n} reklamı bitti', adBbIdle: 'İLAN VERİN', adBureauTag: 'İlan Bürosu',
+  adGot: '{c} müşteri, {v}', adWho: 'KİME SESLENİYORSUN?', adF2: 'Tam yeri', adF1: 'Olur', adF0: 'Zayıf kalır', adWornT: 'Aynı ilan üst üste: etki %{p}', adEffC: 'Müşteri +{p}', adEffR: 'Yoldan gelen +{p}', adEffP: 'Sabır +{p}', adEffT: 'Turist gelir',
+  adBook: 'İLAN KARNESİ', adBack: 'Getirdi {v} / {c}', adDayN: '{n}. gün', adNoBook: 'Biten ilanın ne getirdiği burada yazar.',
   adChip: '📣 {d}', adChipN: '📣 {n} ilan'
 });
 Object.assign(STR.en, {
   adName: 'Ad Bureau', adD: 'Place ads: a crier, the gazette, radio… Customer flow grows. The road billboard shows your ad.',
   adLvD1: 'Lv1: Town Crier, Coffeehouse Poster • 2 ads at once', adLvD2: 'Lv2: Harbor Gazette Ad, Ferry Ad • 4 ads at once', adLvD3: 'Lv3: Regional Radio, Fair Stand • 6 ads at once',
   adBuilt: 'Ad Bureau built 📣', adUp: 'Ad Bureau is now Lv {l} 📣', adOpen: 'PLACE AD', adOpenT: 'Place an Ad', adOpenD: 'Pick an ad to run; the price grows with your reputation level.',
-  adBtn: 'PLACE AD', adNeed: 'Build the Ad Bureau first', adSub: 'Running {n}/{m} • price ×{x} (reputation Lv {l})', adDur: 'Duration: {d}', adPub: 'PUBLISH',
+  adBtn: 'PLACE AD', adNeed: 'Build the Ad Bureau first', adSub: 'Running {n}/{m} • prices grow with reputation (Lv {l})', adDur: 'Duration: {d}', adPub: 'PUBLISH',
   adLive: 'Running', adLeft: '{d} left', adLockLv: '🔒 Bureau Lv {l}', adFull: 'Ad slots are full', adOwned: 'Already running',
   adPublished: '📣 {n} is running · {d}', adEnded: '📣 {n} has ended', adBbIdle: 'ADVERTISE HERE', adBureauTag: 'Ad Bureau',
+  adGot: '{c} customers, {v}', adWho: 'WHO ARE YOU TALKING TO?', adF2: 'Perfect spot', adF1: 'Fine', adF0: 'Weak', adWornT: 'Same ad again: effect {p}%', adEffC: 'Customers +{p}', adEffR: 'Road traffic +{p}', adEffP: 'Patience +{p}', adEffT: 'Tourists arrive',
+  adBook: 'AD RECORDS', adBack: 'Earned {v} / {c}', adDayN: 'Day {n}', adNoBook: 'What each finished ad brought in is listed here.',
   adChip: '📣 {d}', adChipN: '📣 {n} ads'
 });
 /* --- durum --- */
@@ -15906,9 +15947,19 @@ function adSlots() { return [0, 2, 4, 6][adLvl()] | 0; }   /* v2.23: her tür ay
 function adDef(id) { for (var i = 0; i < AD_LIST.length; i++) if (AD_LIST[i].id === id) return AD_LIST[i]; return null; }
 function adLive(id) { var a = adArr(); for (var i = 0; i < a.length; i++) if (a[i].id === id && a[i].left > 0) return true; return false; }
 function adLeftOf(id) { var a = adArr(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i].left; return 0; }
-function adPrice(d) { return Math.round(d.base * (1 + 0.4 * repLevel())); }
-function adSum(k) { var a = adArr(), s = 0, d; for (var i = 0; i < a.length; i++) if (a[i].left > 0 && (d = adDef(a[i].id)) && d[k]) s += d[k]; return s; }
-function adCust() { var m = 1 + adSum('cust'), a = adArr(), d; for (var i = 0; i < a.length; i++) if (a[i].left > 0 && (d = adDef(a[i].id)) && d.mul) m *= d.mul; return m; }
+/* v2.31: fiyat o seviyede bir limanın günlük cirosundan pay alır (110 × seviye^2,4); eskiden ilan hiçbir seviyede kendini çıkarmıyordu */
+function adPrice(d) { return Math.max(40, djNice(110 * Math.pow(repLevel(), 2.4) * d.base * d.days)); }
+function adSum(k) { var a = adArr(), s = 0, d; for (var i = 0; i < a.length; i++) if (a[i].left > 0 && (d = adDef(a[i].id)) && d[k]) s += d[k] * (k === 'pat' ? 1 : adEff(a[i])); return s; }
+function adCust() { var m = 1 + adSum('cust'), a = adArr(), d; for (var i = 0; i < a.length; i++) if (a[i].left > 0 && (d = adDef(a[i].id)) && d.mul) m *= 1 + (d.mul - 1) * adEff(a[i]); return m; }
+/* gelen müşteriyi hangi ilan getirdi: ilanların payı kadar olasılıkla biri seçilir; seçilmezse kendiliğinden gelmiştir */
+function adDraw() {
+  if (!adBuilt()) return null;
+  var a = adArr(), t = 1, i, d, w = [], r;
+  for (i = 0; i < a.length; i++) { d = adDef(a[i].id); w[i] = a[i].left > 0 && d ? ((d.cust || 0) + (d.road || 0) + (d.mul ? d.mul - 1 : 0)) * adEff(a[i]) : 0; t += w[i]; }
+  r = Math.random() * t - 1; if (r < 0) return null;
+  for (i = 0; i < a.length; i++) { r -= w[i]; if (r < 0) return a[i]; }
+  return null;
+}
 function adPat() { return adSum('pat'); }
 function adRoad() { return adSum('road'); }
 /* yayınlanabilir mi: '' ya da neden (lv: büro seviyesi, none: büro yok, live: zaten yayında, full: yer yok, money) */
@@ -15921,11 +15972,12 @@ function adWhy(id) {
   if (S.cash < adPrice(d)) return 'money';
   return '';
 }
-function adBuy(id) {
-  var why = adWhy(id), d = adDef(id);
+function adBuy(id, tg) {
+  var why = adWhy(id), d = adDef(id); tg = adAud(tg).id;
   if (why) { if (why === 'money') { toast(T('noMoney')); sfx.bad && sfx.bad(); } else if (why === 'full') toast(T('adFull')); else if (why === 'none' && !adBuilt()) toast(T('adNeed')); return false; }
   var p = adPrice(d);
-  S.cash -= p; adArr().push({ id: id, left: d.days });
+  var w = adWorn(id, tg);
+  S.cash -= p; adArr().push({ id: id, left: d.days, tg: tg, w: w, c: p, n: 0, v: 0 }); adX().f[id] = [tg, w, day.n + d.days - 1];
   sfx.build(); sfx.coin && sfx.coin(); addPuff(AD.x, AD.y, '#ffc94a');
   toast(T('adPublished', { n: NM(d.n), d: insDays(d.days) }));
   adWorldReset(id);
@@ -15935,20 +15987,27 @@ function adBuy(id) {
 }
 function adDayEnd() {
   var a = adArr(), keep = [], ended = [], i;
-  for (i = 0; i < a.length; i++) { a[i].left--; if (a[i].left > 0) keep.push(a[i]); else ended.push(a[i].id); }
+  for (i = 0; i < a.length; i++) { a[i].left--; if (a[i].left > 0) keep.push(a[i]); else { ended.push(a[i]); if (a[i].c) adX().h.unshift([a[i].id, a[i].tg || 'hep', a[i].n | 0, Math.round(a[i].v || 0), a[i].c, day.n]); } }
+  adX().h = adX().h.slice(0, 6);
   S.ads = keep;
-  ended.forEach(function (id, k) { var d = adDef(id); if (d) setTimeout(function () { toast(T('adEnded', { n: NM(d.n) })); }, 250 + k * 2700); });
+  ended.forEach(function (q, k) { var d = adDef(q.id); if (d) setTimeout(function () { toast(T('adEnded', { n: NM(d.n) }) + (q.c ? ': ' + T('adGot', { c: q.n | 0, v: money(Math.round(q.v || 0)) }) : '')); }, 250 + k * 2700); });
   if (ended.length && !el.adScr.classList.contains('hidden')) renderAdPanel();
 }
-function adSave() { return adArr().map(function (a) { return { id: a.id, left: a.left }; }); }
+function adSave() { return adArr().map(function (a) { return { id: a.id, left: a.left, tg: a.tg || 'hep', w: a.w | 0, c: a.c | 0, n: a.n | 0, v: Math.round(a.v || 0) }; }); }
+function adXSave() { var x = adX(); return x.h.length || Object.keys(x.f).length ? { h: x.h, f: x.f } : undefined; }
 /* eski/bozuk kayıt güvenli: bilinmeyen reklam, tutarsız süre, büro seviyesini aşan reklam elenir */
-function adLoad(lv, ads) {
-  S.adLv = clamp(parseInt(lv, 10) || 0, 0, AD_LV.length); S.ads = [];
+function adLoad(lv, ads, x) {
+  S.adLv = clamp(parseInt(lv, 10) || 0, 0, AD_LV.length); S.ads = []; S.adX = { h: [], f: {} }; ADUI.tg = 'hep';
+  var N = function (v, m) { v = Math.floor(+v); return isFinite(v) ? clamp(v, 0, m) : 0; };
+  if (x && typeof x === 'object') {
+    if (Array.isArray(x.h)) S.adX.h = x.h.filter(function (q) { return Array.isArray(q) && adDef(q[0]); }).slice(0, 6).map(function (q) { return [q[0], adAud(q[1]).id, N(q[2], 1e6), N(q[3], 1e12), N(q[4], 1e12), N(q[5], 1e6)]; });
+    if (x.f && typeof x.f === 'object') AD_LIST.forEach(function (d) { var q = x.f[d.id]; if (Array.isArray(q)) S.adX.f[d.id] = [adAud(q[0]).id, N(q[1], AD_WORN.length - 1), N(q[2], 1e6)]; });
+  }
   if (Array.isArray(ads)) ads.forEach(function (r) {
     if (!r || typeof r !== 'object') return;
     var d = adDef(r.id === 'dolmus' ? 'vapur' : r.id), left = Math.floor(+r.left);   /* eski kayıt: dolmuş ilanı vapura döner */
     if (!d || !isFinite(left) || left < 1 || d.lv > S.adLv || adLive(d.id) || S.ads.length >= adSlots()) return;
-    S.ads.push({ id: d.id, left: Math.min(left, d.days) });
+    S.ads.push({ id: d.id, left: Math.min(left, d.days), tg: adAud(r.tg).id, w: N(r.w, AD_WORN.length - 1), c: N(r.c, 1e12), n: N(r.n, 1e6), v: N(r.v, 1e12) });
   });
   adWorldReset();
 }
@@ -16214,6 +16273,7 @@ function drawAdPoster(o) {
     F(0.12, 0.98, 18, 19, '#cbc2a6'); F(0.12, 0.8, 21, 22, '#cbc2a6'); F(0.12, 0.9, 24, 25, '#cbc2a6'); F(0.5, 0.6, 26, 28, '#c4553d');
     return;
   }
+  if (o.tg && o.tg !== 'hep') F(0, 1.1, 14, 16.5, adAud(o.tg).c);                /* v2.31: alt şerit hedef kitlenin renginde */
   if (d.id === 'tellal') { F(0.38, 0.72, 19, 24, '#c9952f'); F(0.46, 0.64, 24, 26, '#c9952f'); F(0.52, 0.58, 17, 19, '#7a4a12'); F(0.2, 0.3, 22, 25, '#7a4a12'); }
   else if (d.id === 'kahve') { F(0.34, 0.7, 18, 24, '#f4ead6'); F(0.7, 0.8, 19, 23, '#f4ead6'); F(0.4, 0.46, 25, 27, '#f4ead6'); F(0.56, 0.62, 25, 27, '#f4ead6'); F(0.38, 0.66, 20, 22, '#5a2f1c'); }
   else if (d.id === 'gazete') { F(0.2, 0.9, 17, 27, '#fffdf4'); F(0.26, 0.84, 24, 26, ink); F(0.26, 0.5, 19, 23, '#8f8a7a'); F(0.56, 0.84, 19, 20, '#8f8a7a'); F(0.56, 0.84, 21, 22, '#8f8a7a'); }
@@ -16236,7 +16296,7 @@ function drawBillboardAd(x, y, i) {
     return;
   }
   if (!adBuilt()) return;
-  drawAdPoster({ x: x, y: y, i: i, ad: id, text: adBbText(i), left: id ? adLeftOf(id) : 0, t: gameT });
+  drawAdPoster({ x: x, y: y, i: i, ad: id, tg: id ? adArr()[i % adArr().length].tg : '', text: adBbText(i), left: id ? adLeftOf(id) : 0, t: gameT });
   if (dist2(player.x, player.y, x, y) < 150) uiText(x, y, 35, adBbText(i), id ? '#ffe9b8' : '#cfd6dc', 8, 1, 0, 0, true);
 }
 /* --- meydan: bina + dünya nesneleri --- */
@@ -16710,23 +16770,38 @@ function adCards(out, lvNow) {
 /* --- panel --- */
 function openAdPanel() {
   if (!adBuilt()) { toast(T('adNeed')); return false; }
-  renderAdPanel(); el.adScr.classList.remove('hidden'); syncPause(); sfx.tap(); return true;
+  renderAdPanel(); el.adScr.classList.remove('hidden'); syncPause(); sfx.tap(); helpOnce('ilan'); return true;
 }
 function closeAdPanel() { el.adScr.classList.add('hidden'); syncPause(); }
 function renderAdPanel() {
-  el.adTitle.textContent = '📣 ' + T('adName') + ' • ' + T('level') + adLvl();
-  el.adSub.textContent = T('adSub', { n: adArr().length, m: adSlots(), x: (1 + 0.4 * repLevel()).toFixed(1).replace('.', lang === 'tr' ? ',' : '.'), l: repLevel() });
-  var h = '', i, d, why, live;
+  el.adTitle.innerHTML = PX('📣 ' + T('adName') + ' • ' + T('level') + adLvl());
+  el.adSub.textContent = T('adSub', { n: adArr().length, m: adSlots(), l: repLevel() });
+  var h = '', i, d, why, live, tg = ADUI.tg, A = adAud(tg);
+  h += '<div class="adwho">' + T('adWho') + '</div><div class="adaud">' + AD_AUD.map(function (q) { return '<button data-tg="' + q.id + '" class="' + (q.id === tg ? 'on' : '') + '" style="--ac:' + q.c + '"><canvas width="26" height="34" data-f="' + q.f + '"></canvas><b>' + NM(q.n) + '</b></button>'; }).join('') + '</div><p class="adaudD">' + NM(A.d) + '</p>';
   for (i = 0; i < AD_LIST.length; i++) {
     d = AD_LIST[i]; why = adWhy(d.id); live = adLive(d.id);
-    var meta = T('adDur', { d: insDays(d.days) }) + ' • ' + NM(d.d), cls = live ? ' live' : (why === 'lv' ? ' lock' : '');
+    var q = live ? adArr().filter(function (z) { return z.id === d.id; })[0] : { id: d.id, tg: tg, w: adWorn(d.id, tg) }, e = adEff(q), P = function (v) { return pct(Math.round(v * 100)); };
+    var meta = T('adDur', { d: insDays(d.days) }) + ' • ' + [d.cust ? T('adEffC', { p: P(d.cust * e) }) : '', d.mul ? T('adEffC', { p: P((d.mul - 1) * e) }) : '', d.road ? T('adEffR', { p: P(d.road * e) }) : '', d.pat ? T('adEffP', { p: P(d.pat) }) : '', d.tourist && (tg === 'hep' || tg === 'genc') ? T('adEffT') : ''].filter(Boolean).join(' • '), cls = live ? ' live' : (why === 'lv' ? ' lock' : '');
+    var ft = adFit(d.id, q.tg), fk = ft > 1.05 ? 2 : ft < 0.85 ? 0 : 1, tag = q.tg && q.tg !== 'hep' ? '<i class="adf f' + fk + '">' + (live ? NM(adAud(q.tg).n) + ' • ' : '') + T('adF' + fk) + '</i>' : '';
+    if (!live && q.w) tag += '<i class="adf f0">' + T('adWornT', { p: Math.round(AD_WORN[q.w] * 100) }) + '</i>';
+    if (live && q.c) tag += '<span class="adgl">' + T('adGot', { c: q.n | 0, v: money(Math.round(q.v || 0)) }) + '</span><u class="adbar"><i style="width:' + Math.round(clamp((q.v || 0) / q.c, 0, 1) * 100) + '%"></i></u>';
     var right = live ? '<span class="tv">' + T('adLive') + '</span><small>' + T('adLeft', { d: insDays(adLeftOf(d.id)) }) + '</small>'
       : why === 'lv' ? '<span class="tv">' + money(adPrice(d)) + '</span><small>' + T('adLockLv', { l: d.lv }) + '</small>'
       : '<span class="tv">' + money(adPrice(d)) + '</span><button class="pub" data-id="' + d.id + '"' + (why ? ' disabled' : '') + '>' + T('adPub') + '</button>';
-    h += '<div class="trow' + cls + '" data-ad="' + d.id + '"><div class="ic">' + d.ic + '</div><div class="nm">' + NM(d.n) + '<small>' + meta + '</small></div><div class="stp">' + right + '</div></div>';
+    h += '<div class="trow' + cls + '" data-ad="' + d.id + '"><div class="ic">' + d.ic + '</div><div class="nm">' + NM(d.n) + '<small>' + meta + '</small>' + tag + '</div><div class="stp">' + right + '</div></div>';
   }
-  el.adRows.innerHTML = PX(h);
-  Array.prototype.forEach.call(el.adRows.querySelectorAll('button.pub'), function (b) { b.onclick = function () { adBuy(b.dataset.id); }; });
+  var H = adX().h;
+  h += '<div class="adwho">' + T('adBook') + '</div>' + (H.length ? H.map(function (q) {
+    var d = adDef(q[0]), r = q[3] / Math.max(1, q[4]);
+    return '<div class="adrec"><span class="ic">' + d.ic + '</span><div><b>' + NM(d.n) + '</b> <em style="color:' + adAud(q[1]).c + '">' + NM(adAud(q[1]).n) + '</em><small>' + T('adDayN', { n: q[5] }) + ' • ' + T('adGot', { c: q[2], v: money(q[3]) }) + '</small></div><span class="' + (r >= 1 ? 'up' : 'dn') + '">×' + numF(Math.round(r * 10) / 10) + '</span></div>';
+  }).join('') : '<p class="adaudD">' + T('adNoBook') + '</p>');
+  var sc = el.adRows.scrollTop;
+  el.adRows.innerHTML = PX(h); el.adRows.scrollTop = sc;
+  Array.prototype.forEach.call(el.adRows.querySelectorAll('button.pub'), function (b) { b.onclick = function () { adBuy(b.dataset.id, ADUI.tg); }; });
+  Array.prototype.forEach.call(el.adRows.querySelectorAll('.adaud button'), function (b) { b.onclick = function () { ADUI.tg = b.dataset.tg; sfx.tap(); renderAdPanel(); }; });
+  Array.prototype.forEach.call(el.adRows.querySelectorAll('.adaud canvas'), function (cv) {
+    var t = CUST.filter(function (x) { return x.id.split('_')[0] === cv.dataset.f; })[0]; if (t) { var o = custOutfit({ type: t, face: 1, hair: 1, tone: 1, state: 'wait', bob: 0 }); o.walk = false; o.face = 1; o.mood = 1; custPortrait(cv, o); }
+  });
 }
 /* meydan kapısı: yaklaşınca "İLAN VER"; binaya dokununca panel */
 var adTap0 = null;
@@ -17634,6 +17709,8 @@ HELP.sea = { ic: '🗺️', tr: ['DENİZ HARİTASI', 'Haritadan bir av yeri seç
   en: ['SEA MAP', 'Pick a fishing ground on the map. The bar shows how many fish are left there: visit the same spot too often and it runs low, rest it and they return.', 'Every fish has its favourite hours. Cast at the right time for a bigger catch.', 'The gear changes what you catch. Take someone from the crew as a deckhand and their character helps the trip, but their harbor work stops until they return.', 'Halfway through, a NET IS FULL button appears. Haul it yourself for more fish; if you don\'t, the crew does it and you lose nothing.'] };
 HELP.ekip = { ic: '👷', tr: ['EKİP', 'Her çalışanın bir huyu var; işe alırken karttaki ⟳ ile üç adaydan birini seçersin.', 'Enerjisi biten yavaşlar. Çay molası düzenini yukarıdan ayarla.', 'Keyfi kaçan zam ister: zam ver, prim ver ya da şimdilik hayır de.', 'Çalıştıkça tecrübe kazanır, ustalaştırması ucuzlar. Limanda birine dokunursan halini söyler.'],
   en: ['YOUR CREW', 'Everyone has a character. When you hire, use ⟳ on the card to choose between three applicants.', 'Tired workers slow down. Set the tea break policy at the top.', 'Unhappy ones ask for a raise: give it, pay a bonus, or say not now.', 'They gain skill as they work, which makes promotions cheaper. Tap someone in the harbor and they tell you how they feel.'] };
+HELP.ilan = { ic: '📣', tr: ['İLAN BÜROSU', 'Önce kime sesleneceğini seç: aileler bol alır, esnaf toptan alır, şık konuklar iyi öder, gençler kalabalık gelir.', 'Her ilan herkese aynı gitmez. "Tam yeri" yazan ilan o kitleyi daha çok çeker.', 'Aynı ilanı aynı kitleye üst üste verirsen kanıksanır. Bir gün ara ver ya da kitleyi değiştir.', 'Biten ilanın kaç müşteri ve ne kadar para getirdiği karnede yazar.'],
+  en: ['AD BUREAU', 'First choose who to talk to: families buy plenty, trade buys in bulk, the smart set pays well, youth come in crowds.', 'Not every ad suits everyone. The one marked "Perfect spot" draws more of that crowd.', 'Repeat the same ad to the same crowd and it wears off. Skip a day or change the crowd.', 'The records show how many customers and how much money each ad brought in.'] };
 var helpQ = [];
 function helpOff() { return !!window.HK_HELP_OFF; }
 function helpOnce(key) {
@@ -24767,7 +24844,7 @@ Object.assign(window.BT, {
 });
 /* v2.18-deneme — İlan Bürosu test kancaları */
 Object.assign(window.BT, {
-  ilan: { AD: AD, LV: AD_LV, LIST: AD_LIST, LINES: AD_LINES, lv: adLvl, built: adBuilt, slots: adSlots, price: function (id) { return adPrice(adDef(id)); }, why: adWhy, buy: adBuy, live: function (id) { return adLive(id); }, left: adLeftOf,
+  ilan: { AD: AD, LV: AD_LV, LIST: AD_LIST, LINES: AD_LINES, lv: adLvl, built: adBuilt, slots: adSlots, price: function (id) { return adPrice(adDef(id)); }, why: adWhy, buy: adBuy, AUD: AD_AUD, FIT: AD_FIT, eff: adEff, worn: adWorn, draw: adDraw, x: adX, in: adIn, ui: ADUI, live: function (id) { return adLive(id); }, left: adLeftOf,
     ads: function () { return adSave(); }, cust: adCust, pat: adPat, road: adRoad, dayEnd: adDayEnd, tick: adTick, billboard: adBbText, bbAd: adBbAd, chip: adChipText,
     tellal: function () { return ADW.tellal; }, news: function () { return ADW.news; }, bus: function () { return ADW.bus; }, world: ADW, open: openAdPanel, close: closeAdPanel,
     obj: adBureauObj, save: adSave, load: adLoad, cards: function () { var o = []; adCards(o, repLevel()); return o; }, tapAt: function () { return [pX(AD.x, AD.y) + camOX, pY(AD.x, AD.y, 0) + camOY]; } }
