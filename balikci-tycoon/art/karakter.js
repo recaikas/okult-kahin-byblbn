@@ -1077,6 +1077,17 @@ function ufak(kind, n) {
     if (kind === 'isik') { b.circ(0, 0, 2, n ? '#ff6a4a' : '#5a1a14'); if (n) b.set(-1, -1, '#ffd0c0'); }
   });
 }
+/* mevsim taneleri (ekran koordinatı): kar 3 boy, yaprak/çiçek yaprağı 4 dönüş karesi */
+HKA.yagan = function (id, i, x, y, t, near) {
+  var f = id === 'kis' ? (near ? 2 : i & 1) : Math.floor(t * 3 + i * 1.7) & 3, c = i % 3;
+  L.blit(L.sprite('yagan|' + id + f + (id === 'kis' ? '' : c), function (b) {
+    function r(x, y, w, h, q) { b.rect(x, y, w, h, q); }
+    if (id === 'kis') { if (f === 0) r(0, 0, 2, 2, '#ffffff'); else if (f === 1) { r(0, 0, 3, 3, '#ffffff'); r(2, 2, 1, 1, '#c8dcea'); } else { r(-1, 0, 5, 3, '#ffffff'); r(0, -1, 3, 5, '#ffffff'); r(2, 2, 2, 1, '#c8dcea'); r(1, 3, 2, 1, '#c8dcea'); } return; }
+    var A = id === 'son' ? ['#d9862c', '#c4622a', '#e2ad3a'][c] : ['#ffc4d4', '#ffe6ee', '#ff9ab8'][c], B = dark(A, 0.25);
+    if (f === 0) { r(0, 0, 5, 2, A); r(1, 2, 3, 1, B); } else if (f === 1) { r(1, -1, 2, 4, A); r(3, 0, 1, 3, B); } else if (f === 2) { r(0, 1, 5, 1, A); r(1, 0, 3, 1, B); } else { r(0, 0, 3, 3, A); r(2, 2, 2, 2, B); }
+    if (id === 'son') r(f === 1 ? 2 : -1, f === 1 ? 3 : 1, 1, 1, '#6a3a1a');
+  }), x, y);
+};
 /* a: kişi, fx: yön, H2: boy farkı (ince piksel), sd: kişiye özgü sayı */
 HKA.perAnim = function (a, kind, fx, tall, short) {
   var H = G(); if (H.K !== 2) return; init();

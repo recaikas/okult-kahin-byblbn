@@ -38,6 +38,8 @@ function spr(key, ox, oy, fn) {
     try { fn(b); } finally { OX = a; OY = c; KK = k; }
   });
 }
+/* mevsime göre örtülen sprite (kar, güz yaprağı, bahar çiçeği) */
+function sprM(tur, key, ox, oy, fn) { var m = L.mev(); return m && !(m === 'yaz') ? spr(key + '|' + m, ox, oy, function (b) { fn(b); L.mevsim(b, m, tur); }) : spr(key, ox, oy, fn); }
 /* çapası dünya noktası olan sprite'ı çiz */
 function at(s, x, y, z, al) { L.blit(s, R(pX(x, y)), R(pY(x, y, z || 0)), al); }
 function numsort(a, b) { return a - b; }
@@ -336,7 +338,8 @@ HKA.fencePost = function (x, y, lv) {
 
 /* sokak lambası: dökme demir direk, kıvrımlı kollar, camlı fener; gece zemine sıcak ışık */
 function lampSpr(f) {
-  return L.sprite('lamp|' + f + '|' + G().K, function (b) {
+  var kar = L.mev() === 'kis' ? 1 : 0;
+  return L.sprite('lamp|' + f + '|' + G().K + kar, function (b) {
     var K = G().K, I = '#3c4650', Il = '#586773', Id = '#26303a';
     b.rect(-1, -24 * K, 3, 24 * K, I); b.rect(-1, -24 * K, 1, 24 * K, Il);
     b.rect(-4, -7 * K, 9, 2, Id); b.rect(-5, -5 * K, 11, 3, I); b.rect(-5, -5 * K, 11, 1, Il); b.rect(-6, -2 * K, 13, 2 * K, Id);
@@ -347,7 +350,7 @@ function lampSpr(f) {
     b.rect(-4, -30 * K + 2, 4, 5, gl); b.rect(1, -30 * K + 2, 4, 5, gl); b.set(-4, -30 * K + 2, '#fff6d8'); b.set(1, -30 * K + 2, '#fff6d8');
     b.rect(-5, -30 * K + 8, 11, 2, Id);
     b.rect(-4, -32 * K, 9, 2, '#4a5a66'); b.rect(-2, -33 * K, 5, 2, Id); b.set(0, -33 * K - 1, '#c9952f');
-    b.outline(0.55);
+    b.outline(0.55); if (kar) L.mevsim(b, 'kis', 'ufak');
   });
 }
 function glowSpr() {
@@ -1760,7 +1763,7 @@ HKA.drawBuilding = function (s) {
   else if (id === 'kantar') { var tl = Math.sin(t * 1.3); fr = tl > 0.5 ? 2 : tl < -0.5 ? 0 : 1; }
   else if (id === 'pano') lang = G().v('lang');
   if (id === 'kulube' || id === 'cay' || id === 'buz' || id === 'depo' || id === 'kantar') gf('shadow')(s.x, s.y, id === 'kulube' ? 0.8 : id === 'cay' || id === 'buz' ? 0.6 : 0.7);
-  at(spr('slotb|' + id + '|' + fr + '|' + lang + '|' + G().K, 0, 0, function (b) { slotBStatic(b, id, fr, lang); }), s.x, s.y, 0);
+  at(sprM('bina', 'slotb|' + id + '|' + fr + '|' + lang + '|' + G().K, 0, 0, function (b) { slotBStatic(b, id, fr, lang); }), s.x, s.y, 0);
   var sx = R(pX(s.x, s.y)), sy = R(pY(s.x, s.y, 0));
   if (id === 'cay') { var a = 0.32 + Math.sin(t * 3) * 0.1, ph = Math.floor(t * 4) % 2; L.fr(sx, sy, -1 + ph, -60, 2, 4, 'rgba(255,255,255,' + a + ')'); L.fr(sx, sy, 0 - ph, -66, 2, 5, 'rgba(255,255,255,' + (a * 0.7) + ')'); }
   else if (id === 'buz') { L.fr(sx, sy, 4, -24, 2, 2, Math.sin(t * 4) > 0 ? '#8ef2a2' : '#2f5a3a'); if (Math.random() < 0.02) gf('addPuff')(s.x, s.y, '#eef7fb'); }
@@ -1821,7 +1824,7 @@ HKA.drawOffice = function () {
   if (!gf('officeBuilt')()) { plotOutlineK(o, '🏛️ ' + Tt('office')); return; }
   var M = G().v('M'), na = (M && M.active) ? M.active.length : 0;
   gf('shadow')(o.x, o.y, 1.3);
-  at(spr('office|' + Math.min(4, na) + '|' + G().K, 0, 0, function (b) { officeStatic(b, o, na); }), o.x, o.y, 0);
+  at(sprM('bina', 'office|' + Math.min(4, na) + '|' + G().K, 0, 0, function (b) { officeStatic(b, o, na); }), o.x, o.y, 0);
   var x1 = o.x + o.w / 2, y0 = o.y - o.h / 2, y1 = o.y + o.h / 2;
   flagAt(x1 + 0.2, y0 + 0.1, 46, 20, 12);
   var pl = G().player;
@@ -1928,7 +1931,7 @@ HKA.drawHut = function () {
   if (!Lv) { plotOutlineK(o, '🏚️ ' + Tt('hutName') + ' • ' + Tt('buildAt')); return; }
   var H = 13 + Lv * 1.5;
   gf('shadow')(o.x, o.y, 1.0);
-  at(spr('hut|' + Lv + '|' + G().K, 0, 0, function (b) { hutStatic(b, o, Lv); }), o.x, o.y, 0);
+  at(sprM('bina', 'hut|' + Lv + '|' + G().K, 0, 0, function (b) { hutStatic(b, o, Lv); }), o.x, o.y, 0);
   if (Lv >= 4 && Math.random() < 0.03) gf('addPuff')(o.x - o.w / 2 + 0.35, o.y - 0.15, '#d8d2c4');
   if (Lv >= 5) flagAt(o.x + o.w / 2 + 0.1, o.y - o.h / 2 + 0.1, 30, 16, 10);
   if (gf('nearDoor')(o.door)) gf('uiLabel')(o.x, o.y, H + 12 + Lv, Tt('hutName') + ' ' + Tt('level') + Lv, '#ffd9a8', 1);
@@ -2142,7 +2145,7 @@ HKA.drawDepot = function () {
   var x1 = o.x + o.w / 2, y1 = o.y + o.h / 2, x0 = x1 - W, y0 = y1 - D;
   gf('shadow')(x0 + W / 2, y0 + D / 2, 1.5 * sw);
   var cnt = gf('depotCount')(), cap = gf('depotCap')(), fillN = Math.min(8, Math.ceil(cnt / Math.max(1, cap) * 8));
-  at(spr('depot|' + Lv + '|' + fillN + '|' + G().K, 0, 0, function (b) { depotStatic(b, o, Lv, fillN); }), o.x, o.y, 0);
+  at(sprM('bina', 'depot|' + Lv + '|' + fillN + '|' + G().K, 0, 0, function (b) { depotStatic(b, o, Lv, fillN); }), o.x, o.y, 0);
   wsName(x0 + 0.12, y1 + 0.15, Tt('wsAmbar'));
   var near = gf('nearDoor')(o.door);
   if (near) gf('uiLabel')(o.x, o.y, H + 14, Tt('depotName') + ' ' + cnt + '/' + cap, '#ffd9a8', 1);
@@ -2179,7 +2182,7 @@ HKA.drawWhall = function () {
   if (!o.built) { plotOutlineK(o, '🏪 ' + Tt('whall') + ' • ' + Tt('buildAt')); return; }
   gf('shadow')(o.x, o.y, 1.4);
   var pn = gf('palCount')(), pc = pn ? Math.min(6, Math.ceil(pn / 3)) : 0;
-  at(spr('whall|' + pc + '|' + G().K, 0, 0, function (b) { whallStatic(b, o, pc); }), o.x, o.y, 0);
+  at(sprM('bina', 'whall|' + pc + '|' + G().K, 0, 0, function (b) { whallStatic(b, o, pc); }), o.x, o.y, 0);
   if (pn) gf('uiBadge')(o.door.x + 0.65, o.door.y - 0.1, 16, '' + pn, '#ffd9a8');
   gf('labelAt')(o.x, o.y, 30, Tt('whall'), '#ffd9a8', '🏪');
 };
@@ -2258,7 +2261,7 @@ function boatSide(b, w, cols, holes) {
   if (holes) { b.rect(-8, -11, 5, 3, '#3f3a32'); b.rect(8, -10, 3, 2, '#3f3a32'); }
 }
 function scenSpr(t, s, sw, worn, fr) {
-  return spr('scn|' + t + '|' + s + '|' + sw + '|' + worn + '|' + fr + '|' + G().K, 0, 0, function (b) {
+  return sprM(t === 'cam' || t === 'cali' || (t === 'servi' && L.mev() === 'kis') ? 'agac' : t === 'servi' ? 'yok' : 'ufak', 'scn|' + t + '|' + s + '|' + sw + '|' + worn + '|' + fr + '|' + G().K, 0, 0, function (b) {
     var k, x, y;
     if (worn) {
       if (t === 'cam') {
@@ -2304,6 +2307,39 @@ function scenSpr(t, s, sw, worn, fr) {
     b.outline(0.55);
   });
 }
+/* v2.29.3: taş zeminin köşelerinde mevsim birikintisi (yassı; yürünür). kis: kar yığını, son: yaprak öbeği, ilk: çiçek yaprağı serpintisi */
+var MEVY = [[9.45, 2.4, 0], [9.5, 7.3, 1], [9.45, 13.2, 2], [0.7, 17.0, 1], [15.4, 0.7, 0], [15.3, 6.3, 2], [21.7, 0.6, 1], [25.2, 4.5, 0], [25.1, 9.5, 2], [16.3, 11.3, 1], [22.2, 11.4, 0], [10.7, 5.4, 2], [14.2, 8.9, 1], [10.7, 12.6, 0], [14.2, 16.4, 2], [10.8, 20.3, 1]];
+HKA.mevYer = function () {
+  var m = L.mev(), H = G(); if (!m || m === 'yaz' || H.K !== 2) return;
+  MEVY.forEach(function (q) {
+    if (H.outPt(q[0], q[1], 24, 16, 16) || (q[0] < 9.9 && gv('AREAS')[q[1] < 6 ? 0 : q[1] < 12 ? 1 : 2].locked)) return;
+    at(L.sprite('mevy|' + m + q[2], function (b) {
+      var v = q[2], i, x, y, n;
+      if (m === 'kis') for (y = -9; y <= 6; y++) for (x = -20; x <= 20; x++) {
+        var rx = [18, 14, 20][v], e = (x * x) / (rx * rx) + (y * y) / (y < 0 ? [70, 50, 40][v] : 26) + (hash(x >> 1, y + v * 9) - 0.5) * 0.22; if (e > 1) continue;
+        b.set(x, y, y > 3 || e > 0.86 ? '#bfd3e3' : y < -3 && x < 3 ? '#ffffff' : hash(x, y) > 0.85 ? '#dfeaf3' : '#f1f7fb');
+      }
+      else {
+        n = m === 'son' ? 46 : 30; var A = m === 'son' ? ['#d9862c', '#c4622a', '#e2ad3a', '#b84a26'] : ['#ffc4d4', '#ffe6ee', '#ff9ab8', '#fff4f8'];
+        for (i = 0; i < n; i++) { var a = hash(i, v) * 6.283, r = Math.pow(hash(i, v + 7), 0.7); x = Math.round(Math.cos(a) * r * 22); y = Math.round(Math.sin(a) * r * 10); var c = A[i % 4]; b.rect(x, y, m === 'son' ? 3 : 2, 2, c); b.set(x + (m === 'son' ? 2 : 1), y + 1, dark(c, 0.25)); }
+      }
+    }), q[0], q[1], 0);
+  });
+};
+/* v2.29.3: Vira Bismillah sabahı (Sonbahar'ın ilk günü) iskelenin deniz kenarına flama ipi. x..x+w, y sabit */
+HKA.viraFlama = function (x, w, y) {
+  var fr = Math.floor(T() * 3 + x) & 1;
+  at(spr('vira|' + w + '|' + fr + '|' + G().K, 0, 0, function (b) {
+    var i, n = Math.round(w * 3.4), z = 31, C4 = ['#d9443a', '#f4e9d2', '#2a4c7d', '#f2c230', '#2f7a4a'];
+    vl(b, 0, 0, 0, z + 2, '#6f4526', 2); vl(b, w, 0, 0, z + 2, '#6f4526', 2);
+    for (i = 0; i <= 60; i++) { var u = i / 60; b.set(R(fx(u * w, 0)), R(fy(u * w, 0, z - Math.sin(u * Math.PI) * 4)), '#4a2f1c'); }
+    for (i = 0; i < n; i++) {
+      var v = (i + 0.5) / n, X = R(fx(v * w, 0)), Y = R(fy(v * w, 0, z - Math.sin(v * Math.PI) * 4)) + 1, c = C4[i % 5], j, k = (i + fr) & 1;
+      for (j = 0; j < 8; j++) b.rect(X - 3 + (j >> 1) + (k && j > 3 ? 1 : 0), Y + j + (j >> 2), 7 - (j >> 1) * 2 || 1, 1, j < 2 ? lite(c, 0.18) : c);
+    }
+    b.outline(0.55);
+  }), x, y, 0);
+};
 function wornDraw(d, sx, sy, z, sw) {
   var t = d.t; if (['cam', 'servi', 'cali', 'ag', 'sandal', 'sepet', 'varil', 'hurda'].indexOf(t) < 0) return false;
   L.blit(scenSpr(t, Math.round(z * 10) / 10, R(sw), 1, 0), sx, sy);
@@ -2320,7 +2356,7 @@ HKA.drawScenery = function (d) {
 };
 /* kilitli bölge enkazı */
 function junkSpr(t, fl) {
-  return spr('junk|' + t + '|' + fl + '|' + G().K, 0, 0, function (b) {
+  return sprM('ufak', 'junk|' + t + '|' + fl + '|' + G().K, 0, 0, function (b) {
     var k;
     if (t === 'kasa') { for (k = 0; k < 2; k++) { var x0 = k ? 2 : -14, w = k ? 12 : 16, h = k ? 10 : 12; b.rect(x0, -h, w, h, k ? '#7a6244' : '#8a7050'); b.rect(x0, -h, w, 2, k ? '#957856' : '#a88a60'); for (var y = -h + 4; y < 0; y += 4) b.rect(x0, y, w, 1, '#6b5640'); } b.rect(-10 + fl * 2, -22, 14, 10, '#958062'); b.rect(-10 + fl * 2, -22, 14, 2, '#b39a74'); b.rect(-3 + fl * 2, -20, 4, 4, '#4a3a28'); }
     else if (t === 'tahta') { for (k = 0; k < 4; k++) { b.rect(-18 + k * 2, -4 - k * 4, 32, 4, k % 2 ? '#8a6a44' : '#a07c52'); b.rect(-18 + k * 2, -4 - k * 4, 32, 1, '#b8946a'); b.set(-18 + k * 2, -2 - k * 4, '#6b5640'); } b.rect(10, -18, 4, 16, '#6b5640'); }
@@ -2357,7 +2393,7 @@ HKA.drawFlowerbed = function (x, y, i) {
 /* reklam panosu: iki direk, yola bakan levha; balıkçı logosu + karalama satırları */
 HKA.drawBillboard = function (x, y, i) {
   gf('shadow')(x, y, 0.7);
-  at(spr('bboard|' + i + '|' + G().K, 0, 0, function (b) {
+  at(sprM('ufak', 'bboard|' + i + '|' + G().K, 0, 0, function (b) {
     var y0 = -0.55, y1 = 0.55, c = ['#a83d2b', '#2a4c7d', '#2f7a4a'][i % 3];
     vl(b, 0, y0 + 0.08, 0, 30, '#6f4526', 3); vl(b, 0, y1 - 0.08, 0, 30, '#6f4526', 3);
     wall(b, 0, y0 - 0.04, 0, y1 + 0.04, 13, 31, '#0a1a27');

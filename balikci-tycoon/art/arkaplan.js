@@ -385,6 +385,20 @@ function buildNear() {
   }
   return r.sprite();
 }
+/* v2.29.3: karşı kıyı da mevsime uyar (kış: karlı tepe ve damlar, güz: kızaran ağaçlar). Hazır resim bir kez boyanır */
+function mevKiyi(s, m) {
+  var cv = document.createElement('canvas'); cv.width = s.w; cv.height = s.h;
+  var g = cv.getContext('2d'); g.drawImage(s.cv, 0, 0); var id = g.getImageData(0, 0, s.w, s.h), d = id.data, o = new Uint8ClampedArray(d), w = s.w, x, y, i, r1, g1, b1, k;
+  function kirmizi(q) { return q >= 0 && o[q + 3] > 200 && o[q] > 125 && o[q + 1] < 125 && o[q + 2] < 105 && o[q] > o[q + 1] * 1.4; }
+  for (y = 0; y < s.h; y++) for (x = 0; x < w; x++) {
+    i = (y * w + x) * 4; if (o[i + 3] < 200) continue; r1 = o[i]; g1 = o[i + 1]; b1 = o[i + 2];
+    if (g1 > r1 * 1.04 && g1 > b1 * 1.02 && g1 < 215) {                                                        /* yeşil: tepe, ağaç */
+      if (m === 'kis') { k = hash(x >> 1, y >> 1) > 0.72 ? 0.35 : 0.68; d[i] = r1 + (238 - r1) * k; d[i + 1] = g1 + (245 - g1) * k; d[i + 2] = b1 + (250 - b1) * k; }
+      else { k = hash(x >> 2, y >> 2) > 0.4 ? 0.42 : 0.12; d[i] = r1 + (206 - r1) * k; d[i + 1] = g1 + (128 - g1) * k; d[i + 2] = b1 + (54 - b1) * k; }
+    } else if (m === 'kis' && kirmizi(i)) { for (k = 1; k <= 5 && kirmizi(i - k * w * 4); k++); if (k <= 5 && hash(x >> 1, y + k) > (k - 1) * 0.16) { d[i] = 240; d[i + 1] = 246; d[i + 2] = 251; } }
+  }
+  g.putImageData(id, 0, 0); return { cv: cv, ox: s.ox, oy: s.oy, w: s.w, h: s.h };
+}
 HKA.drawVillage = function () {
   var H = G(), K = H.K;
   H.camT(0, 0);
@@ -392,6 +406,7 @@ HKA.drawVillage = function () {
   if (h0 + 4 < 0) return true;                       /* ufuk ekranın üstünde: uzak kıyı görünmez */
   var far = need('vfar' + K, buildFar), near = need('vnear' + K, buildNear);
   if (!far || !near) return false;
+  var mk = H.sea; if (mk === 'kis' || mk === 'son') { far = need('vfar|' + mk + K, mevKiyi.bind(null, far, mk)) || far; near = need('vnear|' + mk + K, mevKiyi.bind(null, near, mk)) || near; }
   var WK = H.W * K, x;
   var o1 = mod(round(H.camX * 0.12 * K), far.w), o2 = mod(round(H.camX * 0.22 * K), near.w);
   for (x = -o1; x < WK; x += far.w) put(far, x, h0 * K + far.oy);
@@ -630,6 +645,38 @@ function surfSet(e) {
   S.ok = true;
   return S.v;
 }
+/* v2.29.3 — MEVSİM ZEMİNİ: kumsalın üstüne seyrek örtü (kış: kar yamaları, güz: dökülen yaprak, bahar: kır çiçeği). Kara parçalarıyla
+   aynı ızgarada, boş zaman bütçesiyle kurulur; hazır olana dek yalnız kum görünür. Yazın yok. */
+var mevC = [], mevId = '';
+function vnoise(x, y) { var a = floor(x), b = floor(y), u = x - a, v = y - b; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (hash(a, b) * (1 - u) + hash(a + 1, b) * u) * (1 - v) + (hash(a, b + 1) * (1 - u) + hash(a + 1, b + 1) * u) * v; }
+function mevStep(k) {
+  var c = mevC[k]; if (c === null || (c && c.cv)) return true;
+  if (now() > budgetEnd) return false;
+  var K = G().K, ci = k % NCX, cj = floor(k / NCX);
+  if (c === undefined) c = mevC[k] = { j: 0, r: new Ras(CS, CS, GX0 + ci * CS, GY0 + cj * CS) };
+  var r = c.r, W1 = C('#ffffff'), W2 = C('#eaf3fa'), W3 = C('#bdd2e2'), YP = ['#d9862c', '#c4622a', '#e2ad3a', '#b84a26'].map(C), CC = ['#ff9ab8', '#ffffff', '#ffd24a', '#b58ae0'].map(C), YS = C('#7fa04e');
+  for (var j = c.j; j < CS; j++) {
+    if ((j & 7) === 0 && j > c.j && now() > budgetEnd) { c.j = j; return false; }
+    var fy = r.oy + j, v = (fy + 0.5) / K;
+    for (var i = 0; i < CS; i++) {
+      var fx = r.ox + i, u = (fx + 0.5) / K, x = (v / 6 + u / 12) / 2, y = (v / 6 - u / 12) / 2;
+      if (x < X0 || x > X1 || y < Y0 || y > Y1) continue;
+      if (mevId === 'kis') {
+        var D = landD(x, y); if (D < 0.45) continue;
+        var n = vnoise(x * 0.75 + 3, y * 0.75) * 0.7 + vnoise(x * 2.6, y * 2.6 + 7) * 0.3 + min(0, (D - 1.1) * 0.35);
+        if (n < 0.53) continue;
+        if (n < 0.57) { if ((n - 0.53) / 0.04 > bayer[fy & 3][fx & 3]) r.setI(i, j, W3, 0.75); }
+        else r.setI(i, j, n > 0.72 ? (hash(fx, fy) > 0.985 ? W2 : W1) : hash(fx, fy) > 0.9 ? W1 : W2, 0.94);
+      } else {
+        var h = hash(fx, fy); if (h < 0.9975 || landD(x, y) < 0.4 || vnoise(x * 0.9, y * 0.9 + 5) < 0.45) continue;
+        var g2 = hash(fx + 5, fy);
+        if (mevId === 'son') { var yc = YP[floor(g2 * 4)]; r.setI(i, j, yc, 1); if (i + 1 < CS) r.setI(i + 1, j, yc, 1); if (g2 > 0.5 && i + 2 < CS) r.setI(i + 2, j, dk(yc, 0.25), 1); if (g2 < 0.3 && j + 1 < CS) r.setI(i, j + 1, dk(yc, 0.25), 1); }
+        else if (i > 0 && i + 1 < CS && j > 0 && j + 2 < CS) { var fc = CC[floor(g2 * 4)]; r.setI(i, j, C('#fff4b0'), 1); r.setI(i - 1, j, fc, 1); r.setI(i + 1, j, fc, 1); r.setI(i, j - 1, fc, 1); r.setI(i, j + 1, YS, 1); r.setI(i, j + 2, YS, 1); }
+      }
+    }
+  }
+  mevC[k] = r.sprite(); return true;
+}
 HKA.drawLand = function () {
   var H = G(), K = H.K;
   ensureGeom();
@@ -641,6 +688,9 @@ HKA.drawLand = function () {
   for (j = j0; j <= j1; j++) for (i = i0; i <= i1; i++) if (!chunkStep(j * NCX + i)) ready = false;
   if (!ready) return false;                          /* görünen parça henüz kurulmadı: bu kare klasik kara */
   for (j = j0; j <= j1; j++) for (i = i0; i <= i1; i++) { var cs = chunks[j * NCX + i]; if (cs) put(cs, cs.ox, cs.oy); }
+  var mm = H.sea || ''; if (mm === 'yaz') mm = '';
+  if (mm !== mevId) { mevId = mm; mevC = []; }
+  if (mm) for (j = j0; j <= j1; j++) for (i = i0; i <= i1; i++) { k = j * NCX + i; if (mevStep(k) && mevC[k]) put(mevC[k], mevC[k].ox, mevC[k].oy); }
   /* köpük dalgası: kenar başına iki dalga, yarım periyot arayla */
   var t = H.t;
   for (var e = 0; e < 4; e++) {

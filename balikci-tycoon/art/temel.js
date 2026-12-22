@@ -89,6 +89,39 @@ Buf.prototype.put = function (b, dx, dy, a) {
   });
   return this;
 };
+/* v2.29.3 — MEVSİM ÖRTÜSÜ: hazır çizimin üstüne bir kez işlenir (sprite kurulurken; karede ek yük yok).
+   kis: yukarı bakan kenarlara kar; son: yeşiller kızıla/sarıya; ilk: ağaçlara çiçek. tur: 'agac' | 'bina' | 'ufak' */
+L.mevsim = function (b, m, tur) {
+  var S = [], self = b;
+  b.p.forEach(function (c, k) { S.push(k, c); });
+  if (m === 'kis') {
+    var dp = tur === 'bina' ? 5 : tur === 'agac' ? 4 : 2, gap = tur === 'agac' ? 7 : 9;
+    for (var i = 0; i < S.length; i += 2) {
+      var k = S[i], c = S[i + 1]; if (typeof c === 'object') continue;
+      var x = (k % SPAN) - OFF, q, j, ok = !self.p.has(k - SPAN);
+      for (q = 2; ok && q <= gap; q++) if (self.p.has(k - q * SPAN)) ok = false;
+      if (!ok) continue;
+      for (q = 1; ok && q <= 4; q++) if (!self.p.has(k + q * SPAN)) ok = false;                         /* ince tel, ip karlanmaz */
+      if (!ok || !(self.p.has(k - 1) || self.p.has(k - 1 - SPAN) || self.p.has(k - 1 + SPAN)) || !(self.p.has(k + 1) || self.p.has(k + 1 - SPAN) || self.p.has(k + 1 + SPAN))) continue;
+      var d = dp - 1 + Math.floor(hash(x >> 1, 77) * 2.4);
+      self.p.set(k, '#b9cddd');
+      for (j = 1; j <= d; j++) if (self.p.has(k + j * SPAN)) self.p.set(k + j * SPAN, j === d ? '#c4d8e8' : j === 1 ? '#ffffff' : '#f0f6fb');
+    }
+    if (tur === 'agac') b.p.forEach(function (c, k) { if (typeof c === 'object') return; var x = (k % SPAN) - OFF, y = Math.floor(k / SPAN) - OFF, v = hx(c); if (v[1] > v[2] * 1.12 && hash(x >> 1, y) > 0.86) self.p.set(k, x < 1 ? '#f4f9fd' : '#cfdfec'); });
+    return b;
+  }
+  if (tur !== 'agac') return b;
+  var GZ = ['#d9862c', '#c4622a', '#e2ad3a', '#b84a26', '#cf9a34'], CK = ['#ffd0dc', '#ffffff', '#ff9ab8'];
+  for (var n = 0; n < S.length; n += 2) {
+    var kk = S[n], cc = S[n + 1]; if (typeof cc === 'object') continue;
+    var v = hx(cc), X = (kk % SPAN) - OFF, Y = Math.floor(kk / SPAN) - OFF, L1 = (v[0] + v[1] + v[2]) / 3;
+    if (!(v[1] >= v[0] * 0.98 && v[1] > v[2] * 1.15) || L1 < 60) continue;                               /* yalnız yaprak yeşili */
+    if (m === 'son') self.p.set(kk, mix(GZ[Math.floor(hash(X >> 1, Y >> 1) * GZ.length)], L1 > 130 ? '#fff0c0' : '#3a1a10', Math.min(0.45, Math.abs(L1 - 130) / 190)));
+    else if (m === 'ilk' && hash(X >> 1, (Y >> 1) + 9) > 0.8) self.p.set(kk, CK[Math.floor(hash(X >> 1, Y >> 1) * 3)]);
+  }
+  return b;
+};
+L.mev = function () { return G().sea || ''; };
 /* tampon → sprite (offscreen tuval). Çapa (0,0) sprite.x0/y0 ile korunur */
 Buf.prototype.toSprite = function () {
   var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;

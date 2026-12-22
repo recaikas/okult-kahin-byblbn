@@ -8596,6 +8596,20 @@ function drawVignette() {
   if (!_vig) return;
   ctx.save(); ctx.fillStyle = _vig; ctx.fillRect(0, 0, W, H); ctx.restore();
 }
+/* v2.29.3 — MEVSİM HAVASI: kışın kar, güzün savrulan yaprak, baharda çiçek yaprağı. Yalnız görüntü; günün bir bölümünde yağar, yağmurda durur.
+   Taneler dünyaya bağlıymış gibi kamerayla kayar. DÜŞÜK grafikte yarısı. window.HK_SNOW_OFF = 1 kapatır. */
+var SEA_FX = { kis: 30, ilk: 12, son: 14 };
+function seasonFall() { var e = season(); if (!e || !SEA_FX[e.id] || window.HK_SNOW_OFF) return 0; return clamp(Math.sin((day.t / DAY_LEN * 1.5 + ((day.n - 1) % SEASON_LEN) * 0.37 + 0.07) * Math.PI * 2) * 1.4 + 0.45, 0, 1) * (1 - WX.vis); }
+function drawSeason() {
+  var a = seasonFall(); if (a < 0.02) return;
+  var id = season().id, n = Math.ceil(SEA_FX[id] * (FINE ? 1 : 0.5)), i, t = gameT, w = W + 30, h = H + 30, pic = FINE && window.HKA && HKA.yagan;
+  for (i = 0; i < n; i++) {
+    if ((i + 0.5) / n > a) break;
+    var s1 = (i * 0.618034) % 1, s2 = (i * 0.381966 + 0.13) % 1, near = i % 3 === 0, sp = id === 'kis' ? 13 + s2 * 12 : 10 + s2 * 7, k = near ? 1 : 0.8;
+    var y = (((s2 * h + t * sp - camY * k) % h) + h) % h - 15, x = (((s1 * w + Math.sin(t * (0.6 + s1 * 0.5) + i * 2.1) * (id === 'kis' ? 5 : 11) + t * (id === 'son' ? 9 : 3) - camX * k) % w) + w) % w - 15;
+    if (pic) HKA.yagan(id, i, x, y, t, near); else px(x, y, near ? 2 : 1, near ? 2 : 1, id === 'kis' ? '#ffffff' : id === 'son' ? '#d9862c' : '#ffb0c8');
+  }
+}
 function dayTint() {
   var p = clamp(day.t / DAY_LEN, 0, 1), a = 0, col = '#ffb27a';
   if (day.phase === 'closing' || day.phase === 'summary') { a = 0.30; col = '#2b3f63'; }
@@ -8945,6 +8959,7 @@ function render() {
   drawLokPatika();   /* v2.20-deneme: lokanta karada — iskele döşemesi yok */
   drawMeydanGround();
   drawYardGround();
+  if (S.started && FINE && window.HKA && HKA.mevYer) HKA.mevYer();   /* v2.29.3: köşelerde kar yığını / yaprak öbeği / çiçek yaprağı */
   if (ARR.on) arrDrawGround();             /* v2.17: düzenleme modu — geçerli alan ızgarası + ayak izleri */
 
   if (S.started && emek()) drawEmekActive();       /* v2.18-deneme: aktif istasyonun vurgu halkası */
@@ -8972,6 +8987,8 @@ function render() {
   pushMeydan(push);
   pushInsaat(push);                                 /* v2.18-deneme: inşaat iskeleleri */
   drawRoadLamps(push);
+  if (S.started && FINE && window.HKA && HKA.viraFlama && season() && season().id === 'son' && (day.n - 1) % SEASON_LEN === 0)   /* v2.29.3: sezon açılışı süsü */
+    [[0.1, 3.2], [3.3, 3.2], [6.5, 3.3]].forEach(function (q) { push(q[0] + q[1] * 0.5 - 0.6, function () { HKA.viraFlama(q[0], q[1], -0.15); }); });
   MAINBR_LAMPS.forEach(function (lp) { push(lp[0] + lp[1], function () { drawLamp(lp[0], lp[1]); }); });   /* v2.24: köprü fenerleri */
   drawRoadShow(push);
   for (i = 0; i < BINS.length; i++) (function (bn) {
@@ -9083,6 +9100,7 @@ function render() {
   camT(0, 0);
   drawVignette();                           /* v0.1 — kenarları yumuşatan vinyet */
   drawHasmetFx();                           /* v2.22 — Haşmet Bey giriş (kırmızı) / çıkış (parıltı) */
+  if (S.started) drawSeason();              /* v2.29.3 — kar, yaprak, çiçek yaprağı */
   if (S.started) drawWeather();             /* v2.26 — lodos: yağmur çizgileri + koyu ton */
   if (S.started) dayTint();                 /* v1.2 — sabah/gündüz/akşam tonu */
   if (tg) drawTutEdge(tg);                  /* v1.9 — hedef ekran dışındaysa kenarda ok */
@@ -22511,7 +22529,7 @@ window.HKG = {
   get t() { return gameT; }, get W() { return W; }, get H() { return H; }, get PXS() { return PXS; },
   get VW() { return VW; }, get VH() { return VH; },
   get camOX() { return camOX; }, get camOY() { return camOY; }, get camX() { return camX; }, get camY() { return camY; },
-  get horizonY() { return horizonY; }, get started() { return S.started; },
+  get horizonY() { return horizonY; }, get sea() { var e = S.started ? season() : null; return e ? e.id : ''; }, get started() { return S.started; },
   get day() { return day; }, get S() { return S; }, get player() { return player; },
   TW: TW, TH: TH, PAL: PAL, WALK: WALK, ANIM: ANIM, FISH: FISH, LANDX: LANDX, LANDY: LANDY,
   pX: pX, pY: pY, R: R, clamp: clamp, lerp: lerp, px: px, dot: dot, quad: quad, isoQuad: isoQuad, isoBox: isoBox, isoLine: isoLine,
