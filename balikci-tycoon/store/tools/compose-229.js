@@ -11,9 +11,10 @@ const CAP = {
     ['lokanta', 'Sahil Lokantası', 'Aşçı pişirir, garson koşar, masalar dolar.'],
     ['aksam', 'Akşam olunca ışıklar yanar', 'Gün batımı, yağmur, kar: koy her gün başka.'],
     ['ozel', '90 tuhaf müşteri', 'Siparişini bitir, adını öğren.'],
-    ['nadir', 'Nadir balığın peşinde', 'Ağlardan altı nadir balık çıkar, biri Altın Hamsi.'],
+    ['ekip', 'Herkesin bir huyu var', 'Kimi türkü söyler, kimi çaysız çalışmaz. Ekibini tanı.'],
     ['hoca', 'Yolu Hamsi Hoca gösterir', 'Konuşan küçük hamsi ilk adımlarda yanında.'],
     ['ofis', 'Limanın borsası', '12 şirket, 24 marka. Hisse al, kontrat tamamla.'],
+    ['deniz', 'Rotayı sen çiz', 'Av yerini, takımı, tayfanı seç. Ağı elinle çek.'],
     ['soz', 'Dipteki Söz', '12 günlük bir Anadolu efsanesi, oyunun içinde.']
   ],
   en: [
@@ -22,9 +23,10 @@ const CAP = {
     ['lokanta', 'The Seaside Restaurant', 'Cooks cook, waiters run, tables fill up.'],
     ['aksam', 'Lights come on at dusk', 'Sunset, rain, snow: the cove changes every day.'],
     ['ozel', '90 quirky customers', 'Finish their order to learn their name.'],
-    ['nadir', 'On the trail of rare fish', 'Six rare fish hide in your nets. One is golden.'],
+    ['ekip', 'A crew with character', 'One sings, one runs on tea. Get to know them.'],
     ['hoca', 'Meet the Anchovy Coach', 'A little talking fish guides your first steps.'],
     ['ofis', 'A stock market for your harbor', '12 companies, 24 brands. Trade shares, fill contracts.'],
+    ['deniz', 'Chart your own trips', 'Pick the grounds, the gear and the crew. Haul the net by hand.'],
     ['soz', 'The Promise Below', 'A 12-day Anatolian legend, inside the game.']
   ]
 };
@@ -49,7 +51,7 @@ return {f:f/W,capOver:t.scrollHeight>t.clientHeight+1,tag:(b.offsetHeight+i.offs
     for (const [kind, [w, h, src]] of Object.entries(SIZES)) {
       const dir = path.join(OUT, lang, kind); fs.mkdirSync(dir, { recursive: true });
       const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }); await p.goto(BASE + 'fonts/OFL.txt');
-      const L = CAP[lang].filter(q => src === 'app' || q[0] !== 'nadir');   /* Google Play en çok 8 ekran alır */
+      const L = CAP[lang].filter(q => src === 'app' || q[0] !== 'ekip' && q[0] !== 'hoca');   /* Google Play en çok 8 ekran alır */
       for (let n = 0; n < L.length; n++) {
         const [id, cap, sub] = L[n];
         await p.setContent(page(w, h, uri(path.join(IN, lang, id + '-' + src + '.png')), cap, sub, src === 'app' ? 956 / 440 : 782 / 440));

@@ -45,8 +45,14 @@ const FLAGS = `window.HK_STORE_SHOT=1;`;
     const look = (x, y) => p.evaluate(([x, y]) => { BT.player.x = x; BT.player.y = y; BT.player.carry.length = 0; }, [x, y]);
     if (want('liman')) { await clean(p); await look(6.6, 2.6); await sleep(1500); await shot(p, 'liman', () => clean(p)); }
     if (want('yolcu')) { await clean(p); await p.evaluate(() => { const z = document.querySelector('#zoomSeg button[data-z="3"]'); z && z.click(); document.getElementById('settingsScreen').classList.add('hidden'); });
-      await look(12.9, 4.6); await sleep(1500);
-      await shot(p, 'yolcu', async () => { await clean(p); await p.evaluate(() => BT.customers.forEach(c => { if (c.per) c.hiT = 0.03; })); });
+      /* v2.31: meydanda kalabalık: hepsi ayrı kılıkta, yerinde duran yolcular (yalnız çekim için) */
+      await p.evaluate(() => { const base = BT.customers.find(c => c.per && !c.spec) || BT.customers[0], C = BT.per.C.length, L = BT.per.L.length, kal = BT.customers.length; window.__kala = [];
+        const YER = []; for (let r = 0; r < 11; r++) for (let k = 0; k < 11; k++) { const x = 11.9 + k * 1.2 + (r % 2) * 0.55, y = -3.6 + r * 1.12; if (x + y > 8.4 && x + y < (x > 17.8 ? 25.5 : 19.4) && Math.hypot(x - 15.4, y - 1.2) > 1.1 && !(x > 13.9 && x < 17.2 && y > 3.2) && !(x > 19 && x < 22 && y < -0.4)) YER.push([x, y]); } try { BT.HUT.lvl = BT.HUT.lvl || 1; } catch (e) { }
+        YER.forEach(([x, y], n) => { const c = Object.assign({}, base); c.x = x; c.y = y; c.per = [(n * 7 + 40) % C, (n * 5) % L]; c.state = 'leave'; c.vx = c.vy = 0; c.need = 0; c.spec = null; c.hiT = 0; c.sayT = 0; Object.keys(c).filter(k => k[0] === '_').forEach(k => delete c[k]); c._sx = x; c._sy = y; c.face = n % 2 ? 1 : -1; window.__kala.push(c); });
+        const f = () => { if (!window.__kala) return; BT.customers.length = 0; window.__kala.forEach(c => { c.x = c._sx; c.y = c._sy; c.vx = c.vy = 0; c.state = 'leave'; BT.customers.push(c); }); requestAnimationFrame(f); }; f(); });
+      await look(15.4, 1.2); await sleep(1500);
+      await shot(p, 'yolcu', async () => { await clean(p); await p.evaluate(() => [4, 15, 27, 38].forEach(k => { if (__kala[k]) __kala[k].hiT = 0.03; })); });
+      await p.evaluate(() => { window.__kala = null; BT.customers.length = 0; });
       await p.evaluate(() => { const z = document.querySelector('#zoomSeg button[data-z="2"]'); z && z.click(); document.getElementById('settingsScreen').classList.add('hidden'); }); }
     if (want('lokanta')) { await look(30.2, 20.6); await sleep(want('liman') ? 14000 : 30000); if (process.env.DBG) console.log(await p.evaluate(() => JSON.stringify([BT.lok.R.grp.map(g => [g.type, g.st, g.tb, g.mem[0] && [g.mem[0].x.toFixed(1), g.mem[0].y.toFixed(1)]]), BT.lok.R.t.map(t => t.st), BT.lok.tbl(), BT.lok.menu(), BT.day.phase, BT.areas[4].lvl]))); await shot(p, 'lokanta', () => clean(p)); }
     if (want('aksam')) {                               /* v2.31: akşam, ışıklar yanınca */
@@ -73,6 +79,18 @@ const FLAGS = `window.HK_STORE_SHOT=1;`;
     if (want('nadir')) { await clean(p); await p.evaluate(() => { document.getElementById('menuBtn').click(); }); await sleep(400); await p.click('#menuTabs .tab[data-t="album"]'); await sleep(400);
       await shot(p, 'nadir', () => p.evaluate(() => { const e = [...document.querySelectorAll('#tabBody *')].filter(x => /^(Yolcu Defteri|Travell?er Log)/.test(x.textContent.trim())).pop(); e && e.scrollIntoView({ block: 'start' }); })); await clean(p); }
     if (want('ofis')) { await p.evaluate(() => BT.openOffice()); await sleep(400); await p.click('#ofTabs .tab[data-t="co"]'); await sleep(200); await p.evaluate(() => { const M = BT.M(), k = M.co.map((c, i) => [c.own ? Math.max(...c.hist) / Math.min(...c.hist) + (c.price > c.hist[0] ? 2 : 0) : 0, i]).sort((a, b) => b[0] - a[0])[0][1]; document.querySelectorAll('#ofBody [data-sel]')[k].click(); }); await sleep(400); await shot(p, 'ofis'); await clean(p); }
+    if (want('deniz')) {                              /* v2.31: Deniz Haritası */
+      await clean(p); await p.evaluate(() => { document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); window.HK_BOAT_OFF = 0; window.HK_EMEK_OFF = 0; for (let i = 0; i < 3 && !(BT.S.boat && BT.S.boat.lv >= 3); i++) BT.boat.buy();
+        const q = BT.sea.q(); q.xp = 1500; q.n = 41; q.own = [1, 1, 1]; q.gr = 1; q.y = [0.82, 0.5, 0.95, 0.68, 0.9, 1]; q.rec = { hamsi: 16.4, uskumru: 38.2, palamut: 61.5, levrek: 78.3, somon: 109, ton: 231 }; BT.day.t = BT.DAY_LEN * 0.12;
+        const i = BT.workers.findIndex(w => !w.lok && w.role === 'hamal'); if (i >= 0) BT.tf.pick(i); BT.sea.open(3); });
+      await shot(p, 'deniz', () => p.evaluate(() => { document.getElementById('seaBody').scrollTop = 0; })); await p.evaluate(() => BT.sea.close());
+    }
+    if (want('ekip')) {                               /* v2.31: Ekip */
+      await clean(p); await p.evaluate(() => { document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); window.HK_EMEK_OFF = 0; window.HK_EK_OFF = 0; const X = BT.ek, H = ['caliskan', 'turkucu', 'kedici', 'cayci', 'erken', 'guclu', 'gece', 'sakin'];
+        BT.workers.filter(w => w.role && w.role.slice(0, 3) !== 'lk_').forEach((w, i) => { X.init(w); w.hy = X.HUY.findIndex(h => h.id === H[i % 8]); w.en = [0.86, 0.62, 0.94, 0.4, 0.78, 0.55][i % 6]; w.mo = [0.8, 0.95, 0.7, 0.55, 0.88, 0.28][i % 6]; w.xp = [0.7, 0.35, 0.9, 0.2][i % 4]; w.gn = 3; w.rq = 0; w.br = 0; });
+        BT.ek.open(1); });
+      await shot(p, 'ekip', () => p.evaluate(() => { document.getElementById('ekBody').scrollTop = 0; })); await p.evaluate(() => BT.ek.close());
+    }
     if (want('soz')) { await p.evaluate(l => { HK_STORY.open(8, { lang: l, ber: 6, flags: {}, known: ['k', 'h', 't', 'a', 's'] }); }, lang); await sleep(2600);
       for (let i = 0; i < 3; i++) { await p.evaluate(() => HK_STORY._tap()); await sleep(250); await p.evaluate(() => HK_STORY._tap()); await sleep(900); }
       await sleep(1800); await shot(p, 'soz'); await p.evaluate(() => HK_STORY.close()); }
