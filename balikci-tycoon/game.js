@@ -162,7 +162,7 @@ var STR = {
     zoneFull: 'Bu bölgenin kadrosu dolu', zoneOf: '{n} bölgesi',
     stallSwitch: 'AÇIK TEZGÂHLAR', stallSwitchD: '{a}/{b} tezgâh açık — aç/kapat',
     stallManage: 'AÇ / KAPAT', stallTitle: 'TEZGÂHLAR',
-    fame: 'Tezgâhın ünü', fame0: 'Yeni tezgâh', fame1: 'Tanınan', fame2: 'Sevilen', fame3: 'Ünlü', fame4: 'Efsane', fameG1: 'flamalar', fameG2: 'kendi renginde tente', fameG3: 'pirinç levha ve fenerler', fameG4: 'altın direkler', fameN: '{n} satış sonra: {d}', fameMax: 'Koyda bu tezgâhı bilmeyen yok.', fameUp: '★ {n} tezgâhı artık {d}!', stLast: 'Son gelenler', stSay: 'Bugün ne dediler', stFb0: '{n} memnun', stFb1: '{n} pahalı buldu', stFb2: '{n} çok bekledi',
+    fame: 'Tezgâhın ünü', fame0: 'Yeni tezgâh', fame1: 'Tanınan', fame2: 'Sevilen', fame3: 'Ünlü', fame4: 'Efsane', fameG1: 'flamalar', fameG2: 'kendi renginde tente', fameG3: 'pirinç levha ve fenerler', fameG4: 'altın direkler', fameN: '{n} satış sonra: {d}', fameMax: 'Koyda bu tezgâhı bilmeyen yok.', fameUp: '★ {n} tezgâhı artık {d}!', stLast: 'Son gelenler', idxShort: 'BORSA', stSay: 'Bugün ne dediler', stFb0: '{n} memnun', stFb1: '{n} pahalı buldu', stFb2: '{n} çok bekledi',
     stToday: 'Bugün', stNetPM: 'Net', stAllToday: 'Tüm tezgâhlar bugün', stTag: 'Fiyat etiketi', stTag0: 'HESAPLI', stTag1: 'NORMAL', stTag2: 'PAHALI', stTagD0: 'Fiyat −{p}, müşteri +{c}, sabır +{s}', stTagD1: 'Olağan fiyat, olağan kalabalık', stTagD2: 'Fiyat +{p}, müşteri −{c}, sabır −{s}',
     stTipUp: 'Mal az, kuyruk uzun: PAHALI etiketi aynı balıktan daha çok kazandırır.', stTipDn: 'Mal bol, kuyruk kısa: HESAPLI etiketi rafı eritir.', stTipOk: 'Etiket tezgâhın hâline uygun.', stTapHint: 'Ayrıntı için tezgâha dokun. Oklar: bugün düne göre, hız bir önceki yarım dakikaya göre.', stQueue: 'kuyruk {n}', stRate: 'Gelir hızı', stExp: 'Gider', stExpD: 'bölge maaşından pay', stSales: 'Satış', stFume: '{n} füme', stLost: 'Kaçan müşteri', stAvg: 'Ortalama sepet', stItems: '{n} ürün', stTop: 'En çok gelen', stSpecials: 'Özel müşteriler', stTotal: 'Toplam gelir', stTotN: '{n} satış', stNow: 'Şu an', stVsY: 'dün {v}',
     newStallLbl: 'YENİ', newStallHint: 'Yeni tezgâh hazır — sağ üstteki 🐟 düğmesinden aç',
@@ -375,7 +375,7 @@ var STR = {
     zoneFull: "This zone's crew is full", zoneOf: '{n} zone',
     stallSwitch: 'OPEN STALLS', stallSwitchD: '{a}/{b} stalls open — switch on/off',
     stallManage: 'ON / OFF', stallTitle: 'STALLS',
-    fame: 'Stall fame', fame0: 'New stall', fame1: 'Known', fame2: 'Loved', fame3: 'Famous', fame4: 'Legendary', fameG1: 'pennants', fameG2: 'an awning in its own color', fameG3: 'a brass plate and lanterns', fameG4: 'golden poles', fameN: '{n} sales to go: {d}', fameMax: 'Everyone in the cove knows this stall.', fameUp: '★ The {n} stall is now {d}!', stLast: 'Latest customers', stSay: 'What they said today', stFb0: '{n} happy', stFb1: '{n} found it pricey', stFb2: '{n} waited too long',
+    fame: 'Stall fame', fame0: 'New stall', fame1: 'Known', fame2: 'Loved', fame3: 'Famous', fame4: 'Legendary', fameG1: 'pennants', fameG2: 'an awning in its own color', fameG3: 'a brass plate and lanterns', fameG4: 'golden poles', fameN: '{n} sales to go: {d}', fameMax: 'Everyone in the cove knows this stall.', fameUp: '★ The {n} stall is now {d}!', stLast: 'Latest customers', idxShort: 'INDEX', stSay: 'What they said today', stFb0: '{n} happy', stFb1: '{n} found it pricey', stFb2: '{n} waited too long',
     stToday: 'Today', stNetPM: 'Net', stAllToday: 'All stalls today', stTag: 'Price tag', stTag0: 'CHEAP', stTag1: 'NORMAL', stTag2: 'PRICEY', stTagD0: 'Price −{p}, customers +{c}, patience +{s}', stTagD1: 'Usual price, usual crowd', stTagD2: 'Price +{p}, customers −{c}, patience −{s}',
     stTipUp: 'Low stock, long queue: a PRICEY tag earns more from the same fish.', stTipDn: 'Plenty of stock, short queue: a CHEAP tag clears the shelf.', stTipOk: 'The tag suits the stall right now.', stTapHint: 'Tap a stall for details. Arrows: today vs yesterday, rate vs the previous half minute.', stQueue: 'queue {n}', stRate: 'Income rate', stExp: 'Expense', stExpD: 'share of zone wages', stSales: 'Sales', stFume: '{n} smoked', stLost: 'Lost customers', stAvg: 'Average basket', stItems: '{n} items', stTop: 'Most frequent', stSpecials: 'Special customers', stTotal: 'Total income', stTotN: '{n} sales', stNow: 'Right now', stVsY: 'yesterday {v}',
     newStallLbl: 'NEW', newStallHint: 'New stall ready — open it from the 🐟 button, top right',
@@ -8664,6 +8664,39 @@ function drawOffice() {
   if (na) uiBadge(bx, by, 16, na + '/' + maxActive(), '#9df5b0');
 }
 
+/* v2.29.3 — ANTLAŞMA PALETİ: ofise teslim edilen mal, şirketin amblemli paletinde birikir; tamamlanınca yola doğru kayıp gider. Yalnız görüntüdür. */
+var CTRP = {}, CTR_OUT = [];
+function ctrPalSlot(a) {
+  if (CTRP[a.id] !== undefined) return CTRP[a.id];
+  var u = {}, k, i; for (k in CTRP) { for (i = 0; i < M.active.length; i++) if (M.active[i].id === k) break; if (i < M.active.length) u[CTRP[k]] = 1; else delete CTRP[k]; }
+  for (i = 0; u[i]; i++); return (CTRP[a.id] = i);
+}
+function ctrPalPos(i) { return { x: office.x + office.w / 2 + 0.95 + (i % 2) * 0.66, y: office.y - office.h / 2 + 0.42 + Math.floor(i / 2) * 0.62 }; }
+function pushCtrPals(push) {
+  if (!officeBuilt() || !M || !M.active || window.HK_PAL_OFF) return;
+  M.active.forEach(function (a) { var s = ctrPalSlot(a); if (s > 5) return; var p = ctrPalPos(s); push(p.x + p.y, function () { drawCtrPal(p.x, p.y, a.co, Math.ceil(a.got / Math.max(1, a.need) * 6), 1); if (dist2(player.x, player.y, p.x, p.y) < 3) uiBadge(p.x, p.y, 17, a.got + '/' + a.need, '#ffe9b8'); }); });
+  for (var i = CTR_OUT.length - 1; i >= 0; i--) (function (q) {
+    q.t += FDT; if (q.t > 1.8) { CTR_OUT.splice(i, 1); return; }
+    var k = clamp((q.t - 0.5) / 1.3, 0, 1), y = q.y + k * k * 1.6; push(q.x + y, function () { drawCtrPal(q.x, y, q.co, 6, 1 - k); });
+  })(CTR_OUT[i]);
+  var bx = office.x - office.w / 2 - 0.2, by = office.y + office.h / 2 + 0.5; push(bx + by, function () { drawBorsaTahta(bx, by); });
+}
+function drawCtrPal(x, y, co, n, al) {
+  var g0 = ctx.globalAlpha, col = cdef(co).col; ctx.globalAlpha = g0 * al;
+  isoBox(x - 0.24, y - 0.2, 0.48, 0.4, 0, 2, '#b8895a', '#7a4e2a', '#9a6a3d');
+  for (var k = 0; k < n; k++) crate(x - 0.11 + (k % 2) * 0.22, y - 0.08 + (k % 4 > 1 ? 0.18 : 0), 2 + Math.floor(k / 4) * 4, k % 2 ? '#c9a15e' : '#a8793e');
+  var sx = R(pX(x - 0.24, y + 0.2)), sy = R(pY(x - 0.24, y + 0.2, 0)); px(sx, sy - 9, 1, 9, '#4a2f1c'); px(sx - 3, sy - 15, 7, 7, '#0a1a27'); px(sx - 2, sy - 14, 5, 5, col); ctx.globalAlpha = g0;
+}
+/* ofisin önündeki borsa tahtası: endeksin son 8 günü, artıda yeşil, ekside kırmızı */
+function borsaPts() { var L = (M && M.ih || []).slice(-8), a = Math.min.apply(0, L), b = Math.max.apply(0, L); return L.map(function (v) { return b > a ? Math.round((v - a) / (b - a) * 5) : 2; }); }
+function borsaUp() { var L = M && M.ih || []; return L.length < 2 || L[L.length - 1] >= L[L.length - 2]; }
+function drawBorsaTahta(x, y) {
+  var P = borsaPts(), up = borsaUp(), k, c = up ? '#7ee29a' : '#ff8a7a';
+  vline(x - 0.28, y, 0, 5, PAL.woodDark); vline(x + 0.28, y, 0, 5, PAL.woodDark); wallQ(x - 0.36, y, x + 0.36, y, 4, 15, '#8a5a33'); wallQ(x - 0.31, y + 0.001, x + 0.31, y + 0.001, 5, 14, '#1d3a30');
+  for (k = 0; k < P.length; k++) px(R(pX(x - 0.26 + k * 0.07, y)), R(pY(x - 0.26 + k * 0.07, y, 6 + P[k])), 1, 1, c);
+  if (dist2(player.x, player.y, x, y) < 4) uiBadge(x, y, 19, T('idxShort') + ' ' + fmtN(M.idx) + (up ? ' ▲' : ' ▼'), up ? '#9df5b0' : '#ffb0a0');
+}
+
 /* ---------- v2.0: KAPALI PAZAR (eski adıyla Kapalı Balık Hali) — kagir hal binası ---------- */
 function drawProject() {
   var p = project, st = p.stage;
@@ -9011,7 +9044,7 @@ function render() {
     else push(p.x + p.y - 0.05, function () { drawPlot(p); });
   })(PLOTS[i]);
   if (!AREAS[project.z].locked && project.done) push(project.x + project.y, drawProject);   /* v1.9.4: Kapalı Pazar rafta — yalnız tamamlamış kayıtlarda */
-  if (!AREAS[office.z].locked) push(office.x + office.y, drawOffice);
+  if (!AREAS[office.z].locked) { push(office.x + office.y, drawOffice); pushCtrPals(push); }
   for (i = 0; i < spots.length; i++) (function (s) {
     if (AREAS[s.z].locked) return; push(s.x + s.y, function () { quietDraw(s.z, s.x, s.y, function () { drawSpot(s); drawStationLvDeco('net', s.x, s.y, stLv(s.z, 'net')); }); });
   })(spots[i]);
@@ -11326,7 +11359,7 @@ function completeContract(ct) {
   c.health = clamp(c.health + (ty.id === 'proj' || ty.id === 'frame' ? 3 : 1), 0, 100);
   if (ty.rescue) { c.health = clamp(c.health + 25, 0, 100); c.resc = 0; c.rel = clamp(c.rel + 3, 0, 100); }
   S.rep += 1;
-  M.active.splice(M.active.indexOf(ct), 1); M.done++;
+  var ps = ctrPalSlot(ct), pp = ctrPalPos(ps); M.active.splice(M.active.indexOf(ct), 1); M.done++; if (ps < 6) CTR_OUT.push({ x: pp.x, y: pp.y, co: ct.co, t: 0 });
   addFloat(office.x, office.y - 0.5, '+' + money(pay), '#ffe27a');
   notify(T('ctrDone', { n: NM(d.n), v: money(pay) }), 'mid');
   sfx.coin(); checkRepLevel(); save();
@@ -22494,6 +22527,7 @@ function hookLok(name, f0) {
   drawTray = hook('drawTray', drawTray);
   drawHalCounter = hook('drawHalCounter', drawHalCounter);
   drawBin = hook('drawBin', drawBin);
+  drawCtrPal = hook('drawCtrPal', drawCtrPal); drawBorsaTahta = hook('drawBorsaTahta', drawBorsaTahta);     /* v2.29.3 */
   drawSafe = hook('drawSafe', drawSafe);
   drawNetBox = hook('drawNetBox', drawNetBox);       /* v2.18-deneme: Emekçi Mod ağ sandığı */
   drawEmekFx = hook('drawEmekFx', drawEmekFx);
@@ -22892,7 +22926,7 @@ window.BT = {
     y0: pY(0, 0, 0) - 46, y1: pY(10, maxOpenY(), 0) + 42 }; },
   snapshot: function () { return JSON.stringify(M); },
   restore: function (j) { M = JSON.parse(j); }, openOffice: openOffice, closeDay: function () { closeDay(); },
-  buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
+  buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, completeContract: completeContract, completeContract: completeContract, ctrPal: { out: CTR_OUT, slot: ctrPalSlot, pts: borsaPts, up: borsaUp }, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
   setEvent: function (id) { event = EVENTS.filter(function (e) { return e.id === id; })[0]; eventT = event.dur; },
   /* v0.4 hizmet binaları */
   SERV: SERV, PLOTS: PLOTS,

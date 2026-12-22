@@ -1832,6 +1832,34 @@ HKA.drawOffice = function () {
   if (na) gf('uiBadge')(x1 + 0.45, y1 + 0.3, 16, na + '/' + gf('maxActive')(), '#9df5b0');
 };
 
+/* v2.29.3: antlaşma paleti (amblemli levha, biriken sandık) ve borsa tahtası */
+HKA.drawCtrPal = function (x, y, co, n, al) {
+  var K0 = G().K, sh = gf('shadow'); if (al > 0.9) sh(x, y, 0.42);
+  at(spr('ctrpal|' + co + '|' + n + '|' + K0, 0, 0, function (b) {
+    for (var k = 0; k < 3; k++) box(b, -0.24, -0.2 + k * 0.16, 0.48, 0.08, 0, 1, '#8a5a33', '#5d3c1c', '#6f4526');
+    box(b, -0.26, -0.22, 0.52, 0.44, 1, 2, woodT(), '#7a4e2a', '#9a6a3d');
+    for (k = 0; k < n; k++) crateK(b, -0.11 + (k % 2) * 0.22, -0.09 + (k % 4 > 1 ? 0.2 : 0), 2 + Math.floor(k / 4) * 4, k % 3 === 1 ? '#c9a15e' : k % 3 ? '#b0824a' : '#a8793e');
+    var X = R(fx(-0.26, 0.24)), Y = R(fy(-0.26, 0.24, 0)), m = gv('CO_LOGO')[co] || '', i; b.rect(X, Y - 14, 2, 14, '#4a2f1c');
+    b.rect(X - 6, Y - 28, 14, 14, '#0a1a27'); b.rect(X - 5, Y - 27, 12, 12, gf('cdef')(co).col); b.rect(X - 5, Y - 27, 12, 1, shd(gf('cdef')(co).col, 40));
+    for (i = 0; i < 100; i++) if (m[i] && m[i] !== '.') b.set(X - 4 + i % 10, Y - 26 + Math.floor(i / 10), m[i] === 'g' ? '#ffd24a' : '#fffaf0');
+    b.outline(0.55);
+  }), x, y, 0, al);
+};
+function woodT() { return function (u, v) { return (Math.floor(v / 1.6) % 2) ? '#c9a15e' : '#b8895a'; }; }
+HKA.drawBorsaTahta = function (x, y) {
+  var pt = gf('borsaPts')(), up = gf('borsaUp')(), pl = G().player, M = G().v('M');
+  at(sprM('kucuk', 'borsat|' + pt.join('') + (up ? 'u' : 'd') + '|' + G().K, 0, 0, function (b) {
+    var k, c = up ? '#7ee29a' : '#ff8a7a', P = pt.map(function (z, i) { return [fx(-0.29 + i * 0.075, 0), fy(-0.29 + i * 0.075, 0, 6.2 + z * 1.1)]; });
+    vl(b, -0.3, 0, 0, 5, '#5d3c1c', 2); vl(b, 0.3, 0, 0, 5, '#5d3c1c', 2);
+    wall(b, -0.42, 0, 0.42, 0, 4, 16, woodH('#8a5a33', 3)); wall(b, -0.37, 0.001, 0.37, 0.001, 5, 15, '#1d3a30');
+    for (k = 0; k < 3; k++) hl(b, -0.33, 0, 0.33, 0, 6.5 + k * 3, '#2a5244');
+    for (k = 1; k < P.length; k++) { line(b, P[k - 1][0], P[k - 1][1], P[k][0], P[k][1], c); line(b, P[k - 1][0], P[k - 1][1] + 1, P[k][0], P[k][1] + 1, c); }
+    var ax = R(fx(0.31, 0)), ay = R(fy(0.31, 0, 12.5)); for (k = 0; k < 3; k++) b.rect(ax - k, ay + (up ? k : 2 - k), 1 + k * 2, 1, up ? '#c8ffd6' : '#ffd0c4');
+    b.outline(0.55);
+  }), x, y, 0);
+  if (d2(pl.x, pl.y, x, y) < 4) gf('uiBadge')(x, y, 20, gf('T')('idxShort') + ' ' + gf('fmtN')(M.idx) + (up ? ' ▲' : ' ▼'), up ? '#9df5b0' : '#ffb0a0');
+};
+
 /* ---------- KAPALI PAZAR (proje): temel → kolonlar → kagir hal → tabela → açılış ---------- */
 function projStatic(b, p, st, lang) {
   var x = -p.w / 2, y = -p.h / 2, i, j, ar;
