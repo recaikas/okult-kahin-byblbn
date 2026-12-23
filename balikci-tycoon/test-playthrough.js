@@ -59,8 +59,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
       else { await p.click('.dtab[data-t="' + t + '"]', { timeout: 4000 }); await sleep(150); await p.click('.dtab[data-t="' + t + '"]', { timeout: 4000 }); await sleep(200); }
     };
     /* sekmeye basarken araya bir ekran (gazete, gün sonu, soru) girebilir: kapatıp yeniden dene */
-    for (let k = 0; ; k++) { try { await tabTo(); break; } catch (e) { if (await introOn()) throw new Error('INTRO'); if (k >= 5) { await shot('sekme-kapali'); throw e; } log('  · sekme kapalı, ekranlar kapatılıyor', await p.evaluate(() => [...document.querySelectorAll('.overlay')].filter(o => !o.classList.contains('hidden')).map(o => o.id))); await handleScreens(); await sleep(400); } }
-    if (sub) { await p.click('#dpSub button[data-s="' + sub + '"]'); await sleep(200); }
+    for (let k = 0; ; k++) { try { await tabTo(); if (sub) { await p.click('#dpSub button[data-s="' + sub + '"]', { timeout: 4000 }); await sleep(200); } break; } catch (e) { if (await introOn()) throw new Error('INTRO'); if (k >= 5) { await shot('sekme-kapali'); throw e; } log('  · sekme kapalı, ekranlar kapatılıyor', await p.evaluate(() => [...document.querySelectorAll('.overlay')].filter(o => !o.classList.contains('hidden')).map(o => o.id))); await handleScreens(); await sleep(400); } }
     if (z !== undefined && z !== null) { await p.evaluate(z => { const b = [...document.querySelectorAll('#dpZone button')].find(b => b.offsetParent && b.dataset.z === String(z)); if (b) b.click(); }, z); await sleep(200); }
   };
   const introOn = () => p.evaluate(() => !document.getElementById('introScr').classList.contains('hidden') || BT.chScene.st().on);   /* v2.31: sayaç alımın ortasında dolup izleme sahnesi başlayabilir */
