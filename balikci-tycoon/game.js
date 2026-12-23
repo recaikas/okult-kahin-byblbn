@@ -14603,9 +14603,10 @@ Object.assign(STR.en, {
    • Ağ çekme: sefer ortasında "AĞ DOLDU" düğmesi çıkar. İstersen ağı kendin çekersin: her takımın ayrı oyunu var (art/av.js).
      Tekneyi oyuncu yolladıysa sonuç avı değiştirir: çekmezsen ya da kötü çekersen %30'a kadar azalır, iyi çekersen %30'a kadar artar.
      Kaptan otomatikteyken (seaKap / s.kp) mini oyun hiç çıkmaz: ağı kaptan çeker, av tahmin kadar gelir.
-   • Ben de gidiyorum: oyuncu tekneye biner, sefer üç aşama oynanır (sürme, ağ atma: art/sefer.js; ağ çekme: art/av.js). Liman bu sırada durur,
+   • Ben de gidiyorum: oyuncu tekneye biner, birbirine bağlı üç aşama oynanır (art/sefer.js): bulduğun sürüye ağ atar, ağa gireni çekersin. İlk seferde
+     her aşama yaptırarak öğretilir (s.og). Ekranların kılığı art/arayuz.js. Liman bu sırada durur,
      av hemen gelir; sonra tekne sefer süresi kadar "avı boşaltır" (s.dol), böylece günde yapılabilecek sefer sayısı aynı kalır.
-     Av ×0,8..1,3, tecrübe daha çok; kaptan yanındaysa en az ×1. Yarıda bırakılan sefer (ya da kapanan oyun) tekne yollanmış gibi sürer.
+     Av ×0,7..1,5 (bir yıldız = değişmez), tecrübe iki kat; kaptan yanındaysa en az ×1. Yarıda bırakılan sefer (ya da kapanan oyun) tekne yollanmış gibi sürer.
    • Rekor defteri: her balığın en irisi santimiyle yazılır.
    Balık seçimi (saat/takım ağırlıkları), boy dağılımı ve tecrübe eğrisi TIDELINE'dan (BridgeMind, 2026, MIT)
    uyarlandı; bolluk ve avlanma baskısı fishery-dynamics-model'in (Daniel Deng, 2026, MIT) lojistik modelinden. Metinleri licenses/ içinde.

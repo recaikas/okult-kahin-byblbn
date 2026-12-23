@@ -271,7 +271,7 @@ A.EK.sur = { sure: 90, gec: function (O) { O.og = 0; O.oy = max(O.oy, 200); O.us
   el: function (g, O, t) { O.ty = O.py = A.boy() * 0.24 + sin(t * 1.6) * 34; return [96, O.py]; } };
 A.EK.at = { sure: 75, gec: function (O) { O.og = 0; O.at = 0; O.ag = []; O.bas = false; }, kur: atKur, adim: atAdim, ciz: atCiz, birak: atBirak, skor: function (O) { return O.puan / max(1, O.hed); },
   hud: function (O) { return O.og ? ['hdOg', { a: O.og, b: 3 }, '', 0, O.og / 3] : ['hdAg', { n: O.tut.length, m: O.n0 }, 'hdAt', { n: O.hak - O.at }, O.at / O.hak]; },
-  ozet: function (O) { return { n: O.tut.length, m: O.n0, c: O.at }; }, cikti: function (O) { return { tut: O.tut.slice(0, 64) }; },
+  ozet: function (O) { return { n: O.tut.length, m: O.n0, c: O.at }; }, cikti: function (O) { return { tut: O.tut.slice(0, 110) }; },
   el: function (g, O, t) { var s = O.sur[0], b = t % 2 < 1.3; s.x = 128; s.y = A.boy() * 0.24; s.sp = 0.7; s.st = 2; s.t = 2.7; s.g = 1; if (b) sekil(g, O.gr2, s.x, s.y, '#ffd24a', 'rgba(255,210,74,.12)'); return [s.x + 4, s.y + 26 + (b ? 0 : 8)]; } };
 A.EK.cek = { sure: 80, gec: function (O) { O.og = 0; O.yir = []; }, yan: 1, son: 1, kur: cekKur, adim: cekAdim, ciz: cekCiz, dokun: cekDokun, birak: function (O) { O.tik = 0; }, skor: function (O) { return O.y >= 1 ? cekPuan(O) / (O.pt0 * 0.96) : cekPuan(O) / O.pt0 * O.y * 0.8; },
   bitir: function (O) { if (O.y < 1) { var n = floor(O.fl.length * O.y * 0.8); O.fl.slice(0, n).forEach(function (q) { O.av.push({ f: q.f, k: 1 }); }); } },
