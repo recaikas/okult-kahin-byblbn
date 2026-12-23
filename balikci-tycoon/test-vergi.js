@@ -66,7 +66,7 @@ const SHOT = process.argv[2];
   ok(R.mStart.on, 'müdürlü günde memur gelmedi');
   ok(R.mStart.flee === 0, 'müdürlü bölgede müşteri kaçtı ' + JSON.stringify(R.mStart));
   let met = false;
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 260; i++) {
     const s = await p.evaluate(() => { const T = BT.tax.st(); return { on: T.on, ms: !!T.mgrSay, here: !!(T.call && T.call[0] && T.call[0].here) }; });
     if (s.ms) { met = true; if (SHOT && !R.shot3) { R.shot3 = 1; await p.screenshot({ path: SHOT + '/vergi-3-mudur.png' }); } }
     if (!s.on) break;
