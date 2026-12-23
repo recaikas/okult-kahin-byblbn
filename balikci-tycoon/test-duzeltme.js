@@ -28,8 +28,8 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     K.corpAction(c, 'raise'); out.raise = K.ownPct(c);
     const r1 = K.ownPct(c); K.corpAction(c, 'buyback'); out.buyback = K.ownPct(c) >= r1;
     const back = K.migrate(JSON.parse(JSON.stringify(M))); out.saved = back.co[0].tot === c.tot && Math.abs(K.ownPct(back.co[0]) - K.ownPct(c)) < 1e-9;
-    const old = JSON.parse(JSON.stringify(M)); delete old.co[0].tot; out.legacy = K.shares(K.migrate(old).co[0]) === 10000;
-    const bad = JSON.parse(JSON.stringify(M)); bad.co[0].tot = 'abc'; out.badTot = K.shares(K.migrate(bad).co[0]) === 10000;
+    const old = JSON.parse(JSON.stringify(M)); delete old.co[0].tot; delete old.bx; out.legacy = K.shares(K.migrate(old).co[0]) === 10000;
+    const bad = JSON.parse(JSON.stringify(M)); bad.co[0].tot = 'abc'; delete bad.bx; out.badTot = K.shares(K.migrate(bad).co[0]) === 10000;
     return out;
   });
   ok(Math.abs(R.sh.split.pct - 0.15) < 1e-9 && R.sh.split.price === 300 && R.sh.split.prev === 290 && R.sh.split.hist === 300 && R.sh.split.sum <= R.sh.split.tot && R.sh.split.tot === 20000,

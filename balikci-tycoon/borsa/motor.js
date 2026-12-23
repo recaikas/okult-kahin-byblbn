@@ -26,7 +26,7 @@ var AYAR = {
   soylentiDogru: 0.55,
   arzAra: 9,              /* halka arzlar arası (gün) */
   arzGun: 2,              /* talep toplama süresi */
-  derinlik: 0.0045,       /* bir fiyat kademesinde bekleyen pay (halka açık kısmın oranı) */
+  derinlik: 0.007,       /* bir fiyat kademesinde bekleyen pay (halka açık kısmın oranı); 0: piyasa yapıcı yok, yalnız hesapların emirleri eşleşir */
   oynaklik: 1,            /* hepsini çarpar */
   buyume: 0.0011,         /* şirketlerin ortalama günlük büyümesi */
   dagitim: 0.45,          /* kârın temettü payı (şirketin kendi oranıyla çarpılır) */
@@ -99,14 +99,14 @@ P._gercek = function (c) { return this._deger(c, c.gkar); };
    ye[0]/ye[1]: bu adımda satış/alış tarafından yenen pay. */
 P._kademe = function (c, yon, k) {                /* yon 1: satıcılar (yukarı), -1: alıcılar (aşağı) */
   var A = this.ayar, o = this._oyn(c), t = tik(c.ref), ara = Math.max(t * 0.5, c.ref * (0.0008 + 0.045 * o * o + 0.018 * o)), ad = Math.max(t, c.ref * (0.0011 + 0.022 * o));
-  var f = yuv(c.ref + yon * (ara + ad * k), yon), n = Math.max(1, Math.round(c.halka * A.derinlik * (0.55 + 0.16 * k) * (0.6 + 0.8 * karma(this.d.gun * 97 + this.d.adim, this.tan[c.id]._i * 31 + (yon > 0 ? 500 : 0), k))));
+  var f = yuv(c.ref + yon * (ara + ad * k), yon), n = Math.max(1, Math.round(Math.max(c.halka, c.adet * 0.2) * A.derinlik * (0.55 + 0.16 * k) * (0.6 + 0.8 * karma(this.d.gun * 97 + this.d.adim, this.tan[c.id]._i * 31 + (yon > 0 ? 500 : 0), k))));
   return { f: f, n: n };
 };
 P._oyn = function (c) { return 0.012 + 0.038 * this._risk(c); };   /* günlük oynaklık */
 P._sinir = function (c) { return [yuv(c.onceki * (1 - this.ayar.marj), 1), yuv(c.onceki * (1 + this.ayar.marj), -1)]; };
 /* bir tarafın sırası: [{f, n, e(emir), h(hesap)}], fiyat sonra zaman önceliğiyle */
 P._sira = function (c, yon, en) {
-  var L = [], k, q, S = this._sinir(c), ye = c.ye[yon > 0 ? 0 : 1], d = this.d, h; en = en || 26;
+  var L = [], k, q, S = this._sinir(c), ye = c.ye[yon > 0 ? 0 : 1], d = this.d, h; en = this.ayar.derinlik > 0 ? en || 26 : 0;
   for (k = 0; k < en; k++) { q = this._kademe(c, yon, k); if (q.f < S[0] || q.f > S[1]) break; if (ye >= q.n) { ye -= q.n; continue; } q.n -= ye; ye = 0; if (L.length && L[L.length - 1].f === q.f) L[L.length - 1].n += q.n; else L.push(q); }
   for (h in d.hes) d.hes[h].emir.forEach(function (e) { if (e.id === c.id && e.tip === 'limit' && !e.uyku && (e.yon === 'sat') === (yon > 0)) L.push({ f: e.f, n: e.n - e.dol, e: e, h: h }); });
   return L.sort(function (a, b) { return yon * (a.f - b.f) || (a.e ? a.e.no : 0) - (b.e ? b.e.no : 0); });
@@ -159,6 +159,7 @@ P._acSat = function (ad, p, n, f, kom) { var t = n * f * this.ayar.aciga.teminat
 /* hesap şu an n payı f fiyattan işleyebilir mi; işleyebileceği pay */
 P._yeter = function (ad, id, yon, n, f) {
   var h = this.d.hes[ad], p = h.poz[id], var0 = p ? p.n : 0, K = 1 + this.ayar.komisyon, para = this._kac(ad), kap;
+  if (this.tan[id].enCok && yon === 'al') n = Math.max(0, Math.min(n, this.tan[id].enCok - var0));
   if (yon === 'al') { kap = var0 < 0 ? Math.min(n, -var0) : 0; if (kap >= n) return n; return kap + Math.max(0, Math.min(n - kap, Math.floor((para + 1e-6) / (f * K)))); }
   if (var0 >= n) return n; var0 = Math.max(0, var0);
   if (!h.aciga || this.fonMu(id)) return var0;
@@ -171,6 +172,7 @@ P._yeter = function (ad, id, yon, n, f) {
      limit   f fiyatından ya da daha iyisinden; sure: 'gun' (akşam düşer) ya da 'iptal' (iptal edilene kadar)
      stop    fiyat tet'e gelince piyasa emrine döner (satışta düşerken, alışta yükselirken)
      izle    en iyi fiyatın yuzde kadar gerisinden gelen stop
+     yay     günün kalan adımlarına bölünerek işlenir (büyük emir fiyatı az iter); gün bitince kalanı düşer
    karAl / zararDur: alım dolunca birbirini iptal eden iki satış emri kurulur (biri dolarsa öteki düşer). Sonuç: { ok, no, dolan, neden } */
 P.emir = function (ad, o) {
   var h = this.d.hes[ad], c = this.sirket(o.id), fon = this.fonMu(o.id), n = Math.floor(o.n), tip = o.tip || 'piyasa', e, f, S, ben = this;
@@ -202,7 +204,7 @@ P._vur = function (ad, c, e, sinir) {
   L = this._sira(c, y);
   for (i = 0; i < L.length && e.dol < e.n; i++) {
     f = L[i].f; if (sinir && y * (f - sinir) > 1e-9) break; if (L[i].h === ad) continue;                      /* kendi emriyle eşleşmez */
-    m = this._yeter(ad, c.id, e.yon, Math.min(e.n - e.dol, L[i].n), f); if (m < 1) break;
+    m = this._yeter(ad, c.id, e.yon, Math.min(e.n - e.dol, L[i].n, y > 0 && !L[i].e ? Math.max(0, c.halka) : 1e12), f); if (m < 1) break;
     if (L[i].e) { m = this._bekDol(c, L[i], m, 1); if (!m) continue; } else { c.ye[y > 0 ? 0 : 1] += m; c.halka -= y * m; }
     this._dol(ad, c.id, e.yon, m, f, e); e.dol += m; top += m; son = f;
   }
@@ -227,6 +229,13 @@ P._ikili = function (ad, e) {
   if (e.ka) h.emir.push(a = { no: d.no++, id: e.id, yon: 'sat', tip: 'limit', n: n, dol: 0, f: e.ka, tet: 0, yz: 0, sure: 'iptal', gun: d.gun, es: 0 });
   if (e.zd) h.emir.push(b = { no: d.no++, id: e.id, yon: 'sat', tip: 'stop', n: n, dol: 0, f: 0, tet: e.zd, yz: 0, sure: 'iptal', gun: d.gun, es: 0 });
   if (a && b) { a.es = b.no; b.es = a.no; } e.ka = e.zd = 0;
+};
+P._yay = function (c) {
+  var d = this.d, h, L, i, e, k, m; for (h in d.hes) {
+    L = d.hes[h].emir.filter(function (q) { return q.tip === 'yay' && q.id === c.id; });
+    for (i = 0; i < L.length; i++) { e = L[i]; k = Math.ceil((e.n - e.dol) / Math.max(1, this.ayar.adim - d.adim + 1)); m = { no: e.no, yon: e.yon, tip: 'yay', n: k, dol: 0 }; this._vur(h, c, m); e.dol += m.dol; if (!m.dol && this._yeter(h, c.id, e.yon, 1, c.fiyat) < 1) this.iptal(h, e.no); }
+    this._temizle(h);
+  }
 };
 P._temizle = function (ad) { var h = this.d.hes[ad], p = h.poz; h.emir = h.emir.filter(function (e) { return e.dol < e.n; }); };
 /* durdurma emirleri: fiyat değdiyse piyasa emrine döner */
@@ -279,7 +288,7 @@ P._bilanco = function (c) {
   c.ilgi = kis(c.ilgi + s * 0.35, -0.25, 0.25);
   var hh = this._haberYaz({ id: s >= 0.03 ? '_bilU' : s <= -0.03 ? '_bilD' : '_bilN', tur: 'bilanco', co: [c.id], guc: s * 0.75, ek: [Math.round(bek), Math.round(ger), c.tem && c.temG > this.d.gun ? c.tem : 0] }); this._analist(c); return hh;
 };
-P._analist = function (c) { var v = this._gercek(c) * Math.exp(this._n() * 0.07) * 0.6 + this._deger(c, c.tah) * 0.4, x = v / c.fiyat - 1; c.hed = yuv(v); c.oner = x > 0.09 ? 1 : x < -0.09 ? -1 : 0; };
+P._analist = function (c) { var v = this._gercek(c) * Math.exp(this._n() * 0.05) * 0.7 + this._deger(c, c.tah) * 0.3, x = v / c.fiyat - 1; c.hed = yuv(v); c.oner = x > 0.09 ? 1 : x < -0.09 ? -1 : 0; };
 P._sermaye = function (c) {                                                    /* bölünme, bedelli artırım, geri alım */
   var A = this.ayar, r = this._r(), ben = this, h, k, x, f, d = this.d;
   if (c.fiyat > A.bolunme) { this.bol(c.id, 2); return; }
@@ -288,6 +297,11 @@ P._sermaye = function (c) {                                                    /
     for (h in d.hes) { k = d.hes[h].poz[c.id]; if (k && k.n >= 5) d.hes[h].hak.push({ id: c.id, n: Math.floor(k.n * x), f: f, son: d.gun + 2 }); }
     this._haberYaz({ id: '_bedelli', tur: 'sermaye', co: [c.id], guc: -0.03, ek: [x, f, d.gun + 2] }); this._olay('bedelli', { id: c.id, f: f, oran: x });
   } else if (r > 0.994 && c.oz > c.borc * 2.5 && c.halka > c.adet * 0.15) { k = Math.round(c.halka * this._ar(0.02, 0.05)); c.halka -= k; c.adet -= k; c.oz -= k * c.fiyat; c.oz = Math.max(c.oz, c.adet * c.fiyat * 0.2); c.ilgi += 0.02; this._haberYaz({ id: '_gerial', tur: 'sermaye', co: [c.id], guc: 0.03, ek: [k] }); }
+};
+/* var olan bir kayıttan ya da oyundan şirketi kur: { fiyat, adet, halka (pay sayısı), onceki, gecmis: [kapanışlar] } */
+P.degistir = function (id, o) {
+  var c = this.sirket(id), s = {}, t = this.tan[id], k, y; if (!c || this.fonMu(id)) return c; for (k in t) s[k] = t[k]; s.arz = false; if (o.fiyat > 0) s.fiyat = o.fiyat; if (o.adet > 0) s.adet = o.adet; y = this._sirket(s, t._i); for (k in y) if (k !== 'rap') c[k] = y[k];
+  if (o.halka >= 0) c.halka = Math.round(o.halka); if (o.onceki > 0) c.onceki = o.onceki; if (Array.isArray(o.gecmis)) c.mum = o.gecmis.filter(function (v) { return v > 0; }).slice(-this.ayar.gecmis).map(function (v) { return [v, v, v, v, 0]; }); return c;
 };
 /* bedelsiz bölünme: her pay k olur; pozisyonlar, emirler ve geçmiş birlikte ölçeklenir */
 P.bol = function (id, k) {
@@ -315,7 +329,7 @@ P._arz = function () {
   var d = this.d, A = this.ayar, ben = this, a = d.arz, c, L, h, v, kat, al;
   if (a && d.gun >= a.son) {
     c = this.sirket(a.id); kat = a.kat;
-    for (h in d.hes) { if (!a.tlp[h]) continue; al = Math.min(a.tlp[h], Math.max(Math.min(a.tlp[h], 5), Math.floor(a.tlp[h] / Math.max(1, kat)))); this._para(h, (a.tlp[h] - al) * a.f); var p = this._poz(h, a.id); p.n += al; p.mal += al * a.f; c.halka -= al; this._olay('arzPay', { hes: h, id: a.id, iste: a.tlp[h], n: al, f: a.f, iade: (a.tlp[h] - al) * a.f }); }
+    for (h in d.hes) { if (!a.tlp[h]) continue; al = Math.min(a.tlp[h], Math.max(Math.min(a.tlp[h], 5), Math.floor(a.tlp[h] / Math.max(1, kat / (a.onc && a.onc[h] || 1))))); this._para(h, (a.tlp[h] - al) * a.f); var p = this._poz(h, a.id); p.n += al; p.mal += al * a.f; c.halka -= al; this._olay('arzPay', { hes: h, id: a.id, iste: a.tlp[h], n: al, f: a.f, iade: (a.tlp[h] - al) * a.f }); }
     c.lis = 1; c.fiyat = c.ref = c.onceki = c.acilis = c.yuk = c.dus = c.dref = c.dg = a.f; c.gun = [a.f]; c.mum = []; c.ilgi = kis(Math.log(Math.max(0.3, kat)) * 0.05, -0.08, 0.12); c.rap = d.gun + A.ceyrek; c.tah = c.gkar;
     this._haberYaz({ id: '_arzIlk', tur: 'arz', co: [a.id], guc: 0.0, ek: [a.f, Math.round(kat * 10) / 10] }); d.arz = null; d.arzSon = d.gun; return;
   }
@@ -323,7 +337,8 @@ P._arz = function () {
   c = this.sirket(L[0].id); v = this._gercek(c); a = d.arz = { id: c.id, f: yuv(v * this._ar(0.82, 1.06)), son: d.gun + A.arzGun, tlp: {}, kat: 1 }; a.kat = Math.max(0.6, Math.round(Math.exp((v / a.f - 0.98) * 9 + this._n() * 0.35 + d.eko.talep * 0.3) * 10) / 10);
   this._haberYaz({ id: '_arz', tur: 'arz', co: [c.id], guc: 0, ek: [a.f, a.son] });
 };
-P.arzTalep = function (ad, n) { var a = this.d.arz, c; n = Math.floor(n); if (!a || !(n > 0) || this.d.gun >= a.son) return false; c = this.sirket(a.id); n = Math.min(n, Math.floor(c.adet * 0.05) - (a.tlp[ad] || 0)); if (n < 1 || this._kac(ad) < n * a.f) return false; this._para(ad, -n * a.f); a.tlp[ad] = (a.tlp[ad] || 0) + n; return n; };
+/* oncelik: 1 herkesle eşit, 2 iki kat pay (şirketle arası iyi olana) */
+P.arzTalep = function (ad, n, oncelik) { var a = this.d.arz, c; n = Math.floor(n); if (a && oncelik > 1) (a.onc = a.onc || {})[ad] = oncelik; if (!a || !(n > 0) || this.d.gun >= a.son) return false; c = this.sirket(a.id); n = Math.min(n, Math.floor(c.adet * 0.05) - (a.tlp[ad] || 0)); if (n < 1 || this._kac(ad) < n * a.f) return false; this._para(ad, -n * a.f); a.tlp[ad] = (a.tlp[ad] || 0) + n; return n; };
 
 P.gunAc = function () {
   var d = this.d, A = this.ayar, ben = this, i, c, n, H, x, L, v, gap, h; if (d.acik) return this;
@@ -343,7 +358,7 @@ P.gunAc = function () {
   }
   this._arz();
   for (i = 0; i < d.co.length; i++) {
-    c = d.co[i]; this._temel(c); if (!c.lis) continue;
+    c = d.co[i]; this._temel(c); if (!c.lis) continue; c.ilgi = kis(c.ilgi + d.sek[this.tan[c.id].sek].iv * 0.9, -0.25, 0.25);
     if (d.gun >= c.rap) this._bilanco(c); else if ((d.gun + i) % 5 === 0) this._analist(c);
     this._sermaye(c); this._bedelliBit(c); this._temettu(c);
     /* açılış: tek fiyat. Gece birikenin bir kısmı açılışta fiyata girer */
@@ -390,8 +405,9 @@ P._adim = function () {
     for (k = 0; k < L.length && y * (f - L[k].f) >= -1e-9; k++) { q = L[k]; if (q.h) hac += this._bekDol(c, q, q.n); else hac += q.n; }
     /* iki yönlü küçük işlemler: en iyi fiyatta bekleyen hesap emri sıranın gerisinden payını alır */
     v = Math.round(c.halka * A.derinlik * this._ar(0.2, 1.1)); hac += v; this._kucuk(c, 1, v >> 1); this._kucuk(c, -1, v >> 1);
-    this._iz(c, f, hac, 0); c.ref = f * Math.exp((m - Math.log(f / c.ref)) * 0.0); c.ref = f; c.dg += (f - c.dg) * 0.02;
+    this._iz(c, f, hac, 0); c.ref = f; c.dg += (f - c.dg) * 0.02;
     for (k in d.hes) this._temizle(k);
+    this._yay(c);
     this._stoplar(c);
     if (Math.abs(c.fiyat / c.dref - 1) >= A.devre) { c.dur = A.devreAdim; c.dref = c.fiyat; this._olay('devre', { id: c.id, f: c.fiyat, yon: c.fiyat > c.onceki ? 1 : -1 }); }
     c.gun.push(c.fiyat);
@@ -407,7 +423,7 @@ P._endeks = function (acilis) {
   if (acilis) e.gun = [e.onceki, e.deger]; else e.gun.push(e.deger);
   Object.keys(S).forEach(function (s) { var q = d.sek[s]; q.deger = Math.round(q.onceki * S[s][0] / Math.max(1, S[s][1]) * 100) / 100; });
   r = e.deger / onc * (tm ? 1 + tm / T0 : 1); e.tg *= r;
-  d.fon.forEach(function (f) { var t = ben.tan[f.id], x = r; if (t.sek) { x = d.sek[t.sek].deger / (f._s || d.sek[t.sek].onceki); f._s = d.sek[t.sek].deger; } f.ham = (f.ham || f.fiyat) * x * (1 - (t.ucret === undefined ? 0.0006 : t.ucret) / A_(ben)); f.fiyat = Math.round(f.ham * 100) / 100; if (!acilis) f.gun.push(f.fiyat); });
+  d.fon.forEach(function (f) { var t = ben.tan[f.id], x = r; if (t.sek) { x = d.sek[t.sek].deger / (f._s || d.sek[t.sek].onceki); f._s = d.sek[t.sek].deger; } f.ham = (f.ham || f.fiyat) * x * (1 - (t.ucret === undefined ? 0.001 : t.ucret) / A_(ben)); f.fiyat = Math.round(f.ham * 100) / 100; if (!acilis) f.gun.push(f.fiyat); });
 };
 function A_(b) { return b.ayar.adim + 1; }
 

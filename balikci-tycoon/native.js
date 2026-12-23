@@ -9,7 +9,7 @@
      • BT_NATIVE.review(): mağazanın uygulama içi değerlendirme penceresi (InAppReview eklentisi).
    ===================================================================== */
 (function () {
-  var FILES = ['config.js', 'specials.js', 'story.js', 'art/temel.js', 'art/arkaplan.js', 'art/nesne.js', 'art/karakter.js', 'art/gazete.js', 'art/lokanta.js', 'art/lokanta-sus.js', 'game.js'], PREFIX = 'balikci_', MUST = 'game.js', tries = 0;
+  var FILES = ['config.js', 'specials.js', 'story.js', 'art/temel.js', 'art/arkaplan.js', 'art/nesne.js', 'art/karakter.js', 'art/gazete.js', 'art/lokanta.js', 'art/lokanta-sus.js', 'borsa/motor.js', 'borsa/sirketler.js', 'game.js'], PREFIX = 'balikci_', MUST = /^(borsa\/|game)/, tries = 0;   /* v2.32: borsa/ olmadan oyun açılmaz (kayıttaki hisseler düşmesin) */
   /* v1.9.7 — game.js zorunlu: yüklenemezse (mobil ağda kopma) önbelleği atlayarak 2 kez daha dener; yine olmazsa
      sessiz ölü ekran yerine oyuncunun dilinde hata + "Tekrar dene". config.js / specials.js isteğe bağlı (atlanır).
      v2.13: art/*.js ince piksel çizimleri de isteğe bağlı — yoksa oyun klasik çizime düşer. */
@@ -31,10 +31,10 @@
       if (window.BT_NATIVE) window.BT_NATIVE.ready(); return;
     }
     var s = document.createElement('script');
-    s.src = FILES[i] + (FILES[i] === MUST && tries ? '?r=' + Date.now() : '');
-    s.onload = function () { load(i + 1); };
+    s.src = FILES[i] + (MUST.test(FILES[i]) && tries ? '?r=' + Date.now() : '');
+    s.onload = function () { tries = 0; load(i + 1); };
     s.onerror = function () {
-      if (FILES[i] !== MUST) { load(i + 1); return; }
+      if (!MUST.test(FILES[i])) { load(i + 1); return; }
       if (s.parentNode) s.parentNode.removeChild(s);
       if (++tries <= 2) setTimeout(function () { load(i); }, 2000 * tries);
       else failScreen();

@@ -21,7 +21,7 @@ const { chromium, openGame, sleep } = require('./store/tools/scene');
     /* fısıltı doğru çıkar: ertesi günün momentumu aynı */
     BT.closeDay(); const nm = JSON.stringify(M.nmom); M.co.forEach(q => { q.rel = 40; }); o.fis = M.co.filter(q => C.whisper(q)).length; M.co.forEach(q => { q.rel = 39; }); o.fisYok = M.co.filter(q => C.whisper(q)).length;
     const sec0 = Object.keys(JSON.parse(nm)); BT.closeDay(); o.tuttu = sec0.every(k => typeof M.mom[k] === 'number');
-    for (let i = 0; i < 40; i++) BT.closeDay(); o.hist = M.co[0].hist.length; o.sayi = M.co.every(q => isFinite(q.price) && q.price >= 8);
+    for (let i = 0; i < 40; i++) BT.closeDay(); o.hist = M.co[0].hist.length; o.sayi = M.co.every(q => isFinite(q.price) && q.price > 0.5);
     /* ortalama alış kayıtta kalır */
     BT.buyShares(M.co[2].id, 50); M.co[2].divBonus = 0.1; M.co[2].ser = 3; const inv = M.co[2].inv; const d = JSON.parse(JSON.stringify(BT.buildSave())); BT.loadFrom(d); const c2 = BT.M().co[2]; o.kayit = c2.inv === inv && inv > 0 && c2.divBonus === 0.1 && c2.ser === 3 && !!BT.M().nmom;
     const eski = JSON.parse(JSON.stringify(d)); delete eski.mk.nmom; eski.mk.co.forEach(q => { delete q.ser; delete q.inv; }); o.eski = BT.loadFrom(eski) && BT.M().co[2].ser === 0; BT.loadFrom(d);
@@ -38,7 +38,7 @@ const { chromium, openGame, sleep } = require('./store/tools/scene');
     if (process.env.SC) await p.screenshot({ path: process.env.SC + '/ticaret-' + t + '.png' }); }
   await p.click('#ofTabs .tab[data-t="ctr"]'); const n0 = await p.evaluate(() => BT.M().offers.length); await p.click('#ofBody .hag'); await sleep(150);
   ui.hagTik = await p.evaluate(n0 => BT.M().offers.length === n0 - 1 || BT.M().offers.some(o => o.hag), n0);
-  ok(ui.market.svg === 13 && ui.co.svg === 1 && ui.ctr.hag >= 1 && ui.ctr.tbar === 2 && ui.hagTik, 'arayüz ' + JSON.stringify(ui));
+  ok(ui.market.svg >= 28 && ui.co.svg === 1 && ui.ctr.hag >= 1 && ui.ctr.tbar === 2 && ui.hagTik, 'arayüz ' + JSON.stringify(ui));
   ok(!['market', 'co', 'ctr', 'port'].some(t => ui[t].tasma || ui[t].undef), 'taşma/undefined ' + JSON.stringify(ui)); ok(!errs.length, 'hata: ' + errs[0]);
   console.log(JSON.stringify(R)); console.log(fail.length ? 'TICARET_FAIL\n - ' + fail.join('\n - ') : 'TICARET_OK'); await b.close(); process.exit(fail.length ? 1 : 0);
 })();

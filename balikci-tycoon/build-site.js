@@ -17,7 +17,7 @@ const fs = require('fs'), path = require('path');
 const SRC = __dirname;
 /* GitHub Pages'e giden dosyalar (iş akışındaki eski cp listesiyle aynı) */
 const SITE_FILES = ['index.html', 'native.js', 'game.js', 'config.js', 'specials.js', 'story.js', 'story.html', 'privacy.html',
-  'about.html', 'panel.html', 'terms.html', 'support.html', 'icon.png'];
+  'about.html', 'panel.html', 'terms.html', 'support.html', 'icon.png', 'borsa/motor.js', 'borsa/sirketler.js'];
 const SITE_DIRS = ['fonts', 'art', 'licenses'];
 
 function deps() {
@@ -114,6 +114,7 @@ function plain(s) {
 }
 
 async function processFile(src, dst, opt, report) {
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
   const ext = path.extname(src).toLowerCase(), rel = path.relative(SRC, src);
   const before = fs.statSync(src).size;
   if (opt.obfuscate !== false && ext === '.js') {
