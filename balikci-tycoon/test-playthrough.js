@@ -75,14 +75,15 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
   };
   /* bir sekmede alınabilir (yeşil) kartları sırayla al; filtre kartın başlığına uygulanır */
   const buyAll = async (tab, sub, filt, maxN = 40) => {
-    let n = 0, zi = 0; await openTab(tab, sub); const zs = await zoneN();
+    let n = 0, zi = 0, miss = 0; await openTab(tab, sub); const zs = await zoneN();
     for (let k = 0; n < maxN && k < 200; k++) {
       await openTab(tab, sub, zs[zi]);
       const cs = await cards();
       const c = cs.find(c => !/no|done/.test(c.cls) && /\$/.test(c.btn) && (!filt || (typeof filt === 'function' ? filt(c.t) : filt.test(c.t))));
       if (!c) { if (++zi < zs.length) continue; break; }
       const spent = await clickCard(c.i);
-      if (spent <= 0) { log('  ! alım olmadı:', tab, sub || '', c.t, c.btn); break; }
+      if (spent <= 0) { log('  ! alım olmadı:', tab, sub || '', c.t, c.btn); if (++miss < 4) continue; break; }   /* ucuz karta basarken gelen satış parası harcamayı örtebilir: hemen bırakma */
+      miss = 0;
       n++; log('  + ' + tab + (sub ? '/' + sub : '') + ': ' + c.t.trim() + ' (' + Math.round(spent) + ')');
     }
     await closeBar(); return n;
