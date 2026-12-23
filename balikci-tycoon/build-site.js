@@ -17,7 +17,7 @@ const fs = require('fs'), path = require('path');
 const SRC = __dirname;
 /* GitHub Pages'e giden dosyalar (iş akışındaki eski cp listesiyle aynı) */
 const SITE_FILES = ['index.html', 'native.js', 'game.js', 'config.js', 'specials.js', 'story.js', 'story.html', 'privacy.html',
-  'about.html', 'panel.html', 'terms.html', 'support.html', 'icon.png', 'borsa/motor.js', 'borsa/sirketler.js'];
+  'about.html', 'panel.html', 'terms.html', 'support.html', 'icon.png', 'borsa/motor.js', 'borsa/girisim.js', 'borsa/sirketler.js'];
 const SITE_DIRS = ['fonts', 'art', 'licenses'];
 
 function deps() {

@@ -214,7 +214,7 @@ var STR = {
     /* borsa / kontrat / holding */
     office: 'TİCARET OFİSİ', officeD: 'Şirketler, kontratlar ve borsa açılır',
     trade: 'TİCARET', license: 'HOLDİNG LİSANSI', licenseD: '%30 üstü kontrol ve devralma açılır',
-    mktClosed: 'Borsa {d}. günü kapattı • Liman 12: {i} ({c})',
+    mktClosed: 'Borsa {d}. günü kapattı • Endeks {i} ({c})',
     corpRaise: '{n}: sermaye artırımı', corpBuy: '{n}: geri alım', corpSplit: '{n}: hisse bölünmesi',
     divPaid: 'Temettü: +{v}', privOffer: 'Yeni işletme satışta!', boardReady: '{n}: yönetim kurulu kararı',
     ctrFull: 'Aktif kontrat limiti ({n})', ctrAccepted: '{n} kontratı kabul edildi',
@@ -424,7 +424,7 @@ var STR = {
     nextStage: 'Next stage',
     office: 'TRADE OFFICE', officeD: 'Unlocks companies, contracts and the market',
     trade: 'TRADE', license: 'HOLDING LICENSE', licenseD: 'Unlocks control above 30% and takeovers',
-    mktClosed: 'Day {d} closed • Port 12: {i} ({c})',
+    mktClosed: 'Day {d} closed • Index {i} ({c})',
     corpRaise: '{n}: capital raise', corpBuy: '{n}: buyback', corpSplit: '{n}: share split',
     divPaid: 'Dividend: +{v}', privOffer: 'A business is up for sale!', boardReady: '{n}: board decision',
     ctrFull: 'Active contract limit ({n})', ctrAccepted: '{n} contract accepted',
@@ -11583,7 +11583,7 @@ function cdef(id) { return _cd[id] || null; }
 function cst(id) { for (var i = 0; i < M.co.length; i++) if (M.co[i].id === id) return M.co[i]; return null; }
 function bxVeri() {
   var sk = {}, k, E = HKB.secE; for (k in SEC) sk[k] = { faiz: E[k][0], talep: E[k][1], yakit: E[k][2] };
-  return { ayar: { adim: MKT_N, komisyon: ECON.comm, gecmis: 29, marj: ECON.marj, ceyrek: ECON.ceyrek }, sektorler: sk,
+  return { ayar: { adim: MKT_N, komisyon: ECON.comm, gecmis: 29, haberGec: 8, sekGec: 1, marj: ECON.marj, ceyrek: ECON.ceyrek }, sektorler: sk,
     sirketler: COMPANIES.map(function (c) { var e = HKB.mali[c.id]; return { id: c.id, sek: c.sec, fiyat: c.price, adet: 10000, halka: c.fl, risk: c.risk, fk: e[0], borc: e[1], buyume: e[2], marj: e[3], div: c.div / 0.25, arz: !!c.arz }; }),
     fonlar: [{ id: FON_ID, fiyat: 100, enCok: ECON.fonMax }],
     haberler: NEWS.filter(function (n) { return !n.act; }).map(function (n) { return { id: n.id, sek: n.sec, lo: n.lo, hi: n.hi }; }) };
@@ -11606,7 +11606,7 @@ function coBind(c, B) {
   return c;
 }
 var CYC = { genis: 'expand', normal: 'normal', dar: 'slow', topar: 'recover' };
-function newMarket(bxK, tohum) {
+function newMarket(bxK, tohum, gxK) {
   var B, m = {
     v: 2, day: 1, t: 0, seed: (tohum === undefined ? Math.random() * 4294967296 : tohum) >>> 0, news: [],
     co: COMPANIES.map(function (c) {
@@ -11626,6 +11626,7 @@ function newMarket(bxK, tohum) {
   gs(m, 'ih', function () { var L = B.d.end.gecmis.slice(-29).map(Math.round); L.push(Math.round(B.d.end.deger)); return L; }, null, true);
   ['iv', 'yarin'].forEach(function (a, i) { gs(m, i ? 'nmom' : 'mom', function () { var o = {}, k; for (k in B.d.sek) if (B.d.sek[k][a]) o[k] = B.d.sek[k][a]; return o; }, function (v) { for (var k in B.d.sek) B.d.sek[k][a] = v && +v[k] || 0; }, true); });
   m.co.forEach(function (c) { coBind(c, B); });
+  Object.defineProperty(m, 'g', { value: GirisimMotoru.kur({ fikirler: HKB.gir, kurucular: HKB.kurucu }, { tohum: m.seed ^ 0x5bd1, kayit: gxK || null }) }); girKasa(m); gs(m, 'gx', function () { return m.g.kaydet(); });   /* v2.33 girişimler */
   return m;
 }
 /* §21: tohum save'de tutulur; kapat-aç ile farklı sonuç üretilmez */
@@ -11690,7 +11691,8 @@ function harborValue() {
   v += project.inv + (M && M.office ? ECON.officeCost : 0);
   return v;
 }
-function holdingValue() { return S.cash + harborValue() + portfolioValue() + subsValue(); }
+function girVal() { return M && M.g ? M.g.toplam() : 0; }
+function holdingValue() { return S.cash + harborValue() + portfolioValue() + subsValue() + girVal(); }
 function holdingTier() {
   var t = HOLD_TIERS[0], v = holdingValue();
   for (var i = 0; i < HOLD_TIERS.length; i++) if (v >= HOLD_TIERS[i].v) t = HOLD_TIERS[i];
@@ -11729,14 +11731,15 @@ function bxOlay() {
     } else if (o.t === 'temettu') { c = cst(o.id); v = Math.round(o.v * (1 + (c.divBonus || 0))); if (c.divBonus) S.cash += v - Math.round(o.v); earn(v); tem += v; }
     else if (o.t === 'dolum') {
       if (o.id !== FON_ID && o.yon === 'al') { c = cst(o.id); checkThreshold(c, (c.own - o.n) / shares(c)); }
-      if (!_elle && o.tip !== 'yay') { n = L.filter(function (q) { return q.t === 'dolum' && q.no === o.no; }); if (n[0] === o) notify(T(o.yon === 'al' ? 'bxAl' : 'bxSat', { n: bxAd(o.id), k: fmtN(n.reduce(function (a, q) { return a + q.n; }, 0)), f: money2(o.f) }), 'mid'); }
+      if (!_elle && o.tip !== 'yay' && o.tip !== 'kural') { n = L.filter(function (q) { return q.t === 'dolum' && q.no === o.no; }); if (n[0] === o) notify(T(o.yon === 'al' ? 'bxAl' : 'bxSat', { n: bxAd(o.id), k: fmtN(n.reduce(function (a, q) { return a + q.n; }, 0)), f: money2(o.f) }), 'mid'); }
     } else if (o.t === 'arzPay') { notify(T('bxArzP', { n: bxAd(o.id), k: fmtN(o.n), a: fmtN(o.iste), v: money(Math.round(o.iade)) }), 'mid'); checkThreshold(cst(o.id), 0); }
+    else if (o.t === 'kural') notify(T(o.ne === 'al' ? 'krBilA' : o.ne === 'sat' ? 'krBilS' : 'krBilZ', { n: bxAd(o.id), k: fmtN(o.n || 0), v: (o.kar < 0 ? '−' : '+') + money(Math.abs(Math.round(o.kar || 0))) }), o.ne === 'al' ? 'low' : 'mid');
     else if (o.t === 'bolunme') notify(T('corpSplit', { n: bxAd(o.id) }), 'low');
     else if (o.t === 'hakSat') notify(T('bxHakS', { n: bxAd(o.id), v: money(Math.round(o.v)) }), 'low');
     else if (o.t === 'devre') { if (cst(o.id).own) notify(T('bxDevre', { n: bxAd(o.id), p: fmtPct(M.b.degisim(o.id) * 100) }), 'low'); }
     else if (o.t === 'dustu' && o.neden) notify(T('bxDus', { n: bxAd(o.id) }), 'low');
   }
-  if (tod.length) M.news = tod.concat(M.news).slice(0, 60);
+  if (tod.length) M.news = tod.concat(M.news).slice(0, 48);
   if (tem) notify(T('divPaid', { v: money(tem) }), 'mid');
 }
 function bxAd(id) { return id === FON_ID ? NM(FON.n) : NM(cdef(id).n); }
@@ -11773,6 +11776,7 @@ function closeDay() {
   M.day++; settleDay();
   M.b.gunAc(); bxOlay();                           /* yeni gün: haberler, bilançolar, açılış fiyatı */
   if (!Array.isArray(M.ph)) M.ph = []; if (M.ph.length || portfolioValue() > 0) { M.ph.push(Math.round(portfolioValue())); if (M.ph.length > 30) M.ph.shift(); }   /* v2.31: portföy grafiği */
+  girGun();                                        /* v2.33: girişimler bir gün ilerler */
   /* pasif işletme geliri (§16) */
   var pinc = privIncome();
   if (pinc > 0) { S.cash += pinc; earn(pinc); notify(T('privIncome', { v: money(pinc) }), 'low'); }
@@ -11811,6 +11815,7 @@ function newPrivOffer() {
   notify(T('privOffer'), 'mid');
 }
 function queueBoard(c) {
+  if (M.boardQ.some(function (q) { return q.co === c.id; })) return;      /* v2.32: cevaplanmamış karar varken yenisi yığılmaz */
   M.boardQ.push({ co: c.id, opts: ['cap', 'grow', 'cost', 'port', 'debt'].sort(function () { return srand() - 0.5; }).slice(0, 3) });
   notify(T('boardReady', { n: NM(cdef(c.id).n) }), 'mid');
 }
@@ -12016,11 +12021,12 @@ function notify(msg, lvl) {
 /* =========================================================
    TİCARET OFİSİ ARAYÜZÜ (§19)
    ========================================================= */
-var CO_ESKI = ['health', 'growth', 'risk', 'sent', 'rel', 'div', 'status', 'board', 'listed', 'resc', 'divBonus', 'ser', 'tes', 'kac'];
+var CO_ESKI = ['kur', 'health', 'growth', 'risk', 'sent', 'rel', 'div', 'status', 'board', 'listed', 'resc', 'divBonus', 'ser', 'tes', 'kac'];
 function migrateMarket(d) {
-  var yeni = d && d.bx && Array.isArray(d.bx.co), base = newMarket(yeni ? d.bx : null, d && d.seed), B = base.b, k;
+  var yeni = d && d.bx && Array.isArray(d.bx.co), base = newMarket(yeni ? d.bx : null, d && d.seed, d && d.gx && Array.isArray(d.gx.gir) ? d.gx : null), B = base.b, k;
   if (!d) return base;
-  for (k in base) if (d[k] !== undefined && k !== 'co' && k !== 'bx' && k !== 'v' && !(k === 'cycle' && yeni)) base[k] = d[k];
+  if (yeni) B.d.ek.forEach(function (t) { var o = (Array.isArray(d.co) ? d.co : []).filter(function (q) { return q && q.id === t.id; })[0]; if (_cd[t.id] && _cd[t.id].gir) girCo(base, t.id, o && o.kur); });
+  for (k in base) if (d[k] !== undefined && k !== 'co' && k !== 'bx' && k !== 'gx' && k !== 'v' && !(k === 'cycle' && yeni)) base[k] = d[k];
   (Array.isArray(d.co) ? d.co : []).forEach(function (o) {
     var c = null, i; if (!o) return; for (i = 0; i < base.co.length; i++) if (base.co[i].id === o.id) c = base.co[i]; if (!c) return;
     CO_ESKI.forEach(function (q) { if (o[q] !== undefined) c[q] = o[q]; });
@@ -12205,8 +12211,8 @@ function brandPic(co, i, cls) {
 function ofBrands(id) {
   var I = CO_INFO[id], h = '<div class="knY"><div class="ldh"><b>' + T('ofKun') + '</b><span>' + T('ofSince', { y: I.y }) + '</span></div><p>' + escH(NM(I.t)) + '</p>' +
     '<div class="stat"><div>' + T('ofFounder') + '<b>' + I.f + '</b></div><div>' + T('ofHq') + '<b>' + NM(I.h) + '</b></div><div>' + T('ofCrew') + '<b>' + T('ofCrewN', { n: I.n }) + '</b></div></div><q>' + escH(NM(I.s)) + '</q></div>';
-  h += '<div class="nday">' + T('ofBrT') + '</div>';
-  I.br.forEach(function (b, i) { h += '<div class="brc" style="border-left-color:' + b.e[1] + '">' + brandPic(id, i, 'xl') + '<div><b>' + escH(b.n) + '</b><small>' + NM(b.p) + '</small><p>' + escH(NM(b.t)) + '</p></div></div>'; });
+  if (I.br[0] !== I.br[1]) h += '<div class="nday">' + T('ofBrT') + '</div>';
+  (I.br[0] === I.br[1] ? [] : I.br).forEach(function (b, i) { h += '<div class="brc" style="border-left-color:' + b.e[1] + '">' + brandPic(id, i, 'xl') + '<div><b>' + escH(b.n) + '</b><small>' + NM(b.p) + '</small><p>' + escH(NM(b.t)) + '</p></div></div>'; });
   return h;
 }
 function brandTag(co, i) { return '<div class="brt">' + brandPic(co, i) + '<b>' + escH(coBrand(co, i).n) + '</b><span>' + NM(coBrand(co, i).p) + '</span></div>'; }
@@ -12299,7 +12305,7 @@ function ofLadder(v, L) {
     '<ul class="ldl">' + L.map(function (q) { return '<li' + (v >= q[0] ? ' class="on"' : '') + '><b>' + q[1] + '</b>' + q[2] + '</li>'; }).join('') + '</ul>';
 }
 function ofBadges() {
-  var n = { co: M.boardQ.length, ctr: M.active.length, hold: M.privOffer ? 1 : 0, toptan: NET.on ? NET.tr.filter(function (q) { return q.st !== 'home'; }).length : 0 };
+  var n = { co: M.boardQ.length, ctr: M.active.length, hold: (M.privOffer ? 1 : 0) + (M.g.d.sunum ? 1 : 0) + M.g.d.gir.filter(function (q) { return q.tur && !q.tur.koydu; }).length, toptan: NET.on ? NET.tr.filter(function (q) { return q.st !== 'home'; }).length : 0 };
   Array.prototype.forEach.call(document.querySelectorAll('#ofTabs .tab'), function (b) { var v = n[b.dataset.t] || 0; v = v ? '' + v : ''; if ((b.dataset.n || '') !== v) { if (v) b.dataset.n = v; else b.removeAttribute('data-n'); } });
 }
 /* v2.32: gerçek borsa ekranının metinleri */
@@ -12345,7 +12351,7 @@ Object.assign(STR.en, {
    v2.32 — GERÇEK BORSA EKRANI: emir formu, emir defteri, mum grafik, bilanço, takvim, sektör haritası, halka arz, endeks fonu.
    Motorun sorularını (defter, maliyet, bilanco, takvim...) çizer; hesap yapmaz.
    ========================================================= */
-var EM = { yon: 'al', tip: 'piyasa', n: 10, p: 0, yz: 5, kor: 0, id: '' };
+var EM = { yon: 'al', tip: 'piyasa', n: 10, p: 0, yz: 5, kor: 0, id: '', ka: 0, ks: 0, tek: 1, kzd: 0 };
 function gunTxt(g) { var n = g - M.b.d.gun; return n <= 0 ? T('dToday') : n === 1 ? T('dTom') : T('dIn', { n: n }); }
 function mumSvg(e, w, h, avg, marks) {
   var L = e.mum.slice(-29), g = e.gun, i, m, mx = 0, mn = 1e12, hv = 0, o, bw, X, Y;
@@ -12401,9 +12407,9 @@ function ofMarket() {
   return h + (n ? '' : '<div class="empty">' + T('ofNo') + '</div>');
 }
 /* ---- emir formu ---- */
-function emSifir(id) { if (EM.id !== id) { EM.id = id; EM.yon = 'al'; EM.tip = 'piyasa'; EM.n = 10; EM.p = 0; EM.yz = 5; EM.kor = 0; } }
+function emSifir(id) { if (EM.id !== id) { EM.id = id; EM.yon = 'al'; EM.tip = 'piyasa'; EM.n = 10; EM.p = 0; EM.yz = 5; EM.kor = 0; EM.ka = EM.ks = 0; EM.tek = 1; EM.kzd = 0; } }
 function emFiyat(f) { return EM.p > 0 ? EM.p : EM.tip === 'stop' ? BorsaMotoru.yuvarla(f * 0.95) : BorsaMotoru.yuvarla(f * (EM.yon === 'al' ? 0.98 : 1.02)); }
-function emTipler(fon) { return fon ? ['piyasa'] : EM.yon === 'al' ? ['piyasa', 'limit', 'yay'] : ['piyasa', 'limit', 'stop', 'izle', 'yay']; }
+function emTipler(fon) { return fon ? ['piyasa'] : EM.yon === 'al' ? ['piyasa', 'limit', 'yay', 'kural'] : ['piyasa', 'limit', 'stop', 'izle', 'yay']; }
 function emMax(id) { if (EM.yon === 'sat') return id === FON_ID ? fonPoz().n : cst(id).own; var f = M.b.sirket(id).fiyat, n = Math.floor(S.cash / (f * 1.006)); if (id === FON_ID) return Math.max(0, Math.min(n, ECON.fonMax - fonPoz().n)); return Math.max(0, Math.min(n, cst(id).free, buyRoom(cst(id)))); }
 function emForm(id) {
   emSifir(id);
@@ -12415,15 +12421,16 @@ function emForm(id) {
   Q = EM.yon === 'al' ? [['c:0.1', pct(10)], ['c:0.25', pct(25)], ['c:0.5', pct(50)], ['c:1', T('maxInvest')]] : [['c:0.25', pct(25)], ['c:0.5', pct(50)], ['c:1', T('maxInvest')]];
   h += '<div class="emq"><small>' + T(EM.yon === 'al' ? 'emKasa' : 'emEl', { v: EM.yon === 'al' ? money(S.cash) : fmtN(own) }) + '</small>' + Q.map(function (q) { return '<button data-e="' + q[0] + '">' + q[1] + '</button>'; }).join('') + '</div>';
   if (EM.tip === 'limit' || EM.tip === 'stop') h += '<div class="emn"><button data-e="p:-0.02">−' + pct(2) + '</button><button data-e="p:-1">−</button><b>' + money2(f) + '<small>' + T(EM.tip === 'stop' ? 'emTet' : 'emYaz', { p: fmtPct((f / e.fiyat - 1) * 100) }) + '</small></b><button data-e="p:1">+</button><button data-e="p:0.02">+' + pct(2) + '</button></div>';
+  if (EM.tip === 'kural') h += krForm(e);
   if (EM.tip === 'izle') h += '<div class="emn"><button data-e="yz:-1">−</button><b>' + pct(EM.yz) + '<small>' + T('emIzle', { f: money2(BorsaMotoru.yuvarla(e.fiyat * (1 - EM.yz / 100))) }) + '</small></b><button data-e="yz:1">+</button></div>';
-  if (!fon && EM.yon === 'al' && EM.tip !== 'yay') h += '<button class="emk' + (EM.kor ? ' on' : '') + '" data-e="kor:1"><i>' + (EM.kor ? '✓' : '') + '</i><span>' + T('emKor') + '<small>' + T('emKorD', { a: money2(BorsaMotoru.yuvarla((EM.tip === 'limit' ? f : e.fiyat) * 1.1)), b: money2(BorsaMotoru.yuvarla((EM.tip === 'limit' ? f : e.fiyat) * 0.94)) }) + '</small></span></button>';
+  if (!fon && EM.yon === 'al' && EM.tip !== 'yay' && EM.tip !== 'kural') h += '<button class="emk' + (EM.kor ? ' on' : '') + '" data-e="kor:1"><i>' + (EM.kor ? '✓' : '') + '</i><span>' + T('emKor') + '<small>' + T('emKorD', { a: money2(BorsaMotoru.yuvarla((EM.tip === 'limit' ? f : e.fiyat) * 1.1)), b: money2(BorsaMotoru.yuvarla((EM.tip === 'limit' ? f : e.fiyat) * 0.94)) }) + '</small></span></button>';
   if (n > 0) {
     if (EM.tip === 'piyasa') { t.push(T('emOrt', { a: money2(m.ort || e.fiyat), k: money(Math.round(m.kom)) })); if (m.n < n) t.push('<b class="dn">' + T('emAz', { n: fmtN(m.n) }) + '</b>'); else if (Math.abs(m.etki) > 0.012) t.push('<b class="dn">' + T('emEtki', { p: fmtPct(m.etki * 100) }) + '</b>'); }
-    else t.push(T('emN_' + EM.tip + (EM.tip === 'limit' ? EM.yon : '')));
+    else if (EM.tip === 'kural') t.push(T('krN')); else t.push(T('emN_' + EM.tip + (EM.tip === 'limit' ? EM.yon : '')));
   }
   if (e.dur) t.push('<b class="dn">' + T('bxDur') + '</b>');
   var tut = EM.tip === 'piyasa' || EM.tip === 'yay' ? (EM.yon === 'al' ? (m.n ? m.tut / m.n * n * (1 + ECON.comm) : 0) : (m.n ? m.tut / m.n * n * (1 - ECON.comm) : 0)) : EM.tip === 'limit' ? n * f : 0, off = !n || EM.yon === 'al' && (tut > S.cash + 1 || !mx) || EM.yon === 'sat' && !own;
-  h += '<div class="note">' + t.join(' ') + '</div><button class="emg ' + (EM.yon === 'al' ? 'b' : 's') + (off ? ' off' : '') + '" data-emir="1">' + T(EM.tip === 'piyasa' || EM.tip === 'yay' ? (EM.yon === 'al' ? 'emAl' : 'emSat') : 'emKoy', { n: fmtN(n) }) + (tut ? '<small>' + money(Math.round(tut)) + '</small>' : '') + '</button></div>';
+  h += '<div class="note">' + t.join(' ') + '</div><button class="emg ' + (EM.yon === 'al' ? 'b' : 's') + (off ? ' off' : '') + '" data-emir="1">' + T(EM.tip === 'piyasa' || EM.tip === 'yay' ? (EM.yon === 'al' ? 'emAl' : 'emSat') : EM.tip === 'kural' ? 'krKoy' : 'emKoy', { n: fmtN(n) }) + (tut ? '<small>' + money(Math.round(tut)) + '</small>' : '') + '</button></div>';
   return h;
 }
 function emTus(k) {
@@ -12433,10 +12440,13 @@ function emTus(k) {
   else if (a === 'n') { mx = Math.max(1, emMax(ofSel)); EM.n = clamp((EM.n === 1 && +v === 10 ? 0 : EM.n) + (+v), 1, mx); }
   else if (a === 'c') EM.n = Math.max(1, Math.floor(emMax(ofSel) * v));
   else if (a === 'p') { f = emFiyat(e.fiyat); EM.p = Math.abs(v) >= 1 ? BorsaMotoru.yuvarla(f + BorsaMotoru.tik(f) * v) : BorsaMotoru.yuvarla(f + e.fiyat * v); EM.p = clamp(EM.p, BorsaMotoru.yuvarla(e.fiyat * 0.6), BorsaMotoru.yuvarla(e.fiyat * 1.5)); }
+  else if (a === 'ka' || a === 'ks') { f = krFiyat(e.fiyat)[a === 'ka' ? 0 : 1]; EM[a] = clamp(BorsaMotoru.yuvarla(Math.abs(v) >= 1 ? f + BorsaMotoru.tik(f) * v : f + e.fiyat * v), BorsaMotoru.yuvarla(e.fiyat * 0.5), BorsaMotoru.yuvarla(e.fiyat * 2)); }
+  else if (a === 'tek' || a === 'kzd') EM[a] = EM[a] ? 0 : 1;
   else if (a === 'yz') EM.yz = clamp(EM.yz + (+v), 2, 25);
   else if (a === 'kor') EM.kor = EM.kor ? 0 : 1;
 }
 function emYolla() {
+  if (EM.tip === 'kural') return krYolla();
   var e = M.b.sirket(ofSel), n = EM.yon === 'sat' ? Math.min(EM.n, emMax(ofSel)) : EM.n, f = emFiyat(e.fiyat), o = { tip: EM.tip }, r, taban = EM.tip === 'limit' ? f : e.fiyat;
   if (EM.tip === 'limit') { o.f = f; o.sure = 'iptal'; } if (EM.tip === 'stop') o.tet = f; if (EM.tip === 'izle') o.yuzde = EM.yz / 100;
   if (EM.kor && EM.yon === 'al' && EM.tip !== 'yay' && ofSel !== FON_ID) { o.karAl = taban * 1.1; o.zararDur = taban * 0.94; }
@@ -12448,7 +12458,7 @@ function emListe(id) {
   var L = M.b.d.hes.o.emir.filter(function (e) { return !id || e.id === id; }), H = M.b.d.hes.o.hak.filter(function (q) { return !id || q.id === id; }), h = '';
   H.forEach(function (q) { h += '<div class="emo"><span>' + (id ? '' : coLogo(q.id, 'xs')) + T('hakT', { n: fmtN(q.n), f: money2(q.f) }) + '<small>' + T('hakD', { g: gunTxt(q.son) }) + '</small></span><button data-hak="' + q.id + '">' + T('hakB') + '<small>' + money(Math.round(q.n * q.f)) + '</small></button></div>'; });
   if (L.length) h += '<div class="nday">' + T('emBek') + '</div>' + L.map(function (e) { return '<div class="emo ' + e.yon + '"><span>' + (id ? '' : coLogo(e.id, 'xs')) + '<b>' + T(e.yon === 'al' ? 'buyB' : 'sellB') + ' ' + fmtN(e.n - e.dol) + '</b> ' + (e.tip === 'limit' ? money2(e.f) : e.tip === 'yay' ? T('em_yay') : T('emL_' + e.tip, { f: money2(e.tet) })) + (e.es ? '<small>' + T('emEs') + '</small>' : '') + '</span><button data-ip="' + e.no + '" aria-label="' + T('emIp') + '">✕</button></div>'; }).join('');
-  return h;
+  return h + krListe(id);
 }
 function defterHtml(id) {
   var d = M.b.defter(id, 4, 'o'), mx = 1, i, a, s, h = ''; d.alis.concat(d.satis).forEach(function (q) { mx = Math.max(mx, q.n); });
@@ -12461,6 +12471,7 @@ function bilHtml(c) {
     '<div class="stat"><div>' + T('blKar') + '<b>' + money(b.kar) + '</b><small>' + T('blBek', { p: fmtPct(bk * 100) }) + '</small></div><div>' + T('blFk') + '<b class="' + (b.fk < 6.5 ? 'up' : b.fk > 13 ? 'dn' : '') + '">' + sayi1(b.fk) + '</b><small>' + T(b.fk < 6.5 ? 'blUcuz' : b.fk > 13 ? 'blPah' : 'blNorm') + '</small></div><div>' + T('blBorc') + '<b class="' + (b.borcOran > 1 ? 'dn' : b.borcOran < 0.4 ? 'up' : '') + '">' + pct(Math.round(b.borcOran * 100)) + '</b><small>' + T(b.borcOran > 1 ? 'blAgir' : b.borcOran < 0.4 ? 'blHafif' : 'blNorm') + '</small></div></div>';
   if (b.son.length) h += '<div class="blq">' + b.son.slice(0, 5).reverse().map(function (q) { return '<span><u><i style="height:' + Math.round(q[1] / mx * 100) + '%"></i><i class="' + (q[2] >= q[1] ? 'u' : 'd') + '" style="height:' + Math.round(q[2] / mx * 100) + '%"></i></u></span>'; }).join('') + '<small>' + T('blGrf') + '</small></div>';
   h += '<div class="blr"><span>' + T('blAn') + '</span><b class="' + (b.oneri > 0 ? 'up' : b.oneri < 0 ? 'dn' : '') + '">' + T(b.oneri > 0 ? 'blAl' : b.oneri < 0 ? 'blSat' : 'blTut') + '</b><em>' + T('blHed', { f: money2(b.hedef), p: fmtPct(tg * 100) }) + '</em></div>';
+  h += rapHtml(c);
   h += '<div class="blr"><span>' + T('blTem') + '</span><b>' + (b.temettu ? money2(b.temettu) : b.verim ? pct(oran1(b.verim)) : '-') + '</b><em>' + (b.temettu ? T('blHak', { g: gunTxt(b.temettuGun) }) : b.verim ? T('blVer') : T('blYok')) + '</em></div>';
   return h + '<div class="tks"><small>' + T('blKim') + '</small>' + [['fon', b.takas.fon], ['kucuk', b.takas.kucuk], ['yabanci', b.takas.yabanci]].map(function (q) { return '<span class="' + (q[1] >= 0 ? 'up' : 'dn') + '">' + T('tks_' + q[0]) + ' ' + (q[1] >= 0 ? '▲' : '▼') + '</span>'; }).join('') + '</div></div>';
 }
@@ -12515,6 +12526,114 @@ function ofFac(c) {
   var F = M.b.neden(c.id); return '<div class="fac">' + Object.keys(F).map(function (k) { var v = F[k] * 50; return '<div><span>' + T('fac_' + k) + '</span><u><i style="' + (v < 0 ? 'right:50%' : 'left:50%') + ';width:' + Math.round(Math.abs(v)) + '%;background:' + (v < 0 ? '#e5533d' : '#5fd37a') + '"></i></u></div>'; }).join('') + '</div>';
 }
 function sayi1(v) { var x = (Math.round(v * 10) / 10).toFixed(1); return lang === 'tr' ? x.replace('.', ',') : x; }
+/* =========================================================
+   v2.33 — GİRİŞİMLER: hesap borsa/girisim.js'te, kasabalıların fikirleri borsa/sirketler.js'te. HOLDİNG sekmesinde görünür.
+   Tutan girişim borsaya katılır; eldeki pay hisseye döner.
+   ========================================================= */
+function girDef(g) {                                  /* girişimin şirket tanımı: borsaya girince diğer şirketlerle aynı ekranları kullanır */
+  function pk(q) { var N = PERK_N[q[0]] || { tr: { ctrtime: 'Kontrat süresi', ctrcap: 'Kontrat kapasitesi' }[q[0]] || q[0], en: { ctrtime: 'Contract time', ctrcap: 'Contract capacity' }[q[0]] || q[0] }, y = q[1] < 1, v = y ? Math.round(q[1] * 100) : q[1], ek = q[0] === 'upcost' ? '-' : '+'; return { k: q[0], v: q[1], t: { tr: N.tr + ' ' + ek + (y ? '%' + v : v), en: N.en + ' ' + ek + v + (y ? '%' : '') } }; }
+  var lg = '..........', i, e; for (i = 0; i < 8; i++) lg += '.' + g.m.slice(i * 8, i * 8 + 8) + '.'; lg += '..........';
+  e = ['r', g.col, '#fffaf0', '#ffd24a', g.m]; CO_LOGO[g.id] = lg; CO_INFO[g.id] = { y: 2026, f: '', h: { tr: 'Arka sokak', en: 'Back street' }, n: 9, s: g.k, t: g.t, br: [{ get n() { return NM(g.n); }, p: g.k, e: e, t: g.t }] }; CO_INFO[g.id].br[1] = CO_INFO[g.id].br[0];
+  return { id: g.id, gir: 1, n: g.n, sec: g.sek, risk: 78, price: 20, fl: 0.4, div: 0.05, col: g.col, p5: pk(g.p5), p15: pk(g.p15), ctrl: g.n };
+}
+HKB.gir.forEach(function (g) { _cd[g.id] = girDef(g); });
+function girFikir(id) { for (var i = 0; i < HKB.gir.length; i++) if (HKB.gir[i].id === id) return HKB.gir[i]; return null; }
+function girKur(id) { for (var i = 0; i < HKB.kurucu.length; i++) if (HKB.kurucu[i].id === id) return HKB.kurucu[i]; return HKB.kurucu[0]; }
+function girRep(id, kur) { var k = girKur(kur), g = girFikir(id); REP[id] = { n: k.n, r: { tr: 'Kurucu', en: 'Founder' }, o: k.o, s: g.t }; CO_INFO[id].f = k.n; }
+/* borsaya giren girişim M.co'ya eklenir (kayıttan açılırken de) */
+function girCo(m, id, kur) {
+  var d = _cd[id], c = { id: id, own: 0, inv: 0, price: 0, prev: 0, free: 0, tot: 0, health: 55, growth: 70, risk: d.risk, sent: 0, rel: 30, div: 0, status: 'ok', board: 0, listed: true, resc: 0, divBonus: 0, ser: 0, tes: 0, kac: 0, kur: kur || '' };
+  girRep(id, kur); coBind(c, m.b); m.co.push(c); return c;
+}
+function girKasa(m) { m.g.kasa = { kac: function () { return S.cash; }, al: function (v) { S.cash = Math.max(0, Math.round(S.cash - v)); }, ver: function (v) { S.cash = Math.round(S.cash + v); } }; }
+function girOlcek() { return [1, 1.5, 2.5, 4, 6][HOLD_TIERS.indexOf(holdingTier())] || 1; }
+function girGun() { M.g.ayar.olcek = girOlcek(); M.g.gunIleri({ talep: M.b.d.eko.talep }); gxOlay(); }
+function gxOlay() {
+  M.g.al().forEach(function (o) {
+    var n = NM(_cd[o.id].n), al, c, v;
+    if (o.t === 'sunum') notify(T('gxSunum', { k: girKur(M.g.d.sunum.kur).n, n: n }), 'mid');
+    else if (o.t === 'tur') notify(T(o.baska ? 'gxTur' : 'gxTurY', { n: n, v: money(o.senin) }), 'mid');
+    else if (o.t === 'turBit' && o.gelen && o.pay < o.eski - 0.004) notify(T('gxSul', { n: n, a: pct(oran1(o.eski)), b: pct(oran1(o.pay)) }), 'low');
+    else if (o.t === 'haber') notify(n + ': ' + T('gh_' + o.ne), 'low');
+    else if (o.t === 'batti') { notify(T('gxBat', { n: n, v: money(o.koy) }), 'mid'); }
+    else if (o.t === 'satildi') { al = M.co.filter(function (q) { return cdef(q.id).sec === o.sek; })[0] || M.co[0]; v = o.v; earn(Math.max(0, v - o.koy)); notify(T('gxSat', { n: n, a: NM(cdef(al.id).n), v: money(v), k: money(o.koy) }), 'high'); sfx.star(); }
+    else if (o.t === 'arz') {
+      var ad = 4000, pay = Math.round(o.pay * ad), k = (M.g.d.son[0] || {}).kur || '', d = _cd[o.id];
+      M.b.sirketEkle({ id: o.id, sek: d.sec, fiyat: Math.max(2, BorsaMotoru.yuvarla(o.deger / ad)), adet: ad, halka: Math.min(0.45, (1 - o.pay) * 0.8), risk: d.risk, fk: 14, borc: 0.1, buyume: 0.5, marj: 0.15, div: 0.2 }); c = girCo(M, o.id, k); c.own = pay; c.inv = o.koy; c.rel = 45;
+      notify(T('gxArz', { n: n, k: fmtN(pay), v: money(pay * c.price) }), 'high'); sfx.star(); checkThreshold(c, 0);
+    }
+  });
+}
+function girPips(v, n) { var i, h = ''; for (i = 0; i < n; i++) h += '<i' + (i < v ? ' class="on"' : '') + '></i>'; return '<span class="gpp">' + h + '</span>'; }
+function girGunKal(q) { return q.gelir >= q.masraf ? T('grKar') : T('grKal', { n: Math.max(0, Math.floor(q.kasa / Math.max(1, q.masraf - q.gelir))) }); }
+function girPara(q) { return '<div class="stat"><div>' + T('grKasa') + '<b>' + money(Math.round(q.kasa)) + '</b><small>' + girGunKal(q) + '</small></div><div>' + T('grMas') + '<b class="dn">' + money(Math.round(q.masraf)) + '</b></div><div>' + T('grGel') + '<b class="up">' + money(Math.round(q.gelir)) + '</b></div></div>'; }
+function girYuz(kur, h) { var k = girKur(kur), o = { pants: '#2a3442' }, x; for (x in k.o) o[x] = k.o[x]; o.skin = PAL.skin[k.o.skin]; o.face = 1; return facePic('g' + kur, o, h || 26).replace('class="yuz"', 'class="yuz rep"'); }
+function girHtml() {
+  var g = M.g.d, s = g.sunum, h = '<div class="nday">' + T('grT') + '</div>', f, k, L, o;
+  if (s) {
+    f = girFikir(s.id); k = girKur(s.kur);
+    h += '<div class="ctrc grs"><div class="rep">' + girYuz(s.kur) + '<div><small>' + k.n + ' • ' + NM(f.k) + '</small><p>' + escH(NM(f.t)) + '</p></div></div><b class="lg">' + coLogo(s.id) + '<span>' + NM(f.n) + '<em>' + T('grUsta') + ' ' + girPips(s.usta, 5) + ' ' + T('grIlgi') + ' ' + girPips(s.ilgi, 5) + '</em></span><u class="tm">' + T('grSon', { n: Math.max(1, s.son - g.gun) }) + '</u></b>' + girPara(s) +
+      '<button class="emg b' + (S.cash < s.iste || g.gir.length >= M.g.ayar.enCok ? ' off' : '') + '" data-gr="gir">' + T('grGir', { v: money(s.iste), p: pct(Math.round(s.pay * 100)) }) + '</button><div class="qrow">' + (s.paz ? '' : '<button data-gr="paz">' + T('grPaz') + '</button>') + '<button data-gr="gec">' + T('grGec') + '</button></div></div>';
+  } else h += '<div class="note">' + T(g.gir.length ? 'grBek' : 'grBek0') + '</div>';
+  g.gir.forEach(function (q) {
+    f = girFikir(q.id); L = q.gec.length > 1 ? stockSvg(q.gec, 56, 22) : ''; o = q.hab[0];
+    h += '<div class="ctrc grc"><b class="lg">' + coLogo(q.id) + '<span>' + NM(f.n) + '<em>' + girKur(q.kur).n + ' • ' + T('grAs', { n: q.asama }) + '</em></span>' + L + '</b><div class="stat"><div>' + T('grPay') + '<b>' + pct(oran1(q.pay)) + '</b></div><div>' + T('grDeg') + '<b class="' + (q.deger * q.pay >= q.koy ? 'up' : 'dn') + '">' + money(Math.round(q.deger * q.pay)) + '</b><small>' + T('grKoy', { v: money(q.koy) }) + '</small></div><div>' + T('grGuv') + '<b>' + Math.round(q.guven) + '</b><span class="mbar"><i style="width:' + Math.round(q.guven) + '%;background:#ffc94a"></i></span></div></div>' + girPara(q) +
+      (o && g.gun - o[0] < 3 ? '<small>' + T('gh_' + o[1]) + '</small>' : '') +
+      (q.tur ? '<div class="grt"><p>' + T(q.tur.baska ? 'grTur' : 'grTurY', { v: money(q.tur.iste), n: Math.max(1, q.tur.son - g.gun) }) + '</p>' + (q.tur.koydu ? '<b class="up">' + T('grKoydu') + '</b>' : '<button class="emg b' + (S.cash < q.tur.senin ? ' off' : '') + '" data-gt="' + q.id + '">' + T('grKoyB', { v: money(q.tur.senin), p: pct(oran1(q.tur.baska ? q.pay : Math.min(0.9, q.tur.sonra))) }) + '</button><small>' + (q.tur.baska ? T('grSul', { a: pct(oran1(q.pay)), b: pct(oran1(q.tur.sonra)) }) : T('grBatar')) + '</small>') + '</div>' : '') +
+      '<div class="ofch">' + ['urun', 'reklam', 'tasarruf'].map(function (z) { return '<button data-go2="' + q.id + ':' + z + '"' + (q.odak === z ? ' class="on"' : '') + '>' + T('go_' + z) + '</button>'; }).join('') + '</div></div>';
+  });
+  if (g.son.length) h += '<div class="olog">' + g.son.slice(0, 4).map(function (q) { return '<p><i>' + dayAgo(M.day - (g.gun - q.gun)) + '</i>' + NM(_cd[q.id].n) + ': ' + T('gs_' + q.ne, { a: money(q.koy), b: money(q.al) }) + '</p>'; }).join('') + '</div>';
+  return h;
+}
+function girTus(k) {
+  var s = M.g.d.sunum, r, n; if (!s) return; n = girKur(s.kur).n;
+  if (k === 'gec') { sfx.tap(); M.g.gec(); }
+  else if (k === 'paz') { r = M.g.pazarlik(); toast(T('gp_' + r, { k: n })); if (r === 'oldu') sfx.coin(); else sfx.bad(); }
+  else { r = M.g.gir(); if (!r.ok) { toast(T(r.neden === 'para' ? 'noMoney' : 'grCok', { n: M.g.ayar.enCok })); sfx.bad(); return; } sfx.build(); toast(T('grOk', { k: n })); }
+  M.g.al(); save();
+}
+function girTur(id) { var r = M.g.turKoy(id); if (!r.ok) { toast(T('noMoney')); sfx.bad(); return; } sfx.coin(); save(); }
+/* ---- otomatik al/sat kuralı ve analist raporu ---- */
+function krFiyat(f) { return [EM.ka > 0 ? EM.ka : BorsaMotoru.yuvarla(f * 0.95), EM.ks > 0 ? EM.ks : BorsaMotoru.yuvarla(f * 1.06)]; }
+function krForm(e) {
+  var q = krFiyat(e.fiyat), st = function (k, v, ad) { return '<div class="emn"><button data-e="' + k + ':-0.02">−' + pct(2) + '</button><button data-e="' + k + ':-1">−</button><b>' + money2(v) + '<small>' + T(ad, { p: fmtPct((v / e.fiyat - 1) * 100) }) + '</small></b><button data-e="' + k + ':1">+</button><button data-e="' + k + ':0.02">+' + pct(2) + '</button></div>'; };
+  return st('ka', q[0], 'krAl') + st('ks', q[1], 'krSat') + [['tek', EM.tek, T('krTek'), T('krTekD')], ['kzd', EM.kzd, T('krZd'), T('krZdD', { f: money2(BorsaMotoru.yuvarla(q[0] * 0.9)) })]].map(function (z) { return '<button class="emk' + (z[1] ? ' on' : '') + '" data-e="' + z[0] + ':1"><i>' + (z[1] ? '✓' : '') + '</i><span>' + z[2] + '<small>' + z[3] + '</small></span></button>'; }).join('');
+}
+function krYolla() {
+  var e = M.b.sirket(ofSel), q = krFiyat(e.fiyat), c = cst(ofSel), n = Math.min(EM.n, Math.max(1, buyRoom(c))), r = M.b.kural('o', { id: ofSel, n: n, al: q[0], sat: q[1], zd: EM.kzd ? q[0] * 0.9 : 0, tekrar: !!EM.tek });
+  if (!r.ok) { toast(T(r.neden === 'fiyat' ? 'krNo' : 'bxNo_' + r.neden)); sfx.bad(); return; } sfx.coin(); toast(T('krOk')); EM.ka = EM.ks = 0; EM.tip = 'piyasa'; save();
+}
+function krListe(id) {
+  var L = (M.b.d.hes.o.kur || []).filter(function (q) { return !id || q.id === id; }); if (!L.length) return '';
+  return '<div class="nday">' + T('krT') + '</div>' + L.map(function (q) { return '<div class="emo kr' + (q.acik ? '' : ' dur') + '"><span>' + (id ? '' : coLogo(q.id, 'xs')) + T('krSatir', { n: fmtN(q.n), a: money2(q.al), b: money2(q.sat) }) + '<small>' + T(q.el ? 'krEl' : 'krBek', { n: fmtN(q.el) }) + (q.tur ? ' • ' + T('krTur', { n: q.tur }) + ' <b class="' + (q.kar >= 0 ? 'up' : 'dn') + '">' + (q.kar < 0 ? '−' : '+') + money(Math.abs(Math.round(q.kar))) + '</b>' : '') + '</small></span><button data-kd="' + q.no + '" aria-label="' + T(q.acik ? 'krDur' : 'krAc') + '">' + (q.acik ? 'II' : '▶') + '</button><button data-ks="' + q.no + '" aria-label="' + T('emIp') + '">✕</button></div>'; }).join('');
+}
+function krDur(no) { (M.b.d.hes.o.kur || []).forEach(function (q) { if (q.no === +no) q.acik = q.acik ? 0 : 1; }); sfx.tap(); save(); }
+function rapHtml(c) {
+  var r = M.b.rapor('o', c.id), b;
+  if (!r) { b = M.b.raporBedel(c.id); return '<button class="emk rpb' + (S.cash < b ? ' off' : '') + '" data-rap="' + c.id + '"><i>?</i><span>' + T('rpB', { v: money(b) }) + '<small>' + T('rpBD') + '</small></span></button>'; }
+  return '<div class="rpk"><div class="ldh"><b>' + T('rpT') + '</b><span>' + T('rpS', { g: gunTxt(r.son) }) + '</span></div><p><i>' + T('rpHal') + '</i><b class="' + (/U$/.test(r.hal) ? 'up' : /D$/.test(r.hal) ? 'dn' : '') + '">' + T('hal_' + r.hal) + '</b> ' + (M.b.d.gun < r.gun + r.kalan ? T('rpKal', { n: Math.max(1, r.gun + r.kalan - M.b.d.gun) }) : T('rpGec')) + '</p><p><i>' + T('rpDeg') + '</i><b class="' + (c.price < r.alt ? 'up' : c.price > r.ust ? 'dn' : '') + '">' + money2(r.alt) + ' - ' + money2(r.ust) + '</b></p><p><i>' + T('rpBil') + '</i><b class="' + (r.bil > 0 ? 'up' : r.bil < 0 ? 'dn' : '') + '">' + T(r.bil > 0 ? 'rpIyi' : r.bil < 0 ? 'rpKotu' : 'rpAyni') + '</b></p><small>' + T('rpNot') + '</small></div>';
+}
+function rapAl(id) { if (!M.b.raporAl('o', id)) { toast(T('noMoney')); sfx.bad(); return; } sfx.coin(); save(); }
+Object.assign(STR.tr, {
+  grT: 'GİRİŞİMLER', grBek: 'Yeni bir fikir yolda. Kasabada herkesin bir planı var.', grBek0: 'Kasabalılar fikirlerini buraya getirir. Küçükken ortak olduğun iş tutarsa borsaya girer, çoğu ise batar.', grUsta: 'Ustalık', grIlgi: 'İlgi', grSon: '{n} gün bekler', grKasa: 'Kasası', grMas: 'Günlük masraf', grGel: 'Günlük gelir', grKar: 'kendini çeviriyor', grKal: '{n} gün yeter',
+  grGir: 'ORTAK OL: {v}, pay {p}', grPaz: 'DAHA ÇOK PAY İSTE', grGec: 'GEÇ', grCok: 'En çok {n} girişime ortak olabilirsin.', grOk: '{k} çok sevindi, işe koyuldu.', grPay: 'Payın', grDeg: 'Payının değeri', grKoy: 'koyduğun {v}', grGuv: 'Güven', grAs: '{n}. aşama',
+  grTur: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı da var, {n} gün içinde kapanır.', grTurY: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı yok, {n} gün içinde karar ver.', grKoyB: '{v} KOY, payın {p}', grSul: 'Koymazsan payın {a} yerine {b} olur.', grBatar: 'Koymazsan kasası boşalınca batar.', grKoydu: 'Paranı koydun.', go_urun: 'Ürünü düzelt', go_reklam: 'Reklam yap', go_tasarruf: 'Tasarruf et',
+  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
+  gxSunum: '{k} yeni bir fikirle geldi: {n}. HOLDİNG sekmesine bak.', gxTur: '{n} yeni para arıyor. Payını korumak için {v} gerekiyor.', gxTurY: '{n} parasız kalmak üzere, senden {v} istiyor.', gxSul: '{n}: yeni ortaklar geldi, payın {a} yerine {b} oldu', gxBat: '{n} battı. Koyduğun {v} geri gelmedi.', gxSat: '{a}, {n} girişimini satın aldı. {k} koymuştun, {v} aldın!', gxArz: '{n} borsaya girdi! Payın {k} hisse oldu, değeri {v}.',
+  gh_siparis: 'Büyük sipariş geldi.', gh_unlu: 'Bir ünlü paylaştı, herkes soruyor.', gh_iade: 'İadeler arttı.', gh_ariza: 'Makine bozuldu, tamiri pahalı.', gh_odul: 'Belediyeden destek aldı.', gh_rakip: 'Karşı kıyıda rakip çıktı.', gh_ekip: 'Yeni eleman aldı.', gh_kavga: 'Ortaklar tartıştı.', gh_kira: 'Dükkanın kirası arttı.', gh_usta: 'İşi ucuza getirmenin yolunu buldu.',
+  em_kural: 'Otomatik', krAl: 'olunca al ({p})', krSat: 'olunca sat ({p})', krTek: 'Baştan başla', krTekD: 'satınca aynı fiyattan yeniden alır', krZd: 'Zararı durdur', krZdD: '{f} olursa satar ve kural biter', krNo: 'Satış fiyatı alış fiyatından yüksek olmalı.', krOk: 'Kural çalışmaya başladı.', krKoy: 'KURALI BAŞLAT: {n} HİSSE', krN: 'Fiyatlara gelince kendi alır, kendi satar. Kasanda para olmalı.', krT: 'OTOMATİK AL SAT', krSatir: '{a} olunca {n} al, {b} olunca sat', krEl: 'elinde {n}, satışı bekliyor', krBek: 'alışı bekliyor', krTur: '{n} tur', krDur: 'Duraklat', krAc: 'Sürdür', krBilA: '{n}: kural {k} hisse aldı', krBilS: '{n}: kural sattı, {v}', krBilZ: '{n}: kural zararı durdurdu',
+  rpB: 'Analist raporu al: {v}', rpBD: 'Hissenin havasını, gerçek değerini ve sıradaki bilançoyu gösterir', rpT: 'Analist raporu', rpS: 'son gün {g}', rpHal: 'Havası', rpKal: '{n} gün kadar sürer', rpGec: 'değişmiş olabilir', rpDeg: 'Gerçek değeri', rpBil: 'Sıradaki bilanço', rpIyi: 'beklentiden iyi görünüyor', rpKotu: 'beklentiden kötü görünüyor', rpAyni: 'beklendiği gibi', rpNot: 'Bilanço tahmini beş seferde bir yanılır.', hal_sakin: 'Sakin', hal_yavasU: 'Yavaş yükseliş', hal_yavasD: 'Yavaş düşüş', hal_sertU: 'Sert yükseliş', hal_sertD: 'Sert düşüş', hal_karisik: 'Karışık'
+});
+Object.assign(STR.en, {
+  grT: 'START-UPS', grBek: 'A new idea is on its way. Everyone in town has a plan.', grBek0: 'Townsfolk bring their ideas here. If one you backed early takes off it joins the market, but most go under.', grUsta: 'Skill', grIlgi: 'Interest', grSon: 'waits {n} days', grKasa: 'Its cash', grMas: 'Daily costs', grGel: 'Daily income', grKar: 'pays its way', grKal: 'lasts {n} days',
+  grGir: 'INVEST {v} FOR {p}', grPaz: 'ASK FOR MORE', grGec: 'PASS', grCok: 'You can back {n} start-ups at most.', grOk: '{k} is delighted and gets to work.', grPay: 'Your stake', grDeg: 'Stake value', grKoy: 'you put in {v}', grGuv: 'Trust', grAs: 'stage {n}',
+  grTur: 'Cash is running out and they seek {v}. Other investors are in; it closes in {n} days.', grTurY: 'Cash is running out and they seek {v}. No other investors; decide within {n} days.', grKoyB: 'PUT IN {v}, STAKE {p}', grSul: 'If you do not, your stake goes from {a} to {b}.', grBatar: 'If you do not, it goes under when the cash is gone.', grKoydu: 'Your money is in.', go_urun: 'Fix product', go_reklam: 'Advertise', go_tasarruf: 'Save money',
+  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
+  gxSunum: '{k} came with a new idea: {n}. See the HOLDING tab.', gxTur: '{n} is raising money. Keeping your stake takes {v}.', gxTurY: '{n} is almost out of cash and asks you for {v}.', gxSul: '{n}: new partners joined, your stake went from {a} to {b}', gxBat: '{n} went under. The {v} you put in is gone.', gxSat: '{a} bought {n}. You put in {k} and got {v}!', gxArz: '{n} joined the market! Your stake became {k} shares worth {v}.',
+  gh_siparis: 'A big order came in.', gh_unlu: 'A star posted about it and everyone is asking.', gh_iade: 'Returns went up.', gh_ariza: 'A machine broke and the repair is dear.', gh_odul: 'It won a town grant.', gh_rakip: 'A rival opened across the bay.', gh_ekip: 'It hired someone new.', gh_kavga: 'The partners argued.', gh_kira: 'The shop rent went up.', gh_usta: 'It found a cheaper way to work.',
+  em_kural: 'Automatic', krAl: 'buy at ({p})', krSat: 'sell at ({p})', krTek: 'Start over', krTekD: 'after selling it buys again at the same price', krZd: 'Stop the loss', krZdD: 'sells at {f} and the rule ends', krNo: 'The sell price must be above the buy price.', krOk: 'The rule is running.', krKoy: 'START RULE: {n} SHARES', krN: 'Buys and sells by itself at these prices. Keep cash at hand.', krT: 'AUTOMATIC TRADES', krSatir: 'buy {n} at {a}, sell at {b}', krEl: 'holds {n}, waiting to sell', krBek: 'waiting to buy', krTur: '{n} rounds', krDur: 'Pause', krAc: 'Resume', krBilA: '{n}: the rule bought {k} shares', krBilS: '{n}: the rule sold, {v}', krBilZ: '{n}: the rule stopped the loss',
+  rpB: 'Buy analyst report: {v}', rpBD: 'Shows the mood of the share, its true value and the next results', rpT: 'Analyst report', rpS: 'last day {g}', rpHal: 'Mood', rpKal: 'lasts about {n} days', rpGec: 'may have changed', rpDeg: 'True value', rpBil: 'Next results', rpIyi: 'look better than forecast', rpKotu: 'look worse than forecast', rpAyni: 'look as forecast', rpNot: 'The results guess is wrong one time in five.', hal_sakin: 'Calm', hal_yavasU: 'Slow rise', hal_yavasD: 'Slow fall', hal_sertU: 'Sharp rise', hal_sertD: 'Sharp fall', hal_karisik: 'Choppy'
+});
 function money2(v) { return '$' + (Math.round(v * 100) / 100).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', { maximumFractionDigits: 2 }); }
 function ofSt(a) { return DEPOT.shelf[a.k + '|' + a.f] | 0; }
 function ofCtr() {
@@ -12588,9 +12707,10 @@ function ofNews() {
 }
 function ofHold() {
   var h = '', i, v = holdingValue(), ti = HOLD_TIERS.indexOf(holdingTier()), nx = HOLD_TIERS[ti + 1], lo = HOLD_TIERS[ti].v, pk = [],
-    C = [[T('money'), S.cash, '#ffc94a'], [T('harborV'), harborValue(), '#3f9ad8'], [T('portV'), portfolioValue(), '#5fd37a'], [T('subsV'), subsValue(), '#c878d8']];
+    C = [[T('money'), S.cash, '#ffc94a'], [T('harborV'), harborValue(), '#3f9ad8'], [T('portV'), portfolioValue(), '#5fd37a'], [T('subsV'), subsValue(), '#c878d8'], [T('grT'), girVal(), '#e8843a']];
   h += '<div class="hld"><canvas class="hcv" width="150" height="52" data-ti="' + ti + '"></canvas><div class="ixh"><div><b>' + NM(HOLD_TIERS[ti].n) + '</b><small>' + (nx ? T('ofNext', { n: NM(nx.n) }) : T('ofTop')) + '</small></div><div class="ixv">' + money(v) + (nx ? '<small>' + T('ofNextV', { v: money(nx.v - v) }) + '</small>' : '') + '</div></div>' +
     (nx ? '<div class="pbar3"><i style="width:' + (clamp((v - lo) / (nx.v - lo), 0, 1) * 100).toFixed(1) + '%"></i></div>' : '') + '</div>';
+  h += girHtml();
   h += '<div class="nday">' + T('ofComp') + '</div><div class="pbarc">' + C.map(function (q) { return q[1] > 0 ? '<i style="width:' + (q[1] / Math.max(1, v) * 100).toFixed(1) + '%;background:' + q[2] + '"></i>' : ''; }).join('') + '</div><div class="lgd">' + C.map(function (q) { return '<span><i style="background:' + q[2] + '"></i>' + q[0] + ' <b>' + money(q[1]) + '</b></span>'; }).join('') + '</div>';
   if (M.privOffer) {
     var pd = PRIVS.filter(function (q) { return q.id === M.privOffer.id; })[0], pc = Math.round(pd.cost * ECON.privScale);
@@ -12650,7 +12770,7 @@ function renderOffice() {
     r.onclick = function () { ofSel = r.dataset.c; setOfTab('co'); };
   });
   Array.prototype.forEach.call(body.querySelectorAll('[data-nc]'), function (b) { b.onclick = function () { sfx.tap(); ofSel = b.dataset.nc; setOfTab('co'); }; });
-  [['e', emTus], ['emir', emYolla], ['arz', function (v) { arzYaz(+v); }], ['hak', hakAl], ['ip', function (v) { sfx.tap(); M.b.iptal('o', +v); save(); }]].forEach(function (q) {   /* v2.32: emir formu */
+  [['e', emTus], ['emir', emYolla], ['arz', function (v) { arzYaz(+v); }], ['hak', hakAl], ['gr', girTus], ['gt', girTur], ['go2', function (v) { v = v.split(':'); sfx.tap(); M.g.odak(v[0], v[1]); save(); }], ['kd', krDur], ['ks', function (v) { sfx.tap(); M.b.kuralSil('o', +v); save(); }], ['rap', rapAl], ['ip', function (v) { sfx.tap(); M.b.iptal('o', +v); save(); }]].forEach(function (q) {   /* v2.32: emir formu */
     Array.prototype.forEach.call(body.querySelectorAll('[data-' + q[0] + ']'), function (b) { b.onclick = function () { q[1](b.dataset[q[0]]); renderOffice(); }; });
   });
   Array.prototype.forEach.call(body.querySelectorAll('[data-t]'), function (b) {
@@ -17824,7 +17944,7 @@ var HELP = {
   of_ctr: { ic: '📜', tr: ['KONTRAT', 'Şirketlerin teslim teklifleri: belli sürede belli miktarda ürün teslim et, ödülü ve şirketle ilişki puanını al. Aynı anda alabileceğin kontrat sayısı sınırlı.'], en: ['CONTRACTS', 'Delivery offers from companies: deliver a set amount in time to earn the reward and relationship points. You can only hold a few at once.'] },
   of_port: { ic: '💼', tr: ['PORTFÖY', 'Elindeki hisseler: kaç adet, ortalama alış fiyatı, şu anki değeri ve kâr/zarar yüzdesi. Altta toplam portföy, kasan ve özel şirket gelirin.'], en: ['PORTFOLIO', 'The shares you hold: count, average buy price, current value and profit/loss. Below: total portfolio, cash and private income.'] },
   of_news: { ic: '📰', tr: ['HABER', 'Hisse fiyatlarını oynatan haberler; yeşil yükseltir, kırmızı düşürür. Al-sat kararından önce buraya bak.'], en: ['NEWS', 'News that moves share prices; green pushes up, red pulls down. Check it before you trade.'] },
-  of_hold: { ic: '🏦', tr: ['HOLDİNG', 'Toplam değerin: liman varlığın, portföyün ve bağlı ortaklıkların. Arada çıkan özel şirket tekliflerini satın alırsan her gün gelir getirir.'], en: ['HOLDING', 'Your total worth: harbor assets, portfolio and subsidiaries. Private company offers that pop up bring daily income if you buy them.'] },
+  of_hold: { ic: '🏦', tr: ['HOLDİNG', 'Toplam değerin: liman varlığın, portföyün ve bağlı ortaklıkların. Arada çıkan özel şirket tekliflerini satın alırsan her gün gelir getirir.', 'Kasabalılar burada fikirlerini anlatır. Ustalığı ve ilgisi yüksek olan daha çok tutar. Parası bitince yeniden para ister, koymazsan payın küçülür.'], en: ['HOLDING', 'Your total worth: harbor assets, portfolio and subsidiaries. Private company offers that pop up bring daily income if you buy them.', 'Townsfolk pitch their ideas here. High skill and interest make success more likely. When the cash runs out they ask again; if you hold back, your stake shrinks.'] },
   of_toptan: { ic: '📦', tr: ['DEPO', 'Ambardaki ham balığı ve Soğuk Odadaki fileto/füme\'yi 10\'luk partiyle toptan satarsın. Fiyat her gün değişen kura (×0,8–1,2) bağlı; günde 3 parti, Rampa ile 4. Ok, kurun dünden yüksek mi düşük mü olduğunu gösterir. LOJİSTİK AĞI: dört tezgâh bölgesi otomatik çalışınca kamyonetlerin depodaki malı kasabalara satar.'], en: ['DEPOT', 'Sell raw fish from the Store and fillet/smoked from the Cold Room in batches of 10. The price follows a daily rate (x0.8-1.2); 3 batches a day, 4 with the Ramp. The arrow shows whether the rate is above or below yesterday. SUPPLY NETWORK: once four stall zones run on auto, your trucks sell depot goods in nearby towns.'] },
   stall: { ic: '🐟', tr: ['TEZGÂHLAR', 'Her tezgâhın bugünkü geliri, gideri ve net kazancı. Oklar düne göre artışı (▲) ya da azalışı (▼) gösterir.', 'Tezgâha dokununca ayrıntı açılır. Yetişemediğin tezgâhı KAPALI yap: o tezgâha müşteri gelmez, ağ o türü üretmez.'], en: ['STALLS', 'Each stall\'s income, expense and net today. Arrows show the rise (▲) or fall (▼) versus yesterday.', 'Tap a stall for details. Switch OFF a stall you can\'t keep up with: no customers come and its net stops.'] },
   cust: { ic: '📖', tr: ['MÜŞTERİ DEFTERİ', 'Koya gelen herkesin koleksiyonu. Hiç görmediğin kara gölgedir (???). Gördüğün ama adını bilmediğin ?????\'dır.', 'Bir özel müşterinin siparişini tamamla: kendini tanıtır, adı deftere yazılır. Kartlara dokununca ayrıntı çıkar.'], en: ['CUSTOMER BOOK', 'A collection of everyone who visits the cove. Unseen ones are shadows (???). Seen but unnamed ones are ?????.', 'Complete a special customer\'s order and they introduce themselves; the name goes in the book. Tap a card for details.'] },

@@ -29,10 +29,23 @@ var AYAR = {
   derinlik: 0.007,       /* bir fiyat kademesinde bekleyen pay (halka açık kısmın oranı); 0: piyasa yapıcı yok, yalnız hesapların emirleri eşleşir */
   oynaklik: 1,            /* hepsini çarpar */
   buyume: 0.0011,         /* şirketlerin ortalama günlük büyümesi */
+  hal: 1,                 /* hisselerin ruh halleri: 0 kapalı, 1 olağan, 2 iki kat güçlü */
   dagitim: 0.45,          /* kârın temettü payı (şirketin kendi oranıyla çarpılır) */
   bolunme: 500,           /* bu fiyatı aşan hisse bölünür */
+  rapor: { bedel: 0.0003, gun: 6, isabet: 0.8 },   /* analist raporu: piyasa değerine oranla bedel, kaç gün geçerli, bilanço tahmininin tutma olasılığı */
   aciga: { teminat: 0.5, cagri: 0.3, ucret: 0.0012 },
-  gecmis: 60
+  gecmis: 60,             /* kaç günlük mum saklanır */
+  haberGec: 60,           /* kaç haber saklanır */
+  sekGec: 30              /* sektör endekslerinin geçmişi */
+};
+/* ruh hali: [gün, günlük eğilim, dalga, sonraki haller]. Eğilim, değerin üstüne binen duyguyu iter; hal bitince duygu söner, fiyat değerine döner */
+var HAL = {
+  sakin: [[4, 9], 0, 0.55, ['yavasU', 'yavasD', 'karisik', 'sakin']],
+  yavasU: [[5, 10], 0.009, 0.85, ['sakin', 'sertU', 'yavasD']],
+  yavasD: [[5, 10], -0.009, 0.85, ['sakin', 'sertD', 'yavasU']],
+  sertU: [[2, 4], 0.03, 1.3, ['sertD', 'karisik', 'sakin']],
+  sertD: [[2, 4], -0.03, 1.3, ['sertU', 'karisik', 'sakin']],
+  karisik: [[3, 6], 0, 1.8, ['sertU', 'sertD', 'sakin', 'yavasU']]
 };
 var ADIMLAR = [[20, 0.01], [50, 0.02], [100, 0.05], [250, 0.1], [500, 0.25], [1000, 0.5], [2500, 1], [1e12, 2.5]];
 
@@ -66,7 +79,7 @@ P.al = function () { var L = this.olaylar; this.olaylar = []; return L; };
 P._yeni = function (tohum) {
   var ben = this, V = this.veri, A = this.ayar, d;
   d = this.d = { v: 1, gun: 1, adim: 0, acik: 0, tohum: (tohum === undefined ? Math.random() * 4294967296 : tohum) | 0, no: 1,
-    eko: { evre: 'normal', kalan: 6, faiz: 0.12, enf: 0.08, talep: 0, yakit: 1, bek: 0.12, sonF: 0, sonE: 0 }, sek: {}, co: [], fon: [], haber: [], bekleyen: [], arz: null, arzSon: 0, end: { deger: 1000, onceki: 1000, tg: 1000, gecmis: [1000], gun: [1000] }, hes: {} };
+    eko: { evre: 'normal', kalan: 6, faiz: 0.12, enf: 0.08, talep: 0, yakit: 1, bek: 0.12, sonF: 0, sonE: 0 }, sek: {}, co: [], fon: [], haber: [], bekleyen: [], arz: null, arzSon: 0, ek: [], end: { deger: 1000, onceki: 1000, tg: 1000, gecmis: [1000], gun: [1000] }, hes: {} };
   Object.keys(V.sektorler).forEach(function (s) { d.sek[s] = { iv: 0, yarin: 0, deger: 1000, onceki: 1000, gecmis: [1000] }; });
   V.sirketler.forEach(function (s, i) { d.co.push(ben._sirket(s, i)); });
   (V.fonlar || []).forEach(function (f) { d.fon.push({ id: f.id, fiyat: f.fiyat || 100, onceki: f.fiyat || 100, acilis: f.fiyat || 100, gecmis: [f.fiyat || 100], gun: [f.fiyat || 100] }); });
@@ -77,7 +90,7 @@ P._sirket = function (s, i) {
   return { id: s.id, lis: s.arz ? 0 : 1, fiyat: s.fiyat, ref: s.fiyat, onceki: s.fiyat, acilis: s.fiyat, yuk: s.fiyat, dus: s.fiyat, hac: 0, dref: s.fiyat, dur: 0, ye: [0, 0],
     mum: [], gun: [s.fiyat], adet: adet, halka: Math.round(adet * (s.halka || 0.5)),
     kar: kar, kar0: kar, ciro: kar / marj, marj: marj, oz: deg / (s.pddd || 1.6), borc: borc, buy: s.buyume === undefined ? 0 : s.buyume,      /* son açıklanan çeyrek */
-    gkar: kar, tah: kar, son: [], carp: fk, ilgi: 0, eg: 0, rap: 1 + 1 + (i * 7 % A.ceyrek), tem: 0, temG: 0, sonT: 0, hed: s.fiyat, oner: 0, tk: [0, 0, 0], dg: s.fiyat };
+    gkar: kar, tah: kar, son: [], carp: fk, ilgi: 0, eg: 0, rap: 1 + 1 + (i * 7 % A.ceyrek), tem: 0, temG: 0, sonT: 0, hed: s.fiyat, oner: 0, tk: [0, 0, 0], dg: s.fiyat, hal: 'sakin', halS: 1 + (i * 3) % 7, duy: 0 };
 };
 P.sirket = function (id) { var L = this.d.co, i; for (i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; L = this.d.fon; for (i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; };
 P.fonMu = function (id) { return !!(this.tan[id] && this.tan[id].fon); };
@@ -102,7 +115,7 @@ P._kademe = function (c, yon, k) {                /* yon 1: satıcılar (yukarı
   var f = yuv(c.ref + yon * (ara + ad * k), yon), n = Math.max(1, Math.round(Math.max(c.halka, c.adet * 0.2) * A.derinlik * (0.55 + 0.16 * k) * (0.6 + 0.8 * karma(this.d.gun * 97 + this.d.adim, this.tan[c.id]._i * 31 + (yon > 0 ? 500 : 0), k))));
   return { f: f, n: n };
 };
-P._oyn = function (c) { return 0.012 + 0.038 * this._risk(c); };   /* günlük oynaklık */
+P._oyn = function (c) { return (0.012 + 0.038 * this._risk(c)) * (this.ayar.hal ? (HAL[c.hal] || HAL.sakin)[2] : 1); };   /* günlük oynaklık */
 P._sinir = function (c) { return [yuv(c.onceki * (1 - this.ayar.marj), 1), yuv(c.onceki * (1 + this.ayar.marj), -1)]; };
 /* bir tarafın sırası: [{f, n, e(emir), h(hesap)}], fiyat sonra zaman önceliğiyle */
 P._sira = function (c, yon, en) {
@@ -132,7 +145,7 @@ P.maliyet = function (id, yon, n) {
    nakit bir alan ya da oyunun kasasına bağlı get/set olabilir: borsa.hesapAc('oyuncu', { kasa: { al: fn, ver: fn, kac: fn } }) */
 P.hesapAc = function (ad, o) {
   o = o || {}; this.kasa = this.kasa || {};
-  var h = this.d.hes[ad]; if (!h) h = this.d.hes[ad] = { nakit: o.nakit || 0, poz: {}, emir: [], son: [], hak: [], gk: 0, tem: 0, kom: 0, aciga: o.aciga ? 1 : 0 };
+  var h = this.d.hes[ad]; if (!h) h = this.d.hes[ad] = { nakit: o.nakit || 0, poz: {}, emir: [], son: [], hak: [], kur: [], rap: {}, gk: 0, tem: 0, kom: 0, aciga: o.aciga ? 1 : 0 };
   if (o.kasa) this.kasa[ad] = o.kasa; if (o.aciga !== undefined) h.aciga = o.aciga ? 1 : 0; return h;
 };
 P._kac = function (ad) { var k = this.kasa && this.kasa[ad]; return k ? k.kac() : this.d.hes[ad].nakit; };
@@ -230,6 +243,25 @@ P._ikili = function (ad, e) {
   if (e.zd) h.emir.push(b = { no: d.no++, id: e.id, yon: 'sat', tip: 'stop', n: n, dol: 0, f: 0, tet: e.zd, yz: 0, sure: 'iptal', gun: d.gun, es: 0 });
   if (a && b) { a.es = b.no; b.es = a.no; } e.ka = e.zd = 0;
 };
+/* otomatik al/sat kuralı: fiyat al'a inince n pay alır, sat'a çıkınca satar, istenirse baştan başlar.
+   kural(hesap, { id, n, al, sat, zd, tekrar }): al ya da sat boş bırakılabilir (yalnız al / elindekini sat); zd: bu fiyatın altında sat ve dur */
+P.kural = function (ad, o) {
+  var h = this.d.hes[ad], c = this.sirket(o.id), n = Math.floor(o.n), al = o.al > 0 ? yuv(o.al) : 0, sat = o.sat > 0 ? yuv(o.sat) : 0, zd = o.zd > 0 ? yuv(o.zd) : 0, q;
+  if (!h || !c || this.fonMu(o.id) || !c.lis) return { ok: false, neden: 'yok' }; if (!(n > 0)) return { ok: false, neden: 'adet' }; if (!al && !sat || al && sat && sat <= al * (1 + 2 * this.ayar.komisyon) || zd && zd >= (al || c.fiyat)) return { ok: false, neden: 'fiyat' };
+  h.kur = h.kur || []; if (h.kur.length >= 12) return { ok: false, neden: 'cok' }; if (!al && !(h.poz[o.id] && h.poz[o.id].n >= n)) return { ok: false, neden: 'hisse' };
+  h.kur.push(q = { no: this.d.no++, id: o.id, n: n, al: al, sat: sat, zd: zd, tek: o.tekrar && al && sat ? 1 : 0, el: al ? 0 : n, mal: 0, tur: 0, kar: 0, acik: 1 }); return { ok: true, no: q.no };
+};
+P.kuralSil = function (ad, no) { var h = this.d.hes[ad], i; for (i = 0; i < (h.kur || []).length; i++) if (h.kur[i].no === no) { h.kur.splice(i, 1); return true; } return false; };
+P.kuralAc = function (ad, no, ac) { var h = this.d.hes[ad], i; for (i = 0; i < (h.kur || []).length; i++) if (h.kur[i].no === no) { h.kur[i].acik = ac ? 1 : 0; return true; } return false; };
+P._kurallar = function (c) {
+  var d = this.d, h, L, i, q, m, b, ben = this, f = c.fiyat, ver = function (yon, n, sinir) { var e = { no: q.no, yon: yon, tip: 'kural', n: n, dol: 0 }, g = d.hes[h].gk, p = d.hes[h].poz[c.id], m0 = p ? p.mal : 0; ben._vur(h, c, e, sinir); p = d.hes[h].poz[c.id]; e.mal = (p ? p.mal : 0) - m0; e.kar = d.hes[h].gk - g; return e; };
+  for (h in d.hes) { L = d.hes[h].kur; if (!L || !L.length) continue;
+    for (i = L.length - 1; i >= 0; i--) { q = L[i]; if (q.id !== c.id || !q.acik) continue; b = d.hes[h].poz[c.id]; if (q.el && (!b || b.n < q.el)) q.el = Math.max(0, b ? b.n : 0);     /* oyuncu elden sattıysa */
+      if (q.el && q.zd && f <= q.zd) { m = ver('sat', q.el, 0); q.el -= m.dol; q.kar += m.kar; if (!q.el) { this._olay('kural', { hes: h, id: c.id, no: q.no, ne: 'zarar', kar: q.kar }); L.splice(i, 1); } }
+      else if (q.el && q.sat && f >= q.sat) { m = ver('sat', q.el, q.sat); q.el -= m.dol; q.kar += m.kar; if (!q.el) { q.tur++; this._olay('kural', { hes: h, id: c.id, no: q.no, ne: 'sat', kar: m.kar }); q.dol = 0; if (!q.tek) L.splice(i, 1); } }
+      else if (q.al && f <= q.al && (q.dol || 0) < q.n && !(q.tur && !q.tek)) { m = ver('al', q.n - (q.dol || 0), q.al); if (m.dol) { q.dol = (q.dol || 0) + m.dol; q.el += m.dol; this._olay('kural', { hes: h, id: c.id, no: q.no, ne: 'al', n: m.dol, f: f }); if (!q.sat && q.dol >= q.n) L.splice(i, 1); } }
+    } }
+};
 P._yay = function (c) {
   var d = this.d, h, L, i, e, k, m; for (h in d.hes) {
     L = d.hes[h].emir.filter(function (q) { return q.tip === 'yay' && q.id === c.id; });
@@ -258,7 +290,7 @@ P._stoplar = function (c) {
 P._sektorSok = function (sek, v, ne) { if (this.d.sek[sek]) this.d.sek[sek].iv += v; };
 /* oyundan gelen dış etki (mevsim, fırtına, savaş...): guc ±0.10 gibi; yüzde olarak sektörün ya da şirketin beklentisine işler */
 P.etki = function (o) { var ben = this; this.d.co.forEach(function (c) { var s = ben.tan[c.id]; if (o.id ? c.id === o.id : !o.sek || s.sek === o.sek) { c.gkar *= 1 + o.guc * 0.6; c.tah *= 1 + o.guc * 0.6; c.ilgi = kis(c.ilgi + o.guc * 0.4, -0.25, 0.25); } }); if (o.haber) this._haberYaz({ id: o.haber, sek: o.sek || null, co: o.id ? [o.id] : null, guc: o.guc }); };
-P._haberYaz = function (o) { var ben = this, co = o.co || this.d.co.filter(function (c) { return c.lis && (!o.sek || ben.tan[c.id].sek === o.sek); }).map(function (c) { return c.id; }); var h = { gun: this.d.gun, id: o.id, tur: o.tur || 'haber', sek: o.sek || null, co: co, guc: Math.round(o.guc * 1000) / 1000 }; if (o.ek) h.ek = o.ek; this.d.haber.unshift(h); if (this.d.haber.length > 60) this.d.haber.pop(); this._olay('haber', { haber: h }); return h; };
+P._haberYaz = function (o) { var ben = this, co = o.co || o.tur === 'eko' && [] || this.d.co.filter(function (c) { return c.lis && (!o.sek || ben.tan[c.id].sek === o.sek); }).map(function (c) { return c.id; }); var h = { gun: this.d.gun, id: o.id, tur: o.tur || 'haber', sek: o.sek || null, co: co, guc: Math.round(o.guc * 1000) / 1000 }; if (o.ek) h.ek = o.ek; this.d.haber.unshift(h); if (this.d.haber.length > this.ayar.haberGec) this.d.haber.pop(); this._olay('haber', { haber: h }); return h; };
 P._yarinCek = function () { var ben = this, S = Object.keys(this.d.sek); S.forEach(function (s) { ben.d.sek[s].yarin = 0; }); ben.d.sek[ben._sec(S)].yarin += ben._ar(0.008, 0.03); ben.d.sek[ben._sec(S)].yarin -= ben._ar(0.008, 0.03); };
 P._ekonomi = function () {
   var d = this.d, e = d.eko, A = this.ayar, E = { genis: [0.9, 0.17, 1.12], normal: [0.1, 0.12, 1], dar: [-0.9, 0.09, 0.9], topar: [0.3, 0.08, 0.95] }, sira = ['genis', 'normal', 'dar', 'topar'], T, s, bk, ye;
@@ -271,6 +303,11 @@ P._ekonomi = function () {
     ye = Math.round((e.faiz + kis(ye - e.faiz, -0.025, 0.025)) * 200) / 200; s = ye - bk; e.sonF = d.gun; e.onF = e.faiz; e.faiz = ye; e.bek = ye;
     this._haberYaz({ id: '_faiz', tur: 'eko', guc: -s * 2.2, ek: [bk, ye] }); d.co.forEach(function (c) { c.ilgi -= s * 1.2; });
   } else if (d.gun % A.faizAra === A.faizAra >> 1) { bk = e.onE || 0.08; e.sonE = d.gun; s = e.enf - bk; this._haberYaz({ id: '_enf', tur: 'eko', guc: -s * 0.8, ek: [Math.round(bk * 1000) / 1000, Math.round(e.enf * 1000) / 1000] }); e.onE = e.enf; e.bek = kis(0.04 + e.enf, e.faiz - 0.025, e.faiz + 0.025); d.co.forEach(function (c) { c.ilgi -= s * 0.5; }); }
+};
+P._hal = function (c) {
+  var H = HAL[c.hal] || HAL.sakin, k = this.ayar.hal; if (!k) { c.duy = 0; return; }
+  if (this.d.gun >= c.halS) { c.hal = this._sec(H[3]); H = HAL[c.hal]; c.halS = this.d.gun + Math.round(this._ar(H[0][0], H[0][1])); this._olay('hal', { id: c.id, hal: c.hal }); }
+  c.duy = kis(H[1] ? c.duy + H[1] * k * this._ar(0.5, 1.5) : c.duy * 0.72, -0.18, 0.18);
 };
 P._temel = function (c) {                                                       /* şirketin gerçek işi her gün biraz değişir; piyasa ancak bilançoda öğrenir */
   var S = this._sekT(c), e = this.d.eko, A = this.ayar, q = this.d.sek[this.tan[c.id].sek], r = this._risk(c), dol = Math.log(Math.max(0.05, c.gkar / c.kar0)), g;
@@ -303,11 +340,15 @@ P.degistir = function (id, o) {
   var c = this.sirket(id), s = {}, t = this.tan[id], k, y; if (!c || this.fonMu(id)) return c; for (k in t) s[k] = t[k]; s.arz = false; if (o.fiyat > 0) s.fiyat = o.fiyat; if (o.adet > 0) s.adet = o.adet; y = this._sirket(s, t._i); for (k in y) if (k !== 'rap') c[k] = y[k];
   if (o.halka >= 0) c.halka = Math.round(o.halka); if (o.onceki > 0) c.onceki = o.onceki; if (Array.isArray(o.gecmis)) c.mum = o.gecmis.filter(function (v) { return v > 0; }).slice(-this.ayar.gecmis).map(function (v) { return [v, v, v, v, 0]; }); return c;
 };
+/* oyun sürerken yeni şirket (girişim, birleşme...): tanım veri.sirketler satırıyla aynı; kayda da yazılır */
+P.sirketEkle = function (t) {
+  if (this.sirket(t.id)) return this.sirket(t.id); var c; t = kopya(t); t.arz = false; t._i = 500 + this.d.ek.length; this.tan[t.id] = t; this.d.ek.push(t); c = this._sirket(t, t._i); c.rap = this.d.gun + this.ayar.ceyrek; if (this.d.acik) c.gun = [c.fiyat, c.fiyat]; this.d.co.push(c); this._olay('yeni', { id: t.id, f: c.fiyat }); return c;
+};
 /* bedelsiz bölünme: her pay k olur; pozisyonlar, emirler ve geçmiş birlikte ölçeklenir */
 P.bol = function (id, k) {
   var c = this.sirket(id), h, p, y = function (v) { return Math.round(v / k * 100) / 100; };
   ['fiyat', 'ref', 'onceki', 'acilis', 'yuk', 'dus', 'dref', 'hed', 'dg', 'tem', 'sonT'].forEach(function (q) { c[q] = y(c[q]); }); c.gun = c.gun.map(y); c.mum = c.mum.map(function (m) { return [y(m[0]), y(m[1]), y(m[2]), y(m[3]), m[4] * k]; });
-  c.adet *= k; c.halka *= k; for (h in this.d.hes) { p = this.d.hes[h].poz[id]; if (p) p.n *= k; this.d.hes[h].emir.forEach(function (e) { if (e.id === id) { e.n *= k; e.dol *= k; e.f = e.f ? yuv(e.f / k) : 0; e.tet = e.tet ? yuv(e.tet / k) : 0; if (e.uc) e.uc /= k; if (e.ka) e.ka = yuv(e.ka / k); if (e.zd) e.zd = yuv(e.zd / k); } }); this.d.hes[h].hak.forEach(function (q) { if (q.id === id) { q.n *= k; q.f = y(q.f); } }); }
+  c.adet *= k; c.halka *= k; for (h in this.d.hes) { p = this.d.hes[h].poz[id]; if (p) p.n *= k; this.d.hes[h].emir.forEach(function (e) { if (e.id === id) { e.n *= k; e.dol *= k; e.f = e.f ? yuv(e.f / k) : 0; e.tet = e.tet ? yuv(e.tet / k) : 0; if (e.uc) e.uc /= k; if (e.ka) e.ka = yuv(e.ka / k); if (e.zd) e.zd = yuv(e.zd / k); } }); this.d.hes[h].hak.forEach(function (q) { if (q.id === id) { q.n *= k; q.f = y(q.f); } }); (this.d.hes[h].kur || []).forEach(function (q) { if (q.id === id) { ['n', 'el', 'dol'].forEach(function (z) { if (q[z]) q[z] *= k; }); ['al', 'sat', 'zd'].forEach(function (z) { if (q[z]) q[z] = yuv(q[z] / k); }); } }); p = (this.d.hes[h].rap || {})[id]; if (p) { p.alt = y(p.alt); p.ust = y(p.ust); } }
   if (c.bed) c.bed.f = y(c.bed.f); this._haberYaz({ id: '_bol', tur: 'sermaye', co: [id], guc: 0, ek: [k] }); this._olay('bolunme', { id: id, k: k });
 };
 /* bedelli hakkını kullan (öde, yeni payı al). Kullanılmayan hak son gün piyasa değerinden satılır */
@@ -358,11 +399,11 @@ P.gunAc = function () {
   }
   this._arz();
   for (i = 0; i < d.co.length; i++) {
-    c = d.co[i]; this._temel(c); if (!c.lis) continue; c.ilgi = kis(c.ilgi + d.sek[this.tan[c.id].sek].iv * 0.9, -0.25, 0.25);
+    c = d.co[i]; this._temel(c); if (!c.lis) continue; this._hal(c); c.ilgi = kis(c.ilgi + d.sek[this.tan[c.id].sek].iv * 0.9, -0.25, 0.25);
     if (d.gun >= c.rap) this._bilanco(c); else if ((d.gun + i) % 5 === 0) this._analist(c);
     this._sermaye(c); this._bedelliBit(c); this._temettu(c);
     /* açılış: tek fiyat. Gece birikenin bir kısmı açılışta fiyata girer */
-    v = this._deger(c, c.tah) * Math.exp(c.ilgi); x = Math.log(v / c.fiyat); gap = kis(x * 0.42 + this._n() * this._oyn(c) * 0.22 * A.oynaklik, -A.marj * 0.8, A.marj * 0.8);
+    v = this._deger(c, c.tah) * Math.exp(c.ilgi + c.duy); x = Math.log(v / c.fiyat); gap = kis(x * 0.42 + this._n() * this._oyn(c) * 0.22 * A.oynaklik, -A.marj * 0.8, A.marj * 0.8);
     c.ye = [0, 0]; c.yuk = 0; c.dus = 1e12; c.hac = 0; c.tk = [0, 0, 0]; c.dur = 0; this._tekFiyat(c, kis(yuv(c.fiyat * Math.exp(gap)), this._sinir(c)[0], this._sinir(c)[1])); c.acilis = c.fiyat; c.dref = c.fiyat; c.gun = [c.onceki, c.fiyat];
   }
   d.fon.forEach(function (f) { f.gun = [f.onceki]; }); this._endeks(true); d.fon.forEach(function (f) { f.acilis = f.fiyat; f.gun.push(f.fiyat); });
@@ -393,9 +434,9 @@ P._adim = function () {
   Object.keys(d.sek).forEach(function (s) { zs[s] = ben._n(); });
   for (i = 0; i < d.co.length; i++) {
     c = d.co[i]; if (!c.lis) continue; once = c.fiyat;
-    if (c.dur > 0) { if (--c.dur === 0) { v = this._deger(c, c.tah) * Math.exp(c.ilgi); S = this._sinir(c); this._tekFiyat(c, kis(yuv(c.ref * Math.exp(kis(Math.log(v / c.ref) * 0.3, -0.05, 0.05))), S[0], S[1])); c.dref = c.fiyat; this._olay('devam', { id: c.id, f: c.fiyat }); } c.gun.push(c.fiyat); continue; }
+    if (c.dur > 0) { if (--c.dur === 0) { v = this._deger(c, c.tah) * Math.exp(c.ilgi + c.duy); S = this._sinir(c); this._tekFiyat(c, kis(yuv(c.ref * Math.exp(kis(Math.log(v / c.ref) * 0.3, -0.05, 0.05))), S[0], S[1])); c.dref = c.fiyat; this._olay('devam', { id: c.id, f: c.fiyat }); } c.gun.push(c.fiyat); continue; }
     c.ye = [0, 0]; o = this._oyn(c) * A.oynaklik; b = this.tan[c.id].beta === undefined ? 0.4 : this.tan[c.id].beta * 0.4;
-    v = this._deger(c, c.tah) * Math.exp(c.ilgi); x = Math.log(v / c.ref);
+    v = this._deger(c, c.tah) * Math.exp(c.ilgi + c.duy); x = Math.log(v / c.ref);
     /* üç yatırımcı kümesi: fonlar değere bakar, küçük yatırımcı hareketin peşinden gider, yabancı piyasanın genel havasına göre girer çıkar */
     w = [x * 0.055, kis(Math.log(c.ref / c.dg) * 0.012, -0.004, 0.004), o * kk * (b * zg + 0.35 * zs[this.tan[c.id].sek])]; z = o * kk * 0.85 * this._n(); m = kis(w[0] + w[1] + w[2] + z, -0.035, 0.035);
     for (k = 0; k < 3; k++) c.tk[k] += w[k] + z * [0.15, 0.6, 0.25][k];
@@ -408,7 +449,7 @@ P._adim = function () {
     this._iz(c, f, hac, 0); c.ref = f; c.dg += (f - c.dg) * 0.02;
     for (k in d.hes) this._temizle(k);
     this._yay(c);
-    this._stoplar(c);
+    this._stoplar(c); this._kurallar(c);
     if (Math.abs(c.fiyat / c.dref - 1) >= A.devre) { c.dur = A.devreAdim; c.dref = c.fiyat; this._olay('devre', { id: c.id, f: c.fiyat, yon: c.fiyat > c.onceki ? 1 : -1 }); }
     c.gun.push(c.fiyat);
   }
@@ -434,7 +475,7 @@ P.gunKapat = function () {
   d.co.forEach(function (c) { if (!c.lis) { c.ilgi *= 0.6; return; } c.mum.push([c.acilis, c.yuk, c.dus, c.fiyat, c.hac]); if (c.mum.length > A.gecmis) c.mum.shift(); c.onceki = c.fiyat; c.ilgi *= 0.62; c.dur = 0; });
   d.fon.forEach(function (f) { f.gecmis.push(f.fiyat); if (f.gecmis.length > A.gecmis) f.gecmis.shift(); f.onceki = f.fiyat; delete f._s; });
   d.end.gecmis.push(d.end.deger); if (d.end.gecmis.length > A.gecmis) d.end.gecmis.shift(); d.end.onceki = d.end.deger;
-  Object.keys(d.sek).forEach(function (s) { var q = d.sek[s]; q.onceki = q.deger; q.gecmis.push(q.deger); if (q.gecmis.length > 30) q.gecmis.shift(); });
+  Object.keys(d.sek).forEach(function (s) { var q = d.sek[s]; q.onceki = q.deger; q.gecmis.push(q.deger); while (q.gecmis.length > A.sekGec) q.gecmis.shift(); });
   d.acik = 0;
   for (h in d.hes) {
     d.hes[h].emir = d.hes[h].emir.filter(function (e) { if (e.sure === 'gun') { if (e.dol && (e.ka || e.zd)) ek.push([h, e]); ben._olay('dustu', { hes: h, no: e.no, id: e.id, dol: e.dol }); return false; } return true; }); ek.forEach(function (q) { q[1].n = q[1].dol; ben._ikili(q[0], q[1]); }); ek.length = 0;
@@ -450,9 +491,17 @@ P.gunIleri = function (k) { k = k || 1; while (k-- > 0) this.gunKapat(); return 
 
 /* ---------------------------------------------------------------- bilgi ekranları için */
 P.portfoy = function (ad) { var h = this.d.hes[ad], o = { deger: 0, maliyet: 0, liste: [] }, id, p, c, v; for (id in h.poz) { p = h.poz[id]; c = this.sirket(id); v = p.n >= 0 ? p.n * c.fiyat : p.tem + p.n * c.fiyat; o.deger += v; o.maliyet += p.n >= 0 ? p.mal : p.tem - (p.mal); o.liste.push({ id: id, n: p.n, ort: Math.abs(p.mal / p.n), deger: v, kar: p.n >= 0 ? v - p.mal : p.mal + p.n * c.fiyat, gun: p.n * (c.fiyat - c.onceki) }); } return o; };
+/* parayla açılan analist raporu: ruh hali, ne kadar süreceği, değer aralığı ve sıradaki bilançonun tahmini (her zaman tutmaz) */
+P.raporBedel = function (id) { var c = this.sirket(id); return Math.max(50, Math.round(c.fiyat * c.adet * this.ayar.rapor.bedel / 10) * 10); };
+P.raporAl = function (ad, id) {
+  var c = this.sirket(id), h = this.d.hes[ad], A = this.ayar.rapor, b, v, s, y; if (!c || this.fonMu(id) || !c.lis) return null; b = this.raporBedel(id); if (this._kac(ad) < b) return null;
+  this._para(ad, -b); v = this._gercek(c) * Math.exp(this._n() * 0.02); s = c.gkar / c.tah - 1; y = s > 0.03 ? 1 : s < -0.03 ? -1 : 0; if (this._r() > A.isabet) y = this._sec([1, 0, -1]);
+  h.rap = h.rap || {}; return (h.rap[id] = { gun: this.d.gun, son: this.d.gun + A.gun, hal: c.hal, kalan: Math.max(1, Math.round((c.halS - this.d.gun) * this._ar(0.75, 1.25))), alt: yuv(v * 0.95), ust: yuv(v * 1.05), bil: y, bedel: b });
+};
+P.rapor = function (ad, id) { var h = this.d.hes[ad], q = h && h.rap && h.rap[id]; return q && q.son >= this.d.gun ? q : null; };
 /* fiyatı ne itiyor: haber, değer (ucuz mu), beklenti (kâr artışı), ekonomi, eğilim; hepsi -1..1 */
 P.neden = function (id) {
-  var c = this.sirket(id), e = this.d.eko, S = this._sekT(c), v = this._deger(c, c.tah);
+  var c = this.sirket(id), e = this.d.eko, S = this._sekT(c), v = this._deger(c, c.tah) * Math.exp((karma(this.d.gun >> 2, this.tan[id]._i, 5) - 0.5) * 0.3);   /* herkese açık bilgi bulanıktır; netini analist raporu verir */
   return { haber: kis(c.ilgi * 12, -1, 1), deger: kis(Math.log(v / c.fiyat) * 6, -1, 1), beklenti: kis(Math.log(c.tah / c.kar) * 6 + c.buy * 0.4, -1, 1),
     ekonomi: kis((e.talep * 0.5 * (S.talep === undefined ? 1 : S.talep) - (e.faiz - 0.12) * 5 * (S.faiz === undefined ? 1 : S.faiz) - (e.yakit - 1) * 1.6 * (S.yakit || 0)) + this.d.sek[this.tan[id].sek].iv * 18, -1, 1), egilim: kis(Math.log(c.fiyat / c.dg) * 10, -1, 1) };
 };
@@ -474,17 +523,21 @@ P.takvim = function (gun) {
 P.degisim = function (id) { var c = this.sirket(id); return c.onceki ? c.fiyat / c.onceki - 1 : 0; };
 
 /* ---------------------------------------------------------------- kayıt */
-P.kaydet = function () { var d = kopya(this.d); d.co.forEach(function (c) { ['kar', 'kar0', 'ciro', 'gkar', 'tah', 'oz', 'borc'].forEach(function (k) { c[k] = Math.round(c[k] * 100) / 100; }); ['marj', 'buy', 'ilgi', 'dg'].forEach(function (k) { c[k] = Math.round(c[k] * 1e5) / 1e5; }); }); return d; };
+/* mumlar kayıtta kısa yazılır: kapanış, sonra açılış/yüksek/düşük farkı (kuruş) ve hacim, 36 tabanında */
+function mumYaz(L) { return L.map(function (m) { var c = Math.round(m[3] * 100); return [c, Math.round(m[0] * 100) - c, Math.round(m[1] * 100) - c, c - Math.round(m[2] * 100), Math.round(m[4])].map(function (v) { return v.toString(36); }).join(' '); }).join(','); }
+function mumOku(s) { return s ? s.split(',').map(function (q) { var v = q.split(' ').map(function (x) { return parseInt(x, 36); }); return [(v[0] + v[1]) / 100, (v[0] + v[2]) / 100, (v[0] - v[3]) / 100, v[0] / 100, v[4]]; }).filter(function (m) { return m.every(isFinite); }) : []; }
+P.kaydet = function () { var d = kopya(this.d); d.co.forEach(function (c) { c.mum = mumYaz(c.mum); c.tk = c.tk.map(function (v) { return Math.round(v * 1e4) / 1e4; }); ['kar', 'kar0', 'ciro', 'gkar', 'tah', 'oz', 'borc'].forEach(function (k) { c[k] = Math.round(c[k] * 100) / 100; }); ['marj', 'buy', 'ilgi', 'dg', 'duy'].forEach(function (k) { c[k] = Math.round(c[k] * 1e5) / 1e5; }); }); return d; };
 P._yukle = function (k) {
-  this._yeni(1); var ben = this, y = this.d, d = kopya(k), q, i;
+  this._yeni(1); var ben = this, y = this.d; (Array.isArray(k.ek) ? k.ek : []).forEach(function (t) { if (t && t.id && !ben.tan[t.id] && y.sek[t.sek]) { t = kopya(t); ben.tan[t.id] = t; y.co.push(ben._sirket(t, t._i || 500)); } });
+  var d = kopya(k), q, i;
   for (q in y) if (d[q] === undefined || d[q] === null && q !== 'arz' || typeof d[q] !== typeof y[q] && q !== 'arz') d[q] = y[q];
   /* veri sonradan büyüdüyse yeni şirket, sektör ve fonlar eklenir; bozuk satır yenisiyle değişir */
-  d.co = y.co.map(function (c) { var e = (Array.isArray(d.co) ? d.co : []).filter(function (z) { return z && z.id === c.id && z.fiyat > 0 && z.adet > 0; })[0], a; if (!e) return c; for (a in c) if (e[a] === undefined || typeof e[a] !== typeof c[a] || typeof c[a] === 'number' && !isFinite(e[a])) e[a] = c[a]; return e; });
+  d.co = y.co.map(function (c) { var e = (Array.isArray(d.co) ? d.co : []).filter(function (z) { return z && z.id === c.id && z.fiyat > 0 && z.adet > 0; })[0], a; if (!e) return c; if (typeof e.mum === 'string') e.mum = mumOku(e.mum); for (a in c) if (e[a] === undefined || typeof e[a] !== typeof c[a] || typeof c[a] === 'number' && !isFinite(e[a])) e[a] = c[a]; return e; });
   d.fon = y.fon.map(function (c) { var e = (Array.isArray(d.fon) ? d.fon : []).filter(function (z) { return z && z.id === c.id && z.fiyat > 0; })[0]; return e || c; });
   for (q in y.sek) if (!d.sek[q]) d.sek[q] = y.sek[q]; for (q in y.eko) if (typeof d.eko[q] !== typeof y.eko[q]) d.eko[q] = y.eko[q];
-  for (q in d.hes) { var h = d.hes[q]; if (!h || typeof h !== 'object') { delete d.hes[q]; continue; } h.poz = h.poz || {}; h.emir = Array.isArray(h.emir) ? h.emir : []; h.son = Array.isArray(h.son) ? h.son : []; h.hak = Array.isArray(h.hak) ? h.hak : []; ['nakit', 'gk', 'tem', 'kom'].forEach(function (a) { h[a] = +h[a] || 0; }); for (i in h.poz) if (!ben.tan[i] || !(Math.abs(h.poz[i].n) >= 1)) delete h.poz[i]; h.emir = h.emir.filter(function (e) { return e && ben.tan[e.id] && e.n > 0; }); }
+  for (q in d.hes) { var h = d.hes[q]; if (!h || typeof h !== 'object') { delete d.hes[q]; continue; } h.poz = h.poz || {}; h.emir = Array.isArray(h.emir) ? h.emir : []; h.son = Array.isArray(h.son) ? h.son : []; h.hak = Array.isArray(h.hak) ? h.hak : []; h.kur = Array.isArray(h.kur) ? h.kur.filter(function (e) { return e && ben.tan[e.id] && e.n > 0; }) : []; h.rap = h.rap || {}; ['nakit', 'gk', 'tem', 'kom'].forEach(function (a) { h[a] = +h[a] || 0; }); for (i in h.poz) if (!ben.tan[i] || !(Math.abs(h.poz[i].n) >= 1)) delete h.poz[i]; h.emir = h.emir.filter(function (e) { return e && ben.tan[e.id] && e.n > 0; }); }
   this.d = d; return this;
 };
 
-return { surum: '1.0', AYAR: AYAR, kur: function (veri, sec) { return new Borsa(veri, sec); }, ac: function (veri, kayit, sec) { sec = sec || {}; sec.kayit = kayit; return new Borsa(veri, sec); }, tik: tik, yuvarla: yuv };
+return { surum: '1.1', AYAR: AYAR, HAL: HAL, kur: function (veri, sec) { return new Borsa(veri, sec); }, ac: function (veri, kayit, sec) { sec = sec || {}; sec.kayit = kayit; return new Borsa(veri, sec); }, tik: tik, yuvarla: yuv };
 });

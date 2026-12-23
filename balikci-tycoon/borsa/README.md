@@ -3,7 +3,7 @@
 Oyundan bağımsız borsa benzetimi. Tek dosya (`motor.js`), bağımlılığı yok; çizim, metin ve oyun bilgisi içermez.
 Tarayıcıda `<script src="borsa/motor.js">` sonrası `window.BorsaMotoru`, Node'da `require('./motor')`.
 
-`node test.js` testleri, `node ornek.js` başka bir oyunun (uzay istasyonu) bu motoru nasıl kullandığını çalıştırır.
+`node test.js` testleri (iki motorun da), `node ornek.js` başka bir oyunun (uzay istasyonu) bu motoru nasıl kullandığını çalıştırır.
 
 ## Başka bir oyuna takma
 
@@ -45,9 +45,29 @@ Haber metinlerini motor bilmez: olaydaki `haber.id` ile kendi metnini bulursun. 
 | `limit` | `f` fiyatından ya da daha iyisinden; `sure: 'gun'` akşam düşer, `'iptal'` bekler |
 | `stop` | Fiyat `tet` değerine gelince piyasa emrine döner |
 | `izle` | En iyi fiyatın `yuzde` gerisinden gelen durdurma |
+| `yay` | Günün kalan adımlarına bölünür, büyük emir fiyatı az iter |
 
 Alış emrine `karAl` ve `zararDur` eklenirse alım dolunca iki satış emri kurulur, biri dolunca öteki o kadar küçülür.
 Dönen değer `{ ok, no, dolan, neden }`; `neden`: `para hisse adet yon fiyat tetik defter liste cok fon yok`.
+
+## Ruh hali, analist raporu, otomatik kural
+
+- Her hisse süreli hâllerden geçer: `sakin yavasU yavasD sertU sertD karisik` (`c.hal`, bitişi `c.halS`). `ayar.hal` 0 yaparsan kapanır.
+- `raporAl(hesap, id)` parayla açılır: ruh hali, kaç gün süreceği, gerçek değer aralığı ve sıradaki bilançonun tahmini. `rapor(hesap, id)` geçerli raporu verir, `raporBedel(id)` fiyatını.
+- `kural(hesap, { id, n, al, sat, zd, tekrar })`: fiyat `al` değerine inince alır, `sat` değerine çıkınca satar, istenirse baştan başlar; `zd` altında satıp durur. `kuralAc`, `kuralSil`.
+- `sirketEkle(tanim)`: oyun sürerken borsaya yeni şirket.
+
+## Girişimler (`girisim.js`)
+
+Ayrı ve kendi başına çalışan ikinci dosya. Biri fikriyle gelir; `gir()`, `pazarlik()` ya da `gec()`. Para bitince tur açılır: `turKoy(id)` payını korur, koymazsan pay sulanır. `odak(id, 'urun' | 'reklam' | 'tasarruf')` öğüt verir.
+
+```js
+const g = GirisimMotoru.kur({ fikirler: [{ id: 'abone', sek: 'tasima' }], kurucular: [{ id: 'ayse' }] }, { tohum: 7 });
+g.kasa = { kac: () => oyun.para, al: v => oyun.para -= v, ver: v => oyun.para += v };
+g.gunIleri(); g.al().forEach(o => goster(o));   // sunum, tur, batti, satildi, arz...
+```
+
+`arz` olayında `b.sirketEkle(...)` çağırıp eldeki payı hisseye çevirirsen girişim borsaya girer (Hamsi Koyu böyle yapar: `gxOlay`).
 
 ## Sorular için
 
@@ -59,3 +79,4 @@ Durum `b.d` içindedir: `d.co[]` (fiyat, `mum` günlük açılış/yüksek/düş
 Her şirketin gerçek kârı her gün biraz değişir ama ancak bilançoda açıklanır; fiyat, beklenen kâr ile haber ilgisinden oluşan değere doğru yürür.
 Emir defterinde piyasa yapıcının kademeleri, hesapların bekleyen emirleri ve üç yatırımcı kümesinin akışı fiyat ve zaman önceliğiyle eşleşir. Büyük emir defteri yürütür, fiyatı kendi aleyhine iter.
 Açılış tek fiyatladır; günlük marj, fiyat adımı tablosu ve devre kesici vardır. Kurallar Borsa İstanbul Pay Piyasası'nın herkese açık işleyiş anlatımından sadeleştirildi, kod özgündür.
+Emir eşleştirme `test.js` içinde fasenderos/nodejs-order-book (MIT) testlerindeki senaryoyla karşılaştırılır; oradan kod alınmadı.
