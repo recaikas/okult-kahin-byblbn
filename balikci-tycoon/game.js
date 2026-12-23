@@ -10457,7 +10457,7 @@ function renderProjPanel() {
   bindProjExtra();
 }
 function officeDone() {
-  M.office = true; M.day = 1; M.t = 0; genOffers();
+  M.office = true; M.day = 1; M.t = 0; coDalga(true); genOffers();
   if (M.credit > 0) {
     var tc = cst('atlas');
     tc.free -= M.credit; tc.own += M.credit; M.credit = 0;
@@ -11587,10 +11587,11 @@ var FON_ID = 'endeks', FON = { id: FON_ID, n: { tr: 'Koy Endeks Fonu', en: 'Bay 
 var _cd = {}; COMPANIES.forEach(function (c) { _cd[c.id] = c; }); _cd.koy = CO_KOY;
 function cdef(id) { return _cd[id] || null; }
 function cst(id) { for (var i = 0; i < M.co.length; i++) if (M.co[i].id === id) return M.co[i]; return null; }
+function bxTan(c) { var e = HKB.mali[c.id]; return { id: c.id, sek: c.sec, fiyat: c.price, adet: 10000, halka: c.fl, risk: c.risk, fk: e[0], borc: e[1], buyume: e[2], marj: e[3], div: c.div / 0.25, arz: !!c.arz }; }
 function bxVeri() {
   var sk = {}, k, E = HKB.secE; for (k in SEC) sk[k] = { faiz: E[k][0], talep: E[k][1], yakit: E[k][2] };
   return { ayar: { adim: MKT_N, komisyon: ECON.comm, gecmis: 29, haberGec: 8, sekGec: 1, marj: ECON.marj, ceyrek: ECON.ceyrek }, sektorler: sk,
-    sirketler: COMPANIES.map(function (c) { var e = HKB.mali[c.id]; return { id: c.id, sek: c.sec, fiyat: c.price, adet: 10000, halka: c.fl, risk: c.risk, fk: e[0], borc: e[1], buyume: e[2], marj: e[3], div: c.div / 0.25, arz: !!c.arz }; }),
+    sirketler: COMPANIES.map(bxTan),
     fonlar: [{ id: FON_ID, fiyat: 100, enCok: ECON.fonMax }],
     haberler: NEWS.filter(function (n) { return !n.act; }).map(function (n) { return { id: n.id, sek: n.sec, lo: n.lo, hi: n.hi }; }) };
 }
@@ -11620,7 +11621,7 @@ function newMarket(bxK, tohum, gxK) {
     }),
     offers: [], active: [], done: 0, failed: 0,
     office: false, license: false, priv: [], privOffer: null, privDay: 5,
-    boardQ: [], tut: 0, credit: 10, notif: [], ph: []
+    boardQ: [], tut: 0, credit: 10, notif: [], ph: [], tz: []
   };
   B = BorsaMotoru.kur(bxVeri(), { tohum: m.seed, kayit: bxK || null });
   B.hesapAc('o', { kasa: { kac: function () { return S.cash; }, al: function (v) { S.cash = Math.max(0, Math.round(S.cash - v)); }, ver: function (v) { S.cash = Math.round(S.cash + v); } } });
@@ -11709,6 +11710,7 @@ function holdingTier() {
 function marketProgress() { return M ? clamp(M.t / ECON.dayLen, 0, 1) : 0; }
 function updateMarket(dt) {
   if (!M || !M.office) return;
+  coDalga();
   M.t = day.t;                    /* v1.2: borsa günü = oyun günü, closeDay gün geçişinde */
   mktTick(Math.min(MKT_N, Math.floor(marketProgress() * MKT_N)));
   updateContracts(dt);
@@ -11847,9 +11849,9 @@ function genOffers() {
   M.offers = M.offers.filter(function (o) { return o.day >= M.day - 1; });
   var prods = availableProducts();
   if (!prods.length) return;
-  var tries = 0;
+  var tries = 0, tan = M.tz.length > 1 ? M.co.filter(function (q) { return q.rel > 0 || q.own; }) : [];      /* v2.35: şirket çoğalınca tekliflerin yarıdan çoğu tanıdıklardan gelir, ilişki dağılmaz */
   while (M.offers.length < ECON.offerPool && tries++ < 40) {
-    var c = sPick(M.co);
+    var c = tan.length > 2 && srand() < 0.6 ? sPick(tan) : sPick(M.co);
     if (!c.listed && ownPct(c) >= 1) continue;
     var types = CTYPES.filter(function (t) { return c.rel >= t.minRel && (!t.rescue || c.resc > 0); });
     if (!types.length) continue;
@@ -12027,11 +12029,11 @@ function notify(msg, lvl) {
 /* =========================================================
    TİCARET OFİSİ ARAYÜZÜ (§19)
    ========================================================= */
-var CO_ESKI = ['kur', 'health', 'growth', 'risk', 'sent', 'rel', 'div', 'status', 'board', 'listed', 'resc', 'divBonus', 'ser', 'tes', 'kac'];
+var CO_ESKI = ['yeni', 'kur', 'health', 'growth', 'risk', 'sent', 'rel', 'div', 'status', 'board', 'listed', 'resc', 'divBonus', 'ser', 'tes', 'kac'];
 function migrateMarket(d) {
   var yeni = d && d.bx && Array.isArray(d.bx.co), base = newMarket(yeni ? d.bx : null, d && d.seed, d && d.gx && Array.isArray(d.gx.gir) ? d.gx : null), B = base.b, k;
   if (!d) return base;
-  if (yeni) B.d.ek.forEach(function (t) { var o = (Array.isArray(d.co) ? d.co : []).filter(function (q) { return q && q.id === t.id; })[0]; if (_cd[t.id] && _cd[t.id].gir) girCo(base, t.id, o && o.kur); });
+  if (yeni) B.d.ek.forEach(function (t) { var o = (Array.isArray(d.co) ? d.co : []).filter(function (q) { return q && q.id === t.id; })[0]; if (_cd[t.id] && _cd[t.id].gir) girCo(base, t.id, o && o.kur); else if (_cd[t.id] && _cd[t.id].dalga) coEkle(base, t.id); });
   for (k in base) if (d[k] !== undefined && k !== 'co' && k !== 'bx' && k !== 'gx' && k !== 'v' && !(k === 'cycle' && yeni)) base[k] = d[k];
   (Array.isArray(d.co) ? d.co : []).forEach(function (o) {
     var c = null, i; if (!o) return; for (i = 0; i < base.co.length; i++) if (base.co[i].id === o.id) c = base.co[i]; if (!c) return;
@@ -12045,7 +12047,7 @@ function migrateMarket(d) {
   if (!yeni) { if (d.idx > 0) { B.d.end.deger = d.idx; B.d.end.onceki = d.prevIdx > 0 ? d.prevIdx : d.idx; } if (Array.isArray(d.ih) && d.ih.length > 1) B.d.end.gecmis = d.ih.slice(0, -1); if (d.nmom) base.nmom = d.nmom; }
   return base;
 }
-var ofTab = 'market', ofSel = null, ofRefresh = 1;
+var ofTab = 'market', ofSel = null, ofRefresh = 1, ofMax = 20;
 function openOffice() {
   if (!officeBuilt()) return;
   document.getElementById('officeScr').classList.remove('hidden');
@@ -12217,8 +12219,9 @@ function brandPic(co, i, cls) {
 function ofBrands(id) {
   var I = CO_INFO[id], h = '<div class="knY"><div class="ldh"><b>' + T('ofKun') + '</b><span>' + T('ofSince', { y: I.y }) + '</span></div><p>' + escH(NM(I.t)) + '</p>' +
     '<div class="stat"><div>' + T('ofFounder') + '<b>' + I.f + '</b></div><div>' + T('ofHq') + '<b>' + NM(I.h) + '</b></div><div>' + T('ofCrew') + '<b>' + T('ofCrewN', { n: I.n }) + '</b></div></div><q>' + escH(NM(I.s)) + '</q></div>';
-  if (I.br[0] !== I.br[1]) h += '<div class="nday">' + T('ofBrT') + '</div>';
-  (I.br[0] === I.br[1] ? [] : I.br).forEach(function (b, i) { h += '<div class="brc" style="border-left-color:' + b.e[1] + '">' + brandPic(id, i, 'xl') + '<div><b>' + escH(b.n) + '</b><small>' + NM(b.p) + '</small><p>' + escH(NM(b.t)) + '</p></div></div>'; });
+  var tek = I.br[0] === I.br[1], gir = tek && cdef(id).gir;                 /* girişimin markası kendisidir; v2.35 şirketlerinin tek markası var */
+  if (!gir) h += '<div class="nday">' + T(tek ? 'ofBrT1' : 'ofBrT') + '</div>';
+  (gir ? [] : tek ? [I.br[0]] : I.br).forEach(function (b, i) { h += '<div class="brc" style="border-left-color:' + b.e[1] + '">' + brandPic(id, i, 'xl') + '<div><b>' + escH(b.n) + '</b><small>' + NM(b.p) + '</small><p>' + escH(NM(b.t)) + '</p></div></div>'; });
   return h;
 }
 function brandTag(co, i) { return '<div class="brt">' + brandPic(co, i) + '<b>' + escH(coBrand(co, i).n) + '</b><span>' + NM(coBrand(co, i).p) + '</span></div>'; }
@@ -12400,17 +12403,20 @@ function ofMarket() {
   h += takvimHtml();
   if (up && dn && up !== dn && chgPct(up) > 0.05) h += '<div class="ixb">' + [[up, 'ofTopU'], [dn, 'ofTopD']].map(function (q) { return '<button data-nc="' + q[0].id + '">' + coLogo(q[0].id) + '<span><small>' + T(q[1]) + '</small>' + NM(cdef(q[0].id).n) + '<em class="' + chgCls(chgPct(q[0])) + '">' + fmtPct(chgPct(q[0])) + '</em></span></button>'; }).join('') + '</div>';
   h += sekHtml();
-  h += ofChips('market', [['all', T('ofAll'), C.length], ['own', T('ofOwn'), nO], ['up', T('ofUp'), nU], ['dn', T('ofDn'), nD], ['oner', T('ofOner'), C.filter(function (q) { return q.e.oner > 0; }).length]]);
+  h += ofChips('market', [['all', T('ofAll'), C.length], ['own', T('ofOwn'), nO], ['up', T('ofUp'), nU], ['dn', T('ofDn'), nD]].concat(C.some(coYeniMi) ? [['yeni', T('coYn'), C.filter(coYeniMi).length]] : [], [['oner', T('ofOner'), C.filter(function (q) { return q.e.oner > 0; }).length]]));
+  var lim = C.length > 36 ? ofMax : 99;
+  if (C.some(coYeniMi)) C = C.filter(coYeniMi).concat(C.filter(function (q) { return !coYeniMi(q); }));
   for (i = 0; i < C.length; i++) {
     c = C[i]; d = cdef(c.id); ch = chgPct(c);
-    if (F === 'own' && !c.own || F === 'up' && ch <= 0.05 || F === 'dn' && ch >= -0.05 || F === 'oner' && c.e.oner <= 0 || F.slice(0, 2) === 's:' && d.sec !== F.slice(2)) continue;
-    n++;
+    if (F === 'own' && !c.own || F === 'up' && ch <= 0.05 || F === 'dn' && ch >= -0.05 || F === 'oner' && c.e.oner <= 0 || F === 'yeni' && !coYeniMi(c) || F.slice(0, 2) === 's:' && d.sec !== F.slice(2)) continue;
+    if (++n > lim) continue;                                                /* v2.35: 100 satır birden kurulmaz */
     h += '<div class="crow" data-c="' + c.id + '">' + coLogo(d.id) +
-      '<div class="nm">' + NM(d.n) + '<small>' + NM(SEC[d.sec]) + (c.own ? ' • ' + T('own') + ' ' + pct(Math.round(ownPct(c) * 1000) / 10) : '') +
+      '<div class="nm">' + NM(d.n) + (coYeniMi(c) ? ' <i class="yn">' + T('coYn') + '</i>' : '') + '<small>' + NM(SEC[d.sec]) + (c.own ? ' • ' + T('own') + ' ' + pct(Math.round(ownPct(c) * 1000) / 10) : '') +
       (c.listed ? '' : ' • ' + T('subsV')) + (secWhisper(c) ? ' • ' + (secWhisper(c) > 0 ? '▲' : '▼') : '') + (c.e.dur ? ' • ' + T('bxDurS') : '') + (M.active.some(function (q) { return q.co === c.id; }) ? ' 📜' : '') + '</small></div>' + stockSvg(c.hist, 56, 22) +
       '<div class="pr">' + money2(c.price) + '<small class="' + chgCls(ch) + '">' + fmtPct(ch) + '</small></div></div>';
   }
-  return h + (n ? '' : '<div class="empty">' + T('ofNo') + '</div>');
+  if (n > lim) h += '<button class="dahaB" data-daha="1">' + T('coDaha', { n: n - lim }) + '</button>';
+  return h + (n ? '' : '<div class="empty">' + T('ofNo') + '</div>') + (HKB.dalga.length > M.tz.length - 1 ? '<div class="note">' + T('coHedef', { a: Math.min(CO_TOP, M.co.filter(function (q) { return !cdef(q.id).gir; }).length), b: CO_TOP }) + '</div>' : '');
 }
 /* ---- emir formu ---- */
 function emSifir(id) { if (EM.id !== id) { EM.id = id; EM.yon = 'al'; EM.tip = 'piyasa'; EM.n = 10; EM.p = 0; EM.yz = 5; EM.kor = 0; EM.ka = EM.ks = 0; EM.tek = 1; EM.kzd = 0; } }
@@ -12489,7 +12495,9 @@ function ofFon() {
   return h + coGrid();
 }
 function posHtml(n, a, f) { var pl = (f - a) * n; return '<div class="pos">' + T('ofPos', { n: fmtN(n), a: money2(a) }) + (a ? ' <b class="' + (pl >= 0 ? 'up' : 'dn') + '">' + (pl < 0 ? '−' : '+') + money(Math.abs(Math.round(pl))) + ' (' + fmtPct((f / a - 1) * 100) + ')</b>' : '') + '</div>'; }
-function coGrid() { return '<div class="lgrow"><button data-sel="' + FON_ID + '" class="' + (ofSel === FON_ID ? 'on' : '') + (fonPoz().n ? ' own' : '') + '" aria-label="' + escH(NM(FON.n)) + '">' + coLogo(FON_ID) + '</button>' + M.co.map(function (c) { var n = escH(NM(cdef(c.id).n)); return '<button data-sel="' + c.id + '" class="' + (c.id === ofSel ? 'on' : '') + (c.own ? ' own' : '') + (c.pub ? '' : ' off') + '" title="' + n + '" aria-label="' + n + '">' + coLogo(c.id) + '</button>'; }).join('') + '</div>'; }
+/* v2.35: şirket çoğalınca alttaki amblemler: hisselerin, aynı sektör ve yeni gelenler */
+function coYakin() { if (M.co.length < 40) return M.co; var s = (cdef(ofSel) || {}).sec; return M.co.filter(function (c) { return c.own || c.id === ofSel || cdef(c.id).sec === s || !s && c.rel > 0 || coYeniMi(c); }).slice(0, 35); }
+function coGrid() { return '<div class="lgrow"><button data-sel="' + FON_ID + '" class="' + (ofSel === FON_ID ? 'on' : '') + (fonPoz().n ? ' own' : '') + '" aria-label="' + escH(NM(FON.n)) + '">' + coLogo(FON_ID) + '</button>' + coYakin().map(function (c) { var n = escH(NM(cdef(c.id).n)); return '<button data-sel="' + c.id + '" class="' + (c.id === ofSel ? 'on' : '') + (c.own ? ' own' : '') + (c.pub ? '' : ' off') + '" title="' + n + '" aria-label="' + n + '">' + coLogo(c.id) + '</button>'; }).join('') + '</div>'; }
 function ofCo() {
   mktAc(); if (!ofSel) ofSel = M.co[0].id; if (ofSel === FON_ID) return ofFon();
   var h = '', i, c = cst(ofSel), d = cdef(ofSel), R = REP[ofSel], ch = chgPct(c), H = c.hist, mx = Math.max.apply(null, H), mn = Math.min.apply(null, H), avg0 = c.own && c.inv ? c.inv / c.own : 0, ix = M.co.indexOf(c), nC = M.co.length, wh = secWhisper(c), gI, arz = M.b.d.arz;
@@ -12536,13 +12544,31 @@ function sayi1(v) { var x = (Math.round(v * 10) / 10).toFixed(1); return lang ==
    v2.33 — GİRİŞİMLER: hesap borsa/girisim.js'te, kasabalıların fikirleri borsa/sirketler.js'te. HOLDİNG sekmesinde görünür.
    Tutan girişim borsaya katılır; eldeki pay hisseye döner.
    ========================================================= */
+var PERK_N2 = { ctrtime: { tr: 'Kontrat süresi', en: 'Contract time' }, ctrcap: { tr: 'Kontrat kapasitesi', en: 'Contract capacity' }, ctrslot: { tr: 'Kontrat yeri', en: 'Contract slots' }, netstock: { tr: 'Ağ stoku', en: 'Net stock' }, speed: { tr: 'Yürüme hızı', en: 'Walking speed' }, carry: { tr: 'Taşıma', en: 'Carrying' } };
+function perkYap(q) { var N = PERK_N[q[0]] || PERK_N2[q[0]] || { tr: q[0], en: q[0] }, y = q[1] < 1, v = y ? Math.round(q[1] * 100) : q[1], ek = q[0] === 'upcost' ? '-' : '+'; return { k: q[0], v: q[1], t: { tr: N.tr + ' ' + ek + (y ? '%' + v : v), en: N.en + ' ' + ek + v + (y ? '%' : '') } }; }
 function girDef(g) {                                  /* girişimin şirket tanımı: borsaya girince diğer şirketlerle aynı ekranları kullanır */
-  function pk(q) { var N = PERK_N[q[0]] || { tr: { ctrtime: 'Kontrat süresi', ctrcap: 'Kontrat kapasitesi' }[q[0]] || q[0], en: { ctrtime: 'Contract time', ctrcap: 'Contract capacity' }[q[0]] || q[0] }, y = q[1] < 1, v = y ? Math.round(q[1] * 100) : q[1], ek = q[0] === 'upcost' ? '-' : '+'; return { k: q[0], v: q[1], t: { tr: N.tr + ' ' + ek + (y ? '%' + v : v), en: N.en + ' ' + ek + v + (y ? '%' : '') } }; }
   var lg = '..........', i, e; for (i = 0; i < 8; i++) lg += '.' + g.m.slice(i * 8, i * 8 + 8) + '.'; lg += '..........';
   e = ['r', g.col, '#fffaf0', '#ffd24a', g.m]; CO_LOGO[g.id] = lg; CO_INFO[g.id] = { y: 2026, f: '', h: { tr: 'Arka sokak', en: 'Back street' }, n: 9, s: g.k, t: g.t, br: [{ get n() { return NM(g.n); }, p: g.k, e: e, t: g.t }] }; CO_INFO[g.id].br[1] = CO_INFO[g.id].br[0];
-  return { id: g.id, gir: 1, n: g.n, sec: g.sek, risk: 78, price: 20, fl: 0.4, div: 0.05, col: g.col, p5: pk(g.p5), p15: pk(g.p15), ctrl: g.n };
+  return { id: g.id, gir: 1, n: g.n, sec: g.sek, risk: 78, price: 20, fl: 0.4, div: 0.05, col: g.col, p5: perkYap(g.p5), p15: perkYap(g.p15), ctrl: g.n };
 }
 HKB.gir.forEach(function (g) { _cd[g.id] = girDef(g); });
+/* =====================================================================
+   v2.35 — TEZGÂH AÇTIKÇA BÜYÜYEN BORSA: 30 şirketle başlar, ilk kez açılan her tezgâh bir dalga getirir (48, 65, 82, 100).
+   Veri borsa/sirketler2.js'te. Tezgâh sonradan kapatılsa da gelen şirket gitmez (M.tz: hiç açılmış tezgâhlar).
+   ===================================================================== */
+HKB.dalga.forEach(function (L) { L.forEach(function (c) { c.p5 = perkYap(c.p5); c.p15 = perkYap(c.p15); _cd[c.id] = c; }); });
+var CO_TOP = COMPANIES.length + HKB.dalga.reduce(function (a, L) { return a + L.length; }, 0), _dalM = null, _dalN = 0;
+function coEkle(m, id) {
+  var d = _cd[id], c = { id: id, own: 0, inv: 0, price: 0, prev: 0, free: 0, tot: 0, health: 58 + (100 - d.risk) * 0.12, growth: 50, risk: d.risk, sent: 0, rel: 0, div: 0, status: 'ok', board: 0, listed: true, resc: 0, divBonus: 0, ser: 0, tes: 0, kac: 0, yeni: 0 };
+  coBind(c, m.b); m.co.push(c); return c;
+}
+function coDalga(sessiz) {
+  var i, n = 0, k; for (i = 0; i < counters.length; i++) if (counters[i].open && M.tz.indexOf(counters[i].key) < 0) M.tz.push(counters[i].key);
+  if (_dalM === M && _dalN === M.tz.length) return; _dalM = M; _dalN = M.tz.length;
+  for (k = 0; k < Math.min(HKB.dalga.length, M.tz.length - 1); k++) HKB.dalga[k].forEach(function (d) { if (M.b.sirket(d.id)) return; M.b.sirketEkle(bxTan(d)); coEkle(M, d.id).yeni = sessiz ? 0 : M.day; n++; });
+  if (n && !sessiz) { notify(T('coYeni', { n: n }), 'mid'); save(); }
+}
+function coYeniMi(c) { return c.yeni > 0 && M.day - c.yeni < 3; }
 function girFikir(id) { for (var i = 0; i < HKB.gir.length; i++) if (HKB.gir[i].id === id) return HKB.gir[i]; return null; }
 function girKur(id) { for (var i = 0; i < HKB.kurucu.length; i++) if (HKB.kurucu[i].id === id) return HKB.kurucu[i]; return HKB.kurucu[0]; }
 function girRep(id, kur) { var k = girKur(kur), g = girFikir(id); REP[id] = { n: k.n, r: { tr: 'Kurucu', en: 'Founder' }, o: k.o, s: g.t }; CO_INFO[id].f = k.n; }
@@ -12624,7 +12650,7 @@ Object.assign(STR.tr, {
   grT: 'GİRİŞİMLER', grBek: 'Yeni bir fikir yolda. Kasabada herkesin bir planı var.', grBek0: 'Kasabalılar fikirlerini buraya getirir. Küçükken ortak olduğun iş tutarsa borsaya girer, çoğu ise batar.', grUsta: 'Ustalık', grIlgi: 'İlgi', grSon: '{n} gün bekler', grKasa: 'Kasası', grMas: 'Günlük masraf', grGel: 'Günlük gelir', grKar: 'kendini çeviriyor', grKal: '{n} gün yeter',
   grGir: 'ORTAK OL: {v}, pay {p}', grPaz: 'DAHA ÇOK PAY İSTE', grGec: 'GEÇ', grCok: 'En çok {n} girişime ortak olabilirsin.', grOk: '{k} çok sevindi, işe koyuldu.', grPay: 'Payın', grDeg: 'Payının değeri', grKoy: 'koyduğun {v}', grGuv: 'Güven', grAs: '{n}. aşama',
   grTur: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı da var, {n} gün içinde kapanır.', grTurY: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı yok, {n} gün içinde karar ver.', grKoyB: '{v} KOY, payın {p}', grSul: 'Koymazsan payın {a} yerine {b} olur.', grBatar: 'Koymazsan kasası boşalınca batar.', grKoydu: 'Paranı koydun.', go_urun: 'Ürünü düzelt', go_reklam: 'Reklam yap', go_tasarruf: 'Tasarruf et',
-  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
+  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', ofBrT1: 'MARKASI', coYeni: 'Yeni tezgâh sesini duyurdu: borsaya {n} yeni şirket geldi.', coYn: 'YENİ', coDaha: '{n} ŞİRKET DAHA', coHedef: 'Borsada {a} şirket var. Yeni tezgâh açtıkça {b} olur.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
   gxSunum: '{k} yeni bir fikirle geldi: {n}. HOLDİNG sekmesine bak.', gxTur: '{n} yeni para arıyor. Payını korumak için {v} gerekiyor.', gxTurY: '{n} parasız kalmak üzere, senden {v} istiyor.', gxSul: '{n}: yeni ortaklar geldi, payın {a} yerine {b} oldu', gxBat: '{n} battı. Koyduğun {v} geri gelmedi.', gxSat: '{a}, {n} girişimini satın aldı. {k} koymuştun, {v} aldın!', gxArz: '{n} borsaya girdi! Payın {k} hisse oldu, değeri {v}.',
   gh_siparis: 'Büyük sipariş geldi.', gh_unlu: 'Bir ünlü paylaştı, herkes soruyor.', gh_iade: 'İadeler arttı.', gh_ariza: 'Makine bozuldu, tamiri pahalı.', gh_odul: 'Belediyeden destek aldı.', gh_rakip: 'Karşı kıyıda rakip çıktı.', gh_ekip: 'Yeni eleman aldı.', gh_kavga: 'Ortaklar tartıştı.', gh_kira: 'Dükkanın kirası arttı.', gh_usta: 'İşi ucuza getirmenin yolunu buldu.',
   em_kural: 'Otomatik', krAl: 'olunca al ({p})', krSat: 'olunca sat ({p})', krTek: 'Baştan başla', krTekD: 'satınca aynı fiyattan yeniden alır', krZd: 'Zararı durdur', krZdD: '{f} olursa satar ve kural biter', krNo: 'Satış fiyatı alış fiyatından yüksek olmalı.', krOk: 'Kural çalışmaya başladı.', krKoy: 'KURALI BAŞLAT: {n} HİSSE', krN: 'Fiyatlara gelince kendi alır, kendi satar. Kasanda para olmalı.', krT: 'OTOMATİK AL SAT', krSatir: '{a} olunca {n} al, {b} olunca sat', krEl: 'elinde {n}, satışı bekliyor', krBek: 'alışı bekliyor', krTur: '{n} tur', krDur: 'Duraklat', krAc: 'Sürdür', krBilA: '{n}: kural {k} hisse aldı', krBilS: '{n}: kural sattı, {v}', krBilZ: '{n}: kural zararı durdurdu',
@@ -12634,7 +12660,7 @@ Object.assign(STR.en, {
   grT: 'START-UPS', grBek: 'A new idea is on its way. Everyone in town has a plan.', grBek0: 'Townsfolk bring their ideas here. If one you backed early takes off it joins the market, but most go under.', grUsta: 'Skill', grIlgi: 'Interest', grSon: 'waits {n} days', grKasa: 'Its cash', grMas: 'Daily costs', grGel: 'Daily income', grKar: 'pays its way', grKal: 'lasts {n} days',
   grGir: 'INVEST {v} FOR {p}', grPaz: 'ASK FOR MORE', grGec: 'PASS', grCok: 'You can back {n} start-ups at most.', grOk: '{k} is delighted and gets to work.', grPay: 'Your stake', grDeg: 'Stake value', grKoy: 'you put in {v}', grGuv: 'Trust', grAs: 'stage {n}',
   grTur: 'Cash is running out and they seek {v}. Other investors are in; it closes in {n} days.', grTurY: 'Cash is running out and they seek {v}. No other investors; decide within {n} days.', grKoyB: 'PUT IN {v}, STAKE {p}', grSul: 'If you do not, your stake goes from {a} to {b}.', grBatar: 'If you do not, it goes under when the cash is gone.', grKoydu: 'Your money is in.', go_urun: 'Fix product', go_reklam: 'Advertise', go_tasarruf: 'Save money',
-  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
+  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', ofBrT1: 'ITS BRAND', coYeni: 'Word of your new stall spread: {n} new companies joined the exchange.', coYn: 'NEW', coDaha: '{n} MORE COMPANIES', coHedef: 'The exchange has {a} companies. Open more stalls and it grows to {b}.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
   gxSunum: '{k} came with a new idea: {n}. See the HOLDING tab.', gxTur: '{n} is raising money. Keeping your stake takes {v}.', gxTurY: '{n} is almost out of cash and asks you for {v}.', gxSul: '{n}: new partners joined, your stake went from {a} to {b}', gxBat: '{n} went under. The {v} you put in is gone.', gxSat: '{a} bought {n}. You put in {k} and got {v}!', gxArz: '{n} joined the market! Your stake became {k} shares worth {v}.',
   gh_siparis: 'A big order came in.', gh_unlu: 'A star posted about it and everyone is asking.', gh_iade: 'Returns went up.', gh_ariza: 'A machine broke and the repair is dear.', gh_odul: 'It won a town grant.', gh_rakip: 'A rival opened across the bay.', gh_ekip: 'It hired someone new.', gh_kavga: 'The partners argued.', gh_kira: 'The shop rent went up.', gh_usta: 'It found a cheaper way to work.',
   em_kural: 'Automatic', krAl: 'buy at ({p})', krSat: 'sell at ({p})', krTek: 'Start over', krTekD: 'after selling it buys again at the same price', krZd: 'Stop the loss', krZdD: 'sells at {f} and the rule ends', krNo: 'The sell price must be above the buy price.', krOk: 'The rule is running.', krKoy: 'START RULE: {n} SHARES', krN: 'Buys and sells by itself at these prices. Keep cash at hand.', krT: 'AUTOMATIC TRADES', krSatir: 'buy {n} at {a}, sell at {b}', krEl: 'holds {n}, waiting to sell', krBek: 'waiting to buy', krTur: '{n} rounds', krDur: 'Pause', krAc: 'Resume', krBilA: '{n}: the rule bought {k} shares', krBilS: '{n}: the rule sold, {v}', krBilZ: '{n}: the rule stopped the loss',
@@ -12788,7 +12814,8 @@ function renderOffice() {
       renderOffice();
     };
   });
-  Array.prototype.forEach.call(body.querySelectorAll('[data-f]'), function (b) { b.onclick = function () { sfx.tap(); OFF[ofTab] = b.dataset.f; renderOffice(); }; });
+  Array.prototype.forEach.call(body.querySelectorAll('[data-f]'), function (b) { b.onclick = function () { sfx.tap(); ofMax = 20; OFF[ofTab] = b.dataset.f; renderOffice(); }; });
+  Array.prototype.forEach.call(body.querySelectorAll('[data-daha]'), function (b) { b.onclick = function () { sfx.tap(); ofMax += 20; renderOffice(); }; });
   Array.prototype.forEach.call(body.querySelectorAll('[data-go]'), function (b) { b.onclick = function () { sfx.tap(); setOfTab(b.dataset.go); }; });
   Array.prototype.forEach.call(body.querySelectorAll('[data-sel]'), function (b) {
     b.onclick = function () { ofSel = b.dataset.sel; renderOffice(); };
@@ -25093,7 +25120,7 @@ window.BT = {
   specOutfit: function (id, face) { return specOutfit(specById(id), face || 1); },
   specState: function () { return { spec: day.spec, sp: day.sp, sp3: day.sp3, normals: day.normals, active: customers.filter(function (c) { return c.spec; }).map(function (c) { return c.spec + ':' + c.state; }) }; },
   autoState: function () { return { min: S.autoMin, t: Math.round(saveT), left: Math.round(autoLeft()) }; }, fastForwardAutosave: function (sec) { saveT += sec; },
-  yardFolk: function () { return yardFolk; }, roadFlow: function () { return roadFlow(); }, ui: { openSettings: openSettings, openPauseMenu: openPauseMenu, openStallScreen: openStallScreen, openHal: openHal, openOffice: openOffice, openChapter: openChapter, fbShow: fbShow, fbClose: fbClose, showChapterCard: showChapterCard, closeSettings: function () { el.settingsScreen.classList.add('hidden'); syncPause(); } }, mkt: { corpAction: function (c, k) { corpAction(c, k); }, ownPct: function (c) { return ownPct(c); }, shares: function (c) { return shares(c); }, migrate: function (d) { return migrateMarket(d); }, newMarket: function () { return newMarket(); }, tick: function (n) { mktTick(n); }, net: function () { return NET; }, netTick: function (dt) { netTick(dt); }, netLoad: function (x) { netLoad(x); }, netReq: function () { return netReq(); }, netUnit: function (q, t, k) { return netUnit(q, t, k); }, netMul: function (t) { return netMul(t); }, netBuy: function (a, b) { return netBuy(a, b); }, netUI: NETUI, off: OFF, fac: function (c) { return M.b.neden(c.id); }, emir: bxEmir, form: EM }, T: function (k) { return T(k); }, rushNow: function () { return rushNow(); }, mgrAct: function () { return mgrAct; }, showChapterCard: function () { showChapterCard(); }, chapterGroups: function () { return chapterGroups(); }, ACH_IDS: function () { return (typeof ACH !== 'undefined' ? ACH : []).map(function (q) { return q.id; }); },
+  yardFolk: function () { return yardFolk; }, roadFlow: function () { return roadFlow(); }, ui: { openSettings: openSettings, openPauseMenu: openPauseMenu, openStallScreen: openStallScreen, openHal: openHal, openOffice: openOffice, openChapter: openChapter, fbShow: fbShow, fbClose: fbClose, showChapterCard: showChapterCard, closeSettings: function () { el.settingsScreen.classList.add('hidden'); syncPause(); } }, mkt: { dalga: function (s) { coDalga(s); }, top: CO_TOP, veri: HKB, corpAction: function (c, k) { corpAction(c, k); }, ownPct: function (c) { return ownPct(c); }, shares: function (c) { return shares(c); }, migrate: function (d) { return migrateMarket(d); }, newMarket: function () { return newMarket(); }, tick: function (n) { mktTick(n); }, net: function () { return NET; }, netTick: function (dt) { netTick(dt); }, netLoad: function (x) { netLoad(x); }, netReq: function () { return netReq(); }, netUnit: function (q, t, k) { return netUnit(q, t, k); }, netMul: function (t) { return netMul(t); }, netBuy: function (a, b) { return netBuy(a, b); }, netUI: NETUI, off: OFF, fac: function (c) { return M.b.neden(c.id); }, emir: bxEmir, form: EM }, T: function (k) { return T(k); }, rushNow: function () { return rushNow(); }, mgrAct: function () { return mgrAct; }, showChapterCard: function () { showChapterCard(); }, chapterGroups: function () { return chapterGroups(); }, ACH_IDS: function () { return (typeof ACH !== 'undefined' ? ACH : []).map(function (q) { return q.id; }); },
   cue: { play: function (id) { cuePlay(id); }, stop: function () { cueStop(0.3); }, on: function () { return CUE.on; }, held: function () { return !!music.held; }, pos: function () { return { si: music.si, li: music.li, bar: music.bar }; } },
   HFX: HFX,
   tax: { q: function () { return taxQ(); }, st: function () { return TAX; }, start: function () { taxStart(); }, lines: TAX_LINES, mgrLines: TAX_MGR_LINES, collect: function () { taxCollect(); }, mgrAct: function () { return mgrAct; }, debtLines: TAX_DEBT_LINES, fleeLines: TAX_FLEE_LINES, workLines: TAX_WORK_LINES, over: function () { return overOn; }, need: function () { return taxNeedSoon(); } },

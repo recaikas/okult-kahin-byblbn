@@ -4,7 +4,7 @@
    Karartmasız (hata ayıklama):  node scripts/build-www.js --no-karart   ya da   HK_KARART=0 npm run build */
 const fs = require('fs'), path = require('path');
 const SRC = path.resolve(__dirname, '..', '..'), OUT = path.resolve(__dirname, '..', 'www');
-const FILES = ['index.html', 'native.js', 'config.js', 'specials.js', 'story.js', 'game.js', 'privacy.html', 'about.html', 'terms.html', 'support.html', 'icon.png', 'borsa/motor.js', 'borsa/girisim.js', 'borsa/sirketler.js'];
+const FILES = ['index.html', 'native.js', 'config.js', 'specials.js', 'story.js', 'game.js', 'privacy.html', 'about.html', 'terms.html', 'support.html', 'icon.png', 'borsa/motor.js', 'borsa/girisim.js', 'borsa/sirketler.js', 'borsa/sirketler2.js'];
 const obfuscate = !process.argv.includes('--no-karart') && process.env.HK_KARART !== '0';
 const { build, printReport } = require(path.join(SRC, 'build-site.js'));
 build({ src: SRC, out: OUT, files: FILES, dirs: ['fonts', 'licenses', 'art' /* v2.13: ince piksel çizimleri */], obfuscate, optional: true }).then(r => {
