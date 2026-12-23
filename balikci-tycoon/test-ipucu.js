@@ -28,7 +28,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   await p.click('.dtab[data-t="build"]'); await sleep(250);
   ok(/YAPI/.test((await H()).title), 'YAPI ipucu yok'); await got();
   await p.evaluate(() => { const b = [...document.querySelectorAll('#dpSub *')].find(x => x.dataset && x.dataset.s === 'decor'); if (b) b.click(); }); await sleep(250);
-  ok(/DEKOR/.test((await H()).title), 'Dekor alt sekmesi ipucu yok ' + (await H()).title); await got();
+  ok(/YOL/.test((await H()).title), 'Yol alt sekmesi ipucu yok ' + (await H()).title); await got();
   await p.click('#dpClose'); await sleep(150);
   await p.click('#menuBtn'); await sleep(300);
   ok(/LİMAN/.test((await H()).title), 'LİMAN sekmesi ipucu yok'); await got();

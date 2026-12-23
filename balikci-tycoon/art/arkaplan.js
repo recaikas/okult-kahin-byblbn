@@ -867,6 +867,18 @@ function buildRoad(e) {
   var holes = [];
   for (var hi = 0; hi < 19; hi++) { var r2 = (hi * 7.31) % 1; holes.push([10.6 + r2 * 3.6, 1 + hi * 1.6, hi % 3 === 0]); }
   var PUD = C('#8fb6be'), PUDL = C('#c8e2e8'), HOLE = C('#8a7250'), HOLER = C('#ad9264');
+  /* v2.37: 4 mozaik yol, 5 sahil bulvarı */
+  var CN = ['#2f6fa8', '#f1e8d2', '#c8553a', '#d9a53a', '#3d8a86'].map(C), GR = C('#a89f8c'), SL = ['#e2dac6', '#d9d0ba', '#eae3d1', '#d3c9b2'].map(C), SLJ = C('#bdb39b'), WV = [C('#8fb4c4'), C('#adc8d0')];
+  function mozaik(x, y, g) {
+    var m = x - (RX0 + RX1) / 2, a = abs(m), t, d, kx, ky, tx;
+    if (a > 1.02) return 0; if (a > 0.94) return CN[0]; if (a > 0.86) return g > 0.5 ? CN[1] : lt(CN[1], 0.2);
+    t = mod(y, 2.4) - 1.2; d = Math.sqrt(m * m + t * t); kx = floor(x / 0.09); ky = floor(y / 0.09); tx = hash(kx, ky);
+    if (mod(x, 0.09) < 0.02 || mod(y, 0.09) < 0.02) return GR;
+    if (d < 0.14) return CN[3]; if (d < 0.3) return CN[2]; if (d < 0.42) return CN[1];
+    if (d < 0.74) { var an = mod(Math.atan2(t, m) / (Math.PI / 4), 1); return abs(an - 0.5) < 0.5 - (d - 0.42) * 1.4 ? CN[0] : CN[1]; }
+    if (d < 0.82) return CN[3];
+    return tx > 0.8 ? CN[4] : tx > 0.12 ? CN[1] : CN[0];
+  }
   eachXY(r, 0, function (x, y, fx, fy) {
     if (y < RY0 || y >= RY1) return null;
     /* bordür dış yüzü (yalnız taş yolda): doğu kenarının dışı görünür */
@@ -902,6 +914,14 @@ function buildRoad(e) {
       if (x > RX1 - 0.2 && x < RX1 - 0.16) return CURBL;
       return g > 0.94 ? dk(CURB, 0.06) : CURB;
     }
+    if (e === 5) {                                                  /* bulvar: açık döşeme, ortada lacivert dalgalar */
+      var mx = x - (RX0 + RX1) / 2, wq = mod(mx + Math.sin(y * 1.7) * 0.26 + 0.13, 0.9), am = abs(mx);
+      if (am < 1.3 && wq < 0.26) return g > 0.93 ? lt(WV[0], 0.12) : wq < 0.05 || wq > 0.21 ? WV[1] : WV[0];
+      if (am > 1.6 && am < 1.66) return C('#5f93ae');
+      var sx = mod(x - RX0, 0.6), sy2 = mod(y, 0.6); if (sx < 0.03 || sy2 < 0.03) return SLJ;
+      var sc = SL[floor(hash(floor((x - RX0) / 0.6), floor(y / 0.6)) * SL.length)]; return g > 0.95 ? dk(sc, 0.06) : sx < 0.08 || sy2 < 0.08 ? lt(sc, 0.15) : sc;
+    }
+    if (e === 4) { var mz = mozaik(x, y, g); if (mz) return mz; }
     /* arnavut kaldırımı: sıralar y boyunca, şaşırtmalı */
     var rj = floor(y / 0.32), ox = (rj & 1) * 0.21, gx = x - RX0 - 0.2 + ox, ci = floor(gx / 0.42), lx = gx - ci * 0.42, ly = y - rj * 0.32;
     var m1 = min(lx, 0.42 - lx), m2 = min(ly, 0.32 - ly);
@@ -921,7 +941,7 @@ function buildRoad(e) {
   return r.sprite();
 }
 HKA.drawRoad = function () {
-  var H = G(), K = H.K, e = H.envStage(); e = e > 3 ? 3 : e < 0 ? 0 : e;
+  var H = G(), K = H.K, e = H.envStage(); e = e > 5 ? 5 : e < 0 ? 0 : e;
   var s = need('road' + e + 'k' + K, buildRoad.bind(null, e));
   if (!s) return false;
   put(s, s.ox, s.oy);

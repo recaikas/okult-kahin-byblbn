@@ -103,7 +103,7 @@ const fail = [], R = {}; const ok = (c, m) => { if (!c) fail.push(m); };
     HKG.v('guardPlace')(); const g2 = HKG.v('GUARD');
     o.old = { got: d.got, x: d.x, y: d.y, gx: g2.x, gy: g2.y, cat: BT.decorById('kedievi0').got };
     const ch = HKG.v('chapterGroups')().find(q => q.ic === '🌺'); o.chN = ch.n;
-    o.shopN = BT.decor.filter(q => !q.gift && q.buy !== false && q.id !== 'gozcu').length;
+    o.shopN = BT.yol.L.filter(q => q.st <= 3).length;
     return o;
   });
   ok(R.save.idx === R.save.n - 1 && R.save.flag === 1, 'kulübe DECOR sonunda değil / kayıtta yok ' + JSON.stringify(R.save));

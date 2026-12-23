@@ -42,7 +42,7 @@ Hamsi Koyu: Balıkçı Tycoon
 Balığı tut, kes, sat! Küçük iskeleni büyük bir limana çeviren piksel tycoon.
 ```
 
-### Tam açıklama / Full description  (2467 / 4000)
+### Tam açıklama / Full description  (2526 / 4000)
 
 ```
 Hamsi Koyu, Karadeniz kıyısında küçücük bir iskeleyle başlayan sıcak, piksel sanatlı bir balıkçı tycoon oyunu. Ağını at, balığını kes, tezgâhını aç ve koyunu adım adım büyük bir limana çevir.
@@ -62,7 +62,8 @@ KOYDA SENİ NELER BEKLİYOR
 • Ekip: her çalışanın huyu, enerjisi, keyfi ve tecrübesi var. Çay molası ver, zam yap, doğru kişiyi doğru işe koy.
 • Depo ve depo ekibi: hamal, sevkiyatçı ve hal hamalı el arabalarıyla malı taşır. Lojistik ağıyla 6 kasabaya kamyonet gönder.
 • Ticaret Ofisi: 30 şirketle açılan borsa, sen tezgâh açtıkça 100 şirkete büyür. Emir defteri, halka arz, endeks fonu, girişim yatırımı ve şirket antlaşmaları.
-• Süsler: her birinin kendi faydası var, 5 seviyeye kadar yükselir ve yükseldikçe güzelleşir. İlan Bürosu, reklam panoları ve yol çiçeklikleri de cabası.
+• Kendi yolun: çakıldan sahil bulvarına 5 aşamada büyür. Çiçek, lamba, kemer, çeşme derken 17 eklentinin çeşidini sen seçersin; her birinin ayrı faydası var.
+• İlan Bürosu: reklam ver, panoların yola renk katsın.
 • Mevsimler, Günün İşleri, pazar günleri, fırtınalar, gün batımı, akşam ışıkları ve pazar akşamı havai fişek.
 • Müşteri Defteri, Yolcu Defteri ve Nadir Balık Defteri: koya gelen herkesi ve her şeyi topla.
 • Dipteki Söz: oyunun içinde yaşanan 12 günlük bir Anadolu efsanesi.
@@ -79,10 +80,10 @@ ADİL OYUN
 Hamsi Koyu bağımsız bir geliştirici tarafından sevgiyle yapıldı. Görüşlerini oyunun içindeki görüş formundan gönderebilirsin; her biri okunuyor.
 ```
 
-### Sürüm notları / Release notes  (304 / 500)
+### Sürüm notları / Release notes  (317 / 500)
 
 ```
-Koya çok şey geldi: Sahil Lokantası, Sefer Teknesi ve Deniz Haritası, huylu ekip, depo ekibi ve lojistik ağı, 100 şirketlik borsa, seviyeli süsler, mevsimler, gün batımı ve akşam ışıkları, konuşan hamsi rehber, Ahşap görünüş ve 15 müzik parçası. Görüşlerini oyun içindeki görüş formundan gönderebilirsin.
+Koya çok şey geldi: Sahil Lokantası, Sefer Teknesi ve Deniz Haritası, huylu ekip, depo ekibi ve lojistik ağı, 100 şirketlik borsa, 5 aşamalı yol ve eklentileri, mevsimler, gün batımı ve akşam ışıkları, konuşan hamsi rehber, Ahşap görünüş ve 15 müzik parçası. Görüşlerini oyun içindeki görüş formundan gönderebilirsin.
 ```
 
 ## English (en-US / en-GB)
@@ -99,7 +100,7 @@ Hamsi Koyu: Fishing Tycoon
 Catch, fillet, sell! Turn a tiny pier into a grand harbor in this pixel tycoon.
 ```
 
-### Tam açıklama / Full description  (2626 / 4000)
+### Tam açıklama / Full description  (2709 / 4000)
 
 ```
 Hamsi Koyu is a cozy pixel-art fishing tycoon that begins with a tiny pier on the Black Sea coast. Cast your net, fillet your catch, open your stall and grow your cove, step by step, into a grand harbor.
@@ -119,7 +120,8 @@ WHAT AWAITS YOU IN THE COVE
 • Your crew: every worker has a temperament, energy, mood and experience. Give tea breaks, raise wages, put the right person on the right job.
 • Depot and depot crew: porters, dispatchers and hall porters move goods with their handcarts. Send trucks to 6 towns on the supply network.
 • Trade Office: a stock market that opens with 30 companies and grows to 100 as you open stalls. Order book, IPOs, an index fund, startup investments and company deals.
-• Decorations: each one has its own benefit, grows to level 5 and gets prettier on the way. There is also an Ad Bureau, billboards and roadside planters.
+• Your own road: it grows in 5 stages, from gravel to a seaside boulevard. Flowers, lamps, arches, fountains: you pick the look of 17 add-ons, and each has its own benefit.
+• Ad Bureau: run ads and let your billboards brighten the road.
 • Seasons, Today's Jobs, market days, storms, sunsets, evening lights and Sunday fireworks.
 • Customer Book, Traveler Log and Rare Fish Log: collect everyone and everything that comes to the cove.
 • The Promise Below: a 12-day Anatolian legend told inside the game.
@@ -136,9 +138,9 @@ PLAYS FAIR
 Hamsi Koyu is made with love by an independent developer. Send your thoughts with the in-game feedback form; every message is read.
 ```
 
-### Sürüm notları / Release notes  (350 / 500)
+### Sürüm notları / Release notes  (352 / 500)
 
 ```
-A lot has come to the cove: the Seaside Restaurant, the fishing boat and Sea Map, a crew with temperaments, the depot crew and supply network, a 100-company stock market, decorations that level up, seasons, sunsets and evening lights, a talking anchovy guide, the Wooden look and 15 music tracks. Send us your thoughts with the in-game feedback form.
+A lot has come to the cove: the Seaside Restaurant, the fishing boat and Sea Map, a crew with temperaments, the depot crew and supply network, a 100-company stock market, a 5-stage road with add-ons, seasons, sunsets and evening lights, a talking anchovy guide, the Wooden look and 15 music tracks. Send us your thoughts with the in-game feedback form.
 ```
 

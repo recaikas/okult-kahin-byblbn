@@ -86,7 +86,7 @@ var STR = {
     halSub: '{d}. günün fiyatları • Depo {a}/{b}', halRow: 'Depoda {n} • Sat {s} • Al {b}', halSell5: 'SAT 5', halSellAll: 'HEPSİ', halBuy5: 'AL 5',
     halEmpty: 'Henüz ürün yok', halSold: '{n} ürün satıldı: +{v}', halBought: '{n} ürün alındı: {v}', halBoughtPal: '{n} ürün alındı ({v}) — Hal hamalı depoya taşıyor', halBoughtCarry: '{n} ürün alındı ({v}) — depoya teslim edildi', halPalN: 'Palette {n}', halStaffFull: 'En çok 2 Hal hamalı', kFume: 'füme', kFileto: 'fileto', fumeCrate: 'Füme Kasası',
     envUp1: '🌿 Liman canlanıyor: yol çakıl oldu, ağaçlar yeşeriyor', envUp2: '🪨 Yol arnavut kaldırımı oldu, sahil toparlandı',
-    envUp3: '🌺 Liman pırıl pırıl: çiçekler açtı, yola fenerler dikildi',
+    envUp3: '🌺 Liman pırıl pırıl: yol bordürlendi, çiçekler açtı', envUp4: '💠 Yolun ortasında çini mozaik parlıyor', envUp5: '🌊 Sahil bulvarı tamam: koyun en güzel yolu artık senin',
     specComing: 'Özel bir müşteri geliyor...', parComing: 'Tanıdık bir yüz geliyor… ya da öyle sanıyorsun!', daySpec: 'Özel müşteriler',
     custTitle: '📖 MÜŞTERİ DEFTERİ', custSub: 'Koya gelen herkes. Görmediğin kara gölge, adını söylemeyen ?????. Siparişini bitir, adını öğren.', custStory: 'HİKÂYE', custSpec: 'ÖZEL', custTypes: 'TİPLER', custAll: 'MÜŞTERİ', custAllSub: '{a} koylu tipi ve {l} yolcu kılığı. Yolcu kartına dokun, hangi ülkelerden geldiğini gör.', perHi: '{h}! Ben {n}', custCn: '{n}/{m} ülke', custHi: '“{h}!” diye selam verdi.', custMore: 'DAHA GÖSTER ({n})', custTap: 'Bir karta dokun.', custNever: 'Henüz koya gelmedi.', custNoName: 'Adını henüz söylemedi. Siparişini tamamla, kendini tanıtsın. Mesleği, konuşmasını bitirince belli olur.', custVisits: 'Kaç kez geldi: {n}', custServed: 'Servis edilen: {n}', custTypeD: 'Sipariş {a}–{b} · sabır {p} sn · fiyat ×{m}', custStoryD: 'Dipteki Söz hikâyesinin bir parçası.', custNewName: '📖 Deftere yazıldı: {n}',
     termsAsk: 'Skor tablosu herkese açıktır. İşletme ve karakter adının görünmesi için Topluluk Kuralları\'nı kabul etmelisin: küfür, nefret, taciz, kişisel bilgi ve reklam yok. Uygunsuz adlar bildirilebilir ve kaldırılır.', termsAccept: 'KABUL EDİYORUM', termsLater: 'ŞİMDİ DEĞİL', termsThanks: 'Teşekkürler! Adın skor tablosunda.', termsChk: 'Topluluk Kuralları\'nı ve Kullanım Koşulları\'nı kabul ediyorum', termsLink: 'Oku', repMenu: 'Bu oyuncu için seçenekler', repTitle: 'Bu ad hakkında', repSub: 'Uygunsuz bir ad mı gördün? Bildir; inceleyip kaldırırız. Gizlersen bu cihazda bir daha görmezsin.', repBtn: '🚩 BİLDİR VE GİZLE', repHide: '🚫 YALNIZ GİZLE', repThanks: 'Bildirdin, teşekkürler. İnceleyeceğiz.', repLimit: 'Bugün çok bildirim gönderdin; satır gizlendi.', repOffline: 'Bildirim gönderilemedi (bağlantı yok); satır bu cihazda gizlendi.', repHidN: '{n} oyuncu gizli · göster', termsBtn: '📜 Topluluk Kuralları', lineIng: '{d} malzemesi (tezgâhta satılmaz, mutfağa gider)', mxCreditF: 'veresiye', mxCredit: 'Muhtar veresiye aldı: yarın sabah {v} ödeyecek', mxCreditPay: 'Muhtar borcunu ödedi: +{v}', mxHoron: '🎻 Horon başladı! 15 sn kimse sabırsızlanmıyor', mxLive: '🎥 Canlı yayın! 30 sn: her satış itibar, kaçan müşteri kayıp', mxFcast: '⚓ Kaptan: "Yarın {e} var, hazırlıklı ol." Yarın ağlar biraz daha hızlı dolar', mxReviewUp: '📝 Sedef Hanım beğendi: yarın daha çok müşteri gelecek', mxStrict: '🧐 Bay Hesapçı şikâyet etti', mxSouv: '🧳 Mehmet Amca bir hatıra bıraktı: {n}', mxSouvCash: '🧳 Mehmet Amca döviz bıraktı: +{v}', dayInsp: 'Gizli müfettiş', inspGood: 'Temiz rapor (kaçan %{r}): +{v}', inspBad: 'Olumsuz rapor (kaçan %{r}): −{v} ceza', helpGot: 'ANLADIM', helpReset: '💡 Sekme ipuçlarını yeniden göster', helpResetD: 'İpuçları sıfırlandı: her sekme ilk açılışta yeniden anlatılacak',
@@ -102,7 +102,7 @@ var STR = {
     chGoal: 'Amacın: üç tezgâhı da sonuna kadar büyütmek. Bölgeleri aç ve yükselt, alınabilecek her şeyi al, her bölgeye bir müdür koy. Sayaç dolunca Bölüm 1 biter.',
     chAuto: 'Tam otomasyon (her bölge + Sahil Lokantası personelde)', chSceneBand: 'Liman artık kendi kendine işliyor… Ağlar doluyor, tezgâhlar satıyor, lokanta misafir ağırlıyor.', chSceneSkip: 'dokun: devam ▸',
     chAreas: 'Bölgeleri aç (Balık Pazarı, Fümehane, Balıkçı Mutfağı)', chLevels: 'Bölge seviyeleri', chPads: 'Yükseltmeler (sepet, ayakkabı, fiyat)', chSlots: 'Yapı noktaları',
-    chDecor: 'Süsler', chEnv: 'Çevre yatırımları', chFume: 'Füme makineleri', chProj: 'Kapalı Pazar', chMeydan: 'Meydan binaları (kulübe, depo, hal)', chMgr: 'Bölge müdürleri',
+    chDecor: 'Yol eklentileri', chEnv: 'Yol aşamaları', chFume: 'Füme makineleri', chProj: 'Kapalı Pazar', chMeydan: 'Meydan binaları (kulübe, depo, hal)', chMgr: 'Bölge müdürleri',
     chEndK: 'BÖLÜM 1 TAMAMLANDI', chEndT: 'BALIKÇI İŞ İNSANI',
     chEndP: '1. Bölümü tamamladınız, elinize sağlık. 2. Bölüm için çalışmalara başladım. Buraya kadar oynadıysanız çok teşekkür ederim; bu bir gönül işi, herhangi bir kâr amacı gütmüyorum. Oyunu geliştirmemde yardımcı olmak için bir değerlendirme bırakabilir, tavsiye verebilirsiniz.',
     chEndFb: '✍ GÖRÜŞ GÖNDER', chEndFin: 'OYUNU BİTİR', chEndGo: '1. BÖLÜMÜ OYNAMAYA DEVAM ET ▶',
@@ -187,7 +187,7 @@ var STR = {
     noMoney: 'Para yetmiyor',
     barArea: 'ALAN', barLevel: 'YÜKSELT', barBuild: 'YAPI', barProj: 'PROJE', barServ: 'BİNA', barStaff: 'PERSONEL', tStaff: 'PERSONEL YÖNETİMİ', emptyStaff: 'Önce bir bölge aç',
     tArea: 'YENİ ALAN AÇ', tLevel: 'YÜKSELTMELER', tBuild: 'YAPI', tProj: 'BÜYÜK PROJE',
-    bsub_decor: '🌺 Dekor', bsub_dev: '🔨 Eklentiler', bsub_up: '🏗️ Yükseltme', bsub_meydan: '🏛️ Meydan',
+    bsub_decor: '🌺 Yol', bsub_dev: '🔨 Eklentiler', bsub_up: '🏗️ Yükseltme', bsub_meydan: '🏛️ Meydan',
     emptyDecor: 'Bu bölgelerdeki tüm süsler alındı', emptyUp: 'Açık bölgelerin hepsi en üst seviyede',
     tServ: 'LİMAN HİZMET BİNALARI',
     /* v0.4 — hizmet binaları */
@@ -305,7 +305,7 @@ var STR = {
     halSub: 'Day {d} prices • Depot {a}/{b}', halRow: 'In depot {n} • Sell {s} • Buy {b}', halSell5: 'SELL 5', halSellAll: 'ALL', halBuy5: 'BUY 5',
     halEmpty: 'No goods yet', halSold: '{n} sold: +{v}', halBought: '{n} bought: {v}', halBoughtPal: '{n} bought ({v}) — the market porter is taking them to the depot', halBoughtCarry: '{n} bought ({v}) — delivered to the depot', halPalN: 'On pallet {n}', halStaffFull: 'At most 2 market porters', kFume: 'smoked', kFileto: 'fillet', fumeCrate: 'Smoke Crate',
     envUp1: '🌿 The harbor comes alive: gravel road, trees turning green', envUp2: '🪨 The road is cobbled now, the shore tidied up',
-    envUp3: '🌺 The harbor shines: flowers bloom, lamps line the road',
+    envUp3: '🌺 The harbor shines: curbs laid, flowers bloom', envUp4: '💠 A tile mosaic gleams down the road', envUp5: '🌊 The seaside boulevard is done: the finest road on the coast',
     specComing: 'A special customer is coming...', parComing: 'A familiar face is coming… or so you think!', daySpec: 'Special customers',
     custTitle: '📖 CUSTOMER BOOK', custSub: 'Everyone who visits the cove. Unseen are shadows; those who haven\'t told their name are ?????. Finish their order to learn it.', custStory: 'STORY', custSpec: 'SPECIAL', custTypes: 'TYPES', custAll: 'GUESTS', custAllSub: '{a} local types and {l} traveler outfits. Tap a traveler to see which countries have visited.', perHi: '{h}! I\'m {n}', custCn: '{n}/{m} countries', custHi: 'Greeted you with “{h}!”', custMore: 'SHOW MORE ({n})', custTap: 'Tap a card.', custNever: 'Hasn\'t visited the cove yet.', custNoName: 'Hasn\'t told you their name yet. Complete their order and they\'ll introduce themselves. Their job shows once they finish talking.', custVisits: 'Visits: {n}', custServed: 'Served: {n}', custTypeD: 'Order {a}–{b} · patience {p}s · price ×{m}', custStoryD: 'Part of The Promise Below.', custNewName: '📖 Added to the book: {n}',
     termsAsk: 'The leaderboard is public. To show your business and character names you must accept the Community Rules: no profanity, hate, harassment, personal information or advertising. Inappropriate names can be reported and are removed.', termsAccept: 'I ACCEPT', termsLater: 'NOT NOW', termsThanks: 'Thanks! Your name is on the leaderboard.', termsChk: 'I accept the Community Rules and Terms of Use', termsLink: 'Read', repMenu: 'Options for this player', repTitle: 'About this name', repSub: 'Saw an inappropriate name? Report it and we will review and remove it. Hide it and you will not see it on this device again.', repBtn: '🚩 REPORT AND HIDE', repHide: '🚫 JUST HIDE', repThanks: 'Reported, thank you. We will review it.', repLimit: 'You sent many reports today; the row is hidden.', repOffline: 'Could not send the report (offline); the row is hidden on this device.', repHidN: '{n} players hidden · show', termsBtn: '📜 Community Rules', lineIng: 'ingredient for {d} (not sold at a stall, goes to the kitchen)', mxCreditF: 'on credit', mxCredit: 'The headman bought on credit: he\'ll pay {v} tomorrow morning', mxCreditPay: 'The headman paid his debt: +{v}', mxHoron: '🎻 Horon time! For 15 s nobody gets impatient', mxLive: '🎥 Live broadcast! 30 s: each sale earns reputation, each lost customer costs', mxFcast: '⚓ The captain: "Tomorrow brings {e}, be ready." Nets fill a little faster tomorrow', mxReviewUp: '📝 Critic Sedef liked it: more customers tomorrow', mxStrict: '🧐 Mr. Tally filed a complaint', mxSouv: '🧳 Uncle Mehmet left a keepsake: {n}', mxSouvCash: '🧳 Uncle Mehmet left some foreign cash: +{v}', dayInsp: 'Secret inspector', inspGood: 'Clean report ({r}% lost): +{v}', inspBad: 'Bad report ({r}% lost): −{v} fine', helpGot: 'GOT IT', helpReset: '💡 Show tab tips again', helpResetD: 'Tips reset: each tab will explain itself again on first open',
@@ -321,7 +321,7 @@ var STR = {
     chGoal: 'Your goal: grow all three stalls to the max. Open and upgrade the zones, buy everything on offer and put a manager in every zone. When the counter is full, Chapter 1 ends.',
     chAuto: 'Full automation (every zone + Seaside Restaurant run by staff)', chSceneBand: 'The harbor now runs itself… Nets fill, stalls sell, the restaurant welcomes its guests.', chSceneSkip: 'tap: continue ▸',
     chAreas: 'Open the zones (Fish Market, Smokehouse, Fishermen\'s Kitchen)', chLevels: 'Zone levels', chPads: 'Upgrades (basket, boots, price)', chSlots: 'Build spots',
-    chDecor: 'Decorations', chEnv: 'Surroundings', chFume: 'Smoker boxes', chProj: 'Covered Market', chMeydan: 'Square buildings (hut, depot, hall)', chMgr: 'Zone managers',
+    chDecor: 'Road add-ons', chEnv: 'Road stages', chFume: 'Smoker boxes', chProj: 'Covered Market', chMeydan: 'Square buildings (hut, depot, hall)', chMgr: 'Zone managers',
     chEndK: 'CHAPTER 1 COMPLETE', chEndT: 'HARBOR MOGUL',
     chEndP: 'You have completed Chapter 1 — well done! I have started working on Chapter 2. If you played this far, thank you so much; this is a labour of love, not for profit. You can help me improve the game by leaving a review and your suggestions.',
     chEndFb: '✍ SEND FEEDBACK', chEndFin: 'FINISH THE GAME', chEndGo: 'KEEP PLAYING CHAPTER 1 ▶',
@@ -400,7 +400,7 @@ var STR = {
     noMoney: 'Not enough cash',
     barArea: 'AREA', barLevel: 'UPGRADE', barBuild: 'BUILD', barProj: 'PROJECT', barServ: 'SERVICE', barStaff: 'STAFF', tStaff: 'STAFF MANAGEMENT', emptyStaff: 'Open a zone first',
     tArea: 'UNLOCK NEW AREA', tLevel: 'UPGRADES', tBuild: 'BUILD', tProj: 'BIG PROJECT',
-    bsub_decor: '🌺 Decor', bsub_dev: '🔨 Add-ons', bsub_up: '🏗️ Upgrade', bsub_meydan: '🏛️ Square',
+    bsub_decor: '🌺 Road', bsub_dev: '🔨 Add-ons', bsub_up: '🏗️ Upgrade', bsub_meydan: '🏛️ Square',
     emptyDecor: 'All decor in open areas is owned', emptyUp: 'All open areas are max level',
     tServ: 'HARBOR SERVICE BUILDINGS',
     servBuilt: '{n} built', servUp: '{n} → Lv.{l}', servMoved: '{n} relocated',
@@ -2045,12 +2045,12 @@ var REP_LEVELS = [
   { need: 150, t: { tr: 'Tezgâh Ustası', en: 'Stall Master' },
     un: [{ tr: 'Ticaret Ofisi', en: 'Trade Office' }, { tr: 'Buz Makinesi', en: 'Ice Machine' }] },
   { need: 350, t: { tr: 'Pazar Ustası', en: 'Market Master' },
-    un: [{ tr: 'Balıkçı Mutfağı bölgesi', en: "Fishermen's Kitchen area" }, { tr: 'VIP müşteriler', en: 'VIP customers' }, { tr: 'Ağ Vinci', en: 'Net Crane' }, { tr: 'Osmanlı Çeşmesi', en: 'Ottoman Fountain' }, { tr: 'Arnavut Kaldırımı (satın alınır)', en: 'Cobblestone Road (buyable)' }] },
+    un: [{ tr: 'Balıkçı Mutfağı bölgesi', en: "Fishermen's Kitchen area" }, { tr: 'VIP müşteriler', en: 'VIP customers' }, { tr: 'Ağ Vinci', en: 'Net Crane' }, { tr: 'Arnavut Kaldırımı (satın alınır)', en: 'Cobblestone Road (buyable)' }] },
   { need: 700, t: { tr: 'Kaptan', en: 'Captain' },
-    un: [{ tr: 'Holding lisansı', en: 'Holding license' }, { tr: 'Balık Heykeli', en: 'Fish Statue' }] },
-  { need: 1100, t: { tr: 'Reis', en: 'Skipper' }, un: [{ tr: 'Mendirek Feneri', en: 'Breakwater Lighthouse' }] },
-  { need: 1700, t: { tr: 'Liman İşletmecisi', en: 'Harbor Operator' }, un: [{ tr: 'Fenerli Bordür ve Çiçeklik (satın alınır)', en: 'Lamps & Flowerbeds (buyable)' }] },
-  { need: 2800, t: { tr: 'Liman Ağası', en: 'Harbor Lord' }, un: [] },
+    un: [{ tr: 'Holding lisansı', en: 'Holding license' }] },
+  { need: 1100, t: { tr: 'Reis', en: 'Skipper' }, un: [{ tr: 'Bordürlü Yol (satın alınır)', en: 'Curbed Road (buyable)' }] },
+  { need: 1700, t: { tr: 'Liman İşletmecisi', en: 'Harbor Operator' }, un: [{ tr: 'Mozaik Yol (satın alınır)', en: 'Mosaic Road (buyable)' }] },
+  { need: 2800, t: { tr: 'Liman Ağası', en: 'Harbor Lord' }, un: [{ tr: 'Sahil Bulvarı (satın alınır)', en: 'Seaside Boulevard (buyable)' }] },
   { need: 4500, t: { tr: 'Karadeniz Efsanesi', en: 'Black Sea Legend' }, un: [] }
 ];
 function levelForRep(n) { var l = 1; for (var i = 0; i < REP_LEVELS.length; i++) if (n >= REP_LEVELS[i].need) l = i + 1; return l; }
@@ -2281,26 +2281,26 @@ function projStageOf(p) { var st = 0; for (var i = 0; i < project.stages.length;
    (pano, lamba, heykel) y≈4.9–8.1 aralığına konmaz: ekranda Ticaret Ofisi'nin arkasında kalırdı.
    Tekne (denizde) ve fener (mendirekte) yerinde kalır. */
 var ROAD_VX = 14.75;
-var ROAD_LAMP_END = 16;                                               /* v2.23: yol fenerleri 3,5 → 12,5 (güney ucu süs/pano için ferah; eskiden suya taşan 26 ve 30,5 fenerleri kalktı) */
-var ROAD_FL = [3.95, 7.55, 8.45, 12.05, 12.95, 16.55, 17.45, 20.1];   /* çiçeklikler: yol fenerlerinin iki yanı */
+var ROAD_LAMP_END = 18;                                               /* v2.23: yol fenerleri 3,5 → 12,5 (güney ucu süs/pano için ferah; eskiden suya taşan 26 ve 30,5 fenerleri kalktı) */
+var ROAD_FL = [3.05, 3.95, 8.45, 12.05, 12.95, 16.55, 17.45, 21.75];   /* çiçeklikler: yol fenerlerinin iki yanı */
 var ROAD_BB = [10.25, 14.0, 20.9];                                   /* reklam panoları: balıkçı logosu + karalama */
 var FL_COST = 350, FL_GROW = 1.3, FL_FLOW = 0.02, BB_COST = [1400, 2800, 5600], BB_FLOW = 0.08, BB_LV = 3;
 function roadFlow() { return clamp(S.roadFl | 0, 0, ROAD_FL.length) * FL_FLOW + clamp(S.roadBb | 0, 0, ROAD_BB.length) * BB_FLOW + adRoad(); }   /* v2.18-deneme: Dolmuş reklamı yol müşterisini artırır */
 function flCost() { return Math.round(FL_COST * Math.pow(FL_GROW, S.roadFl | 0)); }
 var DECOR = [
-  { id: 'bayrak', z: 0, x: ROAD_VX, y: 24.1, road: 1,  cost: 600,  n: { tr: 'Bayrak Direği', en: 'Flag Pole' },   icon: '🚩', got: false },
-  { id: 'tekne',  z: 0, x: 4.2, y: -1.25, fixed: 1, cost: 1300, n: { tr: 'Balıkçı Teknesi', en: 'Fishing Boat' }, icon: '⛵', got: false },
-  { id: 'bank',   z: 0, x: ROAD_VX, y: 4.9, road: 1,  cost: 400,  n: { tr: 'Bank', en: 'Bench' },                icon: '🪑', got: false },
-  { id: 'simit',  z: 1, x: ROAD_VX, y: 5.9, road: 1,  cost: 900,  n: { tr: 'Simit Arabası', en: 'Simit Cart' },  icon: '🥯', got: false },
-  { id: 'lamba',  z: 1, x: ROAD_VX, y: 18.0, road: 1,  cost: 700,  n: { tr: 'Sokak Lambası', en: 'Street Lamp' }, icon: '💡', got: false },
-  { id: 'cicek',  z: 1, x: ROAD_VX, y: 6.9, road: 1,  cost: 500,  n: { tr: 'Begonvil', en: 'Bougainvillea' },    icon: '🌺', got: false },
-  { id: 'caymasa', z: 2, x: ROAD_VX, y: 11.4, road: 1,  cost: 800, n: { tr: 'Çay Masası', en: 'Tea Table' },      icon: '☕', got: false },
-  { id: 'heykel', z: 2, x: ROAD_VX, y: 22.8, road: 1,  cost: 2600, n: { tr: 'Balık Heykeli', en: 'Fish Statue' }, icon: '🗿', lv: 6, got: false },
+  { id: 'bayrak', z: 0, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 24.1, road: 1,  cost: 600,  n: { tr: 'Bayrak Direği', en: 'Flag Pole' },   icon: '🚩', got: false },
+  { id: 'tekne',  z: 0, rm: 1, gift: 1, buy: false, x: 4.2, y: -1.25, fixed: 1, cost: 1300, n: { tr: 'Balıkçı Teknesi', en: 'Fishing Boat' }, icon: '⛵', got: false },
+  { id: 'bank',   z: 0, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 4.9, road: 1,  cost: 400,  n: { tr: 'Bank', en: 'Bench' },                icon: '🪑', got: false },
+  { id: 'simit',  z: 1, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 5.9, road: 1,  cost: 900,  n: { tr: 'Simit Arabası', en: 'Simit Cart' },  icon: '🥯', got: false },
+  { id: 'lamba',  z: 1, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 18.0, road: 1,  cost: 700,  n: { tr: 'Sokak Lambası', en: 'Street Lamp' }, icon: '💡', got: false },
+  { id: 'cicek',  z: 1, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 6.9, road: 1,  cost: 500,  n: { tr: 'Begonvil', en: 'Bougainvillea' },    icon: '🌺', got: false },
+  { id: 'caymasa', z: 2, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 11.4, road: 1,  cost: 800, n: { tr: 'Çay Masası', en: 'Tea Table' },      icon: '☕', got: false },
+  { id: 'heykel', z: 2, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 22.8, road: 1,  cost: 2600, n: { tr: 'Balık Heykeli', en: 'Fish Statue' }, icon: '🗿', lv: 6, got: false },
   /* v2.0 — Anadolu kıyı kültürü */
-  { id: 'nazar',  z: 0, x: 15.75, y: 5.25, road: 1,  cost: 450,  n: { tr: 'Nazar Boncuğu', en: 'Evil Eye Charm' }, icon: '🧿', got: false },
-  { id: 'cesme',  z: 1, x: ROAD_VX, y: 15.5, road: 1,  cost: 1500, n: { tr: 'Osmanlı Çeşmesi', en: 'Ottoman Fountain' }, icon: '⛲', lv: 5, got: false },
-  { id: 'kilim',  z: 1, x: ROAD_VX, y: 9.1, road: 1,  cost: 800,  n: { tr: 'Kilim Sergisi', en: 'Kilim Display' }, icon: '🧶', got: false },
-  { id: 'fener',  z: 2, x: -4.0, y: 23.6, fixed: 1, cost: 5200, n: { tr: 'Mendirek Feneri', en: 'Breakwater Lighthouse' }, icon: '🗼', lv: 7, got: false },
+  { id: 'nazar',  z: 0, rm: 1, gift: 1, buy: false, x: 15.75, y: 5.25, road: 1,  cost: 450,  n: { tr: 'Nazar Boncuğu', en: 'Evil Eye Charm' }, icon: '🧿', got: false },
+  { id: 'cesme',  z: 1, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 15.5, road: 1,  cost: 1500, n: { tr: 'Osmanlı Çeşmesi', en: 'Ottoman Fountain' }, icon: '⛲', lv: 5, got: false },
+  { id: 'kilim',  z: 1, rm: 1, gift: 1, buy: false, x: ROAD_VX, y: 9.1, road: 1,  cost: 800,  n: { tr: 'Kilim Sergisi', en: 'Kilim Display' }, icon: '🧶', got: false },
+  { id: 'fener',  z: 2, rm: 1, gift: 1, buy: false, x: -4.0, y: 23.6, fixed: 1, cost: 5200, n: { tr: 'Mendirek Feneri', en: 'Breakwater Lighthouse' }, icon: '🗼', lv: 7, got: false },
   /* v2.17 — hediye süsü (lig ödülü için örnek): mağazada satılmaz, giftDecor() ile Süs Sandığı'na gelir. Şimdilik kodda verilmez. */
   { id: 'ligbayrak', z: 0, x: 15.75, y: 6.25, gift: 1, buy: false, cost: 0, n: { tr: 'Lig Bayrağı', en: 'League Banner' }, icon: '🚩', got: false }
 ];
@@ -2312,13 +2312,10 @@ DECOR.forEach(function (d) { d.hx = d.x; d.hy = d.y; d.box = false; });
    Sv.3 ve Sv.5'te görünüşü zenginleşir (art/nesne.js SUS). Genel sabır (+%2 süs başına, decorCount) aynen sürer.
    ===================================================================== */
 var DEC_MAX = 5, DEC_CK = [0, 1.5, 3, 6, 12];                          /* Sv.L → L+1 bedeli: alış fiyatının katı */
-var DEC_BUF = {
-  bayrak: ['rep', 0.04], tekne: ['netrate', 0.01], bank: ['pat', 0.03], simit: ['custval', 0.01], lamba: ['aksam', 0.03], cicek: ['flow', 0.01], caymasa: ['wspeed', 0.01],
-  heykel: ['vip', 0.004], nazar: ['kotu', 0.08], cesme: ['procspeed', 0.01], kilim: ['premium', 0.006], fener: ['sefer', 0.02], gozcu: ['ctrtime', 0.02]
-};
+var DEC_BUF = { gozcu: ['ctrtime', 0.02] };                          /* v2.37: eski süsler kalktı (rm), yerlerini yolun eklentileri aldı (YOL) */
 var _susT = -1, _susC = {};
 function susEff(k) {
-  if (_susT !== gameT) { _susT = gameT; _susC = {}; for (var i = 0; i < DECOR.length; i++) { var d = DECOR[i], q = d.got && !d.box && DEC_BUF[d.id]; if (q) _susC[q[0]] = (_susC[q[0]] || 0) + q[1] * (d.sv || 1); } }
+  if (_susT !== gameT) { _susT = gameT; _susC = {}; for (var i = 0; i < DECOR.length; i++) { var d = DECOR[i], q = d.got && !d.box && DEC_BUF[d.id]; if (q) _susC[q[0]] = (_susC[q[0]] || 0) + q[1] * (d.sv || 1); } YOL.forEach(function (o) { var l = o.b && yolL(o.id); if (l) _susC[o.b[0]] = (_susC[o.b[0]] || 0) + o.b[1] * l; }); }
   return _susC[k] || 0;
 }
 function susTxt(d, sv) { var q = DEC_BUF[d.id]; return q ? T('sus_' + q[0], { v: pct(Math.round(q[1] * sv * 1000) / 10).replace('.', lang === 'tr' ? ',' : '.') }) : T('decorGroup'); }
@@ -2331,6 +2328,98 @@ function susResim(d, sv) {                                             /* mağaz
   return (_susR[k] = q ? '<img class="susI" alt="" src="' + q + '">' : d.icon);
 }
 function decorShop(d) { return !d.gift && d.buy !== false; }   /* mağazada satılır mı (hediye süsleri satılmaz) */
+/* =====================================================================
+   v2.37 — YOL VE EKLENTİLERİ: yol 5 aşamada büyür (ENV_UPS), her aşama 3–4 eklenti açar. Eklenti tek bir köşeye değil bütün yola
+   işlenir; üç çeşidi var (oyuncu seçer, değiştirmek ücretsiz), 5 seviyeye çıkar ve kendi buff'ını verir. Sonraki aşama, o anki
+   aşamanın en az YOL_KOSUL eklentisi alınınca açılır. saksi ve tabela adetle büyür (S.roadFl, S.roadBb; etkileri roadFlow).
+   Kayıt: yol = {id: [seviye, çeşit]}. Eski kayıt (yol yok): yolGec() eski süsleri karşılığına çevirir, kalanların parasını iade eder.
+   ===================================================================== */
+var YOL_KOSUL = 2, YOL_BX = 10.3, YOL_W = ROAD_VX - 10.3;
+var YOL = [
+  { id: 'cit', st: 1, c: 600, b: ['kotu', 0.04], n: { tr: 'Çit', en: 'Fence' }, v: [{ tr: 'Ahşap', en: 'Wood' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Halat', en: 'Rope' }] },
+  { id: 'kir', st: 1, c: 400, b: ['flow', 0.006], n: { tr: 'Kır Çiçekleri', en: 'Wildflowers' }, v: [{ tr: 'Papatya', en: 'Daisy' }, { tr: 'Gelincik', en: 'Poppy' }, { tr: 'Lavanta', en: 'Lavender' }] },
+  { id: 'bank', st: 1, c: 400, b: ['pat', 0.03], n: { tr: 'Banklar', en: 'Benches' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Yeşil', en: 'Green' }, { tr: 'Mavi', en: 'Blue' }] },
+  { id: 'saksi', st: 2, adet: 8, n: { tr: 'Taş Saksılar', en: 'Stone Planters' }, v: [{ tr: 'Karışık', en: 'Mixed' }, { tr: 'Lale', en: 'Tulip' }, { tr: 'Ortanca', en: 'Hydrangea' }, { tr: 'Begonvil', en: 'Bougainvillea' }] },
+  { id: 'lamba', st: 2, c: 900, b: ['aksam', 0.03], n: { tr: 'Sokak Lambaları', en: 'Street Lamps' }, v: [{ tr: 'Klasik', en: 'Classic' }, { tr: 'Üç kollu', en: 'Three-arm' }, { tr: 'Küre', en: 'Globe' }] },
+  { id: 'simit', st: 2, c: 900, b: ['custval', 0.01], n: { tr: 'Seyyar Araba', en: 'Street Cart' }, v: [{ tr: 'Simit', en: 'Simit' }, { tr: 'Kestane', en: 'Chestnut' }, { tr: 'Mısır', en: 'Corn' }] },
+  { id: 'tabela', st: 2, adet: 3, n: { tr: 'Reklam Panoları', en: 'Billboards' }, v: [{ tr: 'Sade', en: 'Plain' }, { tr: 'Kiremitli', en: 'Tiled' }, { tr: 'Çiçekli', en: 'Flowery' }] },
+  { id: 'kemer', st: 3, c: 2400, b: ['flow', 0.01], n: { tr: 'Çiçek Kemeri', en: 'Flower Arch' }, v: [{ tr: 'Begonvil', en: 'Bougainvillea' }, { tr: 'Beyaz gül', en: 'White rose' }, { tr: 'Mor salkım', en: 'Wisteria' }] },
+  { id: 'cay', st: 3, c: 1800, b: ['wspeed', 0.01], n: { tr: 'Çay Masası', en: 'Tea Table' }, v: [{ tr: 'Mavi örtü', en: 'Blue cloth' }, { tr: 'Kırmızı örtü', en: 'Red cloth' }, { tr: 'Yeşil örtü', en: 'Green cloth' }] },
+  { id: 'kilim', st: 3, c: 1600, b: ['premium', 0.006], n: { tr: 'Kilim Sergisi', en: 'Kilim Display' }, v: [{ tr: 'Lacivert', en: 'Navy' }, { tr: 'Zümrüt', en: 'Emerald' }, { tr: 'Mor', en: 'Purple' }] },
+  { id: 'cesme', st: 4, c: 6000, b: ['procspeed', 0.01], n: { tr: 'Osmanlı Çeşmesi', en: 'Ottoman Fountain' }, v: [{ tr: 'Mavi çini', en: 'Blue tile' }, { tr: 'Yeşil çini', en: 'Green tile' }, { tr: 'Bordo çini', en: 'Maroon tile' }] },
+  { id: 'heykel', st: 4, c: 7000, b: ['vip', 0.004], n: { tr: 'Balık Heykeli', en: 'Fish Statue' }, v: [{ tr: 'Tunç', en: 'Bronze' }, { tr: 'Altın', en: 'Gold' }, { tr: 'Gümüş', en: 'Silver' }] },
+  { id: 'nazar', st: 4, c: 4500, b: ['kotu', 0.05], n: { tr: 'Nazar Ağacı', en: 'Evil Eye Tree' }, v: [{ tr: 'Mavi', en: 'Blue' }, { tr: 'Turkuaz', en: 'Turquoise' }, { tr: 'Mercan', en: 'Coral' }] },
+  { id: 'isik', st: 5, c: 14000, b: ['aksam', 0.04], n: { tr: 'Işık Zinciri', en: 'String Lights' }, v: [{ tr: 'Sıcak sarı', en: 'Warm' }, { tr: 'Renkli', en: 'Colorful' }, { tr: 'Buz mavisi', en: 'Icy' }] },
+  { id: 'bayrak', st: 5, c: 11000, b: ['rep', 0.04], n: { tr: 'Bayrak Dizisi', en: 'Bunting' }, v: [{ tr: 'Hamsi', en: 'Anchovy' }, { tr: 'Renkli', en: 'Colorful' }, { tr: 'Kırmızı beyaz', en: 'Red & white' }] },
+  { id: 'havuz', st: 5, c: 22000, b: ['pat', 0.04], n: { tr: 'Süs Havuzu', en: 'Fountain Pool' }, v: [{ tr: 'Mavi çini', en: 'Blue tile' }, { tr: 'Yeşil çini', en: 'Green tile' }, { tr: 'Bordo çini', en: 'Maroon tile' }] },
+  { id: 'isiklitab', st: 5, c: 16000, b: ['flow', 0.012], n: { tr: 'Işıklı Pano', en: 'Lit Billboards' }, v: [{ tr: 'Sıcak sarı', en: 'Warm' }, { tr: 'Renkli', en: 'Colorful' }, { tr: 'Buz mavisi', en: 'Icy' }] }
+];
+/* bütün eklentilerin yerleri: [x, y, çarpışma yarıçapı]; Ticaret Ofisi'nin kapattığı y 4,5–8 arasına alçak ya da asılı şeyler gelir */
+var YOL_YER = {
+  bank: [[15.75, 9.95, 0.42], [15.9, 11.6, 0.42]], simit: [[ROAD_VX, 18.1, 0.42]], cay: [[ROAD_VX, 11.4, 0.42]], kilim: [[ROAD_VX, 9.1, 0.42]],
+  cesme: [[ROAD_VX, 15.6, 0.42]], heykel: [[ROAD_VX, 22.4, 0.42]], nazar: [[ROAD_VX, 0.95, 0.42]], havuz: [[ROAD_VX - 0.1, 23.5, 0.5]]
+};
+var YOL_CIT = [11.5, 12.5, 13.5, 14.5, 16.0, 17.0, 18.0, 20.6, 21.4, 22.4, 23.4], YOL_KIR = [0.4, 1.5, 3.1, 4.4, 5.4, 6.5, 8.2, 9.6, 10.8, 11.9, 13.2, 14.6, 16.2, 17.2, 18.5, 19.3, 20.4, 21.5, 23.1];
+var YOL_KEMER = [5.6, 14.9], YOL_FLAMA = [8, 17];
+function yolQ() { return S.yol || (S.yol = {}); }
+function yolById(id) { for (var i = 0; i < YOL.length; i++) if (YOL[i].id === id) return YOL[i]; return null; }
+function yolL(id) { if (id === 'saksi') return clamp(S.roadFl | 0, 0, ROAD_FL.length); if (id === 'tabela') return clamp(S.roadBb | 0, 0, ROAD_BB.length); var q = S.yol && S.yol[id]; return q ? q[0] : 0; }
+function yolV(id) { var q = S.yol && S.yol[id]; return q ? q[1] : 0; }
+function yolK(id) { var l = yolL(id); return l >= 5 ? 2 : l >= 3 ? 1 : 0; }
+function yolMax(o) { return o.adet || DEC_MAX; }
+function yolSay(st) { var n = 0; for (var i = 0; i < YOL.length; i++) { var o = YOL[i]; if (yolL(o.id) && (st ? o.st === st : !o.adet)) n++; } return n; }
+function yolBd(o, l) { l = l || 1; var v = o.id === 'saksi' ? FL_FLOW * l : o.id === 'tabela' ? BB_FLOW * l : o.b[1] * l; return pct(Math.round(v * 1000) / 10).replace('.', lang === 'tr' ? ',' : '.'); }
+function yolTxt(o, l) { return T('sus_' + (o.b ? o.b[0] : 'flow'), { v: yolBd(o, l) }); }
+function yolFiyat(o) { var l = yolL(o.id); return o.id === 'saksi' ? flCost() : o.id === 'tabela' ? BB_COST[l] : l ? Math.round(o.c * DEC_CK[l] / 50) * 50 : o.c; }
+function yolAcik(o) { return envStage() >= o.st; }
+function yolEksik() { var e = envStage(); return e && e < ENV_UPS.length ? Math.max(0, YOL_KOSUL - yolSay(e)) : 0; }          /* sonraki aşama için alınacak eklenti */
+function yolArt(id) {                                                 /* al ya da bir seviye yükselt (para çağıranda) */
+  var o = yolById(id), l = yolL(id); if (!o || l >= yolMax(o)) return false;
+  if (id === 'saksi') S.roadFl = l + 1; else if (id === 'tabela') S.roadBb = l + 1; else yolQ()[id] = [l + 1, yolV(id)];
+  _susT = -1; sfx.build(); toast(T(l ? 'susUp' : 'yolAl', { n: NM(o.n), l: l + 1, b: yolTxt(o, l + 1) })); return true;
+}
+function yolCesit(id, v) { var o = yolById(id); if (!o || !yolL(id) || !o.v[v]) return; yolQ()[id] = [yolL(id), v]; sfx.tap(); }
+var _yolR = {};
+function yolResim(id, v, l) { var k = id + v + (l >= 5 ? 2 : l >= 3 ? 1 : 0); if (_yolR[k] !== undefined) return _yolR[k]; var q = null; try { q = window.HKA && HKA.yolIkon && FINE ? HKA.yolIkon(id, v, l) : null; } catch (e) { q = null; } return (_yolR[k] = q ? '<img class="susI" alt="" src="' + q + '">' : '🌷'); }
+/* eski kayıt: karşılığı olan süs aynı seviyeyle eklentiye döner, kalanların parası kasaya; dönüş: iade */
+var YOL_ESKI = { 0: 'bayrak', 2: 'bank', 3: 'simit', 4: 'lamba', 5: 'kemer', 6: 'cay', 7: 'heykel', 8: 'nazar', 9: 'cesme', 10: 'kilim' };
+function yolYukle(d) {
+  var q = {}, i, l, n = 0, para = 0; S.yolNot = null;
+  if (d.yol && typeof d.yol === 'object' && !Array.isArray(d.yol)) {
+    YOL.forEach(function (o) { var a = d.yol[o.id]; if (Array.isArray(a) && (a[0] | 0) > 0) q[o.id] = [clamp(a[0] | 0, 1, yolMax(o)), clamp(a[1] | 0, 0, o.v.length - 1)]; });
+  } else if (Array.isArray(d.decor)) {
+    for (i = 0; i <= 11; i++) if ((l = clamp(d.decor[i] | 0, 0, DEC_MAX))) {
+      n++; if (YOL_ESKI[i]) q[YOL_ESKI[i]] = [l, 0]; else { para += DECOR[i].cost; while (--l) para += Math.round(DECOR[i].cost * DEC_CK[l] / 50) * 50; }
+    }
+    if (envStage() >= 3 && !q.lamba) q.lamba = [1, 0];                 /* üçüncü aşama eskiden fenerleri de getiriyordu */
+    if (para) S.cash += para; if (n) S.yolNot = para;
+  }
+  S.yol = q; _susT = -1;
+}
+function yolNotTick() { if (S.yolNot === null || S.yolNot === undefined || paused) return; var v = S.yolNot; S.yolNot = null; toast(T(v ? 'yolGecP' : 'yolGec', { v: money(v) })); }
+/* çizim: hepsi derinlik sırasına ayrı ayrı girer */
+function drawYolShow(push) {
+  if (!S.yol) return; var fine = FINE && window.HKA && HKA.drawYol;
+  function koy(id, x, y, i, W, dz, d) { push(x + y + (dz || 0), function () { if (fine) HKA.drawYol({ id: id, v: yolV(id), k: yolK(id), x: x, y: y, i: i || 0, W: W, p: d }); else yolKlasik(id, x, y); }); }
+  if (yolL('lamba')) for (var y = 3.5; y < ROAD_LAMP_END; y += 4.5) { if (yolV('lamba') && fine) koy('lamba', ROAD_VX, y); else (function (ly) { push(ROAD_VX + ly, function () { drawLamp(ROAD_VX, ly); }); })(y); }
+  for (var id in YOL_YER) if (yolL(id)) YOL_YER[id].forEach(function (q, i) { koy(id, q[0], q[1], i); });
+  if (yolL('cit')) YOL_CIT.forEach(function (y) {                        /* çit, önünde bir şey duran yerde açılır */
+    for (var a in YOL_YER) if (yolL(a)) for (var c = 0; c < YOL_YER[a].length; c++) if (YOL_YER[a][c][0] < 15 && Math.abs(YOL_YER[a][c][1] - y) < 0.92) return;
+    koy('cit', 15.1, y, 0, 0, 0.1); });
+  if (yolL('kir')) YOL_KIR.forEach(function (y, i) { koy('kir', i % 3 === 2 ? 10.12 : 14.98, y, i, 0, -0.2); });
+  if (!fine) return;
+  if (yolL('kemer')) YOL_KEMER.forEach(function (y) { koy('kemer', YOL_BX, y, 0, YOL_W, 0, 1); koy('kemer', YOL_BX, y, 0, YOL_W, YOL_W, 2); });
+  if (yolL('bayrak')) YOL_FLAMA.forEach(function (y) { koy('bayrak', YOL_BX, y, 0, YOL_W, 0, 1); koy('bayrak', YOL_BX, y, 0, YOL_W, YOL_W, 2); });
+  if (yolL('isik')) for (var z = 3.5; z + 4.5 < ROAD_LAMP_END; z += 4.5) koy('isik', ROAD_VX, z, 0, 4.5, 4.4);
+  for (var k = 0; k < Math.min(S.roadBb | 0, ROAD_BB.length); k++) { if (yolV('tabela')) koy('tabela', ROAD_VX, ROAD_BB[k], k, 0, 0.32); if (yolL('isiklitab')) koy('isiklitab', ROAD_VX, ROAD_BB[k], k, 0, 0.33); }
+}
+function yolKlasik(id, x, y) {                                         /* klasik piksel görünüş: eski süs çizimleri */
+  var es = { bank: 'bank', simit: 'simit', cay: 'caymasa', kilim: 'kilim', cesme: 'cesme', heykel: 'heykel', nazar: 'nazar' }[id], sx = R(pX(x, y)), sy = R(pY(x, y, 0));
+  if (es) { drawDecor({ id: es, x: x, y: y, sv: 1 }); return; }
+  if (id === 'cit') { px(sx - 6, sy - 5, 12, 1, PAL.wood); px(sx - 5, sy - 8, 2, 8, PAL.wood); px(sx + 3, sy - 8, 2, 8, PAL.wood); }
+  else if (id === 'kir') { px(sx - 3, sy - 3, 1, 3, PAL.leaf); px(sx - 4, sy - 4, 3, 2, '#f4f0e4'); px(sx + 2, sy - 4, 1, 4, PAL.leaf); px(sx + 1, sy - 5, 3, 2, '#ffc94a'); }
+  else if (id === 'havuz') { shadow(x, y, 0.6); isoBox(x - 0.45, y - 0.45, 0.9, 0.9, 0, 6, '#6fb8d4', PAL.stoneDark, PAL.stoneLite); px(sx, sy - 16, 1, 9, '#d8f2fa'); }
+}
 function decorById(id) { for (var i = 0; i < DECOR.length; i++) if (DECOR[i].id === id) return DECOR[i]; return null; }
 function decorClearance() {
   var pts = [], i, out = [];
@@ -2340,14 +2429,15 @@ function decorClearance() {
   SLOTS.forEach(function (o) { pts.push(['parsel ' + o.id, o.x, o.y]); });
   if (!SERV_OFF) PLOTS.forEach(function (o) { pts.push(['bina ' + o.id, o.x, o.y]); });
   pts.push(['kasa', safe.x, safe.y], ['füme', smoker.x, smoker.y], ['ofis', office.x, office.y], ['hal', project.x + 1.3, project.y + 1.1]);
-  for (i = 0; i < DECOR.length; i++) {
-    var d = DECOR[i], best = 99, who = '';
+  var LS = DECOR.filter(function (d) { return !d.rm; }); for (var yi in YOL_YER) YOL_YER[yi].forEach(function (q) { LS.push({ id: 'yol-' + yi, x: q[0], y: q[1] }); });
+  for (i = 0; i < LS.length; i++) {
+    var d = LS[i], best = 99, who = '';
     for (var k = 0; k < pts.length; k++) { var dd = Math.hypot(pts[k][1] - d.x, pts[k][2] - d.y); if (dd < best) { best = dd; who = pts[k][0]; } }
     out.push({ id: d.id, min: Math.round(best * 100) / 100, near: who, ok: best >= 1.2 });
   }
   return out;
 }
-function decorCount() { var n = 0; for (var i = 0; i < DECOR.length; i++) if (DECOR[i].got && !DECOR[i].pet) n++; return n; }   /* v2.18-deneme: hayvan evi süs sabrına sayılmaz */
+function decorCount() { var n = yolSay(); for (var i = 0; i < DECOR.length; i++) if (DECOR[i].got && !DECOR[i].pet && !DECOR[i].rm) n++; return n; }   /* v2.18-deneme: hayvan evi süs sabrına sayılmaz */
 
 /* =========================================================
    v0.4 — LİMAN HİZMET BİNALARI & GÖRSEL EVRİM (GDD v0.4 §31-44)
@@ -3759,7 +3849,7 @@ var PADS = [
 var S = {
   cash: 0, rep: 0, capLvl: 0, spdLvl: 0, priceLvl: 0,
   served: 0, lost: 0, caught: 0, tut: 0, started: false, play: 0, savedAt: 0,
-  earned: 0, company: '', runId: '', ctrl: 0, auto: [], hero: null, autoMin: 0, met: [], env: 0, fumeM: [0, 0, 0], smkLv: 0, specLast: {}, mgr: [], mgrCand: [], chSeen: false, chSeenPct: 0, ch1: false, roadFl: 0, roadBb: 0, adLv: 0, ads: [], capHint: 0, lvFloor: 0, names: [], story: null, custSeen: {}, specN: {}, custNewF: false, stallSt: {}, help: {}, jobs: [], mx: null, specForce: null, emek: 1, emekGift: 1, rentD: 0, rentN: 0, opexD: 0, opexN: 0, stLv: {}, boat: null, dj: null, djStreak: 0     /* v2.18-deneme: emek = Emekçi Mod (bu dalda varsayılan açık), emekGift = eski kayıt hediyesi verildi; skor: kasaya giren toplam gelir + işletme adı */
+  earned: 0, company: '', runId: '', ctrl: 0, auto: [], hero: null, autoMin: 0, met: [], env: 0, yol: null, yolNot: null, fumeM: [0, 0, 0], smkLv: 0, specLast: {}, mgr: [], mgrCand: [], chSeen: false, chSeenPct: 0, ch1: false, roadFl: 0, roadBb: 0, adLv: 0, ads: [], capHint: 0, lvFloor: 0, names: [], story: null, custSeen: {}, specN: {}, custNewF: false, stallSt: {}, help: {}, jobs: [], mx: null, specForce: null, emek: 1, emekGift: 1, rentD: 0, rentN: 0, opexD: 0, opexN: 0, stLv: {}, boat: null, dj: null, djStreak: 0     /* v2.18-deneme: emek = Emekçi Mod (bu dalda varsayılan açık), emekGift = eski kayıt hediyesi verildi; skor: kasaya giren toplam gelir + işletme adı */
 };
 /* skor: kasaya giren her gerçek gelir (satış, mezat, bina, kontrat, temettü, işletme).
    İade ve hisse satışı sayılmaz — skor "kazanılan para"dır, çevrilen para değil. */
@@ -3944,7 +4034,7 @@ function buildSave() {
       /* v2.18-deneme: Emekçi Mod + ağ sandıkları */
     ret: retSave(), retP: Math.round(S.retPlay || 0), fbG: S.fbG || '', /* uzakta kazanç + başarımlar; v2.21: son kart alındığında oynama süresi */
     ev: Object.keys(S.evs || {}),                     /* v1.9: gönderilmiş ilerleme olayları (tekrar gitmesin) */
-    road: [S.roadFl | 0, S.roadBb | 0],               /* v1.9.3: yol çiçeklikleri + reklam panoları */
+    road: [S.roadFl | 0, S.roadBb | 0], yol: yolQ(),               /* v1.9.3: yol çiçeklikleri + reklam panoları */
     rent: [S.rentD | 0, S.rentN ? 1 : 0],
     opx: [S.opexD | 0, S.opexN ? 1 : 0],
     dj: djSave(),                                     /* v2.28: Günün İşleri */
@@ -4124,7 +4214,8 @@ function loadFrom(d) {
     WHALL.pal = {};
     if (md[4] && typeof md[4] === 'object') for (var pk in md[4]) { var pn = parseInt(md[4][pk], 10); if (pn > 0 && /^(fileto|fume)\|[a-z]+$/.test(pk) && FISH[pk.split('|')[1]]) WHALL.pal[pk] = Math.min(pn, 999); }
     SLOTS.forEach(function (sl) { if (sl.b === 'kulube') { sl.b = null; HUT.lvl = Math.max(HUT.lvl, 1); } });
-    if (Array.isArray(d.decor)) DECOR.forEach(function (q, i) { q.got = !!d.decor[i]; q.sv = clamp(d.decor[i] | 0, 1, DEC_MAX); });   /* v2.25: kayıttan kısa liste (eski kayıt: Gözcü Kulübesi yok) → eksikler alınmamış; önceki oturumdan kalmaz */
+    if (Array.isArray(d.decor)) DECOR.forEach(function (q, i) { q.got = !!d.decor[i] && !q.rm; q.sv = clamp(d.decor[i] | 0, 1, DEC_MAX); });   /* v2.25: kayıttan kısa liste (eski kayıt: Gözcü Kulübesi yok) → eksikler alınmamış; önceki oturumdan kalmaz */
+    yolYukle(d);                                      /* v2.37: yol eklentileri; eski süsler karşılığına döner */
     decorLoad(d.dpos, d.dbox);                     /* v2.17: eski kayıtta yok → süsler varsayılan yerinde; geçersiz yer → varsayılan */
     if (d.proj) { project.inv = d.proj[0] || 0; project.stage = d.proj[1] || 0; project.done = !!d.proj[2]; }
     servLoad(d.serv);   /* v0.4 §41 — yoksa hiçbir bina kurulmaz, para kesilmez */
@@ -4286,6 +4377,7 @@ function anyOverlay() {
   if (fbOpen()) return true;                    /* görüş formu */
   if (retCardOpen()) return true;               /* "Sen yokken…" kartı */
   if (emekCardOpen()) return true;              /* v2.18-deneme: Usta ekip hediyesi */
+  if (yolOpen()) return true;                   /* v2.37: Yol paneli */
   if (petCardOpen()) return true;               /* v2.18-deneme: yeni dost kartı */
   if (tarifOpen()) return true;                 /* v2.18-deneme: Tarif Defteri */
   if (storyOpenNow()) return true;              /* v2.4: hikâye ara sahnesi */
@@ -4414,7 +4506,8 @@ function playerBlocks() {
   L.push({ x0: LOK_NWALL.x0, y0: LOK_NWALL.y0, x1: LOK_NWALL.x1, y1: LOK_NWALL.y1 }, { x0: LOK_NWALL2.x0, y0: LOK_NWALL2.y0, x1: LOK_NWALL2.x1, y1: LOK_NWALL2.y1 });   /* v2.23: meydan ↔ lokanta duvarı (lokanta kilitliyken de) */
   BINS.forEach(function (b) { add(b.x, b.y, 0.3, 0.3); });
   AREA_LAMPS.forEach(function (ls, z) { if (!AREAS[z].locked) ls.forEach(function (l) { add(l.x, l.y, 0.2, 0.2); }); });
-  DECOR.forEach(function (d) { if (d.got && !d.box && !d.fixed) add(d.x, d.y, 0.42, 0.42); });
+  DECOR.forEach(function (d) { if (d.got && !d.rm && !d.box && !d.fixed) add(d.x, d.y, 0.42, 0.42); });
+  for (var yi in YOL_YER) if (yolL(yi)) YOL_YER[yi].forEach(function (q) { add(q[0], q[1], q[2], q[2]); });
   if (lokOpen()) {
     var tn = lokTblN();
     LOK_T.forEach(function (t) { if (t.i < tn) add(t.x, t.y, t.hw, t.hh); });
@@ -5614,6 +5707,7 @@ var TUTOK = [
     for (var j = 0; j < AREAS.length; j++) if (!AREAS[j].locked && AREAS[j].lvl > 1) return true;
     for (var k = 0; k < SLOTS.length; k++) if (SLOTS[k].b) return true;
     for (var d = 0; d < DECOR.length; d++) if (DECOR[d].got) return true;
+    if (yolSay()) return true;
     return project.inv > 0;
   }
 ];
@@ -7588,13 +7682,19 @@ var ENV_UPS = [
   { lv: 5, cost: 4500, icon: '🧱', flow: 0.08,
     n: { tr: 'Arnavut Kaldırımı', en: 'Cobblestone Road' },
     d: { tr: 'Yol taş döşenir, sahil toparlanır', en: 'The road is cobbled, the shore tidied up' } },
-  { lv: 8, cost: 16000, icon: '🏮', flow: 0.09,
-    n: { tr: 'Fenerli Bordür ve Çiçeklik', en: 'Lamps, Curbs & Flowerbeds' },
-    d: { tr: 'Bordür, sokak fenerleri, çiçekler açar', en: 'Curbs, street lamps and blooming flowers' } }
+  { lv: 7, cost: 16000, icon: '🏮', flow: 0.09,
+    n: { tr: 'Bordürlü Yol', en: 'Curbed Road' },
+    d: { tr: 'Temiz taş, yüksek bordür; çevrede çiçekler açar', en: 'Clean stones, high curbs; flowers bloom around' } },
+  { lv: 8, cost: 36000, icon: '💠', flow: 0.09,
+    n: { tr: 'Mozaik Yol', en: 'Mosaic Road' },
+    d: { tr: 'Yolun ortasına çini mozaik işlenir', en: 'A tile mosaic runs down the middle' } },
+  { lv: 9, cost: 80000, icon: '🌊', flow: 0.10,
+    n: { tr: 'Sahil Bulvarı', en: 'Seaside Boulevard' },
+    d: { tr: 'Dalga desenli açık taş, kordon gibi', en: 'Pale stone with a wave pattern, like a grand promenade' } }
 ];
 function envFlow() { var f = 0; for (var i = 0; i < envStage(); i++) f += ENV_UPS[i].flow; return f; }
 function buyEnv() {
-  var k = envStage(); if (k >= ENV_UPS.length) return;
+  var k = envStage(); if (k >= ENV_UPS.length || yolEksik()) return;
   S.env = k + 1; sfx.build();
 }
 function envStage() {
@@ -7643,14 +7743,10 @@ function drawRoad() {
     ctx.restore();
   }
 }
-function drawRoadLamps(push) {
-  if (envStage() < 3) return;
-  for (var y = 3.5; y < ROAD_LAMP_END; y += 4.5) (function (ly) { push(14.75 + ly, function () { drawLamp(14.75, ly); }); })(y);
-}
 /* v1.9.3 — yol vitrini: çiçeklikler (taş saksı + mevsim çiçekleri) ve reklam panoları (işletme adı + amblem) */
 function drawRoadShow(push) {
   var k;
-  for (k = 0; k < Math.min(S.roadFl | 0, ROAD_FL.length); k++) (function (i) { push(ROAD_VX + ROAD_FL[i], function () { drawFlowerbed(ROAD_VX, ROAD_FL[i], i); }); })(k);
+  for (k = 0; k < Math.min(S.roadFl | 0, ROAD_FL.length); k++) (function (i) { push(ROAD_VX + ROAD_FL[i], function () { if (yolV('saksi') && FINE && window.HKA && HKA.drawYol) HKA.drawYol({ id: 'saksi', v: yolV('saksi'), k: 0, x: ROAD_VX, y: ROAD_FL[i], i: i }); else drawFlowerbed(ROAD_VX, ROAD_FL[i], i); }); })(k);
   for (k = 0; k < Math.min(S.roadBb | 0, ROAD_BB.length); k++) (function (i) { push(ROAD_VX + ROAD_BB[i] + 0.3, function () { drawBillboardAd(ROAD_VX, ROAD_BB[i], i); }); })(k);
 }
 function drawFlowerbed(x, y, i) {
@@ -9576,13 +9672,13 @@ function render() {
     if (!slotActive(s)) return; push(s.x + s.y, function () { drawSlot(s); });
   })(SLOTS[i]);
   for (i = 0; i < DECOR.length; i++) (function (d) {
-    if (!d.got || d.box || AREAS[d.z].locked || arrLifted(d)) return;   /* v2.17: sandıktaki ve sürüklenen süs burada çizilmez */
+    if (!d.got || d.rm || d.box || AREAS[d.z].locked || arrLifted(d)) return;   /* v2.17: sandıktaki ve sürüklenen süs burada çizilmez */
     push(d.x + d.y, function () { if (d.pet) drawPetHouse(d); else if (d.gift) drawGiftDecor(d); else drawDecor(d); });   /* v2.18-deneme: hayvan evi */
   })(DECOR[i]);
   pushMeydan(push);
   pushPigeons(push);
   pushInsaat(push);                                 /* v2.18-deneme: inşaat iskeleleri */
-  drawRoadLamps(push);
+  drawYolShow(push);
   if (S.started && FINE && window.HKA && HKA.viraFlama && season() && season().id === 'son' && (day.n - 1) % SEASON_LEN === 0)   /* v2.29.3: sezon açılışı süsü */
     [[0.1, 3.2], [3.3, 3.2], [6.5, 3.3]].forEach(function (q) { push(q[0] + q[1] * 0.5 - 0.6, function () { HKA.viraFlama(q[0], q[1], -0.15); }); });
   MAINBR_LAMPS.forEach(function (lp) { push(lp[0] + lp[1], function () { drawLamp(lp[0], lp[1]); }); });   /* v2.24: köprü fenerleri */
@@ -10185,20 +10281,16 @@ function barList() {
           go: function (b2) { return function () { slotBuild(barSlot, b2); }; }(bd.id) });
       }
     } else if (buildSub === 'decor') {
-      var ek = envStage();
-      if (ek < ENV_UPS.length) (function (eu) {       /* v1.2: sıradaki çevre yatırımı en başta */
+      var ek = envStage(), yek = yolEksik();
+      if (ek < ENV_UPS.length) (function (eu) {       /* v1.2: sıradaki yol aşaması en başta; v2.37: önce o anki aşamadan 2 eklenti */
         out.push({ id: 'env' + ek, ic: eu.icon, t: NM(eu.n) + '  ' + (ek + 1) + '/' + ENV_UPS.length,
           s: NM(eu.d) + ' • ' + T('envFlow', { p: Math.round(eu.flow * 100) }), cost: eu.cost,
-          blocked: lvNow < eu.lv, why: T('needLv', { l: eu.lv }), go: buyEnv });
+          blocked: lvNow < eu.lv || yek > 0, why: lvNow < eu.lv ? T('needLv', { l: eu.lv }) : T('yolOnce', { n: yek }), go: buyEnv });
       })(ENV_UPS[ek]);
-      /* v1.9.3 — yol vitrini: tek tek alınan çiçeklikler ve işletme adlı reklam panoları */
-      if ((S.roadFl | 0) < ROAD_FL.length) out.push({ id: 'rfl', ic: '🌷', t: T('rdFl') + '  ' + (S.roadFl | 0) + '/' + ROAD_FL.length,
-        s: T('rdFlD', { p: Math.round(FL_FLOW * 100) }), cost: flCost(),
-        go: function () { S.roadFl = (S.roadFl | 0) + 1; sfx.build(); toast(T('rdFlDone')); } });
-      if ((S.roadBb | 0) < ROAD_BB.length) out.push({ id: 'rbb', ic: '📣', t: T('rdBb') + '  ' + (S.roadBb | 0) + '/' + ROAD_BB.length,
-        s: T('rdBbD', { p: Math.round(BB_FLOW * 100) }), cost: BB_COST[S.roadBb | 0],
-        blocked: lvNow < BB_LV, why: T('needLv', { l: BB_LV }),
-        go: function () { S.roadBb = (S.roadBb | 0) + 1; sfx.build(); toast(T('rdBbDone')); } });
+      [0, 1].forEach(function (var1) { YOL.forEach(function (o) {      /* önce alınmamış eklentiler, sonra yükseltmeler */
+        var l = yolL(o.id), v = yolV(o.id); if (!yolAcik(o) && !l || l >= yolMax(o) || (l && !o.adet ? 1 : 0) !== var1) return;
+        out.push({ id: 'y' + o.id, ic: yolResim(o.id, v, l + 1), t: NM(o.n) + '  ' + (o.adet ? l + '/' + o.adet : l ? T('level') + l + '→' + (l + 1) : ''), s: l ? yolTxt(o, l) + ' → ' + yolBd(o, l + 1) : yolTxt(o, 1), cost: yolFiyat(o), go: function () { yolArt(o.id); } });
+      }); });
       for (i = 0; i < DECOR.length; i++) {
         var dc = DECOR[i];
         if (dc.got || AREAS[dc.z].locked || !decorShop(dc)) continue;   /* v2.17: hediye süsü yalnız hediyeyle gelir */
@@ -10215,7 +10307,8 @@ function barList() {
       if (!out.length) out.push({ empty: T('emptyDecor') });
       /* v2.17 — en başta ✥ DÜZENLE kartı: süsleri sürükleyip yerleştirme modu */
       var mvN = DECOR.filter(function (q) { return q.got && !q.fixed; }).length;
-      out.unshift({ id: 'arr', ic: '✥', t: T('arrCard'), s: T('arrCardD'), pick: mvN ? T('arrGo') : null, blocked: !mvN, why: T('arrNone'), go: arrOpen });
+      out.unshift({ id: 'yol', ic: '🛣️', t: T('yolKart'), s: T('yolKartD', { n: yolSay() + (yolL('saksi') ? 1 : 0) + (yolL('tabela') ? 1 : 0), t: YOL.length }), pick: T('yolBak'), go: function () { yolAc(); } });
+      if (mvN) out.push({ id: 'arr', ic: '✥', t: T('arrCard'), s: T('arrCardD'), pick: T('arrGo'), go: arrOpen });
     } else if (buildSub === 'meydan') {
       meydanCards(out);
     } else if (buildSub === 'up') {
@@ -11454,6 +11547,7 @@ function backAction() {
     if (!el.slotScr.classList.contains('hidden')) { el.slotBack.click(); return true; }
     return false;
   }
+  if (yolOpen()) { yolKapat(); return true; }
   if (ARR.on) { if (ARR.chest) arrChest(false); else arrClose(); return true; }   /* v2.17: düzenleme modu: sandık listesi, sonra BİTTİ */
   if (!el.endScr.classList.contains('hidden')) { el.endGo.click(); return true; }
   if (!el.chEnd.classList.contains('hidden')) { el.chEndGo.click(); return true; }
@@ -12683,7 +12777,7 @@ Object.assign(STR.tr, {
   grT: 'GİRİŞİMLER', grBek: 'Yeni bir fikir yolda. Kasabada herkesin bir planı var.', grBek0: 'Kasabalılar fikirlerini buraya getirir. Küçükken ortak olduğun iş tutarsa borsaya girer, çoğu ise batar.', grUsta: 'Ustalık', grIlgi: 'İlgi', grSon: '{n} gün bekler', grKasa: 'Kasası', grMas: 'Günlük masraf', grGel: 'Günlük gelir', grKar: 'kendini çeviriyor', grKal: '{n} gün yeter',
   grGir: 'ORTAK OL: {v}, pay {p}', grPaz: 'DAHA ÇOK PAY İSTE', grGec: 'GEÇ', grCok: 'En çok {n} girişime ortak olabilirsin.', grOk: '{k} çok sevindi, işe koyuldu.', grPay: 'Payın', grDeg: 'Payının değeri', grKoy: 'koyduğun {v}', grGuv: 'Güven', grAs: '{n}. aşama',
   grTur: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı da var, {n} gün içinde kapanır.', grTurY: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı yok, {n} gün içinde karar ver.', grKoyB: '{v} KOY, payın {p}', grSul: 'Koymazsan payın {a} yerine {b} olur.', grBatar: 'Koymazsan kasası boşalınca batar.', grKoydu: 'Paranı koydun.', go_urun: 'Ürünü düzelt', go_reklam: 'Reklam yap', go_tasarruf: 'Tasarruf et',
-  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', ofBrT1: 'MARKASI', susUp: '{n} Sv.{l} oldu: {b}', susBox: 'sandıkta, etkisi yok', sus_rep: 'Satış itibarı +{v}', sus_netrate: 'Ağ hızı +{v}', sus_pat: 'Müşteri sabrı +{v}', sus_custval: 'Müşteri ödemesi +{v}', sus_aksam: 'Akşam müşterisi +{v}', sus_flow: 'Müşteri akışı +{v}', sus_wspeed: 'Personel hızı +{v}', sus_vip: 'VIP müşteri +{v}', sus_kotu: 'Kötü hava kaybı −{v}', sus_procspeed: 'Kesim ve mutfak hızı +{v}', sus_premium: 'Seçkin müşteri +{v}', sus_sefer: 'Tekne avı +{v}', sus_ctrtime: 'Kontrat süresi +{v}', coYeni: 'Yeni tezgâh sesini duyurdu: borsaya {n} yeni şirket geldi.', coYn: 'YENİ', coDaha: '{n} ŞİRKET DAHA', coHedef: 'Borsada {a} şirket var. Yeni tezgâh açtıkça {b} olur.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
+  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', ofBrT1: 'MARKASI', yolAl: '✨ {n} yola işlendi • {b}', yolGec: '🛣️ Süslerin artık yolun parçası: YAPI › Yol', yolGecP: '🛣️ Süslerin yola taşındı, karşılığı olmayanlar için {v} iade edildi', yolOnce: 'Önce {n} eklenti al', yolKart: 'YOLUM', yolKartD: 'Çeşitleri seç, yolunu kişiselleştir • {n}/{t} eklenti', yolBak: 'AÇ', yolT: 'YOLUM', yolAsama: '{n}. aşama', yolKilit: 'Bu aşama henüz açılmadı', yolYap: 'AŞAMAYI YAP', yolSimdi: 'yolun bugünkü hâli', yolBitti: 'Bu aşama yapıldı', yolAlB: 'AL', yolYuk: 'YÜKSELT', yolSon: 'EN ÜST', yolBonus: 'Müşteri akışı +{v}', susUp: '{n} Sv.{l} oldu: {b}', susBox: 'sandıkta, etkisi yok', sus_rep: 'Satış itibarı +{v}', sus_netrate: 'Ağ hızı +{v}', sus_pat: 'Müşteri sabrı +{v}', sus_custval: 'Müşteri ödemesi +{v}', sus_aksam: 'Akşam müşterisi +{v}', sus_flow: 'Müşteri akışı +{v}', sus_wspeed: 'Personel hızı +{v}', sus_vip: 'VIP müşteri +{v}', sus_kotu: 'Kötü hava kaybı −{v}', sus_procspeed: 'Kesim ve mutfak hızı +{v}', sus_premium: 'Seçkin müşteri +{v}', sus_sefer: 'Tekne avı +{v}', sus_ctrtime: 'Kontrat süresi +{v}', coYeni: 'Yeni tezgâh sesini duyurdu: borsaya {n} yeni şirket geldi.', coYn: 'YENİ', coDaha: '{n} ŞİRKET DAHA', coHedef: 'Borsada {a} şirket var. Yeni tezgâh açtıkça {b} olur.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
   gxSunum: '{k} yeni bir fikirle geldi: {n}. HOLDİNG sekmesine bak.', gxTur: '{n} yeni para arıyor. Payını korumak için {v} gerekiyor.', gxTurY: '{n} parasız kalmak üzere, senden {v} istiyor.', gxSul: '{n}: yeni ortaklar geldi, payın {a} yerine {b} oldu', gxBat: '{n} battı. Koyduğun {v} geri gelmedi.', gxSat: '{a}, {n} girişimini satın aldı. {k} koymuştun, {v} aldın!', gxArz: '{n} borsaya girdi! Payın {k} hisse oldu, değeri {v}.',
   gh_siparis: 'Büyük sipariş geldi.', gh_unlu: 'Bir ünlü paylaştı, herkes soruyor.', gh_iade: 'İadeler arttı.', gh_ariza: 'Makine bozuldu, tamiri pahalı.', gh_odul: 'Belediyeden destek aldı.', gh_rakip: 'Karşı kıyıda rakip çıktı.', gh_ekip: 'Yeni eleman aldı.', gh_kavga: 'Ortaklar tartıştı.', gh_kira: 'Dükkanın kirası arttı.', gh_usta: 'İşi ucuza getirmenin yolunu buldu.',
   em_kural: 'Otomatik', krAl: 'olunca al ({p})', krSat: 'olunca sat ({p})', krTek: 'Baştan başla', krTekD: 'satınca aynı fiyattan yeniden alır', krZd: 'Zararı durdur', krZdD: '{f} olursa satar ve kural biter', krNo: 'Satış fiyatı alış fiyatından yüksek olmalı.', krOk: 'Kural çalışmaya başladı.', krKoy: 'KURALI BAŞLAT: {n} HİSSE', krN: 'Fiyatlara gelince kendi alır, kendi satar. Kasanda para olmalı.', krT: 'OTOMATİK AL SAT', krSatir: '{a} olunca {n} al, {b} olunca sat', krEl: 'elinde {n}, satışı bekliyor', krBek: 'alışı bekliyor', krTur: '{n} tur', krDur: 'Duraklat', krAc: 'Sürdür', krBilA: '{n}: kural {k} hisse aldı', krBilS: '{n}: kural sattı, {v}', krBilZ: '{n}: kural zararı durdurdu',
@@ -12693,7 +12787,7 @@ Object.assign(STR.en, {
   grT: 'START-UPS', grBek: 'A new idea is on its way. Everyone in town has a plan.', grBek0: 'Townsfolk bring their ideas here. If one you backed early takes off it joins the market, but most go under.', grUsta: 'Skill', grIlgi: 'Interest', grSon: 'waits {n} days', grKasa: 'Its cash', grMas: 'Daily costs', grGel: 'Daily income', grKar: 'pays its way', grKal: 'lasts {n} days',
   grGir: 'INVEST {v} FOR {p}', grPaz: 'ASK FOR MORE', grGec: 'PASS', grCok: 'You can back {n} start-ups at most.', grOk: '{k} is delighted and gets to work.', grPay: 'Your stake', grDeg: 'Stake value', grKoy: 'you put in {v}', grGuv: 'Trust', grAs: 'stage {n}',
   grTur: 'Cash is running out and they seek {v}. Other investors are in; it closes in {n} days.', grTurY: 'Cash is running out and they seek {v}. No other investors; decide within {n} days.', grKoyB: 'PUT IN {v}, STAKE {p}', grSul: 'If you do not, your stake goes from {a} to {b}.', grBatar: 'If you do not, it goes under when the cash is gone.', grKoydu: 'Your money is in.', go_urun: 'Fix product', go_reklam: 'Advertise', go_tasarruf: 'Save money',
-  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', ofBrT1: 'ITS BRAND', susUp: '{n} is now Lv {l}: {b}', susBox: 'in the chest, no effect', sus_rep: 'Sale reputation +{v}', sus_netrate: 'Net speed +{v}', sus_pat: 'Customer patience +{v}', sus_custval: 'Customer spend +{v}', sus_aksam: 'Evening customers +{v}', sus_flow: 'Customer flow +{v}', sus_wspeed: 'Staff speed +{v}', sus_vip: 'VIP customers +{v}', sus_kotu: 'Bad weather loss −{v}', sus_procspeed: 'Cutting and kitchen speed +{v}', sus_premium: 'Premium customers +{v}', sus_sefer: 'Boat catch +{v}', sus_ctrtime: 'Contract time +{v}', coYeni: 'Word of your new stall spread: {n} new companies joined the exchange.', coYn: 'NEW', coDaha: '{n} MORE COMPANIES', coHedef: 'The exchange has {a} companies. Open more stalls and it grows to {b}.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
+  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', ofBrT1: 'ITS BRAND', yolAl: '✨ {n} added to the road • {b}', yolGec: '🛣️ Your decorations are now part of the road: BUILD › Road', yolGecP: '🛣️ Your decorations moved to the road; {v} refunded for the rest', yolOnce: 'Buy {n} add-ons first', yolKart: 'MY ROAD', yolKartD: 'Pick the looks, make the road yours • {n}/{t} add-ons', yolBak: 'OPEN', yolT: 'MY ROAD', yolAsama: 'Stage {n}', yolKilit: 'This stage is not open yet', yolYap: 'BUILD STAGE', yolSimdi: 'how your road looks now', yolBitti: 'This stage is built', yolAlB: 'BUY', yolYuk: 'UPGRADE', yolSon: 'MAX', yolBonus: 'Customer flow +{v}', susUp: '{n} is now Lv {l}: {b}', susBox: 'in the chest, no effect', sus_rep: 'Sale reputation +{v}', sus_netrate: 'Net speed +{v}', sus_pat: 'Customer patience +{v}', sus_custval: 'Customer spend +{v}', sus_aksam: 'Evening customers +{v}', sus_flow: 'Customer flow +{v}', sus_wspeed: 'Staff speed +{v}', sus_vip: 'VIP customers +{v}', sus_kotu: 'Bad weather loss −{v}', sus_procspeed: 'Cutting and kitchen speed +{v}', sus_premium: 'Premium customers +{v}', sus_sefer: 'Boat catch +{v}', sus_ctrtime: 'Contract time +{v}', coYeni: 'Word of your new stall spread: {n} new companies joined the exchange.', coYn: 'NEW', coDaha: '{n} MORE COMPANIES', coHedef: 'The exchange has {a} companies. Open more stalls and it grows to {b}.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
   gxSunum: '{k} came with a new idea: {n}. See the HOLDING tab.', gxTur: '{n} is raising money. Keeping your stake takes {v}.', gxTurY: '{n} is almost out of cash and asks you for {v}.', gxSul: '{n}: new partners joined, your stake went from {a} to {b}', gxBat: '{n} went under. The {v} you put in is gone.', gxSat: '{a} bought {n}. You put in {k} and got {v}!', gxArz: '{n} joined the market! Your stake became {k} shares worth {v}.',
   gh_siparis: 'A big order came in.', gh_unlu: 'A star posted about it and everyone is asking.', gh_iade: 'Returns went up.', gh_ariza: 'A machine broke and the repair is dear.', gh_odul: 'It won a town grant.', gh_rakip: 'A rival opened across the bay.', gh_ekip: 'It hired someone new.', gh_kavga: 'The partners argued.', gh_kira: 'The shop rent went up.', gh_usta: 'It found a cheaper way to work.',
   em_kural: 'Automatic', krAl: 'buy at ({p})', krSat: 'sell at ({p})', krTek: 'Start over', krTekD: 'after selling it buys again at the same price', krZd: 'Stop the loss', krZdD: 'sells at {f} and the rule ends', krNo: 'The sell price must be above the buy price.', krOk: 'The rule is running.', krKoy: 'START RULE: {n} SHARES', krN: 'Buys and sells by itself at these prices. Keep cash at hand.', krT: 'AUTOMATIC TRADES', krSatir: 'buy {n} at {a}, sell at {b}', krEl: 'holds {n}, waiting to sell', krBek: 'waiting to buy', krTur: '{n} rounds', krDur: 'Pause', krAc: 'Resume', krBilA: '{n}: the rule bought {k} shares', krBilS: '{n}: the rule sold, {v}', krBilZ: '{n}: the rule stopped the loss',
@@ -17675,8 +17769,8 @@ function specDone(cu, c, happy) {
   else if (m === 'chain' && sp.chain && specById(sp.chain)) { S.specForce = sp.chain; }
   else if (m === 'strict' && happy < 0.5) { mxRep(-SPEC_CFG.strictRep, q.x, q.y); toast(T('mxStrict')); }
   else if (m === 'souvenir') {
-    var lv = repLevel(), free = DECOR.filter(function (d) { return !d.got && decorShop(d) && (!d.lv || d.lv <= lv); });
-    if (free.length) { var d = pick(free); d.got = true; d.sv = 1; _susT = -1; toast(T('mxSouv', { n: NM(d.n) })); }
+    var free = YOL.filter(function (o) { return !yolL(o.id) && !o.adet && o.st <= Math.max(1, envStage()); });
+    if (free.length) { var d = pick(free); yolQ()[d.id] = [1, 0]; _susT = -1; toast(T('mxSouv', { n: NM(d.n) })); }
     else { S.cash += SPEC_CFG.souvCash; toast(T('mxSouvCash', { v: money(SPEC_CFG.souvCash) })); }
   } else if (m === 'inspect') day.insp = 1;
 }
@@ -18108,15 +18202,15 @@ var HELP = {
               en: ['OPEN NEW AREA', 'Where you grow the cove. Each new zone brings a new fish, a new net, a cutting table and a stall.', 'Opening a zone costs money and enough reputation (⭐). A grey card means your reputation isn\'t there yet.', 'Your reputation level is capped by the number of open zones: if you hit the cap, open a new zone.'] },
   bar_level: { ic: '⬆️', tr: ['YÜKSELTMELER', 'Seni ve işletmeni hızlandıran her şey burada.', 'Kendi gelişimin: taşıma kapasitesi, hız, pazarlık. Personel, müdürler ve hayvanlar artık PERSONEL sekmesinde.'],
                en: ['UPGRADES', 'Everything that speeds up you and your business.', 'Your own growth: carry capacity, speed, bargaining. Staff, managers and animals now live in the STAFF tab.'] },
-  bar_build: { ic: '🔨', tr: ['YAPI', 'Koyuna yapı ve süs kurduğun yer. Üstteki alt sekmelerle geçiş yaparsın:', '🔨 Eklentiler: bölge bölge, boş yapı noktalarına Çay Ocağı, Buz Makinesi gibi destek yapıları. 🏗️ Yükseltme: kurduğun yapıları güçlendirir. 🌺 Dekor: süsler müşteri sabrını artırır. 🏛️ Meydan: Depo, Balık Hali ve Personel Kulübesi.', 'Her kartta ne işe yaradığı yazar; pahalı alımlarda bir kez daha onay istenir.'],
-               en: ['BUILD', 'Where you place buildings and decorations. Switch with the sub-tabs on top:', '🔨 Add-ons, zone by zone: support buildings like the Tea House or Ice Machine on empty build spots. 🏗️ Upgrade: strengthen what you built. 🌺 Decor: decorations raise customer patience. 🏛️ Square: Depot, Fish Hall and Staff Lodge.', 'Each card says what it does; expensive purchases ask for confirmation.'] },
+  bar_build: { ic: '🔨', tr: ['YAPI', 'Koyuna yapı kurduğun, yolunu geliştirdiğin yer. Üstteki alt sekmelerle geçiş yaparsın:', '🔨 Eklentiler: bölge bölge, boş yapı noktalarına Çay Ocağı, Buz Makinesi gibi destek yapıları. 🏗️ Yükseltme: kurduğun yapıları güçlendirir. 🌺 Yol: 5 aşamalı yolun ve eklentileri. 🏛️ Meydan: Depo, Balık Hali ve Personel Kulübesi.', 'Her kartta ne işe yaradığı yazar; pahalı alımlarda bir kez daha onay istenir.'],
+               en: ['BUILD', 'Where you place buildings and grow your road. Switch with the sub-tabs on top:', '🔨 Add-ons, zone by zone: support buildings like the Tea House or Ice Machine on empty build spots. 🏗️ Upgrade: strengthen what you built. 🌺 Road: your 5-stage road and its add-ons. 🏛️ Square: Depot, Fish Hall and Staff Lodge.', 'Each card says what it does; expensive purchases ask for confirmation.'] },
   bar_proj: { ic: '🏛️', tr: ['BÜYÜK PROJE', 'Uzun vadeli yatırımlar. Projeye parça parça para koyarsın; aşamalar tamamlandıkça koy değişir ve itibar kazanırsın.', 'Belli bir itibara ulaşınca Ticaret Ofisi de buradan kurulur: borsa, şirketler ve kontratlar oradadır.'],
               en: ['GRAND PROJECT', 'Long-term investments. You fund a project bit by bit; as stages complete the cove changes and you earn reputation.', 'At a certain reputation the Trade Office is built from here too: the market, companies and contracts live there.'] },
   bar_staff: { ic: '👷', tr: ['PERSONEL', 'Bölge kadroların, müdürler ve hayvanlar burada.', 'Bir bölgeye balıkçı, filetocu, hamal ve tezgâhtar alınca o bölge kendi kendine çalışır. Kadro tamamlanınca müdür atayıp bölgeyi personele devredebilirsin; maaşlar her dakika kasadan düşer.'],
                en: ['STAFF', 'Your zone crews, managers and animals live here.', 'Hire a fisher, filleter, porter and vendor for a zone and it runs by itself. With a full crew you can appoint a manager and hand the zone over; wages are paid every minute.'] },
   bar_serv: { ic: '🏢', tr: ['BİNA', 'Hizmet sahasındaki büyük binalar (restoran, kooperatif, nakliye ofisi…). Her biri kalıcı bir avantaj verir: maaş indirimi, toptancı müşteri, fazla balığı satma gibi.', 'Bir bina seç, sonra haritada boş bir parsel seç. Kurduğun binayı başka parsele ücretsiz taşıyabilirsin.'],
               en: ['BUILDINGS', 'The big buildings in the service yard (restaurant, cooperative, shipping office…). Each gives a lasting perk: lower wages, wholesale customers, selling surplus fish and more.', 'Pick a building, then pick an empty plot on the map. You can move a building to another plot for free.'] },
-  bsub_decor: { ic: '🌺', tr: ['DEKOR', 'Süsler koyu güzelleştirir ve müşteri sabrını artırır: müşteriler daha uzun bekler, daha az kaçar.'], en: ['DECOR', 'Decorations make the cove prettier and raise customer patience: they wait longer and leave less.'] },
+  bsub_decor: { ic: '🌺', tr: ['YOL', 'Yolun 5 aşamada büyür. Her aşama yeni eklentiler açar; çeşidini sen seçersin, her birinin ayrı faydası var.'], en: ['ROAD', 'Your road grows in 5 stages. Each stage opens new add-ons; you pick the look, and each has its own benefit.'] },
   bsub_up: { ic: '🏗️', tr: ['YAPI YÜKSELTME', 'Kurduğun destek yapılarını bir üst seviyeye çıkarır; etkileri büyür.'], en: ['BUILDING UPGRADES', 'Takes your support buildings up a level; their effects grow.'] },
   bsub_meydan: { ic: '🏛️', tr: ['MEYDAN', 'Ortak binalar: Depo (fazla ürünü saklar, tezgâhlara destek taşır), Balık Hali (paletle toptan mal gelir; Hal Hamalı taşır) ve Personel Kulübesi (personel sınırını artırır). Yeterli itibara ulaşınca Ticaret Ofisi de buradan kurulur.'], en: ['SQUARE', 'Shared buildings: Depot (stores surplus, supplies the stalls), Fish Hall (wholesale pallets; the Hall Porter carries them) and Staff Lodge (raises the staff cap). With enough reputation the Trade Office is built here too.'] },
   m_liman: { ic: '⚓', tr: ['LİMAN', 'İşletmenin özeti: itibar seviyen ve tavan, para ve maaş gideri, açık bölgeler ve seviyeleri, satış ve kaçan müşteri sayıları.', 'Neyin eksik olduğunu görmek için ilk bakılacak yer.'], en: ['HARBOR', 'Your business at a glance: reputation level and cap, money and wages, open zones and their levels, sales and lost customers.', 'The first place to look when something is missing.'] },
@@ -18324,8 +18418,8 @@ function chapterGroups() {
   n = 0; for (i = 0; i <= KITCHEN_Z; i++) n += AREAS[i].lvl - 1; add('🏗️', 'chLevels', n, (KITCHEN_Z + 1) * (MAXLV - 1));
   n = 0; t = 0; for (i = 0; i < PADS.length; i++) if (PADS[i].max && PADS[i].kind !== 'decor' && !PADS[i].emek) { n += PADS[i].lvl || 0; t += PADS[i].max; } add('⬆️', 'chPads', n, t);   /* süs noktaları Süsler satırında sayılır */
   n = 0; for (i = 0; i < SLOTS.length; i++) if (SLOTS[i].b) n++; add('🔨', 'chSlots', n, SLOTS.length);
-  n = 0; t = 0; for (i = 0; i < DECOR.length; i++) if (decorShop(DECOR[i]) && !DECOR[i].xtra) { t++; if (DECOR[i].got) n++; } add('🌺', 'chDecor', n, t);   /* v2.17: hediye süsleri hedefe sayılmaz; v2.25: Gözcü Kulübesi de (xtra) */
-  add('🌿', 'chEnv', envStage(), ENV_UPS.length);
+  n = 0; t = 0; for (i = 0; i < YOL.length; i++) if (YOL[i].st <= 3) { t++; if (yolL(YOL[i].id)) n++; } add('🌺', 'chDecor', n, t);   /* v2.37: ilk üç aşamanın eklentileri; 4. ve 5. aşama Bölüm 1 hedefine sayılmaz (eski ilerleme değişmesin) */
+  add('🌿', 'chEnv', Math.min(3, envStage()), 3);
   add('🔥', 'chFume', (fumeMachine(0) ? 1 : 0) + (fumeMachine(1) ? 1 : 0), 2);
   add('🏘️', 'chMeydan', (HUT.lvl ? 1 : 0) + (DEPOT.lvl ? 1 : 0) + (WHALL.built ? 1 : 0), 3);
   n = 0; for (i = 0; i <= KITCHEN_Z; i++) if (mgr(i)) n++; add('👔', 'chMgr', n, KITCHEN_Z + 1);
@@ -18341,7 +18435,7 @@ function chapterProgress() {
 }
 var chT = 0;
 function updateChapter(dt) {
-  chT -= dt; if (chT > 0) return; chT = 1;
+  chT -= dt; if (chT > 0) return; chT = 1; yolNotTick();
   if (!S.started || S.ch1) { el.chBtn.classList.toggle('hidden', !S.started || !!S.ch1); return; }
   var pr = chapterProgress(), pc = Math.floor(pr.p * 100);
   el.chBtn.classList.remove('hidden');
@@ -18976,7 +19070,8 @@ function layoutRects() {
   /* v2.26.1: vapur iskelesi (kumdaki rampasıyla) + vapurun yanaşma yeri: hep ayrılı */
   add('vapur iskelesi', 'fpier', 0, (FPIER.x0 + FPIER.x1) / 2, (FPIER.y0 + FPIER.y1 + 0.3) / 2, (FPIER.x1 - FPIER.x0) / 2, (FPIER.y1 + 0.3 - FPIER.y0) / 2);
   add('vapur yanaşma yeri', 'fpier', 0, FERRY_X, FERRY_Y, FERRY_HB, FERRY_HL);
-  DECOR.forEach(function (d) { add('süs ' + d.id, 'dc' + d.id, d.z, d.x, d.y, 0.42, 0.42); });
+  DECOR.forEach(function (d) { if (!d.rm) add('süs ' + d.id, 'dc' + d.id, d.z, d.x, d.y, 0.42, 0.42); });
+  for (var yi in YOL_YER) YOL_YER[yi].forEach(function (q, k) { add('yol ' + yi + k, 'yl' + yi + k, 0, q[0], q[1], q[2], q[2]); });
   add('başlangıç noktası', 'start', 0, 4.5, 3.2, 0.25, 0.25);
   /* v2.16: meydan binaları + Şeref Panosu (pano bunlarla çakışmasın) */
   add('Personel Kulübesi', 'hut', 0, HUT.x, HUT.y, HUT.w / 2, HUT.h / 2); add('Depo', 'depot', 0, DEPOT.x, DEPOT.y, DEPOT.w / 2, DEPOT.h / 2);
@@ -19022,7 +19117,7 @@ var ARR_LIFT = 64;                                 /* dokunmatikte süs parmağ�
 var ARR_HGT = { bayrak: 36, bank: 12, simit: 16, lamba: 32, cicek: 16, caymasa: 14, heykel: 26, nazar: 28, cesme: 26, kilim: 22, ligbayrak: 34 };
 S.dpos = {}; S.dbox = [];                          /* S0 anlık görüntüsünden önce: yeni oyun boş başlar */
 Object.assign(STR.tr, {
-  arrCard: 'DÜZENLE', arrCardD: 'Süsleri sürükleyip istediğin yere koy. Taşımak ücretsiz.', arrGo: 'DÜZENLE', arrNone: 'Önce bir süs al',
+  arrCard: 'DÜZENLE', arrCardD: 'Kulübeyi ve hayvan evlerini sürükleyip istediğin yere koy. Taşımak ücretsiz.', arrGo: 'DÜZENLE', arrNone: 'Önce bir süs al',
   arrHint: 'Süsü sürükle', arrDone: 'BİTTİ', arrChest: 'SÜS SANDIĞI', arrToBox: 'SANDIĞA KALDIR', arrPut: 'KOY',
   arrEmpty: 'Sandık boş. Bir süse dokun, sonra SANDIĞA KALDIR.',
   arrBad: 'Buraya konmaz: kum, meydan ya da yol kenarı olmalı; yollar ve binaların önü boş kalır.',
@@ -19030,7 +19125,7 @@ Object.assign(STR.tr, {
   arrSaved: 'Süslerin yerleri kaydedildi', arrGiftTag: 'Hediye', giftGot: 'Hediye geldi! Süs Sandığı\'na bak 🎁'
 });
 Object.assign(STR.en, {
-  arrCard: 'ARRANGE', arrCardD: 'Drag your decorations anywhere you like. Moving is free.', arrGo: 'ARRANGE', arrNone: 'Buy a decoration first',
+  arrCard: 'ARRANGE', arrCardD: 'Drag the hut and the pet houses anywhere you like. Moving is free.', arrGo: 'ARRANGE', arrNone: 'Buy a decoration first',
   arrHint: 'Drag a decoration', arrDone: 'DONE', arrChest: 'DECOR CHEST', arrToBox: 'TO CHEST', arrPut: 'PLACE',
   arrEmpty: 'The chest is empty. Tap a decoration, then TO CHEST.',
   arrBad: 'Can\'t go here: sand, square or roadside only; roads and doorways stay clear.',
@@ -21409,6 +21504,60 @@ Object.assign(STR.en, {
   document.body.appendChild(ov);
   document.getElementById('petGo').onclick = petCardClose;
   document.getElementById('petIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); petCardClose(); } });
+})();
+
+/* =========================================================
+   v2.37 — YOLUM paneli: 5 aşama sekmesi, her eklentinin resmi, etkisi, seviyesi ve üç çeşidi. Yalnız açılınca / dokununca kurulur.
+   ========================================================= */
+var yolS = 1;
+function yolEl() { return document.getElementById('yolScr'); }
+function yolOpen() { var e = yolEl(); return !!e && !e.classList.contains('hidden'); }
+function yolAc(st) { yolS = st || clamp(envStage() + (yolEksik() || envStage() >= ENV_UPS.length ? 0 : 1), 1, ENV_UPS.length); closeBar(); yolEl().classList.remove('hidden'); yolCiz(); syncPause(); sfx.tap(); }
+function yolKapat() { yolEl().classList.add('hidden'); syncPause(); save(); sfx.tap(); }
+function yolCiz() {
+  var e = envStage(), h = '', st = yolS, eu = ENV_UPS[st - 1], i, lv = repLevel();
+  for (i = 1; i <= ENV_UPS.length; i++) h += '<button class="yTab' + (i === st ? ' on' : '') + (i <= e ? ' ok' : '') + '" data-s="' + i + '">' + (i > e + 1 ? '🔒' : i) + '<small>' + (i <= e ? yolSay(i) + '/' + YOL.filter(function (o) { return o.st === i; }).length : '') + '</small></button>';
+  document.getElementById('yolTabs').innerHTML = PX(h);
+  h = '<div class="yBas"><b>' + eu.icon + ' ' + NM(eu.n) + '</b><small>' + NM(eu.d) + ' • ' + T('envFlow', { p: Math.round(eu.flow * 100) }) + '</small>';
+  if (st > e) {
+    var ek = yolEksik(), why = st > e + 1 ? T('yolKilit') : lv < eu.lv ? T('needLv', { l: eu.lv }) : ek ? T('yolOnce', { n: ek }) + ' (' + yolSay(e) + '/' + YOL_KOSUL + ')' : '';
+    h += why ? '<div class="yWhy">🔒 ' + why + '</div>' : '<button class="yBuy big' + (S.cash < eu.cost ? ' no' : '') + '" data-env="1">' + T('yolYap') + ' • ' + money(eu.cost) + '</button>';
+  }
+  h += '</div>';
+  YOL.forEach(function (o) {
+    if (o.st !== st) return;
+    var l = yolL(o.id), v = yolV(o.id), mx = yolMax(o), ac = yolAcik(o) || l > 0, p = l < mx ? yolFiyat(o) : 0;
+    h += '<div class="yRow' + (l ? ' var' : ac ? '' : ' kap') + '"><div class="yUst"><div class="yAd"><b>' + NM(o.n) + '</b><small>' + (l && l < mx ? yolTxt(o, l) + ' → ' + yolBd(o, l + 1) : yolTxt(o, Math.max(1, l))) + '</small></div>' +
+      '<div class="ySv">' + (l ? (o.adet ? l + '/' + mx : T('level') + l) : '') + '</div>' +
+      (l >= mx ? '<span class="ySon">✔ ' + T('yolSon') + '</span>' : ac ? '<button class="yBuy' + (S.cash < p ? ' no' : '') + '" data-b="' + o.id + '">' + T(l ? 'yolYuk' : 'yolAlB') + '<small>' + money(p) + '</small></button>' : '<span class="ySon">🔒</span>') + '</div><div class="yCs">';
+    o.v.forEach(function (n, k) { h += '<button class="yC' + (l && k === v ? ' on' : '') + '" data-v="' + o.id + '|' + k + '"' + (l ? '' : ' disabled') + '>' + yolResim(o.id, k, Math.max(1, l)) + '<small>' + NM(n) + '</small></button>'; });
+    h += '</div></div>';
+  });
+  document.getElementById('yolT').textContent = T('yolT'); document.getElementById('yolPara').textContent = money(S.cash);
+  document.getElementById('yolList').innerHTML = PX(h);
+}
+(function () {
+  var css = document.createElement('style'); css.id = 'yolCss';
+  css.textContent = '#yolScr{z-index:12}#yolScr .card{display:flex;flex-direction:column;max-height:min(86vh,760px);padding:12px 10px}#yolUst{display:flex;align-items:center;gap:8px;margin-bottom:8px}#yolUst h2{margin:0;flex:1;text-align:left}#yolPara{color:#8fe08a;font-size:15px}' +
+    '#yolX{width:44px;height:44px;flex:none;background:#b93a2c;color:#fff;border:2px solid var(--edge);font:inherit;font-size:17px;cursor:pointer}#yolTabs{display:flex;gap:4px;margin-bottom:8px}.yTab{flex:1;min-height:44px;background:rgba(0,0,0,.28);color:var(--ink);border:2px solid var(--edge);font:inherit;font-size:16px;cursor:pointer;line-height:1.05}.yTab small{display:block;font-size:10px;opacity:.85;min-height:10px}.yTab.ok{background:#2f6a3e}.yTab.on{background:#ffc94a;color:#2a1a08}' +
+    '#yolList{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;padding-right:2px}.yBas{text-align:center;margin-bottom:8px}.yBas b{color:var(--gold);font-size:16px}.yBas small{display:block;font-size:12px;margin-top:2px;line-height:1.35}.yWhy{margin-top:6px;font-size:13px;color:#ffd0a0}' +
+    '.yRow{background:#efdcae;color:#3a2412;border:2px solid #7a5230;padding:7px 8px;margin-bottom:7px}.yRow.kap{opacity:.62}.yUst{display:flex;align-items:center;gap:6px}.yAd{flex:1;min-width:0}.yAd b{font-size:15px}.yAd small{display:block;font-size:12px;color:#6a4a2a;line-height:1.25}.ySv{font-size:12px;color:#2c6a3a;white-space:nowrap}.ySon{font-size:12px;color:#2c6a3a;padding:0 4px}' +
+    '.yBuy{background:#4fc873;color:#10301a;border:2px solid #1c3a24;box-shadow:inset 0 -4px 0 #2f8f50;font:inherit;font-size:13px;min-height:44px;min-width:76px;padding:3px 8px 6px;cursor:pointer}.yBuy small{display:block;font-size:12px}.yBuy.no{background:#b9a886;box-shadow:inset 0 -4px 0 #94845f}.yBuy.big{margin-top:8px;width:100%;font-size:15px}' +
+    '.yCs{display:flex;gap:5px;margin-top:6px}.yC{flex:1;min-width:0;background:#f8edcb;border:2px solid #c9a56a;font:inherit;color:#3a2412;padding:4px 1px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:72px}.yC .susI{height:44px;max-width:62px;object-fit:contain;image-rendering:pixelated}.yC small{font-size:11px;line-height:1.1;margin-top:3px}.yC.on{border-color:#2f8f50;background:#d6efc4;box-shadow:0 0 0 1px #2f8f50}.yC:disabled{opacity:.75;cursor:default}';
+  document.head.appendChild(css);
+  var ov = document.createElement('div'); ov.className = 'overlay hidden'; ov.id = 'yolScr';
+  ov.innerHTML = '<div class="card"><div id="yolUst"><h2 id="yolT"></h2><span id="yolPara"></span><button id="yolX" aria-label="Kapat">✕</button></div><div id="yolTabs"></div><div id="yolList"></div></div>';
+  document.body.appendChild(ov);
+  document.getElementById('yolX').onclick = yolKapat;
+  ov.addEventListener('click', function (e) {
+    if (e.target === ov) { yolKapat(); return; }
+    var b = e.target.closest('button'); if (!b) return; var d = b.dataset, L = document.getElementById('yolList');
+    function ode(c) { if (S.cash < c) { toast(T('noMoney')); sfx.bad(); return false; } S.cash -= c; return true; }
+    if (d.s) { yolS = +d.s; sfx.tap(); yolCiz(); L.scrollTop = 0; }
+    else if (d.v) { var q = d.v.split('|'); yolCesit(q[0], +q[1]); yolCiz(); }
+    else if (d.b) { if (ode(yolFiyat(yolById(d.b)))) { yolArt(d.b); yolCiz(); } }
+    else if (d.env) { var k = envStage(); if (k < ENV_UPS.length && !yolEksik() && ode(ENV_UPS[k].cost)) { buyEnv(); yolCiz(); } }
+  });
 })();
 
 /* =========================================================
@@ -25155,7 +25304,7 @@ window.BT = {
   specOutfit: function (id, face) { return specOutfit(specById(id), face || 1); },
   specState: function () { return { spec: day.spec, sp: day.sp, sp3: day.sp3, normals: day.normals, active: customers.filter(function (c) { return c.spec; }).map(function (c) { return c.spec + ':' + c.state; }) }; },
   autoState: function () { return { min: S.autoMin, t: Math.round(saveT), left: Math.round(autoLeft()) }; }, fastForwardAutosave: function (sec) { saveT += sec; },
-  yardFolk: function () { return yardFolk; }, roadFlow: function () { return roadFlow(); }, ui: { openSettings: openSettings, openPauseMenu: openPauseMenu, openStallScreen: openStallScreen, openHal: openHal, openOffice: openOffice, openChapter: openChapter, fbShow: fbShow, fbClose: fbClose, showChapterCard: showChapterCard, closeSettings: function () { el.settingsScreen.classList.add('hidden'); syncPause(); } }, sus: { eff: function (k) { _susT = -1; return susEff(k); }, up: function (id) { susYukselt(decorById(id)); }, cost: function (id) { return susFiyat(decorById(id)); }, buf: DEC_BUF, txt: function (id, n) { return susTxt(decorById(id), n); }, pat: function (z) { _susT = -1; return patienceMul(z); }, kotu: kotuAz }, mkt: { dalga: function (s) { coDalga(s); }, top: CO_TOP, veri: HKB, corpAction: function (c, k) { corpAction(c, k); }, ownPct: function (c) { return ownPct(c); }, shares: function (c) { return shares(c); }, migrate: function (d) { return migrateMarket(d); }, newMarket: function () { return newMarket(); }, tick: function (n) { mktTick(n); }, net: function () { return NET; }, netTick: function (dt) { netTick(dt); }, netLoad: function (x) { netLoad(x); }, netReq: function () { return netReq(); }, netUnit: function (q, t, k) { return netUnit(q, t, k); }, netMul: function (t) { return netMul(t); }, netBuy: function (a, b) { return netBuy(a, b); }, netUI: NETUI, off: OFF, fac: function (c) { return M.b.neden(c.id); }, emir: bxEmir, form: EM }, T: function (k) { return T(k); }, rushNow: function () { return rushNow(); }, mgrAct: function () { return mgrAct; }, showChapterCard: function () { showChapterCard(); }, chapterGroups: function () { return chapterGroups(); }, ACH_IDS: function () { return (typeof ACH !== 'undefined' ? ACH : []).map(function (q) { return q.id; }); },
+  yardFolk: function () { return yardFolk; }, roadFlow: function () { return roadFlow(); }, ui: { openSettings: openSettings, openPauseMenu: openPauseMenu, openStallScreen: openStallScreen, openHal: openHal, openOffice: openOffice, openChapter: openChapter, fbShow: fbShow, fbClose: fbClose, showChapterCard: showChapterCard, closeSettings: function () { el.settingsScreen.classList.add('hidden'); syncPause(); } }, yol: { L: YOL, YER: YOL_YER, l: yolL, v: yolV, al: yolArt, cesit: yolCesit, fiyat: yolFiyat, eksik: yolEksik, say: yolSay, txt: yolTxt, ac: yolAc, ver: function (id, l, v) { if (id === 'saksi') S.roadFl = l; else if (id === 'tabela') S.roadBb = l; yolQ()[id] = [l, v | 0]; _susT = -1; } }, sus: { eff: function (k) { _susT = -1; return susEff(k); }, up: function (id) { susYukselt(decorById(id)); }, cost: function (id) { return susFiyat(decorById(id)); }, buf: DEC_BUF, txt: function (id, n) { return susTxt(decorById(id), n); }, pat: function (z) { _susT = -1; return patienceMul(z); }, kotu: kotuAz }, mkt: { dalga: function (s) { coDalga(s); }, top: CO_TOP, veri: HKB, corpAction: function (c, k) { corpAction(c, k); }, ownPct: function (c) { return ownPct(c); }, shares: function (c) { return shares(c); }, migrate: function (d) { return migrateMarket(d); }, newMarket: function () { return newMarket(); }, tick: function (n) { mktTick(n); }, net: function () { return NET; }, netTick: function (dt) { netTick(dt); }, netLoad: function (x) { netLoad(x); }, netReq: function () { return netReq(); }, netUnit: function (q, t, k) { return netUnit(q, t, k); }, netMul: function (t) { return netMul(t); }, netBuy: function (a, b) { return netBuy(a, b); }, netUI: NETUI, off: OFF, fac: function (c) { return M.b.neden(c.id); }, emir: bxEmir, form: EM }, T: function (k) { return T(k); }, rushNow: function () { return rushNow(); }, mgrAct: function () { return mgrAct; }, showChapterCard: function () { showChapterCard(); }, chapterGroups: function () { return chapterGroups(); }, ACH_IDS: function () { return (typeof ACH !== 'undefined' ? ACH : []).map(function (q) { return q.id; }); },
   cue: { play: function (id) { cuePlay(id); }, stop: function () { cueStop(0.3); }, on: function () { return CUE.on; }, held: function () { return !!music.held; }, pos: function () { return { si: music.si, li: music.li, bar: music.bar }; } },
   HFX: HFX,
   tax: { q: function () { return taxQ(); }, st: function () { return TAX; }, start: function () { taxStart(); }, lines: TAX_LINES, mgrLines: TAX_MGR_LINES, collect: function () { taxCollect(); }, mgrAct: function () { return mgrAct; }, debtLines: TAX_DEBT_LINES, fleeLines: TAX_FLEE_LINES, workLines: TAX_WORK_LINES, over: function () { return overOn; }, need: function () { return taxNeedSoon(); } },

@@ -48,7 +48,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   ok(R.sub.length === 4 && !(await p.evaluate(() => document.getElementById('dpSub').classList.contains('hidden'))), 'alt sekmeler yok');
   await p.click('#dpSub button[data-s="decor"]'); await sleep(200);
   R.decorCards = await p.$$eval('#dpCards .dcard', a => a.map(x => x.textContent));
-  ok(R.decorCards.some(t => /Seviye 6/.test(t)), 'süs seviye kilidi görünmüyor');
+  ok(R.decorCards.some(t => /Seviye 3/.test(t)), 'yol aşaması seviye kilidi görünmüyor');
   await p.screenshot({ path: (process.env.SHOTS || '/tmp') + '/f1_build.png' });
   await p.click('#dpSub button[data-s="up"]'); await sleep(200);
   R.upCards = await p.$$eval('#dpCards .dcard b', a => a.map(x => x.textContent));

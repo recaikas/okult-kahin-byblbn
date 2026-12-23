@@ -16,7 +16,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
     const S = BT.S; S.ctrl = 2; S.cash = 60000; S.rep = 260; S.caught = 14820; S.env = 3; S.fumeM = [1, 1, 0]; S.chSeen = true;
     BT.areas.forEach(a => { a.locked = false; a.lvl = 3; });
     BT.pads.forEach(q => { if (q.max && q.kind !== 'decor') q.lvl = q.max; });
-    BT.decor.forEach(d => d.got = true);
+    BT.yol.L.forEach(o => BT.yol.ver(o.id, o.adet || 1, 0));
     const bl = ['cay', 'buz', 'buz', 'cay', 'buz', 'buz', 'cay']; BT.slots.forEach((s, i) => s.b = bl[i]);
     BT.project.done = true; BT.project.stage = 5; BT.project.inv = BT.project.total;
     BT.HUT.lvl = 5; BT.DEPOT.lvl = 2; BT.WHALL.built = true;

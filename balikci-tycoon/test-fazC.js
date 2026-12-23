@@ -18,7 +18,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
 
   /* 1) yerleşim */
   R.lay = await p.evaluate(() => ({
-    notRoad: BT.DECOR.filter(d => d.road && (Math.abs(d.x - 14.75) > 1.01)).map(d => d.id),
+    notRoad: BT.DECOR.filter(d => d.road && !d.rm && (Math.abs(d.x - 14.75) > 1.01)).map(d => d.id),
     inZone: BT.DECOR.filter(d => d.x > 0 && d.x < 10 && d.y > 0 && d.y < 17.5).map(d => d.id),
     clash: BT.layoutClashes(0.1), clear: BT.decorClearance().filter(d => !d.ok).map(d => d.id + '~' + d.near)
   }));
@@ -28,23 +28,23 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   ok(!R.lay.clear.length, 'süs mesafesi: ' + R.lay.clear.join(', '));
 
   /* 2) satın alma */
-  await p.evaluate(() => { BT.S.rep = 0; BT.S.cash = 50000; });
+  await p.evaluate(() => { BT.S.rep = 0; BT.S.cash = 50000; BT.S.env = 1; });
   const openDecor = async first => { if (first) { await p.click('.dtab[data-t="build"]'); await sleep(250); } await p.click('#dpSub button[data-s="decor"]'); await sleep(250); };
   const card = re => p.evaluate(src => { const c = [...document.querySelectorAll('#dpCards .dcard')].find(d => new RegExp(src).test(d.textContent)); return c ? { t: c.querySelector('b').textContent, btn: c.querySelector('.buy').textContent } : null; }, re);
   const got = () => p.evaluate(() => (BT.S.roadFl | 0) + (BT.S.roadBb | 0));
   const buy = async re => { const n0 = await got(); for (let k = 0; k < 2 && (await got()) === n0; k++) { await p.evaluate(src => { const c = [...document.querySelectorAll('#dpCards .dcard')].find(d => new RegExp(src).test(d.textContent)); c && c.querySelector('.buy').click(); }, re); await sleep(200); } };
   await openDecor(true);
-  R.cards = { fl: await card('Yol Çiçekliği'), bb: await card('Yol Reklam Panosu') };
+  R.kilit = await card('Taş Saksılar'); ok(!R.kilit, 'saksı 2. aşamadan önce satılıyor'); await p.evaluate(() => { BT.S.env = 2; }); await openDecor();
+  R.cards = { fl: await card('Taş Saksılar'), bb: await card('Reklam Panoları') };
   ok(R.cards.fl && /0\/8/.test(R.cards.fl.t), 'çiçeklik kartı yok ' + JSON.stringify(R.cards));
-  ok(R.cards.bb && /Seviye 3/.test(R.cards.bb.btn), 'pano kartı seviye kilitli değil ' + JSON.stringify(R.cards));
+  ok(R.cards.bb && /0\/3/.test(R.cards.bb.t), 'pano kartı yok ' + JSON.stringify(R.cards));
   const f0 = await p.evaluate(() => BT.roadFlow());
-  await buy('Yol Çiçekliği'); await sleep(500); await buy('Yol Çiçekliği'); await sleep(500);   /* v2.21: aynı kart 450 ms içinde iki kez alınmaz */
-  await buy('Yol Reklam Panosu');
+  await buy('Taş Saksılar'); await sleep(500); await buy('Taş Saksılar'); await sleep(500);   /* v2.21: aynı kart 450 ms içinde iki kez alınmaz */
   R.afterLocked = await p.evaluate(() => ({ fl: BT.S.roadFl, bb: BT.S.roadBb, cash: BT.S.cash, flow: BT.roadFlow() }));
   ok(f0 === 0 && R.afterLocked.fl === 2 && R.afterLocked.bb === 0 && Math.abs(R.afterLocked.flow - 0.04) < 1e-9 && R.afterLocked.cash === 50000 - 350 - 455,
     'çiçeklik alımı / pano kilidi yanlış ' + JSON.stringify(R.afterLocked));
   await p.evaluate(() => { BT.S.rep = 400; }); await openDecor();
-  await buy('Yol Reklam Panosu');
+  await buy('Reklam Panoları');
   R.after = await p.evaluate(() => ({ bb: BT.S.roadBb, flow: BT.roadFlow(), cash: BT.S.cash }));
   ok(R.after.bb === 1 && Math.abs(R.after.flow - 0.12) < 1e-9, 'pano alınamadı ' + JSON.stringify(R.after));
 

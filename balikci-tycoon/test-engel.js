@@ -26,7 +26,7 @@ const URL = process.env.URL || 'http://localhost:8106/index.html';
     BT.areas.forEach(a => { a.locked = false; a.lvl = Math.max(a.lvl, 3); }); BT.rebuildCounters();
     BT.counters.forEach(c => { BT.setStall(c.key, true); c.spawnT = 1e9; });
     const bl = ['cay', 'buz', 'buz', 'cay', 'buz', 'buz', 'cay']; BT.slots.forEach((s, i) => { s.b = bl[i % bl.length]; });
-    BT.decor.forEach(d => { d.got = true; });
+    BT.decor.forEach(d => { if (!d.rm) d.got = true; }); BT.yol.L.forEach(o => BT.yol.ver(o.id, o.adet || 1, 0));
     BT.project.done = true; BT.project.stage = 5;
     BT.HUT.lvl = 5; BT.DEPOT.lvl = 5; BT.WHALL.built = true; S.adLv = 1;
     BT.SERV.forEach(d => { try { BT.servBuild(d.id); } catch (e) { } });

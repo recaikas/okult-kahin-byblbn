@@ -46,7 +46,7 @@ const fail = []; const ok = (c, m) => { if (!c) fail.push(m); };
   /* her şey kurulu, en üst seviye: sahne çizilir, hata yok */
   await p.evaluate(() => {
     const S = BT.S; S.ctrl = 2; S.cash = 5e6; S.rep = 260; S.env = 3; S.fumeM = [1, 1, 0]; S.tut = 99;
-    BT.areas.forEach(a => { a.locked = false; a.lvl = 3; }); BT.decor.forEach(d => d.got = true);
+    BT.areas.forEach(a => { a.locked = false; a.lvl = 3; }); BT.decor.forEach(d => { if (!d.rm) d.got = true; }); BT.yol.L.forEach(o => BT.yol.ver(o.id, o.adet || 1, 0));
     const bl = { s1: 'cay', s2: 'depo', s3: 'buz', s4: 'cay', s5: 'buz', s6: 'buz', s7: 'vinc' }; BT.slots.forEach(s => s.b = bl[s.id]);
     BT.project.done = true; BT.project.stage = 5; BT.project.inv = BT.project.total;
     BT.HUT.lvl = 5; BT.DEPOT.lvl = 2; BT.WHALL.built = true;

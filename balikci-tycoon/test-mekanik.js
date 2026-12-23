@@ -71,7 +71,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     /* kaptan */
     cu = __sp('nuri'); BT.finishOrder(cu.c, cu); o.fc = BT.mx().st.fc;
     /* hatıra */
-    const got0 = BT.decor.filter(d => d.got).length; cu = __sp('gurbetci'); BT.finishOrder(cu.c, cu); o.souv = BT.decor.filter(d => d.got).length - got0;
+    const got0 = BT.yol.say(); cu = __sp('gurbetci'); BT.finishOrder(cu.c, cu); o.souv = BT.yol.say() - got0;
     /* müfettiş: gizli, deftere raporla girer */
     cu = __sp('mufettis'); o.inspMet0 = S.met.indexOf('mufettis') >= 0; o.inspIntro = cu.intro; BT.finishOrder(cu.c, cu);
     BT.day.st.lost = 0; BT.day.st.served = 10; const c1 = S.cash; const rp = BT.mxInspect(); o.insp = { good: rp && rp.good, cash: S.cash - c1, met: S.met.indexOf('mufettis') >= 0 };

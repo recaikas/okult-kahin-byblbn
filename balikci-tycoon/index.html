@@ -230,6 +230,7 @@
   @media (prefers-reduced-motion:reduce){#objFish.talk{animation:none}}
   #queueHint{position:fixed;right:6px;top:calc(104px + env(safe-area-inset-top,0px));z-index:5;
     background:#4a1710;border:3px solid #190603;color:#ffc1b3;padding:4px 8px;font-size:12px;pointer-events:none}
+  @media (max-width:540px){#queueHint{top:calc(122px + env(safe-area-inset-top,0px))}}   /* v2.37: olay rozetinin altında dursun (yukarıdaki kural bu satırdan önce geldiği için eziliyordu) */
   #toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));
     transform:translateX(-50%) translateY(10px);background:linear-gradient(180deg,#ffd76a,#f0b833);
     color:#3a2401;padding:8px 15px;font-size:14px;z-index:8;border:2px solid #8a5f08;
