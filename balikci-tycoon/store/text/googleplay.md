@@ -42,7 +42,7 @@ Hamsi Koyu: Balıkçı Tycoon
 Balığı tut, kes, sat! Küçük iskeleni büyük bir limana çeviren piksel tycoon.
 ```
 
-### Tam açıklama / Full description  (2022 / 4000)
+### Tam açıklama / Full description  (2467 / 4000)
 
 ```
 Hamsi Koyu, Karadeniz kıyısında küçücük bir iskeleyle başlayan sıcak, piksel sanatlı bir balıkçı tycoon oyunu. Ağını at, balığını kes, tezgâhını aç ve koyunu adım adım büyük bir limana çevir.
@@ -50,20 +50,24 @@ Hamsi Koyu, Karadeniz kıyısında küçücük bir iskeleyle başlayan sıcak, p
 NASIL OYNANIR
 • Ağın yanında bekle, balık birikir. Sırtla, kesim masasına götür.
 • Filetoyu tezgâha koy, sıradaki müşterinin siparişini tamamla, kasayı topla.
-• Kazandığınla yeni bölgeler aç, ağlarını yükselt, personel al.
-• Hamal, filetocu, tezgâhtar ve tahsildar tamamsa müdür ata: bölge kendi kendine çalışsın.
+• Kazandığınla yeni bölgeler aç, ağlarını yükselt, ekibini kur.
+• Her bölgeye müdür ata: liman sen yokken de çalışsın.
+• Konuşan bir hamsi ilk günlerde yanında; neyi nerede yapacağını o gösterir.
 
 KOYDA SENİ NELER BEKLİYOR
-• 4 bölge: Balıkçı İskelesi, Balık Pazarı, Fümehane ve Balıkçı Mutfağı.
-• 6 balık ve mutfakta pişen Reis Güveci. Hamsi, uskumru, levrek, palamut, somon, orkinos.
-• 69 tuhaf özel müşteri: her biri önce kendini tanıtır, adını ancak siparişini bitirince öğrenirsin. Fırtına kaptanı yarının havasını söyler, horon ekibi gelince müzik değişir, gizli müfettiş gün sonunda raporunu bırakır.
-• Müşteri Defteri: koya gelen herkesi topla. Görmediklerin gölge, adını söylemeyenler ?????.
-• Dipteki Söz: 12 günlük, oyunun içinde yaşanan bir Anadolu efsanesi. Koyun sakinleri tezgâhına gelir, ara sahneler açılır, bir söz verirsin.
-• Tezgâh paneli: her tezgâhın geliri, gideri ve net kârı, düne göre artışı ve azalışı.
-• Depo, Balık Hali, Personel Kulübesi, süsler, yol çiçeklikleri ve reklam panoları.
-• Ticaret Ofisi: hisse al-sat, şirket kontratlarını tamamla, holdingini kur.
-• Pazar günleri, yoğun saatler, balık sürüsü, gemi ve fırtına olayları.
-• 10 özgün müzik parçası: türkü, horon, zeybek, tango, arabesk ve daha fazlası. Müzik, efekt ve ortam sesi ayrı ayrı ayarlanır.
+• 5 bölge: Balıkçı İskelesi, Balık Pazarı, Fümehane, Balıkçı Mutfağı ve Sahil Lokantası.
+• 6 balık, mutfakta pişen Reis Güveci, Tarif Defteri ve ağlardan arada bir çıkan nadir balıklar.
+• 350'den fazla müşteri tipi ve 90 tuhaf özel müşteri. Dünyanın dört bir yanından gelen yolcular tezgâha varınca kendi dilinde selam verir.
+• Sefer Teknesi: Deniz Haritası'nda 6 av yeri, kaptan ve tayfa. İstersen dümene kendin geç: tekneyi sür, ağı at, ağı çek.
+• Ekip: her çalışanın huyu, enerjisi, keyfi ve tecrübesi var. Çay molası ver, zam yap, doğru kişiyi doğru işe koy.
+• Depo ve depo ekibi: hamal, sevkiyatçı ve hal hamalı el arabalarıyla malı taşır. Lojistik ağıyla 6 kasabaya kamyonet gönder.
+• Ticaret Ofisi: 30 şirketle açılan borsa, sen tezgâh açtıkça 100 şirkete büyür. Emir defteri, halka arz, endeks fonu, girişim yatırımı ve şirket antlaşmaları.
+• Süsler: her birinin kendi faydası var, 5 seviyeye kadar yükselir ve yükseldikçe güzelleşir. İlan Bürosu, reklam panoları ve yol çiçeklikleri de cabası.
+• Mevsimler, Günün İşleri, pazar günleri, fırtınalar, gün batımı, akşam ışıkları ve pazar akşamı havai fişek.
+• Müşteri Defteri, Yolcu Defteri ve Nadir Balık Defteri: koya gelen herkesi ve her şeyi topla.
+• Dipteki Söz: oyunun içinde yaşanan 12 günlük bir Anadolu efsanesi.
+• 15 özgün müzik parçası: türkü, horon, zeybek, tango, arabesk, deniz türküsü ve daha fazlası. Müzik, efekt ve ortam sesi ayrı ayrı ayarlanır.
+• Ahşap ya da Klasik görünüş, pil tasarrufu ayarı.
 • Başarımlar, bölüm hedefi ve çevrimiçi skor tablosu.
 
 ADİL OYUN
@@ -75,10 +79,10 @@ ADİL OYUN
 Hamsi Koyu bağımsız bir geliştirici tarafından sevgiyle yapıldı. Görüşlerini oyunun içindeki görüş formundan gönderebilirsin; her biri okunuyor.
 ```
 
-### Sürüm notları / Release notes  (86 / 500)
+### Sürüm notları / Release notes  (304 / 500)
 
 ```
-İlk sürüm. Koya hoş geldin! Görüşlerini oyun içindeki görüş formundan gönderebilirsin.
+Koya çok şey geldi: Sahil Lokantası, Sefer Teknesi ve Deniz Haritası, huylu ekip, depo ekibi ve lojistik ağı, 100 şirketlik borsa, seviyeli süsler, mevsimler, gün batımı ve akşam ışıkları, konuşan hamsi rehber, Ahşap görünüş ve 15 müzik parçası. Görüşlerini oyun içindeki görüş formundan gönderebilirsin.
 ```
 
 ## English (en-US / en-GB)
@@ -95,7 +99,7 @@ Hamsi Koyu: Fishing Tycoon
 Catch, fillet, sell! Turn a tiny pier into a grand harbor in this pixel tycoon.
 ```
 
-### Tam açıklama / Full description  (2115 / 4000)
+### Tam açıklama / Full description  (2626 / 4000)
 
 ```
 Hamsi Koyu is a cozy pixel-art fishing tycoon that begins with a tiny pier on the Black Sea coast. Cast your net, fillet your catch, open your stall and grow your cove, step by step, into a grand harbor.
@@ -103,20 +107,24 @@ Hamsi Koyu is a cozy pixel-art fishing tycoon that begins with a tiny pier on th
 HOW TO PLAY
 • Stand by your net and the fish pile up. Carry them to the cutting table.
 • Put fillets on the stall, complete each customer's order, collect the cash.
-• Spend your earnings to open new zones, upgrade nets and hire staff.
-• With a porter, filleter, stall-keeper and cashier in place, appoint a manager and the zone runs itself.
+• Spend your earnings to open new zones, upgrade nets and build your crew.
+• Appoint a manager in every zone and the harbor keeps working while you're away.
+• A talking anchovy keeps you company in the first days and shows you what to do.
 
 WHAT AWAITS YOU IN THE COVE
-• 4 zones: Fishing Pier, Fish Market, Smokehouse and Fisherman's Kitchen.
-• 6 kinds of fish plus Skipper's Stew from the kitchen: anchovy, mackerel, sea bass, bonito, salmon and tuna.
-• 69 quirky special customers. Each one introduces themselves, but you only learn their name once you finish their order. The storm captain predicts tomorrow's weather, the horon troupe changes the music, and a secret inspector leaves a report at day's end.
-• The Customer Book: collect everyone who visits. Unseen ones are shadows, unnamed ones are ?????.
-• The Promise Below: a 12-day Anatolian legend told inside the game. The cove's residents come to your stall, cutscenes unfold, and you make a promise.
-• Stall panel: income, expenses and net profit for every stall, up or down versus yesterday.
-• Depot, Fish Hall, Staff Lodge, decorations, roadside planters and billboards.
-• Trade Office: trade shares, fulfil company contracts and build your holding.
-• Market days, rush hours, fish shoals, cargo ships and storms.
-• 10 original music tracks: folk, horon, zeybek, tango, arabesque and more. Music, effects and ambience have separate volume sliders.
+• 5 zones: Fishing Pier, Fish Market, Smokehouse, Fishermen's Kitchen and Seaside Restaurant.
+• 6 kinds of fish, Skipper's Stew from the kitchen, a Recipe Book, and rare fish that turn up in your nets now and then.
+• More than 350 customer types and 90 quirky special customers. Travellers from around the world greet you in their own language when they reach your stall.
+• The fishing boat: 6 fishing grounds on the Sea Map, a captain and a crew. Take the helm yourself if you like: steer, cast the net, haul it in.
+• Your crew: every worker has a temperament, energy, mood and experience. Give tea breaks, raise wages, put the right person on the right job.
+• Depot and depot crew: porters, dispatchers and hall porters move goods with their handcarts. Send trucks to 6 towns on the supply network.
+• Trade Office: a stock market that opens with 30 companies and grows to 100 as you open stalls. Order book, IPOs, an index fund, startup investments and company deals.
+• Decorations: each one has its own benefit, grows to level 5 and gets prettier on the way. There is also an Ad Bureau, billboards and roadside planters.
+• Seasons, Today's Jobs, market days, storms, sunsets, evening lights and Sunday fireworks.
+• Customer Book, Traveler Log and Rare Fish Log: collect everyone and everything that comes to the cove.
+• The Promise Below: a 12-day Anatolian legend told inside the game.
+• 15 original music tracks: folk, horon, zeybek, tango, arabesque, sea shanty and more. Music, effects and ambience have separate volume sliders.
+• Wooden or Classic look, and a battery saver setting.
 • Achievements, a chapter goal and an online leaderboard.
 
 PLAYS FAIR
@@ -128,9 +136,9 @@ PLAYS FAIR
 Hamsi Koyu is made with love by an independent developer. Send your thoughts with the in-game feedback form; every message is read.
 ```
 
-### Sürüm notları / Release notes  (89 / 500)
+### Sürüm notları / Release notes  (350 / 500)
 
 ```
-First release. Welcome to the cove! Send us your thoughts with the in-game feedback form.
+A lot has come to the cove: the Seaside Restaurant, the fishing boat and Sea Map, a crew with temperaments, the depot crew and supply network, a 100-company stock market, decorations that level up, seasons, sunsets and evening lights, a talking anchovy guide, the Wooden look and 15 music tracks. Send us your thoughts with the in-game feedback form.
 ```
 

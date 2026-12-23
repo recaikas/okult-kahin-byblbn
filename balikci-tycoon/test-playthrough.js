@@ -235,7 +235,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
     log('  Mutfak açık mı:', await p.evaluate(() => !BT.areas[3].locked));
     await hireZone(3);
     for (const z of [0, 1, 2, 3]) await hireMgr(z);
-    await buyAll('build', 'decor', null, 20);
+    await buyAll('build', 'decor', t => !/→/.test(t), 20);   /* önce eksik süsler; yükseltme parayı yemesin (v2.36) */
   });
   /* kayıt/yükleme: sayfayı yenile, kayıtlı oyundan devam et */
   const before = await p.evaluate(() => ({ ch: BT.chapter().d, mgr: [0, 1, 2, 3].map(z => BT.mgr(z) && BT.mgr(z).n), env: BT.envStage(), cash: Math.round(BT.S.cash), day: BT.day.n }));
@@ -255,7 +255,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
   await stage('Seviye 8 — her şey', 450000, 2000, async () => { try {   /* v2.24: Fümehane/Mutfak/Lokanta ×3 + günlük kira → son aşama bütçesi büyüdü */
     await buyAll('build', 'up');
     await buildSlots();
-    await buyAll('build', 'decor', null, 20);
+    await buyAll('build', 'decor', t => !/→/.test(t), 20); await buyAll('build', 'decor', /1→2/, 2);
     await buyAll('level', null, UPG, 30);
     await buyAll('build', 'dev', /Füme Makinesi/, 2);                          /* sayaca girenler önce; depo ekibi parayı bitirmesin */
     for (const z of [0, 1, 2, 3]) if (!(await p.evaluate(z => BT.mgr(z), z))) { await hireZone(z); await hireMgr(z, true); }

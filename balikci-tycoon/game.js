@@ -797,7 +797,9 @@ function applyVolume() {
   window.addEventListener(ev, function () { ensureAudio(); }, { passive: true });
 });
 document.addEventListener('visibilitychange', function () {
-  if (!document.hidden) ensureAudio();
+  /* v2.36: oyun arkadayken ses uyur (telefon cebinde müzik çalmasın, pil yemesin); dönünce kaldığı yerden */
+  if (document.hidden) { try { if (AC && AC.state === 'running' && AC.suspend) AC.suspend(); } catch (e) { } audioReady = false; }
+  else ensureAudio();
 });
 
 /* --- temel ton: zarflı osilatör --- */
@@ -2304,6 +2306,30 @@ var DECOR = [
 ];
 /* v2.17: her süsün varsayılan yeri (hx, hy) saklanır; düzenleme modunda x, y değişir, box: Süs Sandığı'nda */
 DECOR.forEach(function (d) { d.hx = d.x; d.hy = d.y; d.box = false; });
+/* =====================================================================
+   v2.36 — SÜS SEVİYESİ VE BUFF'I: her süsün kendine uygun tek etkisi var, 5 seviyeye kadar büyür (v = seviye başına).
+   Kurulu olmalı: sandıktaki süs etki etmez. Kayıt: decor[] eskiden 1/0 idi, artık seviye (1..5) yazılır; eski kayıt Sv.1 açılır.
+   Sv.3 ve Sv.5'te görünüşü zenginleşir (art/nesne.js SUS). Genel sabır (+%2 süs başına, decorCount) aynen sürer.
+   ===================================================================== */
+var DEC_MAX = 5, DEC_CK = [0, 1.5, 3, 6, 12];                          /* Sv.L → L+1 bedeli: alış fiyatının katı */
+var DEC_BUF = {
+  bayrak: ['rep', 0.04], tekne: ['netrate', 0.01], bank: ['pat', 0.03], simit: ['custval', 0.01], lamba: ['aksam', 0.03], cicek: ['flow', 0.01], caymasa: ['wspeed', 0.01],
+  heykel: ['vip', 0.004], nazar: ['kotu', 0.08], cesme: ['procspeed', 0.01], kilim: ['premium', 0.006], fener: ['sefer', 0.02], gozcu: ['ctrtime', 0.02]
+};
+var _susT = -1, _susC = {};
+function susEff(k) {
+  if (_susT !== gameT) { _susT = gameT; _susC = {}; for (var i = 0; i < DECOR.length; i++) { var d = DECOR[i], q = d.got && !d.box && DEC_BUF[d.id]; if (q) _susC[q[0]] = (_susC[q[0]] || 0) + q[1] * (d.sv || 1); } }
+  return _susC[k] || 0;
+}
+function susTxt(d, sv) { var q = DEC_BUF[d.id]; return q ? T('sus_' + q[0], { v: pct(Math.round(q[1] * sv * 1000) / 10).replace('.', lang === 'tr' ? ',' : '.') }) : T('decorGroup'); }
+function susFiyat(d) { return Math.round(d.cost * DEC_CK[clamp(d.sv || 1, 1, DEC_MAX - 1)] / 50) * 50; }
+function susYukselt(d) { d.sv = Math.min(DEC_MAX, (d.sv || 1) + 1); _susT = -1; addPuff(d.x, d.y, '#ffd24a'); sfx.build(); toast(T('susUp', { n: NM(d.n), l: d.sv, b: susTxt(d, d.sv) })); }
+var _susR = {};
+function susResim(d, sv) {                                             /* mağaza kartı: oyundaki çizimin kendisi */
+  var k = d.id + sv, q; if (_susR[k] !== undefined) return _susR[k];
+  try { q = window.HKA && HKA.susIkon && FINE ? HKA.susIkon(d.id, sv) : null; } catch (e) { q = null; }
+  return (_susR[k] = q ? '<img class="susI" alt="" src="' + q + '">' : d.icon);
+}
 function decorShop(d) { return !d.gift && d.buy !== false; }   /* mağazada satılır mı (hediye süsleri satılmaz) */
 function decorById(id) { for (var i = 0; i < DECOR.length; i++) if (DECOR[i].id === id) return DECOR[i]; return null; }
 function decorClearance() {
@@ -3901,7 +3927,7 @@ function buildSave() {
     pads: PADS.map(function (p) { return [Math.round(p.paid), p.lvl || 0, p.price || 0]; }),
     stlv: stSave(),                                  /* v2.22-ist: istasyon seviyeleri [[ağ, masa, tezgâh, kasa] × 4 bölge]; hepsi Sv1 ise yazılmaz */
     slots: SLOTS.map(function (s) { return s.b; }),
-    decor: DECOR.map(function (d) { return d.got ? 1 : 0; }),
+    decor: DECOR.map(function (d) { return d.got ? clamp(d.sv | 0, 1, DEC_MAX) : 0; }),
     alp: alpSave(),                                  /* v2.18-deneme: nöbetçi söz sırası */
     dpos: S.dpos || {}, dbox: S.dbox || [],           /* v2.17: taşınmış süslerin yeri + Süs Sandığı */
     proj: [Math.round(project.inv), project.stage, project.done ? 1 : 0],
@@ -4098,7 +4124,7 @@ function loadFrom(d) {
     WHALL.pal = {};
     if (md[4] && typeof md[4] === 'object') for (var pk in md[4]) { var pn = parseInt(md[4][pk], 10); if (pn > 0 && /^(fileto|fume)\|[a-z]+$/.test(pk) && FISH[pk.split('|')[1]]) WHALL.pal[pk] = Math.min(pn, 999); }
     SLOTS.forEach(function (sl) { if (sl.b === 'kulube') { sl.b = null; HUT.lvl = Math.max(HUT.lvl, 1); } });
-    if (Array.isArray(d.decor)) DECOR.forEach(function (q, i) { q.got = !!d.decor[i]; });   /* v2.25: kayıttan kısa liste (eski kayıt: Gözcü Kulübesi yok) → eksikler alınmamış; önceki oturumdan kalmaz */
+    if (Array.isArray(d.decor)) DECOR.forEach(function (q, i) { q.got = !!d.decor[i]; q.sv = clamp(d.decor[i] | 0, 1, DEC_MAX); });   /* v2.25: kayıttan kısa liste (eski kayıt: Gözcü Kulübesi yok) → eksikler alınmamış; önceki oturumdan kalmaz */
     decorLoad(d.dpos, d.dbox);                     /* v2.17: eski kayıtta yok → süsler varsayılan yerinde; geçersiz yer → varsayılan */
     if (d.proj) { project.inv = d.proj[0] || 0; project.stage = d.proj[1] || 0; project.done = !!d.proj[2]; }
     servLoad(d.serv);   /* v0.4 §41 — yoksa hiçbir bina kurulmaz, para kesilmez */
@@ -5258,11 +5284,11 @@ function makeOrderFor(c, type) {
   return { k: k, f: f, need: need, got: 0 };
 }
 function queueSlotPos(c, i) { return { x: 10.8 + (c.lane || 0) * 1.7, y: c.y + 0.1 + i * 1.0 }; }
-function patienceMul(z) { return (1 + decorCount() * 0.02) * (1 + mgrEff(z, 'pat')) * (1 + 0.1 * storyBuff('baris')) * (1 + adPat()); }   /* v2.18-deneme: Kahvehane Afişi sabrı artırır */
+function patienceMul(z) { return (1 + decorCount() * 0.02 + susEff('pat')) * (1 + mgrEff(z, 'pat')) * (1 + 0.1 * storyBuff('baris')) * (1 + adPat()); }   /* v2.18-deneme: Kahvehane Afişi sabrı artırır */
 
 function updateCounter(c, dt) {
   if (!c.open) return;                       /* v2.1: kapalı tezgâha müşteri gelmez */
-  var custMul = (event ? stormMul(event) : 1) * (1 + 0.06 * storyBuff('sert')) * areaFlow(c.z) * dayCustMul() * (1 + envFlow() + roadFlow()) * rushMul() * adCust() * wxMul();   /* v2.26: yağmurda ×0,4, yağmur sonrası ×1,5; v1.2: çevre yatırımı; v1.9.3: yol çiçeklikleri + panolar */
+  var custMul = (event ? kotuAz(stormMul(event)) : 1) * (day.t > DAY_LEN * 0.7 ? 1 + susEff('aksam') : 1) * (1 + 0.06 * storyBuff('sert')) * areaFlow(c.z) * dayCustMul() * (1 + envFlow() + roadFlow()) * rushMul() * adCust() * kotuAz(wxMul());   /* v2.26: yağmurda ×0,4, yağmur sonrası ×1,5; v1.2: çevre yatırımı; v1.9.3: yol çiçeklikleri + panolar */
   c.spawnT -= dt * custMul * petFlow(c) * areaCustMul(c.z) * seasonCustMul() * tagMul(c, 'cust');   /* v2.29: Yaz turist mevsimi */   /* v2.24: bölge Sv başına +%12 müşteri */         /* v2.18-deneme: hayvanlı tezgâh (+%5 kedi, +%3 köpek; toplam en çok +%10) */
   var qmax = queueMax(c.z), freeIdx = -1, i;
   for (i = 0; i < qmax; i++) if (!c.slots[i]) { freeIdx = i; break; }
@@ -5393,7 +5419,7 @@ function finishOrder(c, cu) {
   }
   cu.state = 'leave'; cu.happyLeave = true; cu.leaveT = 0; c.slots[cu.slot] = null; shiftQueue(c);
   if (!cu.spec && !cu.per && cu.type && cu.type.id) { S.custSeen = S.custSeen || {}; S.custSeen[cu.type.id] = (S.custSeen[cu.type.id] || 0) + 1; }
-  S.served++; S.rep += Math.max(1, Math.round(cu.type.rep * (1 + servEff('rep') + 0.05 * storyBuff('bekci')))) + mgrEff(c.z, 'rep');
+  S.served++; S.rep += Math.max(1, Math.round(cu.type.rep * (1 + servEff('rep') + susEff('rep') + 0.05 * storyBuff('bekci')))) + mgrEff(c.z, 'rep');
   var fp = queueSlotPos(c, cu.slot);
   addFloat(fp.x, fp.y - 0.5, pay > 0 ? '+' + money(pay) : T('mxCreditF'), '#ffe27a');
   addFloat(fp.x + 0.6, fp.y - 1.1, '+' + cu.type.rep + '★', '#ffd76a');
@@ -5529,7 +5555,7 @@ function applyPad(p) {
     var a = AREAS[p.area]; a.lvl++; rebuildCounters();
     toast(T('areaLvUp', { n: NM(a.n), l: a.lvl })); sfx.build(); 
   } else if (p.kind === 'decor') {
-    DECOR[p.decor].got = true;
+    DECOR[p.decor].got = true; DECOR[p.decor].sv = 1;
     toast(T('decorBought', { n: NM(DECOR[p.decor].n) })); sfx.build();
   }
   if ((p.kind === 'cap' || p.kind === 'spd' || p.kind === 'price' || p.kind === 'hire' || p.emek) && p.lvl < p.max) p.price = Math.round(p.price * p.growth);
@@ -10176,10 +10202,16 @@ function barList() {
       for (i = 0; i < DECOR.length; i++) {
         var dc = DECOR[i];
         if (dc.got || AREAS[dc.z].locked || !decorShop(dc)) continue;   /* v2.17: hediye süsü yalnız hediyeyle gelir */
-        out.push({ id: 'd' + i, ic: dc.icon, t: NM(dc.n), s: T('decorGroup') + ' • ' + (dc.sub ? T(dc.sub) : dc.road ? T('roadShow') : NM(AREAS[dc.z].n)), cost: dc.cost,   /* v2.25: sub = kendi alt yazısı */
+        out.push({ id: 'd' + i, ic: susResim(dc, 1), t: NM(dc.n), s: susTxt(dc, 1) + ' • ' + (dc.sub ? T(dc.sub) : dc.road ? T('roadShow') : NM(AREAS[dc.z].n)), cost: dc.cost,   /* v2.25: sub = kendi alt yazısı */
           blocked: dc.lv && lvNow < dc.lv, why: T('needLv', { l: dc.lv }),
-          go: function (k) { return function () { DECOR[k].got = true; sfx.build(); toast(T('decorBought', { n: NM(DECOR[k].n) })); }; }(i) });
+          go: function (k) { return function () { DECOR[k].got = true; DECOR[k].sv = 1; _susT = -1; sfx.build(); toast(T('decorBought', { n: NM(DECOR[k].n) }) + ' • ' + susTxt(DECOR[k], 1)); }; }(i) });
       }
+      /* v2.36: kurulu süsleri yükselt; en üst seviyedekiler sonda */
+      [0, 1].forEach(function (son) { DECOR.forEach(function (q, k) {
+        if (!q.got || !DEC_BUF[q.id] || !q.cost || (q.sv >= DEC_MAX) !== !!son) return; var L = clamp(q.sv || 1, 1, DEC_MAX), bx = q.box ? ' • ' + T('susBox') : '';
+        if (son) out.push({ id: 'du' + k, ic: susResim(q, L), t: NM(q.n) + '  ' + T('level') + L, s: susTxt(q, L) + bx, owned: true });
+        else out.push({ id: 'du' + k, ic: susResim(q, L + 1), t: NM(q.n) + '  ' + T('level') + L + '→' + (L + 1), s: susTxt(q, L) + ' → ' + pct(Math.round(DEC_BUF[q.id][1] * (L + 1) * 1000) / 10).replace('.', lang === 'tr' ? ',' : '.') + bx, cost: susFiyat(q), go: function () { susYukselt(q); } });
+      }); });
       if (!out.length) out.push({ empty: T('emptyDecor') });
       /* v2.17 — en başta ✥ DÜZENLE kartı: süsleri sürükleyip yerleştirme modu */
       var mvN = DECOR.filter(function (q) { return q.got && !q.fixed; }).length;
@@ -11650,7 +11682,8 @@ function sPick(arr) { return arr[Math.floor(srand() * arr.length)]; }
 /* ---------- perkler (§9) ---------- */
 var PERK_GROUP = { netrate: 'rate', rate: 'rate', procspeed: 'speed', wspeed: 'speed', upcost: 'upcost', value: 'value', custval: 'value' };
 var _pkCache = {}, _pkT = -1, _pkOwn = [];
-function perkSum(key) {
+function perkSum(key) { return perkCo(key) + susEff(key); }          /* v2.36: şirket avantajı (üst sınırlı) + süsler */
+function perkCo(key) {
   if (!M) return 0;
   var v = 0, i;
   if (_pkT !== gameT) { _pkCache = {}; _pkT = gameT; _pkOwn = []; for (i = 0; i < M.co.length; i++) { v = ownPct(M.co[i]); if (v >= 0.05) _pkOwn.push([cdef(M.co[i].id), v]); } v = 0; }
@@ -12650,7 +12683,7 @@ Object.assign(STR.tr, {
   grT: 'GİRİŞİMLER', grBek: 'Yeni bir fikir yolda. Kasabada herkesin bir planı var.', grBek0: 'Kasabalılar fikirlerini buraya getirir. Küçükken ortak olduğun iş tutarsa borsaya girer, çoğu ise batar.', grUsta: 'Ustalık', grIlgi: 'İlgi', grSon: '{n} gün bekler', grKasa: 'Kasası', grMas: 'Günlük masraf', grGel: 'Günlük gelir', grKar: 'kendini çeviriyor', grKal: '{n} gün yeter',
   grGir: 'ORTAK OL: {v}, pay {p}', grPaz: 'DAHA ÇOK PAY İSTE', grGec: 'GEÇ', grCok: 'En çok {n} girişime ortak olabilirsin.', grOk: '{k} çok sevindi, işe koyuldu.', grPay: 'Payın', grDeg: 'Payının değeri', grKoy: 'koyduğun {v}', grGuv: 'Güven', grAs: '{n}. aşama',
   grTur: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı da var, {n} gün içinde kapanır.', grTurY: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı yok, {n} gün içinde karar ver.', grKoyB: '{v} KOY, payın {p}', grSul: 'Koymazsan payın {a} yerine {b} olur.', grBatar: 'Koymazsan kasası boşalınca batar.', grKoydu: 'Paranı koydun.', go_urun: 'Ürünü düzelt', go_reklam: 'Reklam yap', go_tasarruf: 'Tasarruf et',
-  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', ofBrT1: 'MARKASI', coYeni: 'Yeni tezgâh sesini duyurdu: borsaya {n} yeni şirket geldi.', coYn: 'YENİ', coDaha: '{n} ŞİRKET DAHA', coHedef: 'Borsada {a} şirket var. Yeni tezgâh açtıkça {b} olur.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
+  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', ofBrT1: 'MARKASI', susUp: '{n} Sv.{l} oldu: {b}', susBox: 'sandıkta, etkisi yok', sus_rep: 'Satış itibarı +{v}', sus_netrate: 'Ağ hızı +{v}', sus_pat: 'Müşteri sabrı +{v}', sus_custval: 'Müşteri ödemesi +{v}', sus_aksam: 'Akşam müşterisi +{v}', sus_flow: 'Müşteri akışı +{v}', sus_wspeed: 'Personel hızı +{v}', sus_vip: 'VIP müşteri +{v}', sus_kotu: 'Kötü hava kaybı −{v}', sus_procspeed: 'Kesim ve mutfak hızı +{v}', sus_premium: 'Seçkin müşteri +{v}', sus_sefer: 'Tekne avı +{v}', sus_ctrtime: 'Kontrat süresi +{v}', coYeni: 'Yeni tezgâh sesini duyurdu: borsaya {n} yeni şirket geldi.', coYn: 'YENİ', coDaha: '{n} ŞİRKET DAHA', coHedef: 'Borsada {a} şirket var. Yeni tezgâh açtıkça {b} olur.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
   gxSunum: '{k} yeni bir fikirle geldi: {n}. HOLDİNG sekmesine bak.', gxTur: '{n} yeni para arıyor. Payını korumak için {v} gerekiyor.', gxTurY: '{n} parasız kalmak üzere, senden {v} istiyor.', gxSul: '{n}: yeni ortaklar geldi, payın {a} yerine {b} oldu', gxBat: '{n} battı. Koyduğun {v} geri gelmedi.', gxSat: '{a}, {n} girişimini satın aldı. {k} koymuştun, {v} aldın!', gxArz: '{n} borsaya girdi! Payın {k} hisse oldu, değeri {v}.',
   gh_siparis: 'Büyük sipariş geldi.', gh_unlu: 'Bir ünlü paylaştı, herkes soruyor.', gh_iade: 'İadeler arttı.', gh_ariza: 'Makine bozuldu, tamiri pahalı.', gh_odul: 'Belediyeden destek aldı.', gh_rakip: 'Karşı kıyıda rakip çıktı.', gh_ekip: 'Yeni eleman aldı.', gh_kavga: 'Ortaklar tartıştı.', gh_kira: 'Dükkanın kirası arttı.', gh_usta: 'İşi ucuza getirmenin yolunu buldu.',
   em_kural: 'Otomatik', krAl: 'olunca al ({p})', krSat: 'olunca sat ({p})', krTek: 'Baştan başla', krTekD: 'satınca aynı fiyattan yeniden alır', krZd: 'Zararı durdur', krZdD: '{f} olursa satar ve kural biter', krNo: 'Satış fiyatı alış fiyatından yüksek olmalı.', krOk: 'Kural çalışmaya başladı.', krKoy: 'KURALI BAŞLAT: {n} HİSSE', krN: 'Fiyatlara gelince kendi alır, kendi satar. Kasanda para olmalı.', krT: 'OTOMATİK AL SAT', krSatir: '{a} olunca {n} al, {b} olunca sat', krEl: 'elinde {n}, satışı bekliyor', krBek: 'alışı bekliyor', krTur: '{n} tur', krDur: 'Duraklat', krAc: 'Sürdür', krBilA: '{n}: kural {k} hisse aldı', krBilS: '{n}: kural sattı, {v}', krBilZ: '{n}: kural zararı durdurdu',
@@ -12660,7 +12693,7 @@ Object.assign(STR.en, {
   grT: 'START-UPS', grBek: 'A new idea is on its way. Everyone in town has a plan.', grBek0: 'Townsfolk bring their ideas here. If one you backed early takes off it joins the market, but most go under.', grUsta: 'Skill', grIlgi: 'Interest', grSon: 'waits {n} days', grKasa: 'Its cash', grMas: 'Daily costs', grGel: 'Daily income', grKar: 'pays its way', grKal: 'lasts {n} days',
   grGir: 'INVEST {v} FOR {p}', grPaz: 'ASK FOR MORE', grGec: 'PASS', grCok: 'You can back {n} start-ups at most.', grOk: '{k} is delighted and gets to work.', grPay: 'Your stake', grDeg: 'Stake value', grKoy: 'you put in {v}', grGuv: 'Trust', grAs: 'stage {n}',
   grTur: 'Cash is running out and they seek {v}. Other investors are in; it closes in {n} days.', grTurY: 'Cash is running out and they seek {v}. No other investors; decide within {n} days.', grKoyB: 'PUT IN {v}, STAKE {p}', grSul: 'If you do not, your stake goes from {a} to {b}.', grBatar: 'If you do not, it goes under when the cash is gone.', grKoydu: 'Your money is in.', go_urun: 'Fix product', go_reklam: 'Advertise', go_tasarruf: 'Save money',
-  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', ofBrT1: 'ITS BRAND', coYeni: 'Word of your new stall spread: {n} new companies joined the exchange.', coYn: 'NEW', coDaha: '{n} MORE COMPANIES', coHedef: 'The exchange has {a} companies. Open more stalls and it grows to {b}.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
+  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', ofBrT1: 'ITS BRAND', susUp: '{n} is now Lv {l}: {b}', susBox: 'in the chest, no effect', sus_rep: 'Sale reputation +{v}', sus_netrate: 'Net speed +{v}', sus_pat: 'Customer patience +{v}', sus_custval: 'Customer spend +{v}', sus_aksam: 'Evening customers +{v}', sus_flow: 'Customer flow +{v}', sus_wspeed: 'Staff speed +{v}', sus_vip: 'VIP customers +{v}', sus_kotu: 'Bad weather loss −{v}', sus_procspeed: 'Cutting and kitchen speed +{v}', sus_premium: 'Premium customers +{v}', sus_sefer: 'Boat catch +{v}', sus_ctrtime: 'Contract time +{v}', coYeni: 'Word of your new stall spread: {n} new companies joined the exchange.', coYn: 'NEW', coDaha: '{n} MORE COMPANIES', coHedef: 'The exchange has {a} companies. Open more stalls and it grows to {b}.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
   gxSunum: '{k} came with a new idea: {n}. See the HOLDING tab.', gxTur: '{n} is raising money. Keeping your stake takes {v}.', gxTurY: '{n} is almost out of cash and asks you for {v}.', gxSul: '{n}: new partners joined, your stake went from {a} to {b}', gxBat: '{n} went under. The {v} you put in is gone.', gxSat: '{a} bought {n}. You put in {k} and got {v}!', gxArz: '{n} joined the market! Your stake became {k} shares worth {v}.',
   gh_siparis: 'A big order came in.', gh_unlu: 'A star posted about it and everyone is asking.', gh_iade: 'Returns went up.', gh_ariza: 'A machine broke and the repair is dear.', gh_odul: 'It won a town grant.', gh_rakip: 'A rival opened across the bay.', gh_ekip: 'It hired someone new.', gh_kavga: 'The partners argued.', gh_kira: 'The shop rent went up.', gh_usta: 'It found a cheaper way to work.',
   em_kural: 'Automatic', krAl: 'buy at ({p})', krSat: 'sell at ({p})', krTek: 'Start over', krTekD: 'after selling it buys again at the same price', krZd: 'Stop the loss', krZdD: 'sells at {f} and the rule ends', krNo: 'The sell price must be above the buy price.', krOk: 'The rule is running.', krKoy: 'START RULE: {n} SHARES', krN: 'Buys and sells by itself at these prices. Keep cash at hand.', krT: 'AUTOMATIC TRADES', krSatir: 'buy {n} at {a}, sell at {b}', krEl: 'holds {n}, waiting to sell', krBek: 'waiting to buy', krTur: '{n} rounds', krDur: 'Pause', krAc: 'Resume', krBilA: '{n}: the rule bought {k} shares', krBilS: '{n}: the rule sold, {v}', krBilZ: '{n}: the rule stopped the loss',
@@ -12754,7 +12787,7 @@ function ofHold() {
   var subs = M.co.filter(function (q) { return ownPct(q) >= 0.51; });
   if (subs.length) h += '<div class="nday">' + T('ofSubsT') + '</div>';
   subs.forEach(function (q) { var sd = cdef(q.id); h += '<div class="crow" data-c="' + q.id + '">' + coLogo(sd.id) + '<div class="nm">' + NM(sd.n) + '<small>' + NM(sd.ctrl) + ' • ' + pct(Math.round(ownPct(q) * 1000) / 10) + '</small></div></div>'; });
-  Object.keys(PERK_N).forEach(function (k) { var x = perkSum(k); if (x > 0.0001) pk.push('<span>' + NM(PERK_N[k]) + ' <b>+' + (x < 1 ? pct(Math.round(x * 100)) : Math.round(x)) + '</b></span>'); });
+  Object.keys(PERK_N).forEach(function (k) { var x = perkCo(k); if (x > 0.0001) pk.push('<span>' + NM(PERK_N[k]) + ' <b>+' + (x < 1 ? pct(Math.round(x * 100)) : Math.round(x)) + '</b></span>'); });
   return h + '<div class="nday">' + T('ofPerkT') + '</div>' + (pk.length ? '<div class="pks">' + pk.join('') + '</div>' : '<div class="note">' + T('ofPerk0') + '</div>');
 }
 var PRIV_IC = { buzdepo: 'buzhane', lokanta: 'restoran', filo: 'kamyon', paket: 'kufe', hal: 'hal', tersane2: 'tersane' };
@@ -14684,7 +14717,7 @@ function seaWeights(i, gr, seg) {
 /* av tahmini: bolluk × saat × takım × kaptan */
 function seaMul(i, gr, seg) {
   var s = seaQ(), y = s.y[i];
-  return (0.35 + 0.9 * y) * (0.72 + 0.38 * seaWeights(i, gr, seg).time) * SEA_GEAR[gr].n * (1 + 0.02 * (seaCap().l - 1)) * tfFx(seg).n;
+  return (0.35 + 0.9 * y) * (0.72 + 0.38 * seaWeights(i, gr, seg).time) * SEA_GEAR[gr].n * (1 + 0.02 * (seaCap().l - 1)) * tfFx(seg).n * (1 + susEff('sefer'));
 }
 function seaRange(i, gr, seg) {
   var tr = boatTrip(SEA_G[i].k), c = BOAT_LV[clamp(S.boat.lv, 1, 3) - 1].cap, m = seaMul(i, gr, seg);
@@ -17643,7 +17676,7 @@ function specDone(cu, c, happy) {
   else if (m === 'strict' && happy < 0.5) { mxRep(-SPEC_CFG.strictRep, q.x, q.y); toast(T('mxStrict')); }
   else if (m === 'souvenir') {
     var lv = repLevel(), free = DECOR.filter(function (d) { return !d.got && decorShop(d) && (!d.lv || d.lv <= lv); });
-    if (free.length) { var d = pick(free); d.got = true; toast(T('mxSouv', { n: NM(d.n) })); }
+    if (free.length) { var d = pick(free); d.got = true; d.sv = 1; _susT = -1; toast(T('mxSouv', { n: NM(d.n) })); }
     else { S.cash += SPEC_CFG.souvCash; toast(T('mxSouvCash', { v: money(SPEC_CFG.souvCash) })); }
   } else if (m === 'inspect') day.insp = 1;
 }
@@ -17892,6 +17925,7 @@ function storyBuff(id) { var b = S.story && S.story.buffs; return b && b[id] ? b
 /* Bereket Ölçeri: 6 nötr; her çizgi ağları %3 hızlandırır/yavaşlatır. Altın Ok ve Deniz Sözü: ağlar %3'er hızlı. */
 function storyNetMul() { var st = S.story; if (!st) return 1; return (1 + (st.ber - 6) * 0.03) * (1 + 0.03 * storyBuff('altinok') + 0.03 * storyBuff('denizsozu')); }
 /* Koy Muhafızı: fırtınadaki müşteri kaybı yarıya iner */
+function kotuAz(m) { return m < 1 ? 1 - (1 - m) * (1 - susEff('kotu')) : m; }                /* v2.36: Nazar Boncuğu kötü havanın kaçırdığı müşteriyi azaltır */
 function stormMul(ev) { return ev.id === 'kar' ? 1 - (1 - ev.custMul) * (1 - 0.5 * storyBuff('muhafiz')) : ev.custMul; }
 /* v2.8: meslek de ilk başta gizli; özel müşteri konuşmasını (tanıtım + sipariş) bitirince açılır.
    Hikâye karakterinin mesleği, hikâyede ilk göründüğü gün geçince bilinir. */
@@ -19022,7 +19056,7 @@ function drawGiftDecor(d) {
 /* --- lig ve benzeri ödüller için genel kanca: süs sahip olunanlara eklenir, Süs Sandığı'na girer --- */
 function giftDecor(id) {
   var d = decorById(id); if (!d || d.fixed || d.got) return false;   /* zaten sahip olunan süs ikinci kez gelmez */
-  d.got = true; d.box = true; d.x = d.hx; d.y = d.hy;
+  d.got = true; d.sv = d.sv || 1; d.box = true; d.x = d.hx; d.y = d.hy;
   decorSync();
   if (ARR.on) arrTexts();
   if (M) notify(T('giftGot'), 'high'); else toast(T('giftGot'));
@@ -19666,6 +19700,7 @@ function retOnStart() {
   if (t) retOffer((Date.now() - t) / 1000);
 }
 function retTick() {
+  if (document.hidden) return;
   if (!S.started) { RET.lastPlay = -1; return; }
   var p = S.play;
   if (RET.lastPlay >= 0) { var dp = p - RET.lastPlay; if (dp > 0 && dp < 5) RET.win += dp; }
@@ -24965,7 +25000,7 @@ function fbGive(textLen) {
 /* test dönemi: web'de (mağaza sürümünde değil) 15 dk oyundan sonra sürüm başına bir kez görüş iste; oyuncu meşgulken sormaz */
 var FB_NUDGE_KEY = 'balikci_fb_nudge', FB_NUDGE_SEC = 900;
 function fbNudgeTick() {
-  if (window.BT_NATIVE || !S.started || paused || anyOverlay() || fbOpen() || (S.play || 0) < FB_NUDGE_SEC) return;
+  if (document.hidden || window.BT_NATIVE || !S.started || paused || anyOverlay() || fbOpen() || (S.play || 0) < FB_NUDGE_SEC) return;
   if (Store.get(FB_NUDGE_KEY) === FB_VER) return;
   Store.set(FB_NUDGE_KEY, FB_VER);
   var g = fbGiftReady() ? T('fbNudgeGift', { v: money(fbGiftAmt()) }) : '';
@@ -25120,7 +25155,7 @@ window.BT = {
   specOutfit: function (id, face) { return specOutfit(specById(id), face || 1); },
   specState: function () { return { spec: day.spec, sp: day.sp, sp3: day.sp3, normals: day.normals, active: customers.filter(function (c) { return c.spec; }).map(function (c) { return c.spec + ':' + c.state; }) }; },
   autoState: function () { return { min: S.autoMin, t: Math.round(saveT), left: Math.round(autoLeft()) }; }, fastForwardAutosave: function (sec) { saveT += sec; },
-  yardFolk: function () { return yardFolk; }, roadFlow: function () { return roadFlow(); }, ui: { openSettings: openSettings, openPauseMenu: openPauseMenu, openStallScreen: openStallScreen, openHal: openHal, openOffice: openOffice, openChapter: openChapter, fbShow: fbShow, fbClose: fbClose, showChapterCard: showChapterCard, closeSettings: function () { el.settingsScreen.classList.add('hidden'); syncPause(); } }, mkt: { dalga: function (s) { coDalga(s); }, top: CO_TOP, veri: HKB, corpAction: function (c, k) { corpAction(c, k); }, ownPct: function (c) { return ownPct(c); }, shares: function (c) { return shares(c); }, migrate: function (d) { return migrateMarket(d); }, newMarket: function () { return newMarket(); }, tick: function (n) { mktTick(n); }, net: function () { return NET; }, netTick: function (dt) { netTick(dt); }, netLoad: function (x) { netLoad(x); }, netReq: function () { return netReq(); }, netUnit: function (q, t, k) { return netUnit(q, t, k); }, netMul: function (t) { return netMul(t); }, netBuy: function (a, b) { return netBuy(a, b); }, netUI: NETUI, off: OFF, fac: function (c) { return M.b.neden(c.id); }, emir: bxEmir, form: EM }, T: function (k) { return T(k); }, rushNow: function () { return rushNow(); }, mgrAct: function () { return mgrAct; }, showChapterCard: function () { showChapterCard(); }, chapterGroups: function () { return chapterGroups(); }, ACH_IDS: function () { return (typeof ACH !== 'undefined' ? ACH : []).map(function (q) { return q.id; }); },
+  yardFolk: function () { return yardFolk; }, roadFlow: function () { return roadFlow(); }, ui: { openSettings: openSettings, openPauseMenu: openPauseMenu, openStallScreen: openStallScreen, openHal: openHal, openOffice: openOffice, openChapter: openChapter, fbShow: fbShow, fbClose: fbClose, showChapterCard: showChapterCard, closeSettings: function () { el.settingsScreen.classList.add('hidden'); syncPause(); } }, sus: { eff: function (k) { _susT = -1; return susEff(k); }, up: function (id) { susYukselt(decorById(id)); }, cost: function (id) { return susFiyat(decorById(id)); }, buf: DEC_BUF, txt: function (id, n) { return susTxt(decorById(id), n); }, pat: function (z) { _susT = -1; return patienceMul(z); }, kotu: kotuAz }, mkt: { dalga: function (s) { coDalga(s); }, top: CO_TOP, veri: HKB, corpAction: function (c, k) { corpAction(c, k); }, ownPct: function (c) { return ownPct(c); }, shares: function (c) { return shares(c); }, migrate: function (d) { return migrateMarket(d); }, newMarket: function () { return newMarket(); }, tick: function (n) { mktTick(n); }, net: function () { return NET; }, netTick: function (dt) { netTick(dt); }, netLoad: function (x) { netLoad(x); }, netReq: function () { return netReq(); }, netUnit: function (q, t, k) { return netUnit(q, t, k); }, netMul: function (t) { return netMul(t); }, netBuy: function (a, b) { return netBuy(a, b); }, netUI: NETUI, off: OFF, fac: function (c) { return M.b.neden(c.id); }, emir: bxEmir, form: EM }, T: function (k) { return T(k); }, rushNow: function () { return rushNow(); }, mgrAct: function () { return mgrAct; }, showChapterCard: function () { showChapterCard(); }, chapterGroups: function () { return chapterGroups(); }, ACH_IDS: function () { return (typeof ACH !== 'undefined' ? ACH : []).map(function (q) { return q.id; }); },
   cue: { play: function (id) { cuePlay(id); }, stop: function () { cueStop(0.3); }, on: function () { return CUE.on; }, held: function () { return !!music.held; }, pos: function () { return { si: music.si, li: music.li, bar: music.bar }; } },
   HFX: HFX,
   tax: { q: function () { return taxQ(); }, st: function () { return TAX; }, start: function () { taxStart(); }, lines: TAX_LINES, mgrLines: TAX_MGR_LINES, collect: function () { taxCollect(); }, mgrAct: function () { return mgrAct; }, debtLines: TAX_DEBT_LINES, fleeLines: TAX_FLEE_LINES, workLines: TAX_WORK_LINES, over: function () { return overOn; }, need: function () { return taxNeedSoon(); } },
