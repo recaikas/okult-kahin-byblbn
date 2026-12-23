@@ -3257,8 +3257,8 @@ function taxYells(fled) {
    Çıkış: yumuşak sıcak parıltı + iç çekiş ve yükselen hafif ezgi + "Oh be…" bildirimi. */
 var HFX = { inT: 0, outT: 0, sh: 0, ban: 0 };
 var HFX_IN = 1.6, HFX_OUT = 1.9, HFX_SH = 0.55;
-Object.assign(STR.tr, { themeLbl: 'ARAYÜZ TEMASI (deneme)', themeClassic: 'Klasik' });
-Object.assign(STR.en, { themeLbl: 'UI THEME (trial)', themeClassic: 'Classic' });
+Object.assign(STR.tr, { themeLbl: 'EKRAN GÖRÜNÜŞÜ', themeWood: 'Ahşap', themeClassic: 'Klasik' });
+Object.assign(STR.en, { themeLbl: 'SCREEN LOOK', themeWood: 'Wooden', themeClassic: 'Classic' });
 Object.assign(STR.tr, { hasmetIn: 'HAŞMET BEY GELDİ!', hasmetBye: 'Oh be… Haşmet Bey gitti.' });
 Object.assign(STR.en, { hasmetIn: 'MR. HAŞMET IS HERE!', hasmetBye: 'Phew… Mr. Haşmet is gone.' });
 function hfxBanner(txt, cls) {
@@ -9757,7 +9757,7 @@ function applyLang() {
   (function () { var a = document.getElementById('setVis'), b = document.getElementById('visClassic'), c = document.getElementById('visFine'); if (a) a.textContent = T('visLbl'); if (b) b.textContent = T('visClassic'); if (c) c.textContent = T('visFine'); })();
   (function () { var a = document.getElementById('setHap'), b = document.getElementById('hapOn'), c = document.getElementById('hapOff'); if (a) a.textContent = T('hapLbl'); if (b) b.textContent = T('hapOn'); if (c) c.textContent = T('hapOff'); })();
   [['setEco', 'ecoLbl'], ['ecoOn', 'hapOn'], ['ecoOff', 'hapOff'], ['ecoNote', 'ecoNote']].forEach(function (q) { var e = document.getElementById(q[0]); if (e) e.textContent = T(q[1]); });
-  (function () { var a = document.getElementById('setTheme'), k = document.getElementById('thK'); if (a) a.textContent = T('themeLbl'); if (k) k.textContent = T('themeClassic'); })();
+  (function () { var a = document.getElementById('setTheme'), k = document.getElementById('thK'), d = document.getElementById('thD'); if (a) a.textContent = T('themeLbl'); if (k) k.textContent = T('themeClassic'); if (d) d.textContent = T('themeWood'); })();
   syncEmekUI();                                    /* v2.18-deneme */
   el.setOnline.textContent = T('onlineLbl'); syncOnlineLbl();
   el.forgetBtn.textContent = T('forgetBtn'); el.privBtn.textContent = T('privBtn'); el.aboutBtn.textContent = T('aboutBtn'); el.privClose.textContent = T('privClose');
@@ -11053,15 +11053,17 @@ Array.prototype.forEach.call(document.querySelectorAll('#zoomSeg button'), funct
     b.classList.add('on'); resize(); save();
   };
 });
-/* v2.22 — ARAYÜZ TEMASI (deneme): Klasik / A Arcade / B Win95 / C Kahvehane. Yalnız <html data-theme> + CSS değişkenleri; canvas dünyası değişmez. Seçim localStorage 'hkTheme'. */
+/* v2.22 — ARAYÜZ TEMASI: yalnız <html data-theme> + CSS; canvas dünyası değişmez. Seçim localStorage 'hkTheme'.
+   v2.34: 'd' Ahşap (varsayılan), 'k' Klasik (eski görünüş, tek dokunuşla geri dönülür). a/b/c denemeleri gizli duruyor. */
 function setUITheme(t, save) {
-  t = (t === 'a' || t === 'b' || t === 'c') ? t : '';
+  t = t === 'a' || t === 'b' || t === 'c' || t === 'd' ? t : t === 'k' ? '' : 'd';
+  if (t === 'd') { if (AYZ()) AYZ().kur(); else t = ''; }
   if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
-  if (save) { try { if (t) localStorage.setItem('hkTheme', t); else localStorage.removeItem('hkTheme'); } catch (e) { } }
-  Array.prototype.forEach.call(document.querySelectorAll('#themeSeg button'), function (o) { o.classList.toggle('on', (o.dataset.th || '') === t); });
+  if (save) { try { localStorage.setItem('hkTheme', t || 'k'); } catch (e) { } }
+  Array.prototype.forEach.call(document.querySelectorAll('#themeSeg button'), function (o) { o.classList.toggle('on', o.dataset.th === (t || 'k')); });
 }
 Array.prototype.forEach.call(document.querySelectorAll('#themeSeg button'), function (b) {
-  b.onclick = function () { setUITheme(b.dataset.th || '', true); sfx.tap(); };
+  b.onclick = function () { setUITheme(b.dataset.th, true); sfx.tap(); };
 });
 (function () { var t = ''; try { t = localStorage.getItem('hkTheme') || ''; } catch (e) { } setUITheme(t, false); })();
 /* v2.13 — Görünüm: Klasik (eski çözünürlük) / İnce (2 kat ince piksel). Yalnız çizimi değiştirir, kayıt etkilenmez. */
@@ -24307,7 +24309,7 @@ LKR.tab = 'menu';
   css.textContent = '#lokScr{z-index:12}#lokScr .card{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh;max-width:440px;width:100%;box-sizing:border-box;padding:10px 9px 9px}' +
     '#lokScr h2{font-size:15px;margin:2px 0}#lokScr .card p{font-size:11.5px;line-height:1.35;margin:0 0 6px}' +
     '#lokOnBtn{flex:none;font:inherit;min-height:44px;margin:0 0 6px;font-size:12px;letter-spacing:1px;border:2px solid var(--edge);cursor:pointer;color:#0a1a27;background:#5fd37a}#lokOnBtn.off{background:#e5533d;color:#fff3e8}' +
-    '#lokTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px;flex:none}' +
+    '#lokTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px;flex:none}' +
     '#lokTabs .tab{font:inherit;min-height:44px;font-size:9.5px;letter-spacing:0;padding:3px 1px;background:#0f2231;color:var(--ink2);border:2px solid var(--edge);cursor:pointer;line-height:1.15;position:relative;overflow:hidden}' +
     '#lokTabs .tab.on{background:#2a4a5e;color:var(--gold)}#lokTabs .tab small{opacity:.8}#lokTabs .tab.w:after{content:"!";position:absolute;top:0;right:3px;color:#ff8a6a;font-size:12px;font-weight:bold}' +
     '#lokRows{overflow-y:auto;overflow-x:hidden;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch;margin-bottom:8px}' +

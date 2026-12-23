@@ -1197,6 +1197,77 @@
     --deep:0 2px 0 rgba(20,2,4,.6),0 8px 18px rgba(20,2,4,.45); --deepS:0 1px 0 rgba(20,2,4,.55),0 4px 10px rgba(20,2,4,.35);
     --hi:inset 0 1px 0 rgba(255,210,150,.2);
   }
+/* v2.34: Ahşap tema (Ayarlar > Görünüş). Deniz ekranlarının tahta, kâğıt ve düğmeleri (dokular art/arayuz.js) bütün panellere. Klasik görünüş aynen duruyor. */
+:root[data-theme="d"]{--n081521:#261408;--n0a1822:#271508;--n0a1a27:#2a1609;--n10222f:#331d0d;--n0f2231:#331d0d;--n0d2436:#351e0e;--n112333:#351f0e;--n122536:#38200f;--n1a2433:#3a220f;--n14293c:#3c2411;--n1b2a36:#3f2612;--n132a3e:#3d2411;--n1f2a33:#402612;--n152c40:#402612;--n1c3242:#482b15;--n183149:#462b14;--n1a3348:#482c15;--n1a3448:#492d15;--n1a3549:#4a2d16;--n1b354b:#4b2e16;--n1b3650:#4c2f17;--n1d3a52:#513218;--n1f3b52:#523319;--n1f3d56:#54341a;--n22425c:#5a391c;--n23445f:#5d3a1d;--n2a4a5e:#643f20;--n2c4a63:#664120;--n25486a:#623e1f;--n2a5070:#6b4522;--n2d5170:#6d4623;--n2b5274:#6e4623;--n3d5a70:#7b4f28;--n34607f:#7e522a;--n4a5e6c:#83552b;--r2-8-14:16,8,3;--r3-10-16:18,9,3;--r4-12-20:22,11,4;--r6-18-28:30,16,6;--r10-26-39:44,24,10;--r10-30-46:48,27,11;--r12-28-42:46,25,10;--r14-32-48:54,30,13;--r16-36-52:60,34,15;--r26-52-74:92,56,27;--ink:#fff2cf;--ink2:#f0d3a0;--pnl:#6b4423;--pnl2:#7a4f29;--edge:#2a1608;--edge2:#a8713c;--gold:#ffd24a;--brass:#ffc93c;--brass2:#ffe08a;--d-koyu:linear-gradient(rgba(42,22,8,.5),rgba(42,22,8,.5)),var(--d-tahta)}
+:root[data-theme="d"] body{--edge:#2a1608}
+:root[data-theme="d"] body .card:not(.dnz){background:var(--d-koyu) 0 0/128px 60px;border:12px solid;border-image:var(--d-cer) 48/16px stretch;border-radius:0;box-shadow:0 6px 0 rgba(0,0,0,.4);padding:9px 7px 9px}
+:root[data-theme="d"] .card:not(.dnz)::before,:root[data-theme="d"] .dcard::before{display:none}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) h1,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) h2{text-shadow:2px 2px 0 #2a1608}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) h2{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:2px 12px 5px;color:#ffe08a;background:none;border:10px solid;border-image:var(--d-kah) 48 48 60 48 fill/14px 14px 17px 14px stretch;box-shadow:none;text-shadow:none}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.ohead){background:#8a5a2e;border:2px solid #2a1608;box-shadow:inset 0 2px 0 #c48b4e,inset 0 -3px 0 #5e3a1b;padding:4px 4px 6px 10px}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.ohead b,.dphead b){color:#ffe08a;text-shadow:2px 2px 0 #2a1608}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(#ofClose,#dpClose,.xbtn){border:2px solid #2a1608;color:#fff;background:#c8442f;box-shadow:inset 0 2px 0 #ff9a7a,inset 0 -3px 0 #7a2415,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.saveinfo,#heroName,.offsum,#nameIn,#fbText,.achCell,.ekst,.crow,.ixc,.ldc,.hld,.ixb button,.ctrc,.ctrs,.dprow,.emr,.emo,.newsr,.brc,.ntc,.row,.trow,.hrow,.dcard,.olog,.sdet,.ssum,.cc,.brow,.pas,.ekc,.rpb,.lgrow button,.kg,.fbgift,.cnsb,.stagb,.tkv button,.xk){--n081521:#c4a468;--n0a1822:#c4a569;--n0a1a27:#c5a66a;--n10222f:#c9aa6f;--n0f2231:#c9aa6f;--n0d2436:#c9aa70;--n112333:#c9ab70;--n122536:#caac71;--n1a2433:#cbac72;--n14293c:#ccae73;--n1b2a36:#cdaf75;--n132a3e:#ccae74;--n1f2a33:#cdaf75;--n152c40:#cdaf75;--n1c3242:#cfb279;--n183149:#cfb278;--n1a3348:#d0b37a;--n1a3448:#d0b37a;--n1a3549:#d0b47a;--n1b354b:#d1b47b;--n1b3650:#d1b47c;--n1d3a52:#d2b67e;--n1f3b52:#d3b77f;--n1f3d56:#d4b880;--n22425c:#d6bb83;--n23445f:#d7bc84;--n2a4a5e:#d9bf88;--n2c4a63:#dabf88;--n25486a:#d9be87;--n2a5070:#dcc28b;--n2d5170:#dcc38c;--n2b5274:#dcc38d;--n3d5a70:#e1c993;--n34607f:#e2ca95;--n4a5e6c:#e4cc97;--ink:#3a2410;--ink2:#6d4a26;--gold:#94480a;--green:#1f6b2e;--red:#a82c18;--edge:#5e3a1b;--edge2:#c9a35c;--pnl:#dcc084;--pnl2:#e6cf9b;--brass:#a0520a;background:var(--d-kagit) 0 0/96px 96px;color:var(--ink);border-color:#5e3a1b;border-radius:0;box-shadow:inset 0 0 0 2px #c9a35c;text-shadow:none}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.crow,.trow,.row,.newsr,.brow){box-shadow:inset 0 0 0 1px #c9a35c}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.saveinfo,#heroName,.offsum,#nameIn,#fbText,.achCell,.ekst,.crow,.ixc,.ldc,.hld,.ixb button,.ctrc,.ctrs,.dprow,.emr,.emo,.newsr,.brc,.ntc,.row,.trow,.hrow,.dcard,.olog,.sdet,.ssum,.cc,.brow,.pas,.ekc,.rpb,.lgrow button,.kg,.fbgift,.cnsb,.stagb,.tkv button,.xk) :is(.up,.whU){color:#1f6b2e!important}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.saveinfo,#heroName,.offsum,#nameIn,#fbText,.achCell,.ekst,.crow,.ixc,.ldc,.hld,.ixb button,.ctrc,.ctrs,.dprow,.emr,.emo,.newsr,.brc,.ntc,.row,.trow,.hrow,.dcard,.olog,.sdet,.ssum,.cc,.brow,.pas,.ekc,.rpb,.lgrow button,.kg,.fbgift,.cnsb,.stagb,.tkv button,.xk) :is(.dn,.whD){color:#a82c18!important}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.brc b,.brt b,.ntch b,.ekn b,.ekq,.ekr b,.ekap u,.lg span,.ekst b){color:#3a2410}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.brc small,.ekd,.ekn em,.ekap,.row .vl small,.tkv b.g,.lastc figcaption,.lastc em b.fb1){color:#94480a}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.saveinfo,#heroName,.offsum,#nameIn,#fbText,.achCell,.ekst,.crow,.ixc,.ldc,.hld,.ixb button,.ctrc,.ctrs,.dprow,.emr,.emo,.newsr,.brc,.ntc,.row,.trow,.hrow,.dcard,.olog,.sdet,.ssum,.cc,.brow,.pas,.ekc,.rpb,.lgrow button,.kg,.fbgift,.cnsb,.stagb,.tkv button,.xk) :is(.ntl,.ntw){color:#94480a}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.tkv b,.pks b,.gds strong,.ldl .on b,.tm.e,.lastc em b){color:#1f6b2e}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.lastc em b.fb2){color:#a82c18}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) :is(.trow.newish,.srow.open,.ntc.on,.ekc.on,.brow.me,.ctrc.act){border-color:#e08a12;box-shadow:inset 0 0 0 2px #ffc93c}
+/* düğmeler */
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .go,:root[data-theme="d"] .go{background:none;border:10px solid;border-image:var(--d-yes) 48 48 60 48 fill/14px 14px 17px 14px stretch;box-shadow:none;text-shadow:none;color:#0c3a18;padding-top:4px;padding-bottom:6px}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .go2,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .nt2 .go2,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ctrc .go2{border:2px solid #2a1608;color:#0c3a18;background:#58cf74;box-shadow:inset 0 2px 0 #a5f0b0,inset 0 -3px 0 #2f8f48,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .alt,:root[data-theme="d"] .overlay .card .alt{background:none;border:10px solid;border-image:var(--d-kah) 48 48 60 48 fill/14px 14px 17px 14px stretch;box-shadow:none;text-shadow:none;color:#ffe9c0;padding-top:2px;padding-bottom:4px}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .alt.danger,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .danger{color:#ffc4b0}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .tab{border:2px solid #2a1608;color:#ffe9c0;background:#8a5a2e;box-shadow:inset 0 2px 0 #c48b4e,inset 0 -3px 0 #5e3a1b,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .tab.on{border-color:#2a1608;color:#3a2410;background:#ffc93c;box-shadow:inset 0 2px 0 #fff0a8,inset 0 -3px 0 #c07c18,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .seg button,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ofch button,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .subtabs button,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .zonetabs button{border:2px solid #2a1608;color:#ffe9c0;background:#8a5a2e;box-shadow:inset 0 2px 0 #c48b4e,inset 0 -3px 0 #5e3a1b,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .seg button.on,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ofch button.on,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .subtabs button.on,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .zonetabs button.on{border-color:#2a1608;color:#3a2410;background:#ffc93c;box-shadow:inset 0 2px 0 #fff0a8,inset 0 -3px 0 #c07c18,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .qrow button,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .trow button,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .emr button,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ctrc .hag,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .hb,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .hrow button,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .plist button,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .sb,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .dinv button{border:2px solid #2a1608;color:#3a2410;background:#dcc084;box-shadow:inset 0 2px 0 #f6e8c4,inset 0 -3px 0 #b98e4a,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .emr button.on,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .plist button.on{color:#3a2410;background:#ffc93c;box-shadow:inset 0 2px 0 #fff0a8,inset 0 -3px 0 #c07c18,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .qrow button.b,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .hb.b,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .emg.b,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .sb.go2{color:#0c3a18!important;background:#58cf74!important;box-shadow:inset 0 2px 0 #a5f0b0,inset 0 -3px 0 #2f8f48}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .qrow button.s,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .hb.s,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .sb.del{color:#fff!important;background:#c8442f!important;box-shadow:inset 0 2px 0 #ff9a7a,inset 0 -3px 0 #7a2415}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .dcard .buy{border:2px solid #2a1608;color:#0c3a18;background:#58cf74;box-shadow:inset 0 2px 0 #a5f0b0,inset 0 -3px 0 #2f8f48,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .dcard .buy.no{color:#7a2415;background:#dcc084;box-shadow:inset 0 2px 0 #f6e8c4,inset 0 -3px 0 #b98e4a,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .dcard .buy.cf{color:#3a2410;background:#ffc93c;box-shadow:inset 0 2px 0 #fff0a8,inset 0 -3px 0 #c07c18,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .dcard .buy.done{color:#1f6b2e;background:#dcc084;box-shadow:inset 0 2px 0 #f6e8c4,inset 0 -3px 0 #b98e4a,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .dcard.glow{border-color:#e08a12;box-shadow:inset 0 0 0 2px #ffc93c}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .lbl{color:#ffe08a}
+/* alt çubuk ve panel */
+:root[data-theme="d"] #devpanel{background:var(--d-koyu) 0 0/128px 60px;border-top:3px solid #2a1608;border-bottom:3px solid #2a1608;box-shadow:inset 0 3px 0 #a8713c}
+:root[data-theme="d"] body .dtab,:root[data-theme="d"] body .btn,:root[data-theme="d"] body .chip{border:2px solid #2a1608;color:#fff2cf;background:#8a5a2e;box-shadow:inset 0 2px 0 #c48b4e,inset 0 -3px 0 #5e3a1b,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] body .dtab.on{color:#3a2410;border-color:#2a1608;background:#ffc93c;box-shadow:inset 0 2px 0 #fff0a8,inset 0 -3px 0 #c07c18,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] body .chip small{color:#ffe0a8}
+:root[data-theme="d"] body #tradeBtn,:root[data-theme="d"] body #actBtn{background:none;border:10px solid;border-image:var(--d-sar) 48 48 60 48 fill/14px 14px 17px 14px stretch;box-shadow:none;text-shadow:none;color:#3a2410;padding:3px 12px 5px}
+:root[data-theme="d"] #money{color:#b8f5a8}
+:root[data-theme="d"] body #objective{background:#7a4f29;border:2px solid #2a1608;box-shadow:inset 0 2px 0 #a8713c,inset 0 -2px 0 #5e3a1b}
+/* grafikler kara tahtada */
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .stk.big,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .spark,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .dft{background:#2a1a0e;border-color:#5e3a1b;--ink:#fff2cf;--ink2:#e2c491;color:#fff2cf}
+:root[data-theme="d"] .overlay{background:radial-gradient(ellipse at 50% 40%,rgba(48,27,11,.78),rgba(22,11,4,.92))}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ctrc .tm{background:#dcc084;color:#24506e}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ctrc .tm.e{color:#1f6b2e}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ctrc .tm.l{background:#a8342a;color:#fff}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .plist button small{color:#6d4a26}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .plist button.on{border-color:#2a1608}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .plist button.on small{color:#5a3a10}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .qrow button small,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ctrc .hag small,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .emr button small{color:#6d4a26}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .rep p,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .knY p,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ppb p{color:#3a2a1c}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .stat{background:none}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .achCell.off{filter:none;opacity:.72}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .emy button.b{color:#0c3a18;background:#58cf74;box-shadow:inset 0 2px 0 #a5f0b0,inset 0 -3px 0 #2f8f48,0 2px 0 rgba(22,11,4,.35)}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .emy button.s{color:#fff;background:#c8442f;box-shadow:inset 0 2px 0 #ff9a7a,inset 0 -3px 0 #7a2415,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .achCell em{color:#1f6b2e}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .achBar{background:#2a1a0e;border:2px solid #2a1608;border-radius:0}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .achCat{color:#ffe08a}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .achCell.off,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .row.miss,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .gzrow.lock,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .gzrow.miss{opacity:1;filter:none;background:#c9ab74;border-color:#5e3a1b;--ink2:#5a3c1c;--ink:#4a2e14}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .achCell.off b,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .achCell.off small{opacity:1}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .achCell.off em{color:#3a4a18}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .cc.no{background:#d8bd86;border-color:#5e3a1b}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .cc.no b{color:#7a5a30}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .sw.on{color:#0c3a18;background:#58cf74;box-shadow:inset 0 2px 0 #a5f0b0,inset 0 -3px 0 #2f8f48,0 2px 0 rgba(22,11,4,.35)}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .sw.off{color:#5a3c1c;background:#dcc084;box-shadow:inset 0 2px 0 #f6e8c4,inset 0 -3px 0 #b98e4a,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .stag .tg{border:2px solid #2a1608;color:#3a2410;background:#dcc084;box-shadow:inset 0 2px 0 #f6e8c4,inset 0 -3px 0 #b98e4a,0 2px 0 rgba(22,11,4,.35)}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .stag .tg.on{border-color:#2a1608;background:#ffc93c;box-shadow:inset 0 2px 0 #fff0a8,inset 0 -3px 0 #c07c18,0 2px 0 rgba(22,11,4,.35)}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .cc.no small{color:#7a5a30}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ekbt button{border:2px solid #2a1608;color:#3a2410;background:#dcc084;box-shadow:inset 0 2px 0 #f6e8c4,inset 0 -3px 0 #b98e4a,0 2px 0 rgba(22,11,4,.35)}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ekbt button.g{color:#0c3a18;background:#58cf74;box-shadow:inset 0 2px 0 #a5f0b0,inset 0 -3px 0 #2f8f48,0 2px 0 rgba(22,11,4,.35)}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .ekbt button.g small{color:#0c3a18}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) #autoOpts button{border:2px solid #2a1608;background:#8a5a2e;box-shadow:inset 0 2px 0 #c48b4e,inset 0 -3px 0 #5e3a1b,0 2px 0 rgba(22,11,4,.35)}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) #autoOpts button.on{background:#ffc93c;box-shadow:inset 0 2px 0 #fff0a8,inset 0 -3px 0 #c07c18,0 2px 0 rgba(22,11,4,.35)}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) #autoOpts button.on b,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) #autoOpts button.on small{color:#3a2410}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .brow .bn em{color:#fff2cf}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .row .vl[style*="ff6b5a"]{color:#a82c18!important}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .daygoal,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .nextday{border:3px solid #2a1608;box-shadow:inset 0 0 0 2px #a8713c}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .hb.b:disabled{color:#0c3a18!important}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .hb:disabled{opacity:.5}
+:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .qrow button.b small,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .emg.b small{color:#0c3a18}:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .qrow button.s small,:root[data-theme="d"] :is(.card:not(.dnz),#devpanel) .emg.s small{color:#ffe0d0}
+/* v2.34 son */
 </style>
 </head>
 <body>
@@ -1279,6 +1350,11 @@
       <button data-l="tr" class="on flag">🇹🇷 TÜRKÇE</button>
       <button data-l="en" class="flag">🇬🇧 ENGLISH</button>
     </div>
+    <!-- v2.34: ekran görünüşü (Ahşap / Klasik; yalnız CSS, canvas dünyası değişmez) -->
+    <span class="lbl" id="setTheme">EKRAN GÖRÜNÜŞÜ</span>
+    <div class="seg" id="themeSeg">  <!-- a/b/c denemeleri gizli duruyor -->
+      <button data-th="d" class="on" id="thD">Ahşap</button><button data-th="k" id="thK">Klasik</button><button class="hidden" data-th="a">A · Arcade</button><button class="hidden" data-th="b">B · Win95</button><button class="hidden" data-th="c">C · Kahve</button>
+    </div>
     <span class="lbl" id="setSound">SES</span>
     <div class="seg" id="sndSeg">
       <button data-s="0">🔇</button>
@@ -1314,11 +1390,6 @@
       <button data-p="1" id="ecoOn">AÇIK</button><button data-p="0" id="ecoOff" class="on">KAPALI</button>
     </div>
     <p class="setnote" id="ecoNote">Oyun daha az kare çizer, telefon daha az ısınır.</p>
-    <!-- v2.22: arayüz teması (deneme; yalnız CSS değişkenleri, canvas dünyası değişmez) -->
-    <span class="lbl" id="setTheme" style="display:none">ARAYÜZ TEMASI (deneme)</span>
-    <div class="seg" id="themeSeg" style="display:none">  <!-- tema seçimi canlıda gizli (kullanıcı seçince açılacak) -->
-      <button data-th="" class="on" id="thK">Klasik</button><button data-th="a">A · Arcade</button><button data-th="b">B · Win95</button><button data-th="c">C · Kahve</button>
-    </div>
     <!-- v2.18-deneme: Emekçi Mod (yalnız deneme dalı) -->
     <span class="lbl" id="setEmek">EMEKÇİ MOD (DENEME)</span>
     <div class="seg" id="emekSeg">
