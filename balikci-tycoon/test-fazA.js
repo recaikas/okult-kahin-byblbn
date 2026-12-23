@@ -79,6 +79,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
       const cu = { x: 11, y: 3 + i, z: 0, bob: 0, face: -1, type: t, ord: { k: 'fileto', f: 'hamsi', need: 20 + i, got: 0 }, state: 'wait', slot: i, c, pat: 900, patMax: 900, mood: 1, hair: 0, tone: 0 };
       c.slots[i] = cu; BT.customers.push(cu);
     }
+    BT.day.sp = 4;                                            /* özel müşteri tam o anda gelmesin */
     c.spawnT = 999; BT.player.x = 13; BT.player.y = 4;
   });
   const before = await snap();
