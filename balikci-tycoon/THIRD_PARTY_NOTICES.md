@@ -37,6 +37,7 @@ oyunla birlikte dağıtılır.
 | TIDELINE (https://github.com/bridge-mind/tideline) | MIT | Copyright (c) 2026 BridgeMind | `game.js` "DENİZ HARİTASI", "ağı kendin çek" | `licenses/tideline-MIT.txt` |
 | fishery-dynamics-model (https://github.com/Daniel-24-life/fishery-dynamics-model) | MIT | Copyright (c) 2026 Daniel Deng | `game.js` "DENİZ HARİTASI" (balık bolluğu) | `licenses/fishery-dynamics-model-MIT.txt` |
 | Stock-Market-Simulation (https://github.com/Jackson-Wozniak/Stock-Market-Simulation) | MIT | Copyright (c) 2023 Jackson Wozniak | `game.js` "GÜN İÇİ BORSA" | `licenses/stock-market-simulation-MIT.txt` |
+| pixelfx (https://github.com/patch-gg/pixelfx) | MIT | Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez | `art/efekt-veri.js`, `art/efekt.js` (su sıçraması, balık sürüsü, sikke kareleri; yazı tipi alınmadı) | `licenses/pixelfx-MIT.txt` |
 
 ## 2. Yalnız mobil uygulama (iOS + Android kabuğu / native shell)
 

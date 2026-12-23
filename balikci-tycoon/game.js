@@ -4611,6 +4611,7 @@ function iDropCounter(a, c, dt) {
     fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), c.x, c.y, 13, got, 0.26); sfx.drop(); if (a.isPlayer) HAP.tick();
   });
 }
+function EFK() { return FINE && !window.HK_FX_OFF && window.HKA && HKA.efekt; }   /* v2.34: küçük efektler açık mı */
 function iPickMoney(a, c, dt) {
   if (!c.tray.items.length) return false;
   var it = c.tray.items[c.tray.items.length - 1];
@@ -4629,6 +4630,7 @@ function iCollectTray(a, c, dt) {
   S.cash += it.v; earn(it.v);
   fly(c.tray.x, c.tray.y, 6, a.x, a.y, 22, it, 0.22);
   addFloat(a.x, a.y - 0.9, '+' + money(it.v), '#8ef2a2'); sfx.coin(); if (a.isPlayer) HAP.coin();
+  if (!c.tray.items.length && EFK()) HKA.efekt.para(c.tray.x, c.tray.y);   /* v2.34: kasa boşalınca sikkeler göstergeye uçar */
   return true;
 }
 /* tezgâh kasası kapasitesi: dolunca o tezgâha yeni müşteri gelmez */
@@ -5121,7 +5123,7 @@ function updateStations(dt) {
       rareTry(s.z, s.x, s.y);                     /* v2.29: nadir balık */
       var ox = s.face === 'n' ? s.x + rnd(-1, 1) : s.x - rnd(2, 3.2);
       var oy = s.face === 'n' ? s.y - rnd(2, 3.2) : s.y + rnd(-1, 1);
-      fly(ox, oy, 2, s.x, s.y + 0.9, 8, it, 0.55);
+      fly(ox, oy, 2, s.x, s.y + 0.9, 8, it, 0.55); if (EFK()) HKA.efekt.sicra(ox, oy, 'n' + i);   /* v2.34: su sıçraması */
     }
   }
   for (i = 0; i < XNETS.length; i++) {
@@ -5132,7 +5134,7 @@ function updateStations(dt) {
       s.t = 0;
       var xi = { k: 'fish', f: s.f };
       s.stock.push(xi); S.caught++;
-      fly(s.x - rnd(2, 3.2), s.y + rnd(-1, 1), 2, s.x, s.y + 0.9, 8, xi, 0.55);
+      var xx = s.x - rnd(2, 3.2), xy = s.y + rnd(-1, 1); fly(xx, xy, 2, s.x, s.y + 0.9, 8, xi, 0.55); if (EFK()) HKA.efekt.sicra(xx, xy, 'x' + i);
     }
   }
   for (i = 0; i < tables.length; i++) {
@@ -9515,7 +9517,7 @@ function render() {
   drawVillage();
   camT(camOX, camOY);
 
-  drawShoal(); drawWaves();
+  drawShoal(); drawWaves(); if (EFK()) HKA.efekt.deniz();        /* v2.34: balık sürüsü (art/efekt.js) */
   for (var b = 0; b < boats.length; b++) if (b || !boatOwned()) drawBoat(boats[b]);
   ekSayDraw(); drawMyBoat(); boatLabel();                        /* v2.27: oyuncunun teknesi ilk süs teknesinin yerinde */
   drawLand();
@@ -9616,6 +9618,7 @@ function render() {
   })(i);
 
   for (i = 0; i < cats.length; i++) (function (ct) { push(ct.x + ct.y + 0.1, function () { drawCat(ct); }); })(cats[i]);
+  if (EFK()) HKA.efekt.sirala(push);
   petPush(push);                                     /* v2.18-deneme: hayvanlar, sokak hayvanı, martı */
   tarifPush(push);                                   /* v2.18-deneme: Güveç Ocakları + satılan yemek simgesi */
   pushLokNWall(push);                                /* v2.23: meydan ↔ lokanta arazisi alçak taş duvarı */
@@ -9673,6 +9676,7 @@ function render() {
   if (S.started || gateLiman()) dayTint();                 /* v1.2 — sabah/gündüz/akşam tonu */
   if (FINE && S.started && window.HKA && HKA.fisCiz && !paused) HKA.fisCiz();                                          /* v2.31 — pazar akşamı havai fişek */
   if (FINE && window.HKA && HKA.litCiz && !paused) { camT(camOX, camOY); HKA.litCiz(); camT(0, 0); }      /* v2.31 — akşam ışıkları */
+  if (EFK()) HKA.efekt.ust();
   if (tg) drawTutEdge(tg);                  /* v1.9 — hedef ekran dışındaysa kenarda ok */
   camT(camOX, camOY);
   renderUI();
