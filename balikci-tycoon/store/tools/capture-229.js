@@ -82,7 +82,7 @@ const FLAGS = `window.HK_STORE_SHOT=1;`;
     if (want('deniz')) {                              /* v2.31: Deniz Haritası */
       await clean(p); await p.evaluate(() => { document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); window.HK_BOAT_OFF = 0; window.HK_EMEK_OFF = 0; for (let i = 0; i < 3 && !(BT.S.boat && BT.S.boat.lv >= 3); i++) BT.boat.buy();
         const q = BT.sea.q(); q.xp = 1500; q.n = 41; q.own = [1, 1, 1]; q.gr = 1; q.y = [0.82, 0.5, 0.95, 0.68, 0.9, 1]; q.rec = { hamsi: 16.4, uskumru: 38.2, palamut: 61.5, levrek: 78.3, somon: 109, ton: 231 }; BT.day.t = BT.DAY_LEN * 0.12;
-        const i = BT.workers.findIndex(w => !w.lok && w.role === 'hamal'); if (i >= 0) BT.tf.pick(i); BT.sea.open(3); });
+        BT.tf.pick('guclu'); BT.sea.open(3); });
       await shot(p, 'deniz', () => p.evaluate(() => { document.getElementById('seaBody').scrollTop = 0; })); await p.evaluate(() => BT.sea.close());
     }
     if (want('ekip')) {                               /* v2.31: Ekip */

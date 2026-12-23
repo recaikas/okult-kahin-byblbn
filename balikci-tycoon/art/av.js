@@ -107,7 +107,7 @@ function tekneAl(lv, gr, kap, tayfa) {
 
 /* ---------- durum ---------- */
 var O = null, AYAR = {
-  sure: { uz: 14, par: 15, gir: 16 }, hedef: { uz: 0.86, par: 0.86, gir: 1.1 },   /* tam puan için yakalanması gereken pay */
+  sure: { uz: 14, par: 15, gir: 16 }, hedef: { uz: 0.82, par: 0.82, gir: 0.85 },   /* tam puan için yakalanması gereken pay */
   ag: 44, agHiz: 460, lup: 430, hiz: 150
 };
 function yeni(q) {
@@ -210,7 +210,7 @@ function kapan() {
 }
 
 function skor() { if (!O) return 0; var t = O.tk === 'gir' ? O.hedefP : O.olasi * AYAR.hedef[O.tk]; return t > 0 ? kis(O.puan / t, 0, 1) : 0; }
-function yildizSay(k) { return k >= 0.85 ? 3 : k >= 0.5 ? 2 : k >= 0.12 ? 1 : 0; }
+function yildizSay(k) { return k >= 0.9 ? 3 : k >= 0.7 ? 2 : k >= 0.5 ? 1 : 0;   /* bir yıldız = av eksilmedi */ }
 function adim(dt) {
   if (!O) return; O.sal += dt; var i, q, v;
   for (i = O.uc.length - 1; i >= 0; i--) { q = O.uc[i]; q.t += dt * 2.4; v = varis(); var e = min(1, q.t); q.x = q.x0 + (v[0] - q.x0) * e; q.y = q.y0 + (v[1] - q.y0) * e - sin(e * Math.PI) * 26; if (q.t >= 1) O.uc.splice(i, 1); }
