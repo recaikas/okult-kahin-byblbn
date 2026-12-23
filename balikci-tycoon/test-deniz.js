@@ -14,7 +14,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     o.noBoat = X.open(); B.buy();
     /* eski kayıt: 7 alanlı tekne */
     B.load([2, 1, 'uzak', 100, 192, 0, 5]); o.old = { st: B.st(), q: X.q() };
-    B.load([3, 0, '', 0, 0, 0, 0]); const q = X.q();
+    B.load([3, 0, '', 0, 0, 0, 0]); const q = X.q(); q.at = 1;   /* kaptan kendi çıkmasın: elle seçilmiş say */
     o.cards = B.cards().map(c => c.id);
     /* saat: hamsi sabah çıkar, öğle seyrekleşir */
     const pr = (g, r, s, f) => X.w(g, r, s).find(e => e.f === f).p;
@@ -27,19 +27,29 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     BT.S.cash = 100; o.poor = X.gear(1); BT.S.cash = 1e5; const c0 = BT.S.cash; o.buy = X.gear(1); o.cost = c0 - BT.S.cash; X.gear(0); const c1 = BT.S.cash; X.gear(1); o.free = c1 - BT.S.cash;
     B.set({ lv: 1 }); o.girLv = X.gear(2); B.set({ lv: 3 }); X.gear(0);
     /* kapalı yer */
-    q.xp = 0; o.capt = [X.cap().l]; B.go('acik', 3); o.lockG = q.g; o.busy = X.gear(1); B.set({ t: 0.1 }); B.tick(0.2);
+    q.xp = 0; o.capt = [X.cap().l]; B.go('acik', 3); o.lockG = q.g; o.busy = [X.gear(1), q.gr, q.nx]; B.set({ t: 0.1 }); B.tick(0.2); o.busy.push(q.gr, q.nx); X.gear(0);
     q.xp = 300; o.capt.push(X.cap().l); q.y[3] = 1; B.go('acik', 3); o.openG = q.g;
     /* ağ teklifi ve çekme */
     X.haulTick(0.1); for (let i = 0; i < 400 && q.h !== 1; i++) B.tick(0.5); o.h = [q.h, q.ht, B.st().t / B.st().tot];
-    const play = (skill) => { q.h = 1; X.haulOpen(); const H = X.haul(); H.man = 1; for (let i = 0; i < 2000 && !H.end; i++) { H.reel = skill === 0 ? true : H.sg !== 2 && (skill === 2 ? H.ten < 66 : H.ten < 84); X.haulTick(0.03); } const r = [H.r, Math.round(H.t * 10) / 10, q.hm]; X.haulClose(); return r; };
-    o.good = []; o.mid = []; o.dumb = []; for (let i = 0; i < 12; i++) { o.good.push(play(2)); o.mid.push(play(1)); o.dumb.push(play(0)); }
+    /* üç oyunun üçü de: iyi oynayan çok alır, hiç oynamayan bir şey kaybetmez */
+    const AV = HKA.av, bot = O => { if (O.tk === 'uz') { let m = null; O.bal.forEach(b => { if (b.ge) return; const e = (172 - b.x) / b.v; if (e < 1.3 && (!m || e < m.e)) m = { e, y: b.y }; }); if (m) AV.surukle(100, m.y); } else if (O.tk === 'par') O.kanca.forEach(k => { if (k.h === 3 && k.t0 - k.t > 0.35) AV.dokun(k.x, 200); }); else { const s = O.sur.slice().sort((a, b) => b.b.length - a.b.length)[0]; if (!s) return; if (O.dv === undefined) O.dv = Math.atan2(O.ty - s.y, O.tx - s.x); O.dv += 0.055; AV.surukle(s.x + Math.cos(O.dv) * 44, s.y + 20 + Math.sin(O.dv) * 37); } };
+    const play = (gr, sk) => { q.gr = gr; q.h = 1; q.hm = 1; X.haulOpen(); const H = X.haul(); H.man = 1; AV.dokun(sk ? 128 : 5, sk ? 170 : 299); if (!sk) AV.birak(); let i = 0; for (; i < 3000 && !H.end; i++) { if (sk) bot(H.o); X.haulTick(1 / 60); } const r = [H.r, q.hm, H.o.av.length, Math.round(i / 6) / 10]; H.endT = 0; X.haulClose(); return r; };
+    o.oyun = {}; q.own = [1, 1, 1]; for (let g = 0; g < 3; g++) { o.oyun[g] = { iyi: [], hic: [] }; for (let i = 0; i < 8; i++) { o.oyun[g].iyi.push(play(g, 1)); o.oyun[g].hic.push(play(g, 0)); } } q.gr = 0;
+    q.h = 1; q.hm = 1; X.haulOpen(); X.haul().man = 1; AV.dokun(100, 100); for (let i = 0; i < 300; i++) { bot(X.haul().o); X.haulTick(1 / 60); } X.haulClose(); o.yarim = [q.hm, q.h]; q.hm = 1;
     q.h = 1; X.haulOpen(); X.haulClose(); o.left = [q.h];
     /* teklif süresi dolarsa tayfa çeker */
     q.h = 1; q.ht = 1; q.hm = 1; B.tick(2); o.exp = [q.h, q.hm]; B.set({ t: 0.1 }); B.tick(0.2); o.home = B.st().sea;
     /* kaptana bırak */
     q.auto = 1; q.xp = 300; for (let i = 0; i < 20; i++) B.tick(0.5); o.auto = [B.st().sea, B.st().k, BT.S.cash]; q.auto = 0; B.set({ t: 0.1 }); B.tick(0.2);
+    /* kendiliğinden: seviye gelince açılır, döner dönmez yine çıkar, elle kapatan kapalı kalır, eski kayıt bir kez geçer */
+    const say = n => { let c = 0, was = B.st().sea; for (let i = 0; i < n; i++) { B.tick(0.25); const z = B.st().sea; if (z && !was) c++; was = z; } return c; }, bek = () => { X.UI.dep = 9; return X.wait().k; };
+    BT.day.t = 10; BT.day.phase = 'play'; BT.S.cash = 1e5; q.at = 0; q.auto = 0; q.xp = 0; o.oto = { once: [say(60), q.auto], }; q.xp = 170; o.oto.sonra = [say(60), q.auto, q.at]; q.gr = 1; o.oto.tur = say(4 * 600); o.oto.gr = q.gr; q.gr = 0;
+    B.set({ sea: 0 }); q.auto = 0; q.at = 1; o.oto.elle = [say(100), q.auto, bek()]; const sv0 = X.save(); B.load([3, 0, '', 0, 0, 0, 9, sv0]); o.oto.elleKayit = [say(100), X.q().auto, X.q().at];
+    const esk = JSON.parse(JSON.stringify(sv0)); delete esk.at; delete esk.nx; B.load([3, 0, '', 0, 0, 0, 9, esk]); o.oto.eski = [say(100), X.q().auto]; B.set({ sea: 0 });
+    { const z = X.q(); o.bek = {}; z.auto = 1; o.bek.go = bek(); BT.S.cash = 90; o.bek.para = bek(); o.bek.paraT = X.wait().t; o.bek.ciktimi = say(60); BT.S.cash = 1e5; BT.day.t = 296; o.bek.gece = bek(); BT.day.t = 10; HKG.v('WX').on = 1; o.bek.lodos = bek(); HKG.v('WX').on = 0; z.auto = 0; o.bek.off = bek(); z.xp = 0; o.bek.lock = bek(); z.xp = 300; B.go('yakin'); z.auto = 1; o.bek.sea = bek(); B.set({ sea: 0 }); }
+    BT.day.t = 280; o.sabah = X.w ? [0, 2].map(g => { X.open(g); const t = document.querySelector('#seaBody .seg').textContent; X.close(); return t; }) : 0; BT.day.t = 10; B.load([3, 0, '', 0, 0, 0, 0]); X.q().xp = 300; X.q().at = 1;
     /* kayıt */
-    B.go('uzak'); q.rec.ton = 200; const sv = JSON.parse(JSON.stringify(BT.buildSave())).boat; B.load(sv); o.rt = [['y', 'gr', 'own', 'xp', 'g', 'sel', 'h', 'hm', 'auto', 'n'].every(k => JSON.stringify(X.save()[k]) === JSON.stringify(sv[7][k])) && X.save().rec.ton === 200, B.st().k];
+    B.go('uzak'); X.q().rec.ton = 200; const sv = JSON.parse(JSON.stringify(BT.buildSave())).boat; B.load(sv); o.rt = [['y', 'gr', 'own', 'xp', 'g', 'sel', 'h', 'hm', 'auto', 'n'].every(k => JSON.stringify(X.save()[k]) === JSON.stringify(sv[7][k])) && X.save().rec.ton === 200, B.st().k];
     B.load([2, 1, 'yakin', 20, 60, 0, 1, { y: ['a', 9, -3], gr: 7, own: 'x', xp: 'b', rec: { ton: 9999, hamsi: -4, zz: 5 }, g: 5, sel: { yakin: 4 }, h: 9, hm: 50 }]); o.bad = JSON.parse(JSON.stringify(X.q()));
     B.load([3, 0, '', 0, 0, 0, 0]); X.q().xp = 300;
     window.HK_SEA_OFF = 1; o.off = [X.open(), B.go('yakin')]; window.HK_SEA_OFF = 0; B.set({ sea: 0 });
@@ -54,10 +64,12 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   ok(A.g === 0 && A.y1 < A.y0 - 0.15 && A.n === 1 && A.xp > 10 && A.rec.length > 5, 'sefer sonrası ' + JSON.stringify([A.g, A.y0, A.y1, A.n, A.xp, A.rec]));
   ok(A.mul[1] > A.mul[0] * 1.7, 'bolluk avı değiştirmiyor ' + A.mul); ok(A.y2 > 0.5 && A.yMax <= 1, 'balık geri gelmiyor ' + A.y2);
   ok(A.poor === false && A.buy === true && A.cost === 2500 && A.free === 0 && A.girLv === false, 'takım ' + JSON.stringify([A.poor, A.buy, A.cost, A.free, A.girLv]));
-  ok(A.capt[0] === 1 && A.capt[1] === 3 && A.lockG === 2 && A.openG === 3 && A.busy === false, 'kaptanlık kilidi ' + JSON.stringify([A.capt, A.lockG, A.openG]));
+  ok(A.capt[0] === 1 && A.capt[1] === 3 && A.lockG === 2 && A.openG === 3 && A.busy.join() === 'true,0,1,1,-1', 'kaptanlık kilidi ' + JSON.stringify([A.capt, A.lockG, A.openG]));
   ok(A.h[0] === 1 && A.h[2] < 0.56 && A.h[2] > 0.3, 'ağ teklifi ' + A.h);
-  ok(A.good.filter(r => r[0] === 2).length >= 9 && A.good.every(r => r[1] < 25), 'iyi oyuncu kazanamıyor ' + JSON.stringify(A.good));
-  ok(A.mid.filter(r => r[0] >= 1).length >= 8, 'orta oyuncu ' + JSON.stringify(A.mid)); ok(A.dumb.filter(r => r[0] === 0).length >= 10, 'hep basılı tutan kazanıyor ' + JSON.stringify(A.dumb));
+  for (const g of [0, 1, 2]) { const O = A.oyun[g], n = O.iyi.filter(r => r[0] >= 2).length; ok(n >= 6 && O.iyi.every(r => r[1] >= 1 && r[1] <= 1.4 && r[3] < 24), 'iyi oyuncu ' + g + ' ' + JSON.stringify(O.iyi)); ok(O.hic.every(r => r[1] >= 1), 'oynamayan ceza aldı ' + g + ' ' + JSON.stringify(O.hic)); ok(O.hic.filter(r => r[0] >= 2).length <= 2, 'oynamadan yıldız ' + g + ' ' + JSON.stringify(O.hic)); }
+  ok(A.yarim[0] >= 1 && A.yarim[1] === 2, 'yarıda bırakma ' + A.yarim);
+  { const O = A.oto; ok(O.once[0] === 0 && !O.once[1], 'seviye gelmeden çıktı ' + O.once); ok(O.sonra[0] >= 1 && O.sonra[1] === 1 && !O.sonra[2], 'kaptan yetişince kendiliğinden çıkmadı ' + O.sonra); ok(O.tur >= 4, 'dönünce yeniden çıkmıyor ' + O.tur); ok(O.gr === 1, 'takım değişti'); ok(O.elle.join() === '0,0,off' && O.elleKayit.join() === '0,0,1', 'elle kapatanın seçimi kaldı mı ' + JSON.stringify([O.elle, O.elleKayit])); ok(O.eski[0] >= 1 && O.eski[1] === 1, 'eski kayıt geçmedi ' + O.eski); }
+  ok(['go', 'para', 'gece', 'lodos', 'off', 'lock', 'sea'].every(k => A.bek[k] === k) && A.bek.ciktimi === 0 && /yetmiyor/.test(A.bek.paraT), 'bekleme nedenleri ' + JSON.stringify(A.bek)); ok(/sabah/.test(A.sabah[1]), 'geceye sarkan sefer ' + A.sabah);
   ok(A.left[0] === 2 && A.exp[0] === 2 && A.exp[1] === 1 && A.home === 0, 'teklif sonu ' + JSON.stringify([A.left, A.exp, A.home]));
   ok(A.auto[0] === 1 && A.auto[1], 'kaptan kendi çıkmadı ' + A.auto); ok(A.rt[0] && A.rt[1] === 'uzak', 'kayıt turu ' + A.rt);
   ok(A.bad.y.every(v => v >= 0.06 && v <= 1) && A.bad.gr === 0 && !A.bad.rec.ton === false === (A.bad.rec.ton === 270) && !A.bad.rec.hamsi && A.bad.g === 0 && A.bad.sel.yakin === 0 && A.bad.hm <= 1.5, 'bozuk kayıt ' + JSON.stringify(A.bad));
@@ -66,16 +78,18 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   await p.evaluate(() => document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')));
   for (const l of ['tr', 'en']) {
     await p.evaluate(l => { HKG.v('setLangTo')(l); BT.sea.open(1); }, l); await sleep(200);
-    const u = await p.evaluate(() => { const c = document.querySelector('#seaScr .card'), b = document.getElementById('seaBody'); return { t: /undefined|NaN|\{\w+\}|\bsea[A-Z]\w*/.exec(c.textContent), ov: b.scrollWidth - b.clientWidth, w: [...b.querySelectorAll('button')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent), n: b.querySelectorAll('.nmap button').length, h: [...b.querySelectorAll('.go2,.sea2,.seg3 button')].map(e => Math.round(e.getBoundingClientRect().height)) }; });
+    const u = await p.evaluate(() => { const c = document.querySelector('#seaScr .card'), b = document.getElementById('seaBody'); return { t: /undefined|NaN|\{\w+\}|\bsea[A-Z]\w*/.exec(c.textContent), ov: b.scrollWidth - b.clientWidth, w: [...b.querySelectorAll('button')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent), n: b.querySelectorAll('.nmap button').length, h: [...c.querySelectorAll('.go2,.sea2,.seg3 button,.tfh,.serb')].map(e => Math.round(e.getBoundingClientRect().height)) }; });
     ok(!u.t && u.ov <= 0 && !u.w.length && u.n === 6 && u.h.every(v => v >= 40), l + ' panel ' + JSON.stringify(u));
     await p.evaluate(() => BT.sea.close());
   }
-  await p.evaluate(() => { HKG.v('setLangTo')('tr'); BT.S.cash = 1e5; BT.sea.open(0); }); await p.tap('[data-sg="2"]'); await sleep(80); await p.tap('#seaBody .go2'); await sleep(200);
+  await p.evaluate(() => { HKG.v('setLangTo')('tr'); BT.S.cash = 1e5; BT.sea.open(0); }); await p.tap('[data-sg="2"]'); await sleep(80); await p.tap('#seaFoot .go2'); await sleep(200);
   const U = await p.evaluate(() => ({ g: BT.sea.q().g, sea: BT.boat.st().sea, cash: BT.S.cash, hid: document.getElementById('seaScr').classList.contains('hidden') })); ok(U.g === 2 && U.sea === 1 && U.cash <= 1e5 - 300 && U.hid, 'dokunarak sefer ' + JSON.stringify(U));
   await p.evaluate(() => { for (let i = 0; i < 400 && BT.sea.q().h !== 1; i++) BT.boat.tick(0.5); }); await sleep(400);
   ok(await p.isVisible('#seaChip'), 'AĞ DOLDU düğmesi görünmüyor'); await p.tap('#seaChip'); await sleep(300);
-  const bx = await p.locator('#haulBtn').boundingBox(); const pr0 = await p.evaluate(() => BT.sea.haul().pr); await p.mouse.move(bx.x + 40, bx.y + 30); await p.mouse.down(); await sleep(1200); const mid = await p.evaluate(() => ({ pr: BT.sea.haul().pr, r: BT.sea.haul().reel, p: BT.paused() })); await p.mouse.up(); await sleep(80);
-  ok(mid.r && mid.pr > pr0 + 2 && mid.p && !(await p.evaluate(() => BT.sea.haul().reel)), 'basılı tutma ' + pr0 + ' ' + JSON.stringify(mid)); await p.screenshot({ path: '/tmp/deniz-hal.png' });
+  const bx = await p.locator('#haulCv').boundingBox(), hz = () => p.evaluate(() => { const o = BT.sea.haul().o; return { t: o.t, y: o.agY, b: o.basla, p: BT.paused(), bt: document.getElementById('haulBtn').textContent, g: document.getElementById('haulBtn').getBoundingClientRect().bottom <= innerHeight }; }); const z0 = await hz(); await sleep(300); const z1 = await hz();
+  await p.mouse.move(bx.x + 90, bx.y + bx.height * 0.8); await p.mouse.down(); await sleep(500); const z2 = await hz(); await p.mouse.move(bx.x + 90, bx.y + bx.height * 0.4, { steps: 4 }); await sleep(500); const z3 = await hz(); await p.mouse.up();
+  ok(z0.t === 0 && z1.t === 0 && !z1.b && z1.p && z1.g, 'dokunmadan süre başladı ' + JSON.stringify([z0, z1])); ok(z2.b && z2.t > 0.2 && z2.y > z3.y + 60 && z2.bt !== z1.bt, 'parmakla ağ ' + JSON.stringify([z2, z3])); await p.screenshot({ path: '/tmp/deniz-hal.png' });
+  await p.tap('#haulBtn'); await sleep(900); ok(await p.evaluate(() => BT.sea.haul().end === 1 && BT.sea.q().hm >= 1), 'bitince sonuç yok'); await p.tap('#haulBtn'); await sleep(150); ok(!(await p.isVisible('#haulScr')), 'sonuç kapanmadı');
   await p.evaluate(() => BT.sea.haulClose()); await sleep(150); ok(!(await p.evaluate(() => BT.paused())), 'kapanınca oyun duruyor');
   /* SEFERE HAZIR etiketine dokununca harita açılır */
   await p.evaluate(() => { BT.boat.set({ sea: 0, t: 0 }); BT.player.x = 0.8; BT.player.y = 3.2; }); await sleep(900);
@@ -83,22 +97,23 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   /* tayfa: ekipten biri denize çıkar; işi durur, huyu avı etkiler, dönünce yerine gelir; kayıtta kalır */
   const F = await p.evaluate(() => {
     const o = {}, S = BT.S, X = BT.ek, TF = BT.tf, q = S.boat, st = HKG.v('gameStep'), HI = id => X.HUY.findIndex(h => h.id === id); document.querySelectorAll('.overlay').forEach(e => e.classList.add('hidden')); BT.syncPause && BT.syncPause();
-    window.HK_EMEK_OFF = 0; window.HK_EK_OFF = 0; q.sea = 0; q.t = 0; S.cash = 1e5; S.boat.s.auto = 0; BT.workers.length = 0; BT.day.t = 10; BT.day.phase = 'play';
+    window.HK_EMEK_OFF = 0; window.HK_EK_OFF = 0; q.sea = 0; q.t = 0; S.cash = 1e5; S.boat.s.auto = 0; S.boat.s.at = 1; BT.workers.length = 0; BT.day.t = 10; BT.day.phase = 'play';
     const w = BT.hire('tezgahtar', true, 0), w2 = BT.hire('hamal', true, 0); [w, w2].forEach(k => { X.init(k); k.en = 0.9; k.mo = 0.5; k.xp = 0; k.hy = HI('pratik'); });
     const m0 = BT.sea.mul(0, 0, 0), d0 = TF.dur({ dur: 100 }); TF.pick(0); o.mul = BT.sea.mul(0, 0, 0) / m0; o.dur = TF.dur({ dur: 100 }) / d0;
     w.hy = HI('gece'); o.gece = [BT.sea.mul(0, 0, 0) / m0, BT.sea.mul(0, 0, 2) / BT.sea.mul(0, 0, 0)]; w.hy = HI('kanaat'); o.fuel = TF.fuel({ fuel: 100 });
     TF.pick(1); o.tek = [w.tf, w2.tf]; TF.pick(1); o.birak = !TF.w(); TF.pick(0); const x0 = w.x, y0 = w.y; w.hy = HI('caliskan');
-    o.go = BT.boat.go('yakin'); o.at = [w.at, w.x, w2.at | 0]; o.no = TF.pick(1); for (let i = 0; i < 40; i++) st(0.05); o.still = [w.at, w.x];
+    o.go = BT.boat.go('yakin'); o.at = [w.at, w.x, w2.at | 0]; o.no = [TF.pick(1), w.tf, w2.tf | 0]; for (let i = 0; i < 40; i++) st(0.05); o.still = [w.at, w.x];
     const js = JSON.parse(JSON.stringify(BT.buildSave())); o.sv = js.workers.find(r => r[0] === 'tezgahtar')[7][8]; o.ov = X.say(w);
-    q.t = 0.02; st(0.05); st(0.05); o.back = [w.at, Math.hypot(w.x - x0, w.y - y0) < 1.5, w.en, w.xp > 0.05, w.sayT > 0]; w.en = 0.05; o.tired = [!!TF.fx().w, BT.sea.mul(0, 0, 0) <= m0 * 1.001];
+    q.t = 0.02; st(0.05); st(0.05); o.nx = [w.tf, w2.tf]; TF.pick(0); o.back = [w.at, Math.hypot(w.x - x0, w.y - y0) < 1.5, w.en, w.xp > 0.05, w.sayT > 0]; w.en = 0.05; o.tired = [!!TF.fx().w, BT.sea.mul(0, 0, 0) <= m0 * 1.001];
     w.en = 0.9; BT.boat.go('yakin'); const js2 = JSON.parse(JSON.stringify(BT.buildSave())); BT.workers.length = 0; BT.loadFrom(js2); const n = BT.workers.find(k => k.role === 'tezgahtar'); BT.day.phase = 'play'; st(0.05); o.load = [n.tf, n.at, n.x, BT.S.boat.sea]; BT.S.boat.t = 0.01; st(0.05); st(0.05); o.load2 = [n.at, n.x > -20];
     /* kaptana bırakılan sefer yakıtı kasadan öder */
     BT.workers.length = 0; const s = BT.S.boat.s; s.xp = 1e5; s.auto = 1; BT.S.cash = 1e5; BT.day.t = 10; const k0 = BT.S.cash; let k = 0; while (!BT.S.boat.sea && k++ < 200) BT.sea.tick(0.05); o.auto = [BT.S.boat.sea, k0 - BT.S.cash]; s.auto = 0; BT.S.boat.sea = 0; return o;
   });
   ok(F.mul > 1.24 && F.mul < 1.27 && F.dur < 0.9, 'tayfa katkısı ' + JSON.stringify([F.mul, F.dur])); ok(F.gece[1] > 1.02, 'gece kuşu ' + F.gece); ok(F.fuel === 60, 'yakıt ' + F.fuel); ok(!F.tek[0] && F.tek[1] === 1 && F.birak, 'tek tayfa ' + F.tek);
-  ok(F.go && F.at[0] === 1 && F.at[1] < -20 && !F.at[2] && F.no === false && F.still[0] === 1 && F.still[1] < -20 && F.sv === 2, 'denizde ' + JSON.stringify(F)); ok(F.back[0] === 0 && F.back[1] && F.back[2] < 0.7 && F.back[3] && F.back[4], 'dönüş ' + F.back); ok(!F.tired[0] && F.tired[1], 'yorgun tayfa çıktı');
+  ok(F.go && F.at[0] === 1 && F.at[1] < -20 && !F.at[2] && F.no.join() === 'true,1,0' && F.still[0] === 1 && F.still[1] < -20 && F.sv === 2, 'denizde ' + JSON.stringify(F)); ok(F.back[0] === 0 && F.back[1] && F.back[2] < 0.7 && F.back[3] && F.back[4], 'dönüş ' + F.back); ok(!F.tired[0] && F.tired[1], 'yorgun tayfa çıktı');
+  ok(!F.nx[0] && F.nx[1] === 1, 'sıradaki tayfa geçmedi ' + F.nx);
   ok(F.load[0] === 1 && F.load[1] === 1 && F.load[3] === 1 && F.load2[0] === 0 && F.load2[1], 'kayıtta tayfa ' + JSON.stringify([F.load, F.load2])); ok(F.auto[0] === 1 && F.auto[1] > 0, 'kaptan yakıtı ödemedi ' + F.auto);
-  console.log(JSON.stringify({ ham: A.ham, mul: A.mul, y: [A.y0, A.y1, A.y2], good: A.good.slice(0, 5), mid: A.mid.slice(0, 5), dumb: A.dumb.slice(0, 4), auto: A.auto }));
+  console.log(JSON.stringify({ ham: A.ham, mul: A.mul, y: [A.y0, A.y1, A.y2], oyun: Object.values(A.oyun).map(o => [o.iyi.map(r => r[1]).join(' '), o.hic.map(r => r[1]).join(' ')]), oto: A.oto, bek: A.bek, sabah: A.sabah }));
   if (errs.length) fail.push('hatalar: ' + errs.join(' | '));
   console.log(fail.length ? 'HATALAR:\n - ' + fail.join('\n - ') : 'TAMAM: Deniz Haritası testi geçti'); await b.close(); process.exit(fail.length ? 1 : 0);
 })();

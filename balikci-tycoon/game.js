@@ -14454,12 +14454,12 @@ function boatBuy() {
   toast(T(q.lv === 1 ? 'boatGot' : 'boatUp', { n: T('boatN' + q.lv) }));
   BOAT.x = d.x; BOAT.y = d.y;
 }
-function boatGo(k, gi) {
+function boatGo(k, gi, oto) {                        /* oto: kaptan kendi çıkıyor, her seferde haber vermez (dönüşte yazar) */
   var tr = boatTrip(k); if (!tr || boatWhy(tr)) { sfx.bad(); return false; }
   var q = S.boat, mate = tfFx().w; q.tot = seaOn() ? seaDur(tr) : boatDur(tr); q.sea = 1; q.k = k; q.t = q.tot; q.st = 0;
   if (seaOn()) { var sq = seaQ(); if (gi === undefined) gi = sq.sel[k]; if (gi === undefined || SEA_G[gi].k !== k || !seaOpen(gi)) gi = { yakin: 0, acik: 2, uzak: 4 }[k]; sq.g = gi; sq.sel[k] = gi; sq.h = 0; sq.hm = 1; sq.ht = 0; sq.seg = undefined; tfGo(mate); }   /* v2.31: Deniz Haritası */
   var d = boatDock(); BOAT.x = d.x; BOAT.y = d.y;
-  sfx.sw(true); toast(seaOn() ? T('seaOut', { g: NM(SEA_G[seaQ().g].n), d: q.tot }) : T('boatOut', { s: T('boatT_' + k), d: q.tot }));
+  if (!oto) sfx.sw(true), toast(seaOn() ? T('seaOut', { g: NM(SEA_G[seaQ().g].n), d: q.tot }) : T('boatOut', { s: T('boatT_' + k), d: q.tot }));
   return true;
 }
 /* av: seferin balıklarından açık hatlı olanlar (yoksa hepsi Hal'e) */
@@ -14484,7 +14484,7 @@ function boatLand() {
   if (q.n === 1) { var fn = 0; Object.keys(got).forEach(function (f) { fn += got[f] | 0; }); gzMark('tekne', { n: fn }); }   /* v2.28: ilk sefer özel sayısı */
   toast(T(cash > 0 ? 'boatBackHal' : 'boatBack', { c: parts.join(', '), v: money(cash) }));
   sfx.coin(); BOAT.catchN = 2.5;
-  if (seaOn()) { seaAfter(q, got); tfBack(); }
+  if (seaOn()) { seaAfter(q, got); tfBack(); seaNext(); }
   save();
 }
 function boatTick(dt) {
@@ -14531,7 +14531,7 @@ function boatLabel() {
   if (!boatOwned()) return;
   var q = S.boat, d = boatDock();
   if (dist2(player.x, player.y, d.x + 3.4, d.y + 0.6) > 30) return;
-  if (!q.sea) { uiLabel(d.x, d.y, 34, '⛵ ' + T('boatReady') + (seaOn() ? ' ›' : ''), '#ffe9a8'); uiQ[uiQ.length - 1].hit = 'sea'; }
+  if (!q.sea) { uiLabel(d.x, d.y, 34, '⛵ ' + (seaOn() && seaQ().auto && seaCap().l >= SEA_CFG.autoLv ? seaWait().t : T('boatReady') + (seaOn() ? ' ›' : '')), '#ffe9a8'); uiQ[uiQ.length - 1].hit = 'sea'; }
   else if (BOAT.a > 0.5) uiLabel(BOAT.x, BOAT.y, 8 + 26 * BOAT.s, '⛵ ' + (q.t < BOAT_GO_T ? T('boatComing') : T('boatT_' + q.k)), '#d7f0ff');
 }
 function boatSave() { var q = S.boat; return q && q.lv ? [q.lv, q.sea ? 1 : 0, q.k || '', Math.round(q.t || 0), Math.round(q.tot || 0), q.st ? 1 : 0, q.n | 0, seaSave()] : null; }
@@ -14597,11 +14597,12 @@ Object.assign(STR.en, {
      (lojistik büyüme: dy = r·y·(1 − y)). Hep aynı yere giden tekne az balıkla döner.
    • Saat: her balığın sevdiği saatler var (sabah / öğle / akşam); yanlış saatte o balık seyrekleşir.
    • Takım: uzatma ağı, paraketa (az ama iri ve değerli, yeri yormaz), gırgır (çok balık, yeri çabuk tüketir).
-   • Kaptanlık: her sefer tecrübe kazandırır; yeni av yerleri ve "Kaptana bırak" (tekne kendi çıkar) seviyeyle açılır.
-   • Ağ çekme: sefer ortasında "AĞ DOLDU" düğmesi çıkar. İstersen ağı kendin çekersin (basılı tut, gerilince bırak);
-     dokunmazsan tayfa çeker, hiçbir şey kaybolmaz.
+   • Kaptanlık: her sefer tecrübe kazandırır; yeni av yerleri seviyeyle açılır. Kaptanlık 3'te tekne kendiliğinden sefere çıkmaya başlar
+     (s.auto; oyuncu elle değiştirdiyse s.at = 1 ve seçimi kalır). Bekliyorsa nedeni panelde ve tekne etiketinde yazar (seaWait).
+   • Ağ çekme: sefer ortasında "AĞ DOLDU" düğmesi çıkar. İstersen ağı kendin çekersin: her takımın ayrı oyunu var (art/av.js).
+     Dokunmazsan ya da bırakırsan tayfa çeker, hiçbir şey kaybolmaz; iyi çekersen av en çok %40 artar.
    • Rekor defteri: her balığın en irisi santimiyle yazılır.
-   Balık seçimi (saat/takım ağırlıkları), boy dağılımı, tecrübe eğrisi ve ağ çekme gerilimi TIDELINE'dan (BridgeMind, 2026, MIT)
+   Balık seçimi (saat/takım ağırlıkları), boy dağılımı ve tecrübe eğrisi TIDELINE'dan (BridgeMind, 2026, MIT)
    uyarlandı; bolluk ve avlanma baskısı fishery-dynamics-model'in (Daniel Deng, 2026, MIT) lojistik modelinden. Metinleri licenses/ içinde.
    Kayıt: boat[7]. Test: window.HK_SEA_OFF = 1 → eski sefer hesabı.
    ========================================================= */
@@ -14615,16 +14616,15 @@ var SEA_G = [
 ];
 var SEA_H = { hamsi: [0, 2], uskumru: [0, 1], palamut: [1, 2], levrek: [0, 2], somon: [0], ton: [1, 2] };   /* sevdiği saat dilimi: 0 sabah, 1 öğle, 2 akşam */
 var SEA_CM = { hamsi: [9, 19, 0.016], uskumru: [18, 46, 0.35], palamut: [28, 68, 1.6], levrek: [24, 92, 2.4], somon: [48, 124, 7], ton: [80, 270, 95] };   /* en küçük, en iri (cm), orta boyun kilosu */
-var SEA_FT = { hamsi: 0.62, uskumru: 0.7, palamut: 0.95, levrek: 1.05, somon: 1.15, ton: 1.35 };   /* ağ çekerken asılma gücü */
 var SEA_GEAR = [
   { id: 'uz', c: 0, lv: 1, n: 1, p: 1, big: 1.8, rare: 1, b: {} },
   { id: 'par', c: 2500, lv: 1, n: 0.8, p: 0.4, big: 1.0, rare: 2, b: { levrek: 2.2, somon: 2.2, ton: 2.4, hamsi: 0.4 } },
   { id: 'gir', c: 9000, lv: 3, n: 1.5, p: 2.1, big: 2.2, rare: 0.7, b: { hamsi: 1.5, palamut: 1.5, uskumru: 1.2, ton: 0.6 } }
 ];
-var SEA_CFG = { grow: 2.4, take: 0.24, min: 0.06, off: 0.32, season: 1.5, xpBase: 46, xpPow: 1.4, max: 8, autoLv: 3, rare: 0.1, win: 28 };
-var SEAUI = { g: -1, dep: 0 };
+var SEA_CFG = { grow: 2.4, take: 0.24, min: 0.06, off: 0.32, season: 1.5, xpBase: 46, xpPow: 1.4, max: 8, autoLv: 3, wait: 3, eve: 8, keep: 100, rare: 0.1, win: 28 };   /* wait: iki sefer arası (sn), eve: gece limanda kalma payı, keep: kaptanın kasada bıraktığı */
+var SEAUI = { g: -1, dep: 0, tf: 0, rk: 0, nt: null };                /* nt: tekne denizdeyken seçilen sıradaki tayfa */
 function seaOn() { return !window.HK_SEA_OFF && boatOwned(); }
-function seaNew() { return { y: SEA_G.map(function () { return 1; }), gr: 0, own: [1, 0, 0], xp: 0, rec: {}, g: 0, sel: { yakin: 0, acik: 2, uzak: 4 }, h: 0, ht: 0, hm: 1, auto: 0, n: 0 }; }
+function seaNew() { return { y: SEA_G.map(function () { return 1; }), gr: 0, own: [1, 0, 0], xp: 0, rec: {}, g: 0, sel: { yakin: 0, acik: 2, uzak: 4 }, h: 0, ht: 0, hm: 1, auto: 0, at: 0, nx: -1, n: 0 }; }
 function seaQ() { var q = S.boat; if (!q) return null; if (!q.s) q.s = seaNew(); return q.s; }
 function seaXpNeed(l) { return Math.round(SEA_CFG.xpBase * Math.pow(l, SEA_CFG.xpPow)); }
 function seaCap(xp) { var l = 1, x = xp === undefined ? (S.boat && S.boat.s ? S.boat.s.xp : 0) : xp; while (l < SEA_CFG.max && x >= seaXpNeed(l)) { x -= seaXpNeed(l); l++; } return { l: l, x: x, n: seaXpNeed(l) }; }
@@ -14654,12 +14654,13 @@ function seaRange(i, gr, seg) {
   var tr = boatTrip(SEA_G[i].k), c = BOAT_LV[clamp(S.boat.lv, 1, 3) - 1].cap, m = seaMul(i, gr, seg);
   return [Math.max(1, Math.round(tr.n[0] * c * m)), Math.max(1, Math.round(tr.n[1] * c * m))];
 }
-function seaMidSeg(i) { return seaSeg((day.t + seaDur(boatTrip(SEA_G[i].k)) * 0.45) / DAY_LEN); }   /* ağ atılacağı saat */
-function seaWorth(i) {                                              /* seferin saniyelik net getirisi (kaptanın seçimi için) */
-  var s = seaQ(), seg = seaMidSeg(i), r = seaRange(i, s.gr, seg), v = 0, tr = boatTrip(SEA_G[i].k);
+function seaMidSeg(i) { var f = (day.t + seaDur(boatTrip(SEA_G[i].k)) * 0.45) / DAY_LEN; return seaSeg(f >= 1 ? f - 1 : f); }   /* ağ atılacağı saat; geceye sarkarsa ertesi sabah */
+function seaGross(i) {                                              /* seferin ortalama getirisi */
+  var s = seaQ(), seg = seaMidSeg(i), r = seaRange(i, s.gr, seg), v = 0;
   seaWeights(i, s.gr, seg).forEach(function (q) { v += q.p * prodValue('fileto', q.f) * (lineLive(q.f) ? 1 : BOAT_HAL); });
-  return (v * (r[0] + r[1]) / 2 - seaFuel(tr)) / seaDur(tr);
+  return v * (r[0] + r[1]) / 2;
 }
+function seaWorth(i) { var tr = boatTrip(SEA_G[i].k); return (seaGross(i) - seaFuel(tr)) / seaDur(tr); }   /* saniyelik net getiri (kaptanın seçimi için) */
 function seaPick(p) { var r = Math.random(), i; for (i = 0; i < p.length; i++) { r -= p[i].p; if (r <= 0) return p[i].f; } return p[0].f; }
 function seaCatch(q) {
   var s = seaQ(), i = s.g, tr = boatTrip(q.k), seg = s.seg === undefined ? seaSeg() : s.seg, out = {}, P = seaWeights(i, s.gr, seg), k;
@@ -14690,7 +14691,7 @@ function seaAfter(q, got) {
   }
   if (c.l > l0) {
     var nw = SEA_G.filter(function (g) { return g.lv === c.l; }).map(function (g) { return NM(g.n); });
-    notify(T('seaLv', { l: c.l }) + (nw.length ? ' ' + T('seaLvG', { g: nw.join(', ') }) : '') + (c.l === SEA_CFG.autoLv ? ' ' + T('seaLvA') : ''), 'high'); sfx.levelUp();
+    notify(T('seaLv', { l: c.l }) + (nw.length ? ' ' + T('seaLvG', { g: nw.join(', ') }) : '') + (l0 < SEA_CFG.autoLv && c.l >= SEA_CFG.autoLv && s.at && !s.auto ? ' ' + T('seaLvA') : ''), 'high'); sfx.levelUp();
   }
   s.h = 0; s.hm = 1; s.ht = 0; s.seg = undefined;
 }
@@ -14704,22 +14705,35 @@ function seaTick(dt) {
     if (s.seg === undefined && q.t <= q.tot * 0.55) s.seg = seaSeg();
     if (!s.h && !q.st && q.t <= q.tot * 0.55 && q.t > BOAT_GO_T + 4) { s.h = 1; s.ht = SEA_CFG.win; sfx.splash(); }
     if (s.h === 1) { s.ht -= dt; if (s.ht <= 0 || q.st || q.t <= BOAT_GO_T) s.h = 2; }
-    SEAUI.dep = 0;
-  } else if (s.auto && seaCap().l >= SEA_CFG.autoLv) {              /* Kaptana bırak */
-    SEAUI.dep += dt;
-    if (SEAUI.dep > 6 && day.t < DAY_LEN - 30) {
-      SEAUI.dep = 0; var b = seaBest(), fu = b >= 0 ? seaFuel(boatTrip(SEA_G[b].k)) : 0; if (b >= 0 && S.cash > fu * 4 && boatGo(SEA_G[b].k, b)) S.cash -= fu;
-    }
+    SEAUI.dep = 0; return;
   }
+  if (seaCap().l < SEA_CFG.autoLv) return;
+  if (!s.auto && !s.at) { s.auto = 1; SEAUI.dep = 0; notify(T('seaAutoOn'), 'high'); save(); }   /* kaptan yetişti: kendiliğinden geçer; elle kapatan (at) kapalı kalır */
+  if (!s.auto) return;
+  SEAUI.dep += dt; if (SEAUI.dep < SEA_CFG.wait) return;
+  var W = seaWait(); if (W.k !== 'go') return;
+  var fu = seaFuel(boatTrip(SEA_G[W.g].k)); if (boatGo(SEA_G[W.g].k, W.g, 1)) S.cash -= fu;
 }
-function seaBest(any) {
+/* kaptan ne yapıyor, neden bekliyor: k = off | lock | sea | gece | lodos | yasak | para | yer | go; t = yazısı, g = gideceği yer */
+function seaWait(harita) {
+  var s = seaQ(), o = { k: 'go', g: -1 }, b;
+  if (seaCap().l < SEA_CFG.autoLv) o.k = 'lock'; else if (!s.auto) o.k = 'off'; else if (S.boat.sea) o.k = 'sea';
+  else if (day.phase !== 'play' || day.t > DAY_LEN - SEA_CFG.eve) o.k = 'gece'; else if (WX.on) o.k = 'lodos';
+  else if ((b = seaBest(0, S.cash - SEA_CFG.keep)) >= 0) o.g = b;
+  else if (seaBest() >= 0) { o.k = 'para'; o.v = 1e9; SEA_G.forEach(function (g, i) { var tr = boatTrip(g.k); if (seaOpen(i) && !boatWhy(tr) && seaWorth(i) > 0) o.v = Math.min(o.v, seaFuel(tr) + SEA_CFG.keep); }); }
+  else o.k = seaBest(true) >= 0 && SEA_G.every(function (g, i) { return !seaOpen(i) || boatWhy(boatTrip(g.k)); }) ? 'yasak' : 'yer';
+  o.t = T('seaW_' + o.k, { g: o.g >= 0 ? NM(SEA_G[o.g].n) : S.boat.sea ? NM(SEA_G[s.g].n) : '', v: money(o.v || 0), l: SEA_CFG.autoLv, s: Math.max(1, Math.ceil(SEA_CFG.wait - SEAUI.dep)) });
+  if (o.k === 'go' && harita) o.t = T('seaW_map', { g: NM(SEA_G[o.g].n) });
+  return o;
+}
+function seaBest(any, cash) {                                       /* any: kapalı günde de bak; cash: yalnız yakıtına yeten yerler */
   var b = -1, bv = 0;
-  SEA_G.forEach(function (g, i) { if (!seaOpen(i) || (!any && boatWhy(boatTrip(g.k)))) return; var v = seaWorth(i); if (v > bv) { bv = v; b = i; } });
+  SEA_G.forEach(function (g, i) { var tr = boatTrip(g.k); if (!seaOpen(i) || (!any && boatWhy(tr)) || (cash !== undefined && seaFuel(tr) > cash)) return; var v = seaWorth(i); if (v > bv) { bv = v; b = i; } });
   return b;
 }
 function seaSave() {
   var s = S.boat && S.boat.s; if (!s) return null;
-  return { y: s.y.map(function (v) { return Math.round(v * 1000) / 1000; }), gr: s.gr, own: s.own, xp: s.xp, rec: s.rec, g: s.g, sel: s.sel, h: s.h, ht: Math.round(s.ht), hm: s.hm, auto: s.auto, n: s.n };
+  return { y: s.y.map(function (v) { return Math.round(v * 1000) / 1000; }), gr: s.gr, own: s.own, xp: s.xp, rec: s.rec, g: s.g, sel: s.sel, h: s.h, ht: Math.round(s.ht), hm: s.hm, auto: s.auto, at: s.at, nx: s.nx, n: s.n };
 }
 function seaLoad(x) {
   var s = seaNew(), N = function (v, a, b, d) { v = +v; return isFinite(v) ? clamp(v, a, b) : d; };
@@ -14731,7 +14745,8 @@ function seaLoad(x) {
     s.g = N(x.g, 0, SEA_G.length - 1, 0) | 0;
     if (x.rec && typeof x.rec === 'object') Object.keys(SEA_CM).forEach(function (f) { var v = N(x.rec[f], 0, SEA_CM[f][1], 0); if (v >= SEA_CM[f][0]) s.rec[f] = v; });
     if (x.sel && typeof x.sel === 'object') Object.keys(s.sel).forEach(function (k) { var v = N(x.sel[k], 0, SEA_G.length - 1, -1) | 0; if (v >= 0 && SEA_G[v].k === k) s.sel[k] = v; });
-    s.h = N(x.h, 0, 2, 0) | 0; s.ht = N(x.ht, 0, SEA_CFG.win, 0); s.hm = N(x.hm, 0.5, 1.5, 1); s.auto = x.auto ? 1 : 0;
+    s.h = N(x.h, 0, 2, 0) | 0; s.ht = N(x.ht, 0, SEA_CFG.win, 0); s.hm = N(x.hm, 0.5, 1.5, 1); s.auto = x.auto ? 1 : 0; s.at = x.at ? 1 : 0;   /* at eski kayıtta yok: kaptan yetişmişse ilk açılışta bir kez kendiliğinden geçer */
+    s.nx = N(x.nx, -1, 2, -1) | 0; if (s.nx >= 0 && !s.own[s.nx]) s.nx = -1;
   }
   return s;
 }
@@ -14753,10 +14768,14 @@ function tfFx(seg) {                                               /* katkı: se
 function seaDur(tr) { return Math.round(boatDur(tr) * tfFx().t); }
 function seaFuel(tr) { return Math.round(tr.fuel * tfFx().fu); }
 function tfPick(i) {
-  if (S.boat.sea) { toast(T('tfSea')); sfx.bad(); return false; }
-  var w = workers[i], was = w && w.tf; workers.forEach(function (q) { q.tf = 0; });
+  var w = workers[i], was = w && w.tf;
+  if (S.boat.sea) { SEAUI.nt = { w: w && ekHas(w) ? w : null }; toast(T('tfNext', { n: SEAUI.nt.w ? w.name : T('tfNobody') })); sfx.pick(); if (seaPanelOpen()) renderSea(); return true; } workers.forEach(function (q) { q.tf = 0; });
   if (w && ekHas(w) && !was) { w.tf = 1; sfx.pick(); } else sfx.tap();
   save(); if (seaPanelOpen()) renderSea(); return true;
+}
+function seaNext() {                                                /* denizdeyken seçilen takım ve tayfa, tekne yanaşınca geçer */
+  var s = seaQ(), nt = SEAUI.nt; SEAUI.nt = null; if (s.nx >= 0 && s.own[s.nx]) s.gr = s.nx; s.nx = -1;
+  if (nt && (!nt.w || workers.indexOf(nt.w) >= 0)) workers.forEach(function (o) { o.tf = o === nt.w ? 1 : 0; });
 }
 function tfHide(w) { if (w.at) return; w.at = 1; w._ax = w.x; w._ay = w.y; w.x = w.y = -60; w.vx = w.vy = 0; w.br = 0; w.sayT = 0; }
 function tfShow(w) { if (!w.at) return; w.at = 0; w.x = w._ax; w.y = w._ay; addPuff(w.x, w.y, '#d7f0ff'); }
@@ -14773,15 +14792,17 @@ function tfBack() {
   });
 }
 function tfLook() { var w = tfW(); if (!w || !w.at) return null; var o = workerOutfit(w); return { s: o.skin, c: o.cap || o.beanie || o.scarf || o.hair, k: o.coat || '#4f7fae' }; }
+/* tayfa: tek satırda kim olduğu ve ne kattığı; dokununca ekip açılır */
 function tfRow(seg) {
-  if (!tfOn()) return ''; var L = [], q = S.boat, w = tfW(), fx = tfFx(seg), H;
+  if (!tfOn()) return ''; var L = [], q = S.boat, w = tfW(), fx = tfFx(seg), nt = q.sea && SEAUI.nt, sel = nt ? nt.w : w, H, d;
   workers.forEach(function (o, i) { if (ekHas(o)) L.push([o, i]); }); if (!L.length) return '';
-  var h = '<small class="ntl">' + T('tfT') + '</small><div class="tfr"><button data-tf="-1" class="' + (w ? '' : 'on') + '"' + (q.sea ? ' disabled' : '') + '><i class="tfx"></i><b>' + T('tfNobody') + '</b></button>' + L.map(function (e) {
-    var o = e[0]; ekInit(o); return '<button data-tf="' + e[1] + '" class="' + (o.tf ? 'on' : '') + '"' + (q.sea ? ' disabled' : '') + '>' + workerFace(o) + '<b>' + escH(o.name) + '</b><u><i style="width:' + Math.round(o.en * 100) + '%;background:' + ekCol(o.en) + '"></i></u></button>';
+  if (nt) d = T('seaDon') + ': ' + (sel ? sel.name : T('tfNone1')); else if (!w) d = T('tfD'); else { H = ekHuy(w); d = fx.w ? T('tfN', { p: pct(Math.round((fx.n - 1) * 100)) }) + (TF_FX[H.id] && T('tfE_' + H.id) ? ', ' + T('tfE_' + H.id) : '') : T('tfTired', { n: w.name }); }
+  var h = '<div class="tfh' + (SEAUI.tf ? ' ac' : '') + '" data-tt="1">' + (sel ? workerFace(sel) : '<i class="tfx"></i>') + '<div><b>' + T('tfT') + ': ' + (w ? escH(w.name) : T('tfNone1')) + '</b><small' + (w && !fx.w && !nt ? ' class="dn"' : '') + '>' + escH(d) + '</small></div><i class="ok3"></i></div>';
+  if (!SEAUI.tf) return h;
+  h += '<div class="tfr"><button data-tf="-1" class="' + (sel ? '' : 'on') + '"><i class="tfx"></i><b>' + T('tfNobody') + '</b></button>' + L.map(function (e) {
+    var o = e[0]; ekInit(o); return '<button data-tf="' + e[1] + '" class="' + (o === sel ? 'on' : '') + '">' + workerFace(o) + '<b>' + escH(o.name) + '</b><u><i style="width:' + Math.round(o.en * 100) + '%;background:' + ekCol(o.en) + '"></i></u></button>';
   }).join('') + '</div>';
-  if (!w) return h + '<small class="tfd">' + T('tfD') + '</small>';
-  H = ekHuy(w); if (!fx.w) return h + '<small class="tfd dn">' + T('tfTired', { n: w.name }) + '</small>';
-  return h + '<small class="tfd"><b>' + NM(H.n) + ':</b> ' + T('tfN', { p: pct(Math.round((fx.n - 1) * 100)) }) + (TF_FX[H.id] && T('tfE_' + H.id) ? ', ' + T('tfE_' + H.id) : '') + '. ' + T('tfAway', { r: NM(ROLES[w.role].n) }) + '.</small>';
+  return w ? h + '<small class="tfd"><b>' + NM(ekHuy(w).n) + '.</b> ' + T('tfAway', { r: NM(ROLES[w.role].n) }) + '.</small>' : h;
 }
 /* ---------- panel ---------- */
 function seaScr() { return document.getElementById('seaScr'); }
@@ -14791,54 +14812,57 @@ function openSea(i) {
   var s = seaQ(); if (i !== undefined) SEAUI.g = i; else if (S.boat.sea) SEAUI.g = s.g; else { var b = seaBest(); if (b < 0) b = seaBest(true); SEAUI.g = b >= 0 ? b : 0; }
   renderSea(); seaScr().classList.remove('hidden'); syncPause(); sfx.tap(); helpOnce('sea'); return true;
 }
-function closeSea() { seaScr().classList.add('hidden'); syncPause(); }
+function closeSea() { SEAUI.dep = Math.max(SEAUI.dep, SEA_CFG.wait - 1); seaScr().classList.add('hidden'); syncPause(); }
 function seaStock(y) { return y > 0.75 ? ['bol', '#5fd37a'] : y > 0.45 ? ['orta', '#ffc94a'] : y > 0.2 ? ['az', '#ff9a4a'] : ['yok', '#ff6a5a']; }
 function renderSea() {
   var s = seaQ(), q = S.boat, c = seaCap(), i = SEAUI.g, g = SEA_G[i], tr = boatTrip(g.k), seg = seaMidSeg(i), P = seaWeights(i, s.gr, seg), r = seaRange(i, s.gr, seg), op = seaOpen(i), why = op ? boatWhy(tr) : T('seaLock', { l: g.lv }), st = seaStock(s.y[i]), fuel = seaFuel(tr), tfx = 0;
   var tr0 = document.querySelector('#seaBody .tfr'); if (tr0) tfx = tr0.scrollLeft;
   document.getElementById('seaTitle').innerHTML = PX(T('seaT'));
   document.getElementById('seaClose').textContent = T('close');
-  var h = '<div class="sect"><div><b>' + T('seaCap', { l: c.l }) + '</b><small>' + T(c.l < 3 ? 'seaR1' : c.l < 6 ? 'seaR2' : 'seaR3') + ' • ' + T('seaTrips', { n: s.n }) + '</small></div><div class="sexp"><u><i style="width:' + (c.l >= SEA_CFG.max ? 100 : Math.round(c.x / c.n * 100)) + '%"></i></u><small>' + (c.l >= SEA_CFG.max ? T('maxLv') : c.x + ' / ' + c.n) + '</small></div></div>';
+  var W = seaWait(1), oto = s.auto && c.l >= SEA_CFG.autoLv, bek = W.k === 'para' || W.k === 'lodos' || W.k === 'yasak' || W.k === 'yer' || W.k === 'gece';
+  /* 1. kaptan: seviyesi, kendi çıkıyor mu, neden bekliyor */
+  var h = '<div class="ntc sea2' + (oto ? ' on' : '') + '" data-sa="1"><div><b>' + T('seaCap', { l: c.l }) + ' <em>' + T(c.l < 3 ? 'seaR1' : c.l < 6 ? 'seaR2' : 'seaR3') + '</em></b><u><i style="width:' + (c.l >= SEA_CFG.max ? 100 : Math.round(c.x / c.n * 100)) + '%"></i></u><small class="' + (bek ? 'bk' : oto ? 'ok' : '') + '">' + W.t + '</small></div><span>' + T('seaAuto') + '<i class="sw3' + (oto ? ' on' : '') + '"></i></span></div>';
+  /* 2. nereye */
   h += '<div class="nmap sea"><canvas width="176" height="112"></canvas>' + SEA_G.map(function (a, k) {
     var o = seaOpen(k), z = seaStock(s.y[k]);
-    return '<button data-sg="' + k + '" class="' + (k === i ? 'on' : '') + (o ? '' : ' lk') + '" style="left:' + (a.x / 176 * 100) + '%;top:' + ((a.y + 5) / 112 * 100) + '%"><b>' + NM(a.n) + '</b><small>' + (o ? '<u><i style="width:' + Math.round(s.y[k] * 100) + '%;background:' + z[1] + '"></i></u>' : T('seaCapS', { l: a.lv })) + '</small></button>';
+    return '<button data-sg="' + k + '" class="' + (k === i ? 'on' : '') + (o ? '' : ' lk') + '" style="left:' + clamp(a.x / 176 * 100, 18, 82) + '%;top:min(' + ((a.y + 5) / 112 * 100).toFixed(1) + '%,100% - ' + (o ? 27 : 37) + 'px)"><b>' + NM(a.n) + '</b>' + (o ? '<u><i style="width:' + Math.round(s.y[k] * 100) + '%;background:' + z[1] + '"></i></u>' : '<small>' + T('seaCapS', { l: a.lv }) + '</small>') + '</button>';
   }).join('') + '</div>';
-  if (q.sea) {
-    h += '<div class="ntc on"><div class="ntch"><div><b>' + T('seaAt', { g: NM(SEA_G[s.g].n) }) + '</b><small>' + T('boatLeft', { s: Math.ceil(q.t) }) + ' • ' + (q.st ? T('boatStormS') : s.h === 1 ? T('seaFull') : s.h ? T('seaBack') : T('seaGoing')) + '</small></div></div>' +
-      (s.h === 1 ? '<div class="nt2"><button class="go2" data-sh="1">' + T('seaHaul') + '</button></div>' : '') + '</div>';
-  }
-  h += '<div class="ntc' + (q.sea ? '' : ' on') + '"><div class="seh"><b>' + NM(g.n) + '</b><small>' + T('seaDepth', { d: g.d }) + ' • ' + T('boatT_' + g.k) + '</small></div><p class="ntp">' + NM(g.s) + '</p>';
-  h += '<div class="ntb"><span>' + T('seaStock') + '</span><u><i style="width:' + Math.round(s.y[i] * 100) + '%;background:' + st[1] + '"></i></u><span style="color:' + st[1] + '">' + T('seaS_' + st[0]) + '</span></div>';
+  if (q.sea) h += '<div class="ntc on seyo"><b>' + T('seaAt', { g: NM(SEA_G[s.g].n) }) + '</b><small>' + T('boatLeft', { s: Math.ceil(q.t) }) + ' • ' + (q.st ? T('boatStormS') : s.h === 1 ? T('seaFull') : s.h ? T('seaBack') : T('seaGoing')) + '</small><u><i style="width:' + Math.round((1 - q.t / Math.max(1, q.tot)) * 100) + '%"></i></u>' + (s.h === 1 && AVK() ? '<div class="nt2"><button class="go2" data-sh="1">' + T('seaHaul') + '</button></div>' : '') + '</div>';
+  /* 3. ne getirir */
+  h += '<div class="ntc"><div class="seh"><b>' + NM(g.n) + '</b><small>' + T('seaDepth', { d: g.d }) + ' • ' + NM(g.s) + '</small></div>';
   h += '<div class="sefs">' + P.map(function (e) { return '<div class="' + (e.ok ? '' : 'no') + '">' + FICO(e.f) + '<span>' + NM(FISH[e.f].n) + '<small>' + (e.ok ? pct(Math.round(e.p * 100)) : T('seaOff')) + '</small></span></div>'; }).join('') + '</div>';
-  h += '<small class="seg">' + T('seaSeg' + seg) + (P.time > 0.85 ? ' ' + T('seaGood') : P.time > 0.6 ? '' : ' ' + T('seaBad')) + '</small>';
-  h += '<small class="ntl">' + T('seaGear') + '</small><div class="ofch seg3">' + SEA_GEAR.map(function (G, k) {
-    var lk = q.lv < G.lv; return '<button data-sr="' + k + '" class="' + (s.gr === k ? 'on' : '') + (lk || (!s.own[k] && S.cash < G.c) ? ' off' : '') + '"' + (q.sea ? ' disabled' : '') + '>' + T('seaG_' + G.id) + '<small>' + (s.own[k] ? T('seaGd_' + G.id) : lk ? T('seaGlk', { n: T('boatN' + G.lv) }) : money(G.c)) + '</small></button>';
-  }).join('') + '</div>';
-  h += tfRow(seg);
-  if (!q.sea) h += '<div class="nt2"><button class="go2' + (why || S.cash < fuel ? ' off' : '') + '" data-go="1">' + (why ? why : T('boatGoBtn') + '<small>' + T('seaEst', { a: r[0], b: r[1], s: seaDur(tr), v: money(fuel) }) + '</small>') + '</button></div>';
-  h += '</div>';
-  h += '<div class="ntc sea2" data-sa="1"><div><b>' + T('seaAuto') + '</b><small>' + (c.l < SEA_CFG.autoLv ? T('seaCapS', { l: SEA_CFG.autoLv }) + ' • ' : '') + T('seaAutoD') + '</small></div><i class="sw3' + (s.auto && c.l >= SEA_CFG.autoLv ? ' on' : '') + '"></i></div>';
+  h += '<small class="seg">' + T('seaStock') + ': <span style="color:' + st[1] + '">' + T('seaS_' + st[0]) + '</span>. ' + T('seaSeg' + seg) + (P.time > 0.85 ? ' ' + T('seaGood') : P.time > 0.6 ? '' : ' ' + T('seaBad')) + '</small></div>';
+  /* 4. neyle, kiminle */
+  h += '<div class="ofch seg3">' + SEA_GEAR.map(function (G, k) {
+    var lk = q.lv < G.lv, nx = q.sea && s.nx === k; return '<button data-sr="' + k + '" class="' + (s.gr === k ? 'on' : nx ? 'nx' : '') + (lk || (!s.own[k] && S.cash < G.c) ? ' off' : '') + '">' + T('seaG_' + G.id) + '<small>' + (nx ? T('seaDon') : s.own[k] ? T('seaGd_' + G.id) : lk ? T('seaGlk', { n: T('boatN' + G.lv) }) : money(G.c)) + '</small></button>';
+  }).join('') + '</div>' + tfRow(seg);
+  /* çıkış düğmesi hep görünür (kaydırılan bölümün dışında) */
+  document.getElementById('seaFoot').innerHTML = q.sea ? '' : PX('<div class="seft"><b>' + T('seaN', { a: r[0], b: r[1] }) + '</b><b>' + T('seaVal', { v: money(djNice(seaGross(i))) }) + '</b><small>' + T('seaSn', { s: seaDur(tr) }) + '</small><small>' + T('seaFu', { v: money(fuel) }) + '</small></div><div class="nt2"><button class="go2' + (why || S.cash < fuel ? ' off' : '') + (oto && W.k === 'go' ? ' iki' : '') + '" data-go="1">' + (why ? why : oto ? T('seaGo2') : T('boatGoBtn')) + '</button></div>');
   var rk = Object.keys(SEA_CM);
-  h += '<div class="nday">' + T('seaRecT') + '</div><div class="serk">' + rk.map(function (f) { var v = s.rec[f]; return '<div class="' + (v ? '' : 'no') + '"><canvas width="44" height="18" data-f="' + f + '" data-u="' + (v ? (v - SEA_CM[f][0]) / (SEA_CM[f][1] - SEA_CM[f][0]) : -1) + '"></canvas><b>' + (v ? numF(v) + ' cm' : '?') + '</b><small>' + NM(FISH[f].n) + (v ? ' • ' + seaKg(f, v) : '') + '</small></div>'; }).join('') + '</div>';
+  h += '<button class="serb' + (SEAUI.rk ? ' ac' : '') + '" data-rk="1">' + T('seaRecT') + ' ' + rk.filter(function (f) { return s.rec[f]; }).length + '/' + rk.length + ' • ' + T('seaTrips', { n: s.n }) + '<i class="ok3"></i></button>';
+  if (SEAUI.rk) h += '<div class="serk">' + rk.map(function (f) { var v = s.rec[f]; return '<div class="' + (v ? '' : 'no') + '"><canvas width="44" height="18" data-f="' + f + '" data-u="' + (v ? (v - SEA_CM[f][0]) / (SEA_CM[f][1] - SEA_CM[f][0]) : -1) + '"></canvas><b>' + (v ? numF(v) + ' cm' : '?') + '</b><small>' + NM(FISH[f].n) + (v ? ' • ' + seaKg(f, v) : '') + '</small></div>'; }).join('') + '</div>';
   var body = document.getElementById('seaBody'); body.innerHTML = PX(h);
   seaDrawMap(body.querySelector('.sea canvas')); if (tfx) { tr0 = body.querySelector('.tfr'); if (tr0) tr0.scrollLeft = tfx; }
   Array.prototype.forEach.call(body.querySelectorAll('.serk canvas'), function (cv) { var u = +cv.dataset.u, C = cv.getContext('2d'), w = u < 0 ? 26 : Math.round(20 + 22 * u); seaFish(C, 22, 9, w, cv.dataset.f, u < 0); });
-  function on(sel, fn) { Array.prototype.forEach.call(body.querySelectorAll(sel), function (b) { b.onclick = function () { fn(b); }; }); }
+  function on(sel, fn) { Array.prototype.forEach.call(seaScr().querySelectorAll(sel), function (b) { b.onclick = function () { fn(b); }; }); }
+  on('[data-tt]', function () { sfx.tap(); SEAUI.tf = SEAUI.tf ? 0 : 1; renderSea(); });
+  on('[data-rk]', function () { sfx.tap(); SEAUI.rk = SEAUI.rk ? 0 : 1; renderSea(); if (SEAUI.rk) body.scrollTop = 9999; });
   on('[data-sg]', function (b) { sfx.tap(); SEAUI.g = +b.dataset.sg; renderSea(); });
   on('[data-sr]', function (b) { seaGear(+b.dataset.sr); renderSea(); });
   on('[data-go]', function () { if (S.cash < fuel) { toast(T('noMoney')); sfx.bad(); return; } if (why) { sfx.bad(); return; } S.cash -= fuel; if (boatGo(g.k, i)) { closeSea(); save(); } else S.cash += fuel; });
   on('[data-tf]', function (b) { tfPick(+b.dataset.tf); });
   on('[data-sh]', function () { closeSea(); openHaul(); });
-  on('[data-sa]', function () { if (c.l < SEA_CFG.autoLv) { toast(T('seaLock', { l: SEA_CFG.autoLv })); sfx.bad(); return; } s.auto = s.auto ? 0 : 1; SEAUI.dep = 0; sfx.sw(!!s.auto); save(); renderSea(); });
+  on('[data-sa]', function () { if (c.l < SEA_CFG.autoLv) { toast(T('seaLock', { l: SEA_CFG.autoLv })); sfx.bad(); return; } s.auto = s.auto ? 0 : 1; s.at = 1; SEAUI.dep = 0; sfx.sw(!!s.auto); save(); renderSea(); });
 }
 function seaGear(k) {
-  var s = seaQ(), G = SEA_GEAR[k]; if (!G || S.boat.sea) return false;
+  var s = seaQ(), G = SEA_GEAR[k]; if (!G) return false;
   if (!s.own[k]) {
     if (S.boat.lv < G.lv) { toast(T('seaGlk', { n: T('boatN' + G.lv) })); sfx.bad(); return false; }
     if (S.cash < G.c) { toast(T('noMoney')); sfx.bad(); return false; }
     S.cash -= G.c; s.own[k] = 1; sfx.star(); toast(T('seaGot', { n: T('seaG_' + G.id) }));
   } else sfx.tap();
-  s.gr = k; save(); return true;
+  if (S.boat.sea) { s.nx = k === s.gr ? -1 : k; if (s.nx >= 0) toast(T('seaNext', { n: T('seaG_' + G.id) })); } else s.gr = k;
+  save(); return true;
 }
 /* yandan balık: gövde, karın, kuyruk, göz; sil = yalnız gölge */
 function seaFish(g, cx, cy, w, f, sil, fl) {
@@ -14891,83 +14915,57 @@ function seaDrawMap(cv) {
 }
 
 /* ---------- ağı kendin çek ----------
-   Gerilim / ilerleme / asılma döngüsü TIDELINE reelMinigame.js'ten uyarlandı (MIT): çekerken gerilim artar, bırakınca düşer;
-   balık arada bir asılır (önce haber verir), asılırken çekersen ip hızla gerilir. 100 olursa ip kopar. */
-var HAUL = { on: 0, raf: 0 };
-var HAUL_C = { reel: 13.5, esc: 4.6, gain: 26, rec: 24, surge: 3.4, rest: 6, tel: 0.8, dur: [1.0, 1.7], every: [3.4, 5.8], ten: 14, pr: 10, max: 45, grace: 3 };
-function haulFish() { var s = seaQ(), P = seaWeights(s.g, s.gr, s.seg === undefined ? seaSeg() : s.seg); return P[0].f; }
+   Üç takım, üç küçük oyun (kurallar ve çizim art/av.js, HKA.av): uzatmada ağı balığın önüne indir kaldır, paraketada batan şamandıraya dokun,
+   gırgırda sürünün çevresinde dön. Balıklar o av yerinin o saatteki balıkları. Puan 0..1 → av +%0..40; ceza yok, bırakınca kalanını tayfa çeker. */
+var HAUL = { on: 0, raf: 0 }, HAUL_MAX = 0.4;
+function AVK() { return window.HKA && window.HKA.av; }
 function haulOpen() { return !!HAUL.on; }
+function haulEl(k) { return document.getElementById('haul' + k); }
 function openHaul() {
-  var s = seaOn() && S.boat.sea ? seaQ() : null; if (!s || s.h !== 1) return false;
-  var f = haulFish(); s.h = 2;
-  HAUL = { on: 1, f: f, t: 0, ten: HAUL_C.ten, pr: HAUL_C.pr, top: 0, reel: false, sg: 0, sgT: rnd(HAUL_C.every[0], HAUL_C.every[1]) * 0.8, end: 0, str: SEA_FT[f] || 0.8, line: 1 + 0.15 * (S.boat.lv - 1) + 0.03 * (seaCap().l - 1) + tfFx(s.seg).rope, raf: 0, sp: 0, snd: 0 };
-  document.getElementById('haulT').textContent = T('hlT', { g: NM(SEA_G[s.g].n) }); document.getElementById('haulP').textContent = T('hlD');
-  document.querySelector('#haulScr .hl1').textContent = T('hlA'); document.querySelector('#haulScr .hl2').textContent = T('hlB');
-  document.getElementById('haulBtn').textContent = T('hlHold'); document.getElementById('haulBtn').classList.remove('end');
-  document.getElementById('haulScr').classList.remove('hidden'); syncPause(); haulDraw();
-  var last = 0; function fr(ts) { if (!HAUL.on) return; var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; if (!HAUL.man) haulTick(dt); haulDraw(); HAUL.raf = requestAnimationFrame(fr); }
+  var s = seaOn() && S.boat.sea ? seaQ() : null, A = AVK(); if (!s || s.h !== 1 || !A) return false;
+  var seg = s.seg === undefined ? seaSeg() : s.seg, Wt = seaWeights(s.g, s.gr, seg), tk = SEA_GEAR[s.gr].id, c = seaCap().l, last = 0; s.h = 2;
+  HAUL = { on: 1, end: 0, r: 0, raf: 0, n: -1, tk: tk };
+  HAUL.o = A.ac({ takim: tk, yer: SEA_G[s.g].id, saat: seg, lv: S.boat.lv, kaptan: c >= 6 ? 3 : c >= 3 ? 2 : 1, tayfa: tfLook(), ek: tfFx(s.seg).rope ? 3 : 0, sec: function () { return seaPick(Wt); }, bitti: haulEnd,
+    ses: function (k) { if (k === 'al') { sfx.pick(); HAP.pick && HAP.pick(); } else if (k === 'iri' || k === 'yildiz') sfx.coin(); else if (k === 'vur' || k === 'kapan') sfx.splash(); else sfx.drop(); } });
+  haulEl('T').textContent = T('hlT', { g: NM(SEA_G[s.g].n) }); haulEl('P').textContent = T('hlD_' + tk); haulEl('Btn').textContent = T('hlSkip'); haulEl('Btn').className = '';
+  haulEl('Scr').classList.remove('hidden'); syncPause(); haulDraw();
+  function fr(ts) { if (!HAUL.on) return; var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; if (!HAUL.man) haulTick(dt); haulDraw(); HAUL.raf = requestAnimationFrame(fr); }
   HAUL.raf = requestAnimationFrame(fr); return true;
 }
-function haulTick(dt) {
-  var H = HAUL, C = HAUL_C; if (!H.on || H.end) return;
-  H.t += dt; var tired = H.t > 11, str = H.str * (tired ? 0.72 : 1);
-  H.sgT -= dt;
-  if (H.sgT <= 0) { if (H.sg === 0) { H.sg = 1; H.sgT = C.tel; sfx.splash(); } else if (H.sg === 1) { H.sg = 2; H.sgT = rnd(C.dur[0], C.dur[1]); HAP.pick && HAP.pick(); } else { H.sg = 0; H.sgT = rnd(C.every[0], C.every[1]) * (tired ? 1.5 : 1); } }
-  var su = H.sg === 2;
-  if (H.reel) { H.ten += dt * C.gain * str * (su ? C.surge : 1) / H.line; H.pr += dt * C.reel * (su ? 0.55 : 1) / (0.75 + 0.35 * H.str); H.snd -= dt; if (H.snd <= 0) { H.snd = 0.22; sfx.drop(); } }
-  else { H.ten -= dt * C.rec * (su ? 0.45 : 1); if (su) H.ten += dt * C.rest * str / H.line; if (H.t > C.grace) H.pr -= dt * C.esc * str * (su ? 1.5 : 0.8); }
-  H.top = Math.max(H.top, H.ten);
-  if (H.ten >= 100) return haulEnd(0);
-  H.ten = clamp(H.ten, 0, 100); H.pr = clamp(H.pr, 0, 100);
-  if (H.pr >= 100) haulEnd(H.top < 80 ? 2 : 1); else if (H.t > C.max) haulEnd(-1);
-}
-function haulEnd(r) {
-  var s = seaQ(), H = HAUL; H.end = 1; H.r = r; H.reel = false;
-  s.hm = r === 2 ? 1.4 : r === 1 ? 1.25 : r === 0 ? 0.85 : 1;
-  if (r > 0) { sfx.star(); HAP.buy(); day.st.haul = (day.st.haul | 0) + 1; } else sfx.bad();
-  document.getElementById('haulP').textContent = T(r === 2 ? 'hlR2' : r === 1 ? 'hlR1' : r === 0 ? 'hlR0' : 'hlRn');
-  var b = document.getElementById('haulBtn'); b.textContent = T('hlOK'); b.classList.add('end'); H.endT = Date.now(); save();
+function haulTick(dt) { if (HAUL.on) AVK().adim(dt); }
+function haulEnd(k, av) {
+  var s = seaQ(), H = HAUL, n = {}, L; H.end = 1; H.endT = Date.now(); H.r = AVK().yildiz(k); s.hm = H.r ? Math.round((1 + HAUL_MAX * k) * 100) / 100 : 1;
+  if (H.r) { HAP.buy(); day.st.haul = (day.st.haul | 0) + 1; }
+  av.forEach(function (q) { n[q.f] = (n[q.f] || 0) + 1; }); L = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (f) { return n[f] + ' ' + NM(FISH[f].n); }).join(', ');
+  haulEl('P').innerHTML = H.r ? '<b>' + T('hlWin', { p: pct(Math.round((s.hm - 1) * 100)) }) + '</b> ' + L : T('hlNone');
+  haulEl('Btn').textContent = T('hlOK'); haulEl('Btn').className = 'end'; save();
 }
 function closeHaul() {
-  if (!HAUL.on) return; if (HAUL.raf) cancelAnimationFrame(HAUL.raf); HAUL.on = 0;   /* yarıda bırakırsa tayfa çeker: ne ceza ne ödül */
-  document.getElementById('haulScr').classList.add('hidden'); syncPause();
+  if (!HAUL.on) return; if (HAUL.raf) cancelAnimationFrame(HAUL.raf);
+  if (!HAUL.end && HAUL.o.basla) AVK().bitir();            /* yarıda bırakan o ana kadar tuttuğunu alır, hiç başlamayan bir şey kaybetmez */
+  HAUL.on = 0; AVK().kapat(); haulEl('Scr').classList.add('hidden'); syncPause();
 }
 function haulDraw() {
-  var cv = document.getElementById('haulCv'), g = cv.getContext('2d'), H = HAUL, t = H.t, W = 176, HH = 132, seg = seaSeg(), i, x, y; g.imageSmoothingEnabled = false;
-  function P(X, Y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(X), Math.round(Y), Math.round(w), Math.round(h)); }
-  var sky = [['#f6c98a', '#f3ddb0'], ['#8fd0ec', '#c4e8f2'], ['#e8825a', '#f2b878']][seg]; P(0, 0, W, 20, sky[0]); P(0, 20, W, 14, sky[1]);
-  P(seg === 1 ? 140 : seg ? 24 : 150, seg === 1 ? 6 : 16, 9, 9, seg === 1 ? '#fff6c8' : '#fff0b0'); P(0, 30, 60, 4, '#7d9fb0'); P(10, 27, 24, 3, '#7d9fb0');
-  ['#3a9cbc', '#2f86a6', '#256f92', '#1c597a', '#154662', '#0f3650'].forEach(function (c, k) { P(0, 34 + k * 17, W, 17, c); });
-  for (i = 0; i < 12; i++) P((i * 31 + t * 4) % W, 37 + (i * 23) % 90, 6, 1, 'rgba(210,240,248,.14)');
-  for (i = 0; i < 22; i++) P(i * 8 + Math.sin(t * 2 + i) * 2, 33 + Math.sin(t * 2.4 + i * 0.9), 6, 1, '#cfeef6');
-  var tilt = H.sg === 2 ? Math.sin(t * 22) * 1.5 : Math.sin(t * 1.6), bx = 58, by = 14 + tilt;
-  P(bx, by + 14, 60, 2, '#e07444'); P(bx + 2, by + 16, 56, 3, '#2a8fc0'); P(bx + 5, by + 19, 50, 3, '#1f6f9c'); P(bx + 9, by + 22, 42, 2, '#8a4528'); P(bx + 6, by + 1, 15, 13, '#ede4cf'); P(bx + 5, by - 1, 17, 2, '#8a5a32'); P(bx + 9, by + 4, 4, 4, '#4a6a80'); P(bx + 15, by + 4, 4, 4, '#4a6a80');
-  P(bx + 44, by + 2, 10, 8, '#4f6040'); P(bx + 44, by + 2, 10, 1, '#8aa064'); P(bx + 45 + (H.reel ? Math.floor(t * 12) % 8 : 2), by + 3, 1, 6, '#d9c8a0'); P(bx + 58, by - 4, 2, 18, '#6a4424'); P(bx + 58, by - 4, 9, 2, '#6a4424');   /* makara, bumba */
-  P(bx + 32, by + 2, 5, 5, '#e8b088'); P(bx + 31, by, 7, 2, '#22303c'); P(bx + 31, by + 7, 7, 7, '#c8442f'); P(bx + (H.reel ? 37 : 36), by + 8, 7, 2, '#c8442f');                                                                                                   /* reis */
-  var tm = tfLook(); if (tm) { var tx = bx + 22, ty = by + (H.reel ? Math.floor(t * 6) % 2 : 0); P(tx + 1, ty + 2, 5, 5, tm.s); P(tx, ty, 7, 2, tm.c); P(tx, ty + 7, 7, 7, tm.k); P(tx + 1, ty + 7, 1, 7, '#ff9a3a'); P(tx + 5, ty + 7, 1, 7, '#ff9a3a'); P(tx + 6, ty + 8, 5, 2, tm.k); }   /* tayfa */
-  var nx = bx + 66 + Math.sin(t * 0.9) * 4 + (H.sg === 2 ? Math.sin(t * 17) * 4 : 0), ny = 118 - H.pr * 0.72 - (H.end && H.r > 0 ? 8 : 0), hot = H.ten > 80 ? '#ff5a4a' : H.ten > 55 ? '#ffc94a' : '#e8dcc0';
-  if (!(H.end && H.r === 0)) for (y = by - 2; y < ny - 8; y++) P(bx + 66 + (nx - bx - 66) * (y - by) / Math.max(1, ny - by) + (H.ten > 70 ? Math.sin(y + t * 40) * 0.8 : Math.sin(y * 0.12 + t) * (1 - H.ten / 100) * 2), y, 1, 1, hot);
-  for (y = 0; y < 24; y++) { var w = y < 5 ? 2 + y * 3.4 : 19 - Math.pow((y - 5) / 19, 3) * 13; P(nx - w, ny - 10 + y, w * 2, 1, 'rgba(12,40,58,.45)'); for (x = -Math.round(w); x <= w; x++) if ((x + 40 + y) % 5 === 0 || (x + 40 - y + 40) % 5 === 0 || x === -Math.round(w)) P(nx + x, ny - 10 + y, 1, 1, 'rgba(236,226,196,.8)'); }
-  [[-8, -2], [7, 1], [-3, 6], [9, 8], [-10, 9]].forEach(function (o, i) { if (H.f === 'ton' && i > 2) return; seaFish(g, nx + o[0] + Math.sin(t * 5 + i * 2) * 1.5, ny + o[1] - 3 + Math.sin(t * 6 + i) * 1.2, H.f === 'ton' ? 20 : H.f === 'hamsi' ? 10 : 14, H.f, 0, i % 2); });
-  if (H.sg === 1 && !H.end) { P(nx - 1, ny - 26, 3, 8, '#ff5a4a'); P(nx - 1, ny - 16, 3, 3, '#ff5a4a'); }
-  if (H.sg === 2) for (i = 0; i < 6; i++) P(nx - 14 + i * 5, ny - 12 - (t * 30 + i * 7) % 12, 2, 2, '#dff4fa');
-  document.getElementById('haulA').style.width = H.pr + '%'; var tb = document.getElementById('haulB'); tb.style.width = H.ten + '%'; tb.style.background = H.ten > 80 ? '#ff5a4a' : H.ten > 55 ? '#ffc94a' : '#5fd37a';
-  var hb = document.getElementById('haulBtn'); hb.classList.toggle('wait', H.sg === 2 && !H.end); if (!H.end) { var tx = T(H.sg === 2 ? 'hlWait' : 'hlHold'); if (hb.textContent !== tx) hb.textContent = tx; }
+  var o = HAUL.o, n = o.av.length, t = o.bit ? 0 : 1 - o.t / o.sure; AVK().ciz(haulEl('Cv').getContext('2d'));
+  if (o.basla && !HAUL.go) { HAUL.go = 1; if (!HAUL.end) haulEl('Btn').textContent = T('hlStop'); }
+  var w = Math.max(0, Math.round(t * 100)); if (w !== HAUL.w) { HAUL.w = w; haulEl('A').style.width = w + '%'; haulEl('A').style.background = w < 25 ? '#ff9a4a' : '#5fb8ff'; }
+  if (n !== HAUL.n) { HAUL.n = n; haulEl('N').textContent = T('hlN', { n: n }); }
 }
 (function () {
-  var b = document.getElementById('haulBtn'); if (!b) return;
-  function dn(e) { e.preventDefault(); if (!HAUL.on) return; if (HAUL.end) { if (Date.now() - HAUL.endT > 450) closeHaul(); return; } HAUL.reel = true; }
-  function up() { if (HAUL.on) HAUL.reel = false; }
-  b.addEventListener('pointerdown', dn); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { b.addEventListener(k, up); }); window.addEventListener('blur', up);
-  b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  document.addEventListener('keydown', function (e) { if (HAUL.on && (e.code === 'Space' || e.code === 'Enter')) { if (!e.repeat) dn(e); e.preventDefault(); e.stopPropagation(); } }, true);
-  document.addEventListener('keyup', function (e) { if (HAUL.on && (e.code === 'Space' || e.code === 'Enter')) up(); }, true);
+  var b = haulEl('Btn'), c = haulEl('Cv'), id = null; if (!b) return;
+  function yer(e) { var r = c.getBoundingClientRect(), A = AVK(); return [(e.clientX - r.left) / r.width * A.W, (e.clientY - r.top) / r.height * A.H]; }
+  function son() { if (HAUL.end && Date.now() - HAUL.endT < 700) return; if (HAUL.end || !HAUL.o.basla) closeHaul(); else AVK().bitir(); }
+  b.onclick = function () { if (HAUL.on) { sfx.tap(); son(); } };
+  c.addEventListener('pointerdown', function (e) { e.preventDefault(); if (!HAUL.on || HAUL.end) return; id = e.pointerId; try { c.setPointerCapture(id); } catch (x) { } var q = yer(e); AVK().dokun(q[0], q[1]); });
+  c.addEventListener('pointermove', function (e) { if (!HAUL.on || e.pointerId !== id) return; var q = yer(e); AVK().surukle(q[0], q[1]); });
+  ['pointerup', 'pointercancel'].forEach(function (k) { c.addEventListener(k, function (e) { if (e.pointerId === id) { id = null; if (AVK()) AVK().birak(); } }); });
+  c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   document.getElementById('seaClose').onclick = closeSea;
   document.getElementById('seaChip').onclick = function () { sfx.tap(); if (!openHaul()) openSea(); };
 })();
 function seaHud() {                                                /* "AĞ DOLDU" düğmesi: yalnız teklif açıkken */
   var c = document.getElementById('seaChip'); if (!c) return;
-  var on = seaOn() && S.boat.sea && S.boat.s && S.boat.s.h === 1 && day.phase === 'play' && !barTab && !CHS.on;
+  var on = seaOn() && S.boat.sea && S.boat.s && S.boat.s.h === 1 && AVK() && day.phase === 'play' && !barTab && !CHS.on;
   c.classList.toggle('hidden', !on); if (on) { var tx = T('seaChip', { s: Math.ceil(S.boat.s.ht) }); if (c.textContent !== tx) c.textContent = tx; }
 }
 /* tekneye dokun → harita */
@@ -14982,21 +14980,25 @@ function seaTapEnd(e) {
   if (Math.abs(v.x - sx) < Math.max(24, 34 / v.k) && v.y > sy - Math.max(44, 60 / v.k) && v.y < sy + 10) openSea();
 }
 Object.assign(STR.tr, { seaOut: '⛵ Tekne yola çıktı: {g} ({d} sn)', seaT: '🗺️ DENİZ HARİTASI', seaOpenC: 'Deniz Haritası', seaOpenD: 'Av yerini, saati ve takımı seç. Balığı azalan yeri dinlendir.', seaOpenB: 'AÇ', seaCap: 'Kaptanlık {l}', seaCapS: 'Kaptanlık {l}', seaR1: 'Acemi kaptan', seaR2: 'Usta reis', seaR3: 'Deniz kurdu', seaTrips: '{n} sefer',
-  seaLock: 'Kaptanlık {l} olunca açılır', seaAt: 'Tekne {g} yolunda', seaGoing: 'av yerine gidiyor', seaBack: 'dönüyor', seaFull: 'ağ doldu', seaHaul: 'AĞI KENDİN ÇEK', seaDepth: '{d} metre', seaStock: 'Balık', seaS_bol: 'Bol', seaS_orta: 'Yeterli', seaS_az: 'Azaldı', seaS_yok: 'Dinlendir', seaOff: 'saati değil',
+  seaLock: 'Kaptanlık {l} olunca açılır', seaAt: 'Tekne {g} yolunda', seaGoing: 'av yerine gidiyor', seaBack: 'dönüyor', seaFull: 'ağ doldu', seaHaul: 'AĞI KENDİN ÇEK', seaDepth: '{d} metre', seaStock: 'Balık', seaS_bol: 'Bol', seaS_orta: 'Yeterli', seaS_az: 'Azaldı', seaS_yok: 'Dinlendir', seaOff: 'şimdi az',
   seaSeg0: 'Ağ sabah atılacak.', seaSeg1: 'Ağ öğlen atılacak.', seaSeg2: 'Ağ akşam atılacak.', seaGood: 'Tam saati!', seaBad: 'Buranın balığı bu saatte az çıkar.', seaGear: 'Takım', seaG_uz: 'Uzatma ağı', seaG_par: 'Paraketa', seaG_gir: 'Gırgır ağı', seaGd_uz: 'dengeli', seaGd_par: 'az ama iri', seaGd_gir: 'çok, yeri yorar', seaGlk: '{n} ister', seaGot: '🎣 {n} artık teknede',
-  seaEst: '{a}–{b} balık • {s} sn • yakıt {v}', seaAuto: 'Kaptana bırak', seaAutoD: 'Tekne en kazançlı yere kendi gider, yakıtı kasadan alır.', seaRecT: 'EN İRİLER', seaRec: '🏆 Rekor! {c} cm {f} ({k}) • +{v}', seaLv: '⚓ Kaptanlık {l} oldu!', seaLvG: 'Yeni av yeri: {g}.', seaLvA: 'Artık seferi kaptana bırakabilirsin.', seaChip: '🎣 AĞ DOLDU, ÇEK! {s}',
-  hlT: '{g}: ağ doldu', hlD: 'Basılı tutup çek. Balık asılınca bırak, ip kopmasın.', hlHold: 'BASILI TUT', hlWait: 'BIRAK!', hlA: 'Ağ', hlB: 'İp', hlOK: 'TAMAM', hlR2: 'Tertemiz çektin! Av %40 fazla.', hlR1: 'Ağ teknede! Av %25 fazla.', hlR0: 'İp koptu, balığın bir kısmı kaçtı. Av %15 az.', hlRn: 'Kolların yoruldu, gerisini tayfa çekti.' });
-Object.assign(STR.tr, { tfT: 'Tayfa', tfNobody: 'Kimse', tfD: 'Ekipten birini yanına al: av artar, ama dönene kadar limandaki işi durur.', tfN: '{p} fazla balık', tfAway: 'Dönene kadar {r} yok', tfTired: '{n} çok yorgun, bu sefere çıkamaz.', tfSea: 'Tekne denizde, tayfa dönünce değişir.', tfTag: 'Denizde',
-  tfE_sakin: 'ipi daha sağlam tutar', tfE_erken: 'sabah çok daha fazla', tfE_gece: 'akşam çok daha fazla', tfE_cabuk: 'kaptanlık daha hızlı artar', tfE_kanaat: 'yakıt %40 ucuzlar', tfE_turkucu: 'dönünce bütün ekibin keyfi artar', tfE_kedici: 'limandaki hayvanlara balık getirir', tfE_dalgin: 'nadir balık şansı iki katı', tfE_cayci: 'denizde hiç yorulmaz', tfE_pratik: 'sefer kısalır', tfE_caliskan: 'çok çalışır, çok yorulur', tfE_guclu: 'ağı tek başına toplar',
+  seaEst: '{a}–{b} balık • {s} sn • yakıt {v}', seaAuto: 'Kaptana bırak', seaAutoD: 'Tekne en kazançlı yere kendi gider, yakıtı kasadan alır.', seaRecT: 'EN İRİLER', seaRec: '🏆 Rekor! {c} cm {f} ({k}) • +{v}', seaLv: '⚓ Kaptanlık {l} oldu!', seaLvG: 'Yeni av yeri: {g}.', seaLvA: 'Seferi kaptana bırakabilirsin.', seaChip: '🎣 AĞ DOLDU, ÇEK! {s}',
+  hlT: '{g}: ağ doldu', hlD_uz: 'Parmağını yukarı aşağı kaydır, ağı balığın önüne getir.', hlD_par: 'Şamandıra batınca hemen ona dokun.', hlD_gir: 'Sürünün çevresinde dön, halkayı kapat.', hlSkip: 'TAYFA ÇEKSİN', hlStop: 'BU KADAR YETER', hlOK: 'TAMAM', hlN: '{n} balık', hlWin: 'Av {p} arttı!', hlNone: 'Ağı tayfa topladı, avdan bir şey eksilmedi.',
+  seaAutoOn: '⛵ Kaptan yetişti! Tekne artık kendiliğinden sefere çıkıyor. Haritadan kapatabilirsin.', seaNext: 'Tekne dönünce takılacak: {n}', tfNext: 'Sıradaki seferde tayfa: {n}', seaGo2: 'HEMEN ÇIK', seaVal: 'yaklaşık {v}', seaFu: 'yakıt {v}', seaN: '{a}–{b} balık', seaSn: '{s} sn', seaDon: 'Dönünce', tfAdd: 'Tayfa seç', tfNone1: 'Yalnız kaptan',
+  seaW_go: '{s} sn sonra çıkıyor: {g}', seaW_map: 'Haritayı kapatınca çıkıyor: {g}', seaW_sea: '{g} yolunda, dönünce yeniden çıkar', seaW_gece: 'Gece limanda, sabah çıkacak', seaW_lodos: 'Lodosun dinmesini bekliyor', seaW_para: 'Yakıta para yetmiyor, {v} olunca çıkar', seaW_yasak: 'Av yasağının bitmesini bekliyor', seaW_yer: 'Balığın geri gelmesini bekliyor', seaW_off: 'Kapalı: seferi sen gönderirsin', seaW_lock: 'Kaptanlık {l} olunca tekne kendi çıkar' });
+Object.assign(STR.tr, { tfT: 'Tayfa', tfNobody: 'Kimse', tfD: 'Ekipten birini yanına al: av artar, ama dönene kadar limandaki işi durur.', tfN: '{p} fazla balık', tfAway: 'Dönene kadar {r} yok', tfTired: '{n} çok yorgun, bu sefere çıkamaz.', tfTag: 'Denizde',
+  tfE_sakin: 'ağı kendin çekerken 3 saniye kazandırır', tfE_erken: 'sabah çok daha fazla', tfE_gece: 'akşam çok daha fazla', tfE_cabuk: 'kaptanlık daha hızlı artar', tfE_kanaat: 'yakıt %40 ucuzlar', tfE_turkucu: 'dönünce bütün ekibin keyfi artar', tfE_kedici: 'limandaki hayvanlara balık getirir', tfE_dalgin: 'nadir balık şansı iki katı', tfE_cayci: 'denizde hiç yorulmaz', tfE_pratik: 'sefer kısalır', tfE_caliskan: 'çok çalışır, çok yorulur', tfE_guclu: 'ağı tek başına toplar',
   ekSefer: ['Deniz iyi geldi, reis.', 'Ağlar doluydu, kollarım koptu!', 'Kaptan hiç susmadı, güldük.', 'Yunus gördüm, yemin ederim.'], ekL_deniz: ['Denizdeyim, dönünce konuşuruz.'] });
-Object.assign(STR.en, { tfT: 'Deckhand', tfNobody: 'No one', tfD: 'Take someone from the crew: more fish, but their harbor work stops until they return.', tfN: '{p} more fish', tfAway: 'No {r} on duty until the boat returns', tfTired: '{n} is too tired for this trip.', tfSea: 'The boat is at sea. Change the deckhand when it returns.', tfTag: 'At sea',
-  tfE_sakin: 'keeps the rope steadier', tfE_erken: 'far more in the morning', tfE_gece: 'far more in the evening', tfE_cabuk: 'captain skill grows faster', tfE_kanaat: 'fuel costs 40% less', tfE_turkucu: 'cheers up the whole crew on return', tfE_kedici: 'brings fish for the harbor pets', tfE_dalgin: 'twice the chance of rare fish', tfE_cayci: 'never tires at sea', tfE_pratik: 'shorter trips', tfE_caliskan: 'works hard, tires hard', tfE_guclu: 'pulls the net alone',
+Object.assign(STR.en, { tfT: 'Deckhand', tfNobody: 'No one', tfD: 'Take someone from the crew: more fish, but their harbor work stops until they return.', tfN: '{p} more fish', tfAway: 'No {r} on duty until the boat returns', tfTired: '{n} is too tired for this trip.', tfTag: 'At sea',
+  tfE_sakin: 'gives you 3 more seconds when you haul', tfE_erken: 'far more in the morning', tfE_gece: 'far more in the evening', tfE_cabuk: 'captain skill grows faster', tfE_kanaat: 'fuel costs 40% less', tfE_turkucu: 'cheers up the whole crew on return', tfE_kedici: 'brings fish for the harbor pets', tfE_dalgin: 'twice the chance of rare fish', tfE_cayci: 'never tires at sea', tfE_pratik: 'shorter trips', tfE_caliskan: 'works hard, tires hard', tfE_guclu: 'pulls the net alone',
   ekSefer: ['The sea did me good, boss.', 'The nets were full, my arms gave out!', 'The captain never stopped talking.', 'I saw a dolphin, I swear.'], ekL_deniz: ["I'm at sea, let's talk when I'm back."] });
 Object.assign(STR.en, { seaOut: '⛵ The boat set out: {g} ({d} s)', seaT: '🗺️ SEA MAP', seaOpenC: 'Sea Map', seaOpenD: 'Pick the grounds, the hour and the gear. Rest a place that runs low.', seaOpenB: 'OPEN', seaCap: 'Captain level {l}', seaCapS: 'Captain {l}', seaR1: 'New captain', seaR2: 'Seasoned skipper', seaR3: 'Old sea dog', seaTrips: '{n} trips',
-  seaLock: 'Opens at captain level {l}', seaAt: 'Boat out at {g}', seaGoing: 'on the way out', seaBack: 'heading home', seaFull: 'the net is full', seaHaul: 'HAUL IT YOURSELF', seaDepth: '{d} meters', seaStock: 'Fish', seaS_bol: 'Plenty', seaS_orta: 'Enough', seaS_az: 'Low', seaS_yok: 'Let it rest', seaOff: 'wrong hour',
+  seaLock: 'Opens at captain level {l}', seaAt: 'Boat out at {g}', seaGoing: 'on the way out', seaBack: 'heading home', seaFull: 'the net is full', seaHaul: 'HAUL IT YOURSELF', seaDepth: '{d} meters', seaStock: 'Fish', seaS_bol: 'Plenty', seaS_orta: 'Enough', seaS_az: 'Low', seaS_yok: 'Let it rest', seaOff: 'few now',
   seaSeg0: 'The net goes in this morning.', seaSeg1: 'The net goes in at midday.', seaSeg2: 'The net goes in this evening.', seaGood: 'Perfect timing!', seaBad: 'Few fish bite here at this hour.', seaGear: 'Gear', seaG_uz: 'Gill net', seaG_par: 'Longline', seaG_gir: 'Purse seine', seaGd_uz: 'balanced', seaGd_par: 'few but big', seaGd_gir: 'many, tires the spot', seaGlk: 'Needs {n}', seaGot: '🎣 {n} is on board',
-  seaEst: '{a}–{b} fish • {s} s • fuel {v}', seaAuto: 'Leave it to the captain', seaAutoD: 'The boat goes to the best grounds by itself and takes the fuel money.', seaRecT: 'BIGGEST CATCHES', seaRec: '🏆 Record! {c} cm {f} ({k}) • +{v}', seaLv: '⚓ Captain level {l}!', seaLvG: 'New grounds: {g}.', seaLvA: 'You can now leave trips to the captain.', seaChip: '🎣 NET IS FULL, HAUL! {s}',
-  hlT: '{g}: the net is full', hlD: 'Hold to haul. Let go when the fish pull, or the rope snaps.', hlHold: 'HOLD', hlWait: 'LET GO!', hlA: 'Net', hlB: 'Rope', hlOK: 'OK', hlR2: 'Perfect haul! 40% more fish.', hlR1: 'Net on board! 25% more fish.', hlR0: 'The rope snapped and some fish got away. 15% fewer.', hlRn: 'Your arms gave out, the crew hauled the rest.' });
+  seaEst: '{a}–{b} fish • {s} s • fuel {v}', seaAuto: 'Leave it to the captain', seaAutoD: 'The boat goes to the best grounds by itself and takes the fuel money.', seaRecT: 'BIGGEST CATCHES', seaRec: '🏆 Record! {c} cm {f} ({k}) • +{v}', seaLv: '⚓ Captain level {l}!', seaLvG: 'New grounds: {g}.', seaLvA: 'You can leave trips to the captain.', seaChip: '🎣 NET IS FULL, HAUL! {s}',
+  hlT: '{g}: the net is full', hlD_uz: 'Slide your finger up and down to put the net in front of the fish.', hlD_par: 'Tap a float the moment it dips.', hlD_gir: 'Circle the shoal and close the ring.', hlSkip: 'LET THE CREW HAUL', hlStop: 'THAT\'S ENOUGH', hlOK: 'OK', hlN: '{n} fish', hlWin: 'Catch up {p}!', hlNone: 'The crew hauled the net. Nothing was lost.',
+  seaAutoOn: '⛵ The captain is ready! The boat now sails by itself. You can turn it off on the map.', seaNext: 'Goes on when the boat returns: {n}', tfNext: 'Deckhand for the next trip: {n}', seaGo2: 'SAIL NOW', seaVal: 'about {v}', seaFu: 'fuel {v}', seaN: '{a}–{b} fish', seaSn: '{s} s', seaDon: 'Next', tfAdd: 'Pick a deckhand', tfNone1: 'Captain only',
+  seaW_go: 'Sails in {s} s: {g}', seaW_map: 'Sails when you close the map: {g}', seaW_sea: 'Out at {g}, sails again on return', seaW_gece: 'In port for the night, sails in the morning', seaW_lodos: 'Waiting for the gale to pass', seaW_para: 'Not enough for fuel, sails at {v}', seaW_yasak: 'Waiting for the fishing ban to end', seaW_yer: 'Waiting for the fish to return', seaW_off: 'Off: you send the boat yourself', seaW_lock: 'At captain level {l} the boat sails by itself' });
 
 /* v2.27 — OYUN HIZI: GÜN kutusuna dokununca ×1 → ×2 → ×3 (ilk 21 günün bekleme süresi için; gece notu C1).
    Vergi memuru, Bölüm sonu sahnesi, lodos ve gün kapanışı sırasında ×1'e döner; kaydedilmez. */
@@ -17958,8 +17960,8 @@ var HELP = {
   day: { ic: '🌙', tr: ['GÜN SONU', 'Günün özeti: gelir, satış, kaçan müşteri, en çok satan ve en çok tükenen ürün. Yarına ne yapacağını buradan anlarsın.'], en: ['END OF DAY', 'The day in numbers: income, sales, lost customers, best seller and what ran out. Use it to plan tomorrow.'] },
   board: { ic: '🏅', tr: ['SKOR TABLOSU', 'Diğer oyuncuların işletmeleriyle karşılaştırma. Sıralama toplam kazanca göre.'], en: ['LEADERBOARD', 'Compare with other players\' businesses. Ranked by total earnings.'] }
 };
-HELP.sea = { ic: '🗺️', tr: ['DENİZ HARİTASI', 'Haritadan bir av yeri seç. Alttaki çubuk orada ne kadar balık kaldığını gösterir: hep aynı yere gidersen azalır, dinlenince geri gelir.', 'Her balığın sevdiği saat ayrı. Ağı doğru saatte atarsan av artar.', 'Takım avın türünü değiştirir. Ekipten birini tayfa alırsan huyu sefere yarar, ama dönene kadar limandaki işi durur.', 'Sefer ortasında AĞ DOLDU düğmesi çıkar. Kendin çekersen daha çok balık gelir; çekmezsen tayfa çeker, bir şey kaybetmezsin.'],
-  en: ['SEA MAP', 'Pick a fishing ground on the map. The bar shows how many fish are left there: visit the same spot too often and it runs low, rest it and they return.', 'Every fish has its favourite hours. Cast at the right time for a bigger catch.', 'The gear changes what you catch. Take someone from the crew as a deckhand and their character helps the trip, but their harbor work stops until they return.', 'Halfway through, a NET IS FULL button appears. Haul it yourself for more fish; if you don\'t, the crew does it and you lose nothing.'] };
+HELP.sea = { ic: '🗺️', tr: ['DENİZ HARİTASI', 'Haritadan bir av yeri seç. Alttaki çubuk orada ne kadar balık kaldığını gösterir: hep aynı yere gidersen azalır, dinlenince geri gelir.', 'Her balığın sevdiği saat ayrı. Ağı doğru saatte atarsan av artar.', 'Takım avın türünü değiştirir. Ekipten birini tayfa alırsan huyu sefere yarar, ama dönene kadar limandaki işi durur.', 'Sefer ortasında AĞ DOLDU düğmesi çıkar. Kendin çekersen daha çok balık gelir; çekmezsen tayfa çeker, bir şey kaybetmezsin.', 'Kaptanlık 3 olunca tekne kendiliğinden sefere çıkar. Seçtiğin takımı ve tayfayı kullanır; istersen haritadan kapatırsın.'],
+  en: ['SEA MAP', 'Pick a fishing ground on the map. The bar shows how many fish are left there: visit the same spot too often and it runs low, rest it and they return.', 'Every fish has its favourite hours. Cast at the right time for a bigger catch.', 'The gear changes what you catch. Take someone from the crew as a deckhand and their character helps the trip, but their harbor work stops until they return.', 'Halfway through, a NET IS FULL button appears. Haul it yourself for more fish; if you don\'t, the crew does it and you lose nothing.', 'At captain level 3 the boat sails by itself with the gear and deckhand you picked. You can turn it off on the map.'] };
 HELP.ekip = { ic: '👷', tr: ['EKİP', 'Her çalışanın bir huyu var; işe alırken karttaki ⟳ ile üç adaydan birini seçersin.', 'Enerjisi biten yavaşlar. Çay molası düzenini yukarıdan ayarla.', 'Keyfi kaçan zam ister: zam ver, prim ver ya da şimdilik hayır de.', 'Çalıştıkça tecrübe kazanır, ustalaştırması ucuzlar. Limanda birine dokunursan halini söyler.'],
   en: ['YOUR CREW', 'Everyone has a character. When you hire, use ⟳ on the card to choose between three applicants.', 'Tired workers slow down. Set the tea break policy at the top.', 'Unhappy ones ask for a raise: give it, pay a bonus, or say not now.', 'They gain skill as they work, which makes promotions cheaper. Tap someone in the harbor and they tell you how they feel.'] };
 HELP.ilan = { ic: '📣', tr: ['İLAN BÜROSU', 'Önce kime sesleneceğini seç: aileler bol alır, esnaf toptan alır, şık konuklar iyi öder, gençler kalabalık gelir.', 'Her ilan herkese aynı gitmez. "Tam yeri" yazan ilan o kitleyi daha çok çeker.', 'Aynı ilanı aynı kitleye üst üste verirsen kanıksanır. Bir gün ara ver ya da kitleyi değiştir.', 'Biten ilanın kaç müşteri ve ne kadar para getirdiği karnede yazar.'],
@@ -25112,7 +25114,7 @@ Object.assign(window.BT, {
   boat: { buy: boatBuy, go: boatGo, land: boatLand, tick: boatTick, cards: function () { var o = []; boatCards(o); return o; }, why: function (k) { return boatWhy(boatTrip(k)); },   /* v2.27: Sefer Teknesi (test) */
     st: function () { return S.boat ? JSON.parse(JSON.stringify(S.boat)) : null; }, set: function (o) { Object.assign(S.boat, o); }, pos: function () { return { x: BOAT.x, y: BOAT.y, vis: boatVisible(), s: BOAT.s, a: BOAT.a, d: BOAT.d, sy: pY(BOAT.x, BOAT.y, 0), hz: pY(0, 0, 0) - HORIZON_GAP }; },
     save: boatSave, load: boatLoad, net: function (f) { var n = boatNetFor(f); return n ? { f: n.f || null, z: n.z, n: n.stock.length } : null; }, LV: BOAT_LV, TRIPS: BOAT_TRIPS, GO: BOAT_GO_T },
-  sea: { q: seaQ, G: SEA_G, GEAR: SEA_GEAR, CFG: SEA_CFG, cap: seaCap, w: seaWeights, mul: seaMul, range: seaRange, tick: seaTick, best: seaBest, gear: seaGear, open: openSea, close: closeSea, render: renderSea, save: seaSave, load: seaLoad, kg: seaKg, haul: function () { return HAUL; }, haulOpen: openHaul, haulTick: haulTick, haulClose: closeHaul },   /* v2.31: Deniz Haritası (test) */
+  sea: { q: seaQ, G: SEA_G, GEAR: SEA_GEAR, CFG: SEA_CFG, cap: seaCap, w: seaWeights, mul: seaMul, range: seaRange, tick: seaTick, best: seaBest, gear: seaGear, open: openSea, close: closeSea, render: renderSea, save: seaSave, load: seaLoad, kg: seaKg, wait: seaWait, next: seaNext, gross: seaGross, UI: SEAUI, haul: function () { return HAUL; }, haulOpen: openHaul, haulTick: haulTick, haulClose: closeHaul },   /* v2.31: Deniz Haritası (test) */
   spd: { get: function () { return SPD; }, eff: gameSpeed, cycle: cycleSpeed, set: function (n) { SPD = n; updateSpeedChip(); } },   /* v2.27: oyun hızı (test) */
   rainHot: RAIN_HOT,
   tf: { w: tfW, fx: tfFx, pick: tfPick, back: tfBack, FX: TF_FX, CFG: TF_CFG, dur: seaDur, fuel: seaFuel },   /* v2.31: tayfa (test) */

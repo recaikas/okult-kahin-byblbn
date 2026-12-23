@@ -34,7 +34,7 @@ oyunla birlikte dağıtılır.
 | Proje | Lisans | Telif | Oyunda nerede | Lisans dosyası |
 |---|---|---|---|---|
 | CorsixTH (https://github.com/CorsixTH/CorsixTH) | MIT | Copyright (c) 2009-2026 Peter "Corsix" Cawley et al. | `game.js` "EKİP" | `licenses/corsixth-MIT.txt` |
-| TIDELINE (https://github.com/bridge-mind/tideline) | MIT | Copyright (c) 2026 BridgeMind | `game.js` "DENİZ HARİTASI", "ağı kendin çek" | `licenses/tideline-MIT.txt` |
+| TIDELINE (https://github.com/bridge-mind/tideline) | MIT | Copyright (c) 2026 BridgeMind | `game.js` "DENİZ HARİTASI" (balık seçimi, boy dağılımı, tecrübe eğrisi) | `licenses/tideline-MIT.txt` |
 | fishery-dynamics-model (https://github.com/Daniel-24-life/fishery-dynamics-model) | MIT | Copyright (c) 2026 Daniel Deng | `game.js` "DENİZ HARİTASI" (balık bolluğu) | `licenses/fishery-dynamics-model-MIT.txt` |
 | Stock-Market-Simulation (https://github.com/Jackson-Wozniak/Stock-Market-Simulation) | MIT | Copyright (c) 2023 Jackson Wozniak | `game.js` "GÜN İÇİ BORSA" | `licenses/stock-market-simulation-MIT.txt` |
 | pixelfx (https://github.com/patch-gg/pixelfx) | MIT | Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez | `art/efekt-veri.js`, `art/efekt.js` (su sıçraması, balık sürüsü, sikke kareleri; yazı tipi alınmadı) | `licenses/pixelfx-MIT.txt` |

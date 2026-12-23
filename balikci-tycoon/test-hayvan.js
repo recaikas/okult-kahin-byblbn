@@ -186,8 +186,8 @@ const fail = [], R = {}; const ok = (c, m) => { if (!c) fail.push(m); };
   /* küs hayvana MAMA KOY: hemen döner */
   R.sulkFeed = await p.evaluate(() => {
     const cat = BT.pet.list()[0]; cat.m = 10; cat.s = 1; BT.S.cash = 100;
-    BT.player.x = cat.x - 0.4; BT.player.y = cat.y; const t = BT.pet.target();
-    const r = BT.pet.feedNear();
+    BT.player.x = cat.x - 0.4; BT.player.y = cat.y; const sd = BT.S.pet.sd, sd0 = JSON.stringify(sd); ['cat', 'dog'].forEach(k => sd[k].push(BT.day.n));   /* o an yanından geçen sokak hayvanı hedefi kapmasın */
+    const t = BT.pet.target(), r = BT.pet.feedNear(); BT.S.pet.sd = JSON.parse(sd0);
     return { own: t && t.own, r, s: cat.s, m: cat.m, cash: BT.S.cash };
   });
   ok(R.sulkFeed.own && R.sulkFeed.r && R.sulkFeed.s === 0 && R.sulkFeed.m === 50 && R.sulkFeed.cash === 85, 'küs hayvana mama ' + JSON.stringify(R.sulkFeed));
