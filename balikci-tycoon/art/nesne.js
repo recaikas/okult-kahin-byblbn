@@ -1175,7 +1175,7 @@ HKA.drawBoat = function (bt) {
   L.blit(boatSpr(bt.r ? 1 : 0, Math.floor(t * 3) % 3), sx, sy);
   L.fr(sx, sy, 17, -12, 2, 3, gf('phase2')(t, 1) ? '#5fd37a' : '#2a6a3c');          /* sancak feneri */
   L.fr(sx, sy, 17, -12, 1, 1, '#c8ffd0');
-  if (LITK > 0.03) { litS(sx - 4, sy - 10, 13, 0.9); litS(sx - 3, sy + 7, -12, 0.6); }        /* dümen evi lambası + suya vuran ışık */
+  if (LITK > 0.03) { var z = bt.s || 1, w = (bt.w || 1) * z, al = bt.a === undefined ? 1 : bt.a; litS(R(sx - 4 * w), R(sy - 10 * z), Math.max(3, R(13 * z)), 0.9 * al); litS(R(sx - 3 * w), R(sy + 7 * z), -Math.max(3, R(12 * z)), 0.6 * al); }        /* dümen evi lambası + suya vuran ışık */
 };
 /* v2.27 — Sefer Teknesi donanımı: Sv2 motor bacası (seferde duman), Sv3 gırgır ağ makarası + bumba, dönüşte dolu balık sandıkları.
    Tekne sprite'ıyla aynı çapa ve sallantı; ince piksel, koyu dış hat, sol-üstten ışık. */

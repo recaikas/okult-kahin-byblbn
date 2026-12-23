@@ -14179,7 +14179,15 @@ var BOAT_TRIPS = [
   { k: 'uzak', ic: '🧭', dur: 240, fuel: 550, l: 5, fish: ['ton', 'somon', 'levrek'], n: [24, 33], storm: 1 }
 ];
 var BOAT_GO_T = 7, BOAT_HAL = 0.7;                       /* rıhtımdan ufka / ufuktan rıhtıma süzülme (sn) */
-var BOAT = { x: 0, y: 0, f: 0, catchN: 0 };
+var BOAT = { x: 0, y: 0, f: 0, catchN: 0, s: 1, a: 1, d: 1 };   /* s: perspektif boyu, a: ufukta silinme, d: yön (1 pruva solda, -1 sağda; arası dönüş) */
+var BOAT_YOL = { sol: 74, uzak: 5 };                     /* ufukta kaybolduğu nokta rıhtımın kaç piksel solunda; orada kaç kat uzakta */
+/* v2.31: tekne su düzleminde gider. Ekrandaki yükseklik ile boy aynı orandan gelir (uzaklık 2 kat → boy yarı, ufka mesafe yarı),
+   bu yüzden su hattı hep ufkun altında kalır. Eskiden dünya karosunda batıya kayıyor, ufku aşıp göğe çıkıyordu. k: 0 rıhtım, 1 ufuk */
+function boatYol(k) {
+  var d = boatDock(), z = 1 / (1 + BOAT_YOL.uzak * k * k), x0 = pX(d.x, d.y), y0 = pY(d.x, d.y, 0), hz = pY(0, 0, 0) - HORIZON_GAP + 1;
+  var sx = (x0 - BOAT_YOL.sol * (1 - z)) / (TW / 2), sy = (hz + (y0 - hz) * z) / (TH / 2);
+  BOAT.x = (sx + sy) / 2; BOAT.y = (sy - sx) / 2; BOAT.s = z; BOAT.a = clamp((1 - k) / 0.14, 0, 1);
+}
 function boatOn() { return !window.HK_BOAT_OFF && S.started; }
 function boatQ() { return S.boat; }
 function boatOwned() { return boatOn() && !!S.boat && S.boat.lv > 0; }
@@ -14248,24 +14256,33 @@ function boatTick(dt) {
   var q = S.boat, d = boatDock();
   BOAT.f += dt * 9; if (BOAT.catchN > 0) BOAT.catchN -= dt;
   seaTick(dt);
-  if (!q.sea) { BOAT.x = d.x; BOAT.y = d.y; return; }
+  if (!q.sea) { BOAT.x = d.x; BOAT.y = d.y; BOAT.s = 1; BOAT.a = 1; BOAT.d = Math.min(1, BOAT.d + dt * 1.6); return; }   /* yanaşınca burnunu yeniden denize çevirir */
   if (day.phase === 'play') q.t = Math.max(0, q.t - dt);
   var tr = boatTrip(q.k);
-  if (tr && tr.storm && WX.on && !q.st && q.t > BOAT_GO_T) { q.st = 1; q.t = Math.min(q.t, BOAT_GO_T); toast(T('boatStorm')); }   /* lodos: hemen döner, yarım av */
-  /* görünüş: ilk BOAT_GO_T sn rıhtımdan batıya açılır, son BOAT_GO_T sn geri gelir; arada ufukta görünmez */
+  if (tr && tr.storm && WX.on && !q.st && q.t > BOAT_GO_T) { q.st = 1; q.t = Math.min(q.t, BOAT_GO_T, Math.max(0.5, q.tot - q.t)); toast(T('boatStorm')); }   /* lodos: hemen döner, yarım av */
+  /* görünüş: ilk BOAT_GO_T sn rıhtımdan ufka açılır, son BOAT_GO_T sn geri gelir; arada ufukta görünmez */
   var out = q.tot - q.t, k = out < BOAT_GO_T ? out / BOAT_GO_T : q.t < BOAT_GO_T ? q.t / BOAT_GO_T : 1;
-  BOAT.x = d.x - 9 * k * k; BOAT.y = d.y - 3.5 * k * k;
+  boatYol(k); BOAT.d = out < BOAT_GO_T && !q.st ? Math.min(1, BOAT.d + dt * 1.6) : Math.max(-1, BOAT.d - dt * 1.6);
   if (q.t <= 0) boatLand();
 }
-function boatVisible() { return boatOwned() && (!S.boat.sea || BOAT.x > boatDock().x - 8.5); }
+function boatVisible() { return boatOwned() && (!S.boat.sea || BOAT.a > 0.02); }
 function drawMyBoat() {
   if (!boatVisible()) return;
   var q = S.boat, b = { x: BOAT.x, y: BOAT.y, r: 0 }, full = q.sea && q.t < BOAT_GO_T || BOAT.catchN > 0;
+  var z = BOAT.s, yol = q.sea ? 1 : 0, w = BOAT.d * (1 - 0.22 * Math.min(1, (1 - z) * 3)), ox = R(pX(b.x, b.y)), oy = pY(b.x, b.y, 0);
+  if (Math.abs(w) < 0.34) w = w < 0 ? -0.34 : 0.34;          /* dönerken burundan görünür: daralır ama kaybolmaz */
+  b.s = z; b.w = w; b.a = BOAT.a;
+  ctx.save(); ctx.globalAlpha = BOAT.a;
+  if (z < 1 || w !== 1) { ctx.translate(ox, oy); ctx.scale(w * z, z); ctx.translate(-ox, -oy); ctx.imageSmoothingEnabled = z < 0.99; }
+  if (yol) for (var i = 0; i < 4; i++) {                     /* dümen suyu: kıçtan geriye, suyun üstünde */
+    var u = (gameT * 0.8 + i / 4) % 1; ctx.fillStyle = 'rgba(232,246,252,' + (0.55 * (1 - u)).toFixed(2) + ')'; ctx.fillRect(ox + 9 + u * 20, oy + 1 + (i % 2 ? 1.5 : 0) * (0.5 + u), 5 + u * 5, 1);
+  }
   drawBoat(b);
   var sg = seaOn() && q.s, cp = sg ? seaCap().l : 0;       /* v2.31: takım ve kaptan teknede görünür */
   drawBoatGear(b, q.lv, full, !!q.sea, sg ? sg.gr : 0, cp && (q.sea || sg.auto) ? (cp >= 6 ? 3 : cp >= 3 ? 2 : 1) : 0, sg && q.sea ? tfLook() : null);
   if (q.sea && q.t < BOAT_GO_T)                            /* dönüş: martılar avın peşinde */
     for (var g = 0; g < 2; g++) drawGull({ x: BOAT.x + 0.6 - g * 1.2, y: BOAT.y - 0.4 + g * 0.5, f: BOAT.f + g * 2 });
+  ctx.restore();
 }
 /* tekne donanımı (klasik çizim; ince çizim art/nesne.js HKA.drawBoatGear): Sv2 baca, Sv3 ağ makarası, dolu sandıklar */
 function drawBoatGear(b, lv, full, sea) {
@@ -14279,7 +14296,7 @@ function boatLabel() {
   var q = S.boat, d = boatDock();
   if (dist2(player.x, player.y, d.x + 3.4, d.y + 0.6) > 30) return;
   if (!q.sea) { uiLabel(d.x, d.y, 34, '⛵ ' + T('boatReady') + (seaOn() ? ' ›' : ''), '#ffe9a8'); uiQ[uiQ.length - 1].hit = 'sea'; }
-  else if (boatVisible()) uiLabel(BOAT.x, BOAT.y, 34, '⛵ ' + (q.t < BOAT_GO_T ? T('boatComing') : T('boatT_' + q.k)), '#d7f0ff');
+  else if (BOAT.a > 0.5) uiLabel(BOAT.x, BOAT.y, 8 + 26 * BOAT.s, '⛵ ' + (q.t < BOAT_GO_T ? T('boatComing') : T('boatT_' + q.k)), '#d7f0ff');
 }
 function boatSave() { var q = S.boat; return q && q.lv ? [q.lv, q.sea ? 1 : 0, q.k || '', Math.round(q.t || 0), Math.round(q.tot || 0), q.st ? 1 : 0, q.n | 0, seaSave()] : null; }
 function boatLoad(a) {
@@ -24857,7 +24874,7 @@ Object.assign(window.BT, {
   wx: { start: function () { return wxStart(); }, dur: function (s) { WX.dur = WX.t + s; }, stop: function (rush) { return wxStop(rush !== false); }, mul: function () { return wxMul(); }, flee: WX_FLEE_LINES, umbLines: WX_UMB_LINES,
     st: function () { return { on: WX.on, t: WX.t, dur: WX.dur, after: WX.after, vis: WX.vis, at: WX.at, dn: WX.dn, fled: WX.fled, stay: WX.stay, mul: wxMul(), umb: customers.filter(function (c) { return c.umb; }).length, yell: WX.yell.length }; } },
   boat: { buy: boatBuy, go: boatGo, land: boatLand, tick: boatTick, cards: function () { var o = []; boatCards(o); return o; }, why: function (k) { return boatWhy(boatTrip(k)); },   /* v2.27: Sefer Teknesi (test) */
-    st: function () { return S.boat ? JSON.parse(JSON.stringify(S.boat)) : null; }, set: function (o) { Object.assign(S.boat, o); }, pos: function () { return { x: BOAT.x, y: BOAT.y, vis: boatVisible() }; },
+    st: function () { return S.boat ? JSON.parse(JSON.stringify(S.boat)) : null; }, set: function (o) { Object.assign(S.boat, o); }, pos: function () { return { x: BOAT.x, y: BOAT.y, vis: boatVisible(), s: BOAT.s, a: BOAT.a, d: BOAT.d, sy: pY(BOAT.x, BOAT.y, 0), hz: pY(0, 0, 0) - HORIZON_GAP }; },
     save: boatSave, load: boatLoad, net: function (f) { var n = boatNetFor(f); return n ? { f: n.f || null, z: n.z, n: n.stock.length } : null; }, LV: BOAT_LV, TRIPS: BOAT_TRIPS, GO: BOAT_GO_T },
   sea: { q: seaQ, G: SEA_G, GEAR: SEA_GEAR, CFG: SEA_CFG, cap: seaCap, w: seaWeights, mul: seaMul, range: seaRange, tick: seaTick, best: seaBest, gear: seaGear, open: openSea, close: closeSea, render: renderSea, save: seaSave, load: seaLoad, kg: seaKg, haul: function () { return HAUL; }, haulOpen: openHaul, haulTick: haulTick, haulClose: closeHaul },   /* v2.31: Deniz Haritası (test) */
   spd: { get: function () { return SPD; }, eff: gameSpeed, cycle: cycleSpeed, set: function (n) { SPD = n; updateSpeedChip(); } },   /* v2.27: oyun hızı (test) */

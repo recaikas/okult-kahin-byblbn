@@ -22,6 +22,10 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
     o.c3 = BT.boat.cards().map(c => c.id);
     o.again = BT.boat.go('acik');
     BT.boat.tick(3); o.p1 = BT.boat.pos();
+    /* v2.31: tekne su düzleminde kalır: su hattı ufkun altında, uzaklaştıkça küçülür, dönüşte yönü değişir */
+    { const T0 = BT.boat.st().tot, G = BT.boat.GO, L = []; for (let i = 0; i <= 28; i++) { BT.boat.set({ t: T0 - G * i / 28 }); BT.boat.tick(0); const q = BT.boat.pos(); L.push([q.sy - q.hz, q.s, q.a]); }
+      o.yolSu = L.every(q => q[0] > 0); o.yolBoy = L.every((q, i) => !i || (q[1] < L[i - 1][1] && q[0] < L[i - 1][0])); o.yolOran = Math.abs((L[20][0] - 1) / (L[0][0] - 1) - L[20][1]) < 0.01; o.yolSon = L[28][2] === 0 && L[28][1] < 0.2;
+      BT.boat.set({ t: 3 }); for (let i = 0; i < 20; i++) { BT.boat.set({ t: 3 }); BT.boat.tick(0.1); } o.yolD = BT.boat.pos().d; }
     BT.boat.set({ t: 0.5 }); const cash0 = BT.S.cash, caught0 = BT.S.caught; BT.boat.tick(1);
     o.s2 = BT.boat.st(); o.dCash = BT.S.cash - cash0; o.dCaught = BT.S.caught - caught0;
     /* lodos: açık deniz erken döner */
@@ -41,6 +45,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   ok(!A.c0.includes('mboat') || A.c0.includes('mboat!'), 'Sv1\'de tekne alınabiliyor ' + A.c0);
   ok(A.c1.includes('mboat'), 'tekne kartı yok ' + A.c1);
   ok(A.lv === 1, 'tekne alınmadı');
+  ok(A.yolSu && A.yolBoy && A.yolOran && A.yolSon && A.yolD === -1, 'tekne su düzleminde gitmiyor ' + JSON.stringify([A.yolSu, A.yolBoy, A.yolOran, A.yolSon, A.yolD]));
   ok(A.c2.includes('mbyakin') && A.c2.includes('mbacik') && A.c2.includes('mbuzak'), 'sefer kartları yok ' + A.c2);
   ok(A.go === true && A.s1.sea === 1 && A.s1.k === 'yakin' && A.s1.t > 60, 'sefere çıkmadı ' + JSON.stringify(A.s1));
   ok(A.c3.includes('mbsea') && !A.c3.includes('mbyakin'), 'denizdeyken kartlar yanlış ' + A.c3);
