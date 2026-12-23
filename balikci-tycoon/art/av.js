@@ -117,14 +117,14 @@ function tekneAl(lv, gr, kap, tayfa, oyn) {
 }
 
 /* ---------- durum ---------- */
-var O = null, EK = {}, AYAR = {     /* EK: art/sefer.js'in eklediği aşamalar (sur, at) */
-  sure: { uz: 14, par: 15, gir: 16 }, hedef: { uz: 0.86, par: 0.92, gir: 1.25 },   /* tam puan için yakalanması gereken pay */
+var O = null, EK = {}, AYAR = {     /* EK: art/sefer.js'in eklediği aşamalar (sur, at, cek) */
+  sure: { uz: 24, par: 24, gir: 25 }, hedef: { uz: 0.86, par: 0.92, gir: 1.9 },   /* tam puan için yakalanması gereken pay */
   ag: 44, agHiz: 460, lup: 430, hiz: 150
 };
 function yeni(q) {
   var ek = EK[q.takim]; H = round(kis(q.h || 300, 260, 480)); SU = 58 + round((H - 300) * 0.16);
   O = { q: q, tk: q.takim, t: 0, sure: (ek ? ek.sure : AYAR.sure[q.takim]) + (ek ? 0 : q.ek || 0), basla: 0, bit: 0, bt: 0, puan: 0, olasi: 0, av: [], uc: [], dam: [], yazi: [], bal: [], px: 190, py: 170, bas: false, sira: 0.2, ses: 0,
-    fon: boya(q.yer, q.saat, ek ? 1 : q.takim === 'gir'), tekne: tekneAl(q.lv, q.gr === undefined ? { uz: 0, par: 1, gir: 2 }[q.takim] : q.gr, q.kaptan, q.tayfa, q.oyuncu), sal: 0 };
+    fon: boya(q.yer, q.saat, ek ? !ek.yan : q.takim === 'gir'), tekne: tekneAl(q.lv, q.gr === undefined ? { uz: 0, par: 1, gir: 2 }[q.takim] : q.gr, q.kaptan, q.tayfa, q.oyuncu), sal: 0 };
   if (ek) { ek.kur(O); return O; }
   if (O.tk === 'uz') { O.agY = H * 0.56; O.agH = AYAR.ag + 5 * (q.lv - 1); O.son = O.agY; O.agda = 0; }
   if (O.tk === 'par') { O.kanca = []; for (var i = 0; i < 5; i++) O.kanca.push({ x: 40 + i * 47, d: round(SU + [78, 148, 100, 168, 86][i] * (H - SU - 24) / 218), h: 0, t: 0.5 + i * 0.35, f: null, s: 0 }); }
@@ -234,7 +234,7 @@ function adim(dt) {
   O.t += dt; if (EK[O.tk]) { EK[O.tk].adim(O, dt); if (O.t >= O.sure) bitir(); return; } if (O.tk === 'uz') uzAdim(dt); else if (O.tk === 'par') parAdim(dt); else girAdim(dt);
   if (O.t >= O.sure && !(O.cek && O.cek.length)) bitir();
 }
-function bitir() { if (!O || O.bit) return; O.uc.length = 0; O.bit = 1; O.bt = 0; O.skor = skor(); if (O.q.bitti) O.q.bitti(O.skor, O.av); }
+function bitir() { if (!O || O.bit) return; O.uc.length = 0; if (EK[O.tk] && EK[O.tk].bitir) EK[O.tk].bitir(O); O.bit = 1; O.bt = 0; O.skor = skor(); if (O.q.bitti) O.q.bitti(O.skor, O.av); }
 
 /* ---------- çizim ---------- */
 var RK = { '0': ['###', '#.#', '#.#', '#.#', '###'], '1': ['.#.', '##.', '.#.', '.#.', '###'], '2': ['###', '..#', '###', '#..', '###'], '3': ['###', '..#', '.##', '..#', '###'], '4': ['#.#', '#.#', '###', '..#', '..#'], '5': ['###', '#..', '###', '..#', '###'], '6': ['###', '#..', '###', '#.#', '###'], '7': ['###', '..#', '.#.', '.#.', '.#.'], '8': ['###', '#.#', '###', '#.#', '###'], '9': ['###', '#.#', '###', '..#', '###'], '+': ['...', '.#.', '###', '.#.', '...'] };
@@ -248,7 +248,7 @@ function samSpr(k) { return L.sprite('av|sam' + k, function (b) { b.rect(-4, -4,
 function kancaSpr() { return L.sprite('av|kanca', function (b) { b.rect(0, -6, 1, 9, '#e8eef2'); b.rect(-3, 3, 4, 1, '#e8eef2'); b.rect(-4, 1, 1, 2, '#e8eef2'); b.rect(-3, 0, 1, 1, '#e8eef2'); b.rect(-2, 4, 4, 3, '#d9826a'); b.outline(0, '#12344a'); }); }
 function ciz(g) {
   if (!O) return; g.imageSmoothingEnabled = false; g.drawImage(O.fon, 0, 0); var i, b, y;
-  if (EK[O.tk]) EK[O.tk].ciz(g, O); else if (O.bit) return sonuc(g); else if (O.tk === 'uz') uzCiz(g); else if (O.tk === 'par') parCiz(g); else girCiz(g);
+  if (O.bit && (!EK[O.tk] || EK[O.tk].son)) return sonuc(g); if (EK[O.tk]) EK[O.tk].ciz(g, O); else if (O.tk === 'uz') uzCiz(g); else if (O.tk === 'par') parCiz(g); else girCiz(g);
   for (i = 0; i < O.uc.length; i++) { b = O.uc[i]; bas(g, balik(b.f, kareNo(i, 14), b.k), b.x, b.y); }
   for (i = 0; i < O.dam.length; i++) { b = O.dam[i]; P(g, b.x, b.y, b.s, b.s, b.t < 0.3 ? '#f4fbff' : '#a9d8ea'); }
   for (i = 0; i < O.yazi.length; i++) { b = O.yazi[i]; bas(g, sayi(b.m, b.i ? '#ffd24a' : '#ffffff'), b.x, b.y - 22 * Math.sqrt(b.t)); }
@@ -299,17 +299,20 @@ function el(g) {
   else if (O.tk === 'uz') { x = 120; y = H * 0.58 + sin(t * 2.4) * 52; O.py = y; O.agY += (y - O.agY) * 0.2; }
   else if (O.tk === 'par') { i = floor(t / 1.1) % 5; x = 40 + i * 47; y = 120 + max(0, 1 - (t / 1.1 % 1) * 4) * 10; }
   else { x = 128 + cos(t * 2) * 52; y = H / 2 + 20 + sin(t * 2) * 38; for (i = 0; i < 22; i++) P(g, 128 + cos(t * 2 - i * 0.24) * 52, H / 2 + sin(t * 2 - i * 0.24) * 38, 3, 3, 'rgba(255,240,208,' + (0.8 - i * 0.034) + ')'); }
-  bas(g, L.sprite('av|el', function (b) { ['...##.....', '..#oo#....', '..#oo#....', '..#oo###..', '..#oo#o##.', '.##oo#o#o#', '#o#ooooo o'.replace(' ', 'o'), '#oooooooo#', '.#ooooooo#', '..#ooooo#.', '..#######.'].forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (r[i] !== '.') b.rect(i * 2 - 7, j * 2, 2, 2, r[i] === '#' ? '#12344a' : '#fff4e0'); }); }), x, y);
+  bas(g, elSpr(), x, y);
+}
+function elSpr() {
+  return L.sprite('av|el', function (b) { ['...##.....', '..#oo#....', '..#oo#....', '..#oo###..', '..#oo#o##.', '.##oo#o#o#', '#o#ooooo o'.replace(' ', 'o'), '#oooooooo#', '.#ooooooo#', '..#ooooo#.', '..#######.'].forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (r[i] !== '.') b.rect(i * 2 - 7, j * 2, 2, 2, r[i] === '#' ? '#12344a' : '#fff4e0'); }); });
 }
 /* sonuç: av kasaya dökülür */
 function kasaSpr(on) { return L.sprite('av|kasa' + on, function (b) { var x, y; if (!on) { b.rect(-76, -30, 152, 34, '#6d4526'); b.rect(-72, -26, 144, 26, '#dff1f7'); for (x = 0; x < 60; x++) b.rect(-72 + L.hash(x, 1) * 140, -26 + L.hash(x, 2) * 24, 3, 2, L.hash(x, 3) > 0.5 ? '#ffffff' : '#b9dcea'); return; } for (y = 0; y < 3; y++) { b.rect(-80, 2 + y * 14, 160, 13, ['#b98652', '#a97645', '#9a693b'][y]); b.rect(-80, 2 + y * 14, 160, 2, '#d3a26b'); b.rect(-80, 14 + y * 14, 160, 1, '#6d4526'); for (x = 0; x < 14; x++) b.rect(-76 + L.hash(x, y + 9) * 146, 6 + y * 14 + L.hash(x, y) * 6, 9, 1, '#8c5d33'); } b.rect(-84, -2, 10, 46, '#8a5a33'); b.rect(74, -2, 10, 46, '#8a5a33'); b.rect(-84, -2, 10, 2, '#c08d58'); b.rect(74, -2, 10, 2, '#c08d58'); b.outline(0, '#2a1a10'); }); }
 function sonuc(g) {
-  g.fillStyle = 'rgba(8,26,40,.45)'; g.fillRect(0, 0, W, H); var A = O.av, n = min(26, A.length), i, cy = round(H * 0.74);
+  g.fillStyle = 'rgba(8,26,40,.45)'; g.fillRect(0, 0, W, H); var A = O.av, n = min(26, A.length), i, cy = round(EK[O.tk] ? H - 58 : H * 0.74);
   bas(g, kasaSpr(0), 128, cy);
   if (!O.dizi) { O.dizi = A.slice().sort(function (a, b) { return TUR[b.f].b * b.k - TUR[a.f].b * a.k; }).slice(0, n).sort(function () { return rnd() - 0.5; }).map(function (q, i) { return { f: q.f, k: q.k, x: 72 + L.hash(i, 5) * 112, y: cy - 4 - floor(i / 7) * 8 - L.hash(i, 8) * 5, s: rnd() < 0.5 }; }); }
   for (i = 0; i < O.dizi.length; i++) { var q = O.dizi[i], u = kis((O.bt - i * 0.045) / 0.3, 0, 1); if (u <= 0) continue; if (u === 1 && !q.d) { q.d = 1; if (i % 3 === 0) ses('dus'); } bas(g, balik(q.f, u < 1 ? kareNo(i, 16) : 0, q.k), q.x, -30 + (q.y + 30) * u * u, q.s); }
   bas(g, kasaSpr(1), 128, cy);
-  yildizlar(g, H * 0.22);
+  yildizlar(g, EK[O.tk] ? 34 : H * 0.22);
 }
 function yildizlar(g, y) { var y3 = yildizSay(O.skor), i;
   for (i = 0; i < 3; i++) { var dol = i < y3 && O.bt > 0.35 + i * 0.22, z = dol ? kis((O.bt - 0.35 - i * 0.22) / 0.16, 0, 1) : 1; bas(g, yildiz(dol), 78 + i * 50, round(y) - (i === 1 ? 10 : 0) - (dol ? (1 - z) * 14 : 0)); if (dol && !O['y' + i]) { O['y' + i] = 1; ses('yildiz'); } }
@@ -320,5 +323,6 @@ function yildiz(d) { return L.sprite('av|y' + d, function (b) { for (var y = -19
 function dokun(x, y) { if (!O || O.bit) return; O.basla = 1; O.bas = true; O.px = x; O.py = y; if (EK[O.tk]) { if (EK[O.tk].dokun) EK[O.tk].dokun(O, x, y); } else if (O.tk === 'par') parDokun(x); }
 function surukle(x, y) { if (!O || O.bit || !O.bas) return; O.px = x; O.py = y; }
 function birak() { if (!O) return; if (O.bas && !O.bit && EK[O.tk] && EK[O.tk].birak) EK[O.tk].birak(O); O.bas = false; }
-window.HKA.av = { W: W, boy: function () { return H; }, EK: EK, ic: { L: L, TUR: TUR, bas: bas, P: P, kis: kis, ara: ara, damla: damla, yaz: yaz, ses: ses, tekneCiz: tekneCiz, kareNo: kareNo, sayi: sayi, golge: golge, balik: balik, bitir: bitir, DIP: DIP }, tur: TUR, balik: balik, golge: golge, ayar: AYAR, ac: function (q) { return yeni(q); }, kapat: function () { O = null; }, durum: function () { return O; }, adim: adim, ciz: ciz, dokun: dokun, surukle: surukle, birak: birak, bitir: bitir, skor: skor, yildiz: yildizSay };
+function hud() { return EK[O.tk] ? EK[O.tk].hud(O) : ['hdTut', { n: O.av.length }, 'hdSn', { s: Math.max(0, Math.ceil(O.sure - O.t)) }, O.t / O.sure]; }
+window.HKA.av = { W: W, su: function () { return SU; }, hud: hud, basla: function () { if (O) O.basla = 1; }, boy: function () { return H; }, EK: EK, ic: { L: L, TUR: TUR, bas: bas, P: P, kis: kis, ara: ara, damla: damla, yaz: yaz, ses: ses, tekneCiz: tekneCiz, kareNo: kareNo, sayi: sayi, golge: golge, balik: balik, elSpr: elSpr, bitir: bitir, DIP: DIP }, tur: TUR, balik: balik, golge: golge, ayar: AYAR, ac: function (q) { return yeni(q); }, kapat: function () { O = null; }, durum: function () { return O; }, adim: adim, ciz: ciz, dokun: dokun, surukle: surukle, birak: birak, bitir: bitir, skor: skor, yildiz: yildizSay };
 })();

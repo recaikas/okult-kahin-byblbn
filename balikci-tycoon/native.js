@@ -9,7 +9,7 @@
      • BT_NATIVE.review(): mağazanın uygulama içi değerlendirme penceresi (InAppReview eklentisi).
    ===================================================================== */
 (function () {
-  var FILES = ['config.js', 'specials.js', 'story.js', 'art/temel.js', 'art/arkaplan.js', 'art/nesne.js', 'art/karakter.js', 'art/gazete.js', 'art/lokanta.js', 'art/lokanta-sus.js', 'art/efekt-veri.js', 'art/efekt.js', 'art/av.js', 'art/sefer.js', 'borsa/motor.js', 'borsa/girisim.js', 'borsa/sirketler.js', 'game.js'], PREFIX = 'balikci_', MUST = /^(borsa\/|game)/, tries = 0;   /* v2.32: borsa/ olmadan oyun açılmaz (kayıttaki hisseler düşmesin) */
+  var FILES = ['config.js', 'specials.js', 'story.js', 'art/temel.js', 'art/arkaplan.js', 'art/nesne.js', 'art/karakter.js', 'art/gazete.js', 'art/lokanta.js', 'art/lokanta-sus.js', 'art/efekt-veri.js', 'art/efekt.js', 'art/av.js', 'art/sefer.js', 'art/arayuz.js', 'borsa/motor.js', 'borsa/girisim.js', 'borsa/sirketler.js', 'game.js'], PREFIX = 'balikci_', MUST = /^(borsa\/|game)/, tries = 0;   /* v2.32: borsa/ olmadan oyun açılmaz (kayıttaki hisseler düşmesin) */
   /* v1.9.7 — game.js zorunlu: yüklenemezse (mobil ağda kopma) önbelleği atlayarak 2 kez daha dener; yine olmazsa
      sessiz ölü ekran yerine oyuncunun dilinde hata + "Tekrar dene". config.js / specials.js isteğe bağlı (atlanır).
      v2.13: art/*.js ince piksel çizimleri de isteğe bağlı — yoksa oyun klasik çizime düşer. */
