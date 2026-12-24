@@ -87,6 +87,18 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
     }
     await closeBar(); return n;
   };
+  /* v2.40: tezgâhın sonraki aşaması bu aşamanın yeri dolunca açılır; bot da TEZGÂHIM panelinden bir eklenti alıp takar */
+  const tezgahUp = async () => {
+    for (let r = 0; r < 4; r++) {
+      let n = 0;
+      for (const z of await p.evaluate(() => [0, 1, 2, 3].filter(z => !BT.areas[z].locked && BT.tz.eksik(z)))) {
+        const c0 = await p.evaluate(z => { BT.tz.ac(z, BT.tz.st(z) - 1); return BT.S.cash; }, z); await sleep(150);
+        await p.evaluate(() => { const b = document.querySelector('#tzScr .yRow .yBuy'); if (b && !b.classList.contains('no')) b.click(); }); await sleep(150);
+        const c1 = await p.evaluate(() => { const c = BT.S.cash; BT.tz.kapat(); return c; }); if (c1 < c0) { n++; log('  + tezgâh eklentisi bölge ' + z + ' (' + Math.round(c0 - c1) + ')'); }
+      }
+      if (!(await buyAll('build', 'up')) && !n) break;
+    }
+  };
   const chapter = () => p.evaluate(() => { const c = BT.chapter(); return { d: c.d, n: c.n, g: c.g.map(g => g.t.slice(0, 14) + ' ' + g.d + '/' + g.n) }; });
   const invariants = () => p.evaluate(() => {
     const bad = [];
@@ -221,7 +233,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
   await stage('Seviye 4 — yükseltmeler + yapılar', 60000, 160, async () => {
     await buyAll('build', 'meydan', /Kulübe/, 2);
     await hireZone(0);
-    await buyAll('build', 'up');
+    await tezgahUp();
     await buildSlots();
     await buyAll('build', 'meydan', null, 6);
     await buyAll('build', 'dev', /Füme Makinesi/, 2);
@@ -253,7 +265,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
   await playDay('gün D (otomatik)');
   await playDay('gün E (otomatik)');
   await stage('Seviye 8 — her şey', 450000, 2000, async () => { try {   /* v2.24: Fümehane/Mutfak/Lokanta ×3 + günlük kira → son aşama bütçesi büyüdü */
-    await buyAll('build', 'up');
+    await tezgahUp();
     await buildSlots();
     await buyAll('build', 'decor', t => !/→/.test(t), 20); await buyAll('build', 'decor', /1→2/, 2);
     await buyAll('level', null, UPG, 30);
