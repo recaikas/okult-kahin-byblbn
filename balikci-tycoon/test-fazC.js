@@ -34,7 +34,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   const got = () => p.evaluate(() => (BT.S.roadFl | 0) + (BT.S.roadBb | 0));
   const buy = async re => { const n0 = await got(); for (let k = 0; k < 2 && (await got()) === n0; k++) { await p.evaluate(src => { const c = [...document.querySelectorAll('#dpCards .dcard')].find(d => new RegExp(src).test(d.textContent)); c && c.querySelector('.buy').click(); }, re); await sleep(200); } };
   await openDecor(true);
-  R.kilit = await card('Taş Saksılar'); ok(!R.kilit, 'saksı 2. aşamadan önce satılıyor'); await p.evaluate(() => { BT.S.env = 2; }); await openDecor();
+  R.kilit = await card('Reklam Panoları'); ok(!R.kilit, 'pano 2. aşamadan önce satılıyor'); await p.evaluate(() => { BT.S.env = 2; }); await openDecor();
   R.cards = { fl: await card('Taş Saksılar'), bb: await card('Reklam Panoları') };
   ok(R.cards.fl && /0\/8/.test(R.cards.fl.t), 'çiçeklik kartı yok ' + JSON.stringify(R.cards));
   ok(R.cards.bb && /0\/3/.test(R.cards.bb.t), 'pano kartı yok ' + JSON.stringify(R.cards));

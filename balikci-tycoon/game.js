@@ -2437,10 +2437,8 @@ function decorShop(d) { return !d.gift && d.buy !== false; }   /* mağazada sat�
    ===================================================================== */
 var YOL_KOSUL = 2, YOL_BX = 10.3, YOL_W = ROAD_VX - 10.3;
 var YOL = [
-  { id: 'cit', st: 1, c: 600, b: ['kotu', 0.04], n: { tr: 'Çit', en: 'Fence' }, v: [{ tr: 'Ahşap', en: 'Wood' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Halat', en: 'Rope' }] },
   { id: 'kir', st: 1, c: 400, b: ['flow', 0.006], n: { tr: 'Kır Çiçekleri', en: 'Wildflowers' }, v: [{ tr: 'Papatya', en: 'Daisy' }, { tr: 'Gelincik', en: 'Poppy' }, { tr: 'Lavanta', en: 'Lavender' }] },
-  { id: 'bank', st: 1, c: 400, b: ['pat', 0.03], n: { tr: 'Banklar', en: 'Benches' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Yeşil', en: 'Green' }, { tr: 'Mavi', en: 'Blue' }] },
-  { id: 'saksi', st: 2, adet: 8, n: { tr: 'Taş Saksılar', en: 'Stone Planters' }, v: [{ tr: 'Karışık', en: 'Mixed' }, { tr: 'Lale', en: 'Tulip' }, { tr: 'Ortanca', en: 'Hydrangea' }, { tr: 'Begonvil', en: 'Bougainvillea' }] },
+  { id: 'saksi', st: 1, adet: 8, n: { tr: 'Taş Saksılar', en: 'Stone Planters' }, v: [{ tr: 'Karışık', en: 'Mixed' }, { tr: 'Lale', en: 'Tulip' }, { tr: 'Ortanca', en: 'Hydrangea' }, { tr: 'Begonvil', en: 'Bougainvillea' }] },
   { id: 'lamba', st: 2, c: 900, b: ['aksam', 0.03], n: { tr: 'Sokak Lambaları', en: 'Street Lamps' }, v: [{ tr: 'Klasik', en: 'Classic' }, { tr: 'Üç kollu', en: 'Three-arm' }, { tr: 'Küre', en: 'Globe' }] },
   { id: 'simit', st: 2, c: 900, b: ['custval', 0.01], n: { tr: 'Seyyar Araba', en: 'Street Cart' }, v: [{ tr: 'Simit', en: 'Simit' }, { tr: 'Kestane', en: 'Chestnut' }, { tr: 'Mısır', en: 'Corn' }] },
   { id: 'tabela', st: 2, adet: 3, n: { tr: 'Reklam Panoları', en: 'Billboards' }, v: [{ tr: 'Sade', en: 'Plain' }, { tr: 'Kiremitli', en: 'Tiled' }, { tr: 'Çiçekli', en: 'Flowery' }] },
@@ -2457,10 +2455,10 @@ var YOL = [
 ];
 /* bütün eklentilerin yerleri: [x, y, çarpışma yarıçapı]; Ticaret Ofisi'nin kapattığı y 4,5–8 arasına alçak ya da asılı şeyler gelir */
 var YOL_YER = {
-  bank: [[15.75, 9.95, 0.42], [15.9, 11.6, 0.42]], simit: [[ROAD_VX, 18.1, 0.42]], cay: [[ROAD_VX, 11.4, 0.42]], kilim: [[ROAD_VX, 9.1, 0.42]],
+  simit: [[ROAD_VX, 18.1, 0.42]], cay: [[ROAD_VX, 11.4, 0.42]], kilim: [[ROAD_VX, 9.1, 0.42]],
   cesme: [[ROAD_VX, 15.6, 0.42]], heykel: [[ROAD_VX, 22.4, 0.42]], nazar: [[ROAD_VX, 0.95, 0.42]], havuz: [[ROAD_VX - 0.1, 23.5, 0.5]]
 };
-var YOL_CIT = [11.5, 12.5, 13.5, 14.5, 16.0, 17.0, 18.0, 20.6, 21.4, 22.4, 23.4], YOL_KIR = [0.4, 1.5, 3.1, 4.4, 5.4, 6.5, 8.2, 9.6, 10.8, 11.9, 13.2, 14.6, 16.2, 17.2, 18.5, 19.3, 20.4, 21.5, 23.1];
+var YOL_KIR = [0.4, 1.5, 3.1, 4.4, 5.4, 6.5, 8.2, 9.6, 10.8, 11.9, 13.2, 14.6, 16.2, 17.2, 18.5, 19.3, 20.4, 21.5, 23.1];
 var YOL_KEMER = [5.6, 14.9], YOL_FLAMA = [8, 17];
 function yolQ() { return S.yol || (S.yol = {}); }
 function yolById(id) { for (var i = 0; i < YOL.length; i++) if (YOL[i].id === id) return YOL[i]; return null; }
@@ -2483,11 +2481,14 @@ function yolCesit(id, v) { var o = yolById(id); if (!o || !yolL(id) || !o.v[v]) 
 var _yolR = {};
 function yolResim(id, v, l) { var k = id + v + (l >= 5 ? 2 : l >= 3 ? 1 : 0); if (_yolR[k] !== undefined) return _yolR[k]; var q = null; try { q = window.HKA && HKA.yolIkon && FINE ? HKA.yolIkon(id, v, l) : null; } catch (e) { q = null; } return (_yolR[k] = q ? '<img class="susI" alt="" src="' + q + '">' : '🌷'); }
 /* eski kayıt: karşılığı olan süs aynı seviyeyle eklentiye döner, kalanların parası kasaya; dönüş: iade */
-var YOL_ESKI = { 0: 'bayrak', 2: 'bank', 3: 'simit', 4: 'lamba', 5: 'kemer', 6: 'cay', 7: 'heykel', 8: 'nazar', 9: 'cesme', 10: 'kilim' };
+var YOL_KALKAN = { cit: 600, bank: 400 };                              /* v2.44: çit ve bank kalktı; alınmışsa parası iade edilir */
+var YOL_ESKI = { 0: 'bayrak', 3: 'simit', 4: 'lamba', 5: 'kemer', 6: 'cay', 7: 'heykel', 8: 'nazar', 9: 'cesme', 10: 'kilim' };
 function yolYukle(d) {
   var q = {}, i, l, n = 0, para = 0; S.yolNot = null;
   if (d.yol && typeof d.yol === 'object' && !Array.isArray(d.yol)) {
     YOL.forEach(function (o) { var a = d.yol[o.id]; if (Array.isArray(a) && (a[0] | 0) > 0) q[o.id] = [clamp(a[0] | 0, 1, yolMax(o)), clamp(a[1] | 0, 0, o.v.length - 1)]; });
+    for (i in YOL_KALKAN) if (Array.isArray(d.yol[i]) && (l = clamp(d.yol[i][0] | 0, 0, DEC_MAX))) { para += YOL_KALKAN[i]; while (--l) para += Math.round(YOL_KALKAN[i] * DEC_CK[l] / 50) * 50; }
+    if (para) { S.cash += para; S.yolNot = -para; }
   } else if (Array.isArray(d.decor)) {
     for (i = 0; i <= 11; i++) if ((l = clamp(d.decor[i] | 0, 0, DEC_MAX))) {
       n++; if (YOL_ESKI[i]) q[YOL_ESKI[i]] = [l, 0]; else { para += DECOR[i].cost; while (--l) para += Math.round(DECOR[i].cost * DEC_CK[l] / 50) * 50; }
@@ -2497,16 +2498,13 @@ function yolYukle(d) {
   }
   S.yol = q; _susT = -1;
 }
-function yolNotTick() { if (S.yolNot === null || S.yolNot === undefined || paused) return; var v = S.yolNot; S.yolNot = null; toast(T(v ? 'yolGecP' : 'yolGec', { v: money(v) })); }
+function yolNotTick() { if (S.yolNot === null || S.yolNot === undefined || paused) return; var v = S.yolNot; S.yolNot = null; toast(T(v < 0 ? 'yolKalk' : v ? 'yolGecP' : 'yolGec', { v: money(Math.abs(v)) })); }
 /* çizim: hepsi derinlik sırasına ayrı ayrı girer */
 function drawYolShow(push) {
   if (!S.yol) return; var fine = FINE && window.HKA && HKA.drawYol;
   function koy(id, x, y, i, W, dz, d) { push(x + y + (dz || 0), function () { if (fine) HKA.drawYol({ id: id, v: yolV(id), k: yolK(id), x: x, y: y, i: i || 0, W: W, p: d }); else yolKlasik(id, x, y); }); }
   if (yolL('lamba')) for (var y = 3.5; y < ROAD_LAMP_END; y += 4.5) { if (yolV('lamba') && fine) koy('lamba', ROAD_VX, y); else (function (ly) { push(ROAD_VX + ly, function () { drawLamp(ROAD_VX, ly); }); })(y); }
   for (var id in YOL_YER) if (yolL(id)) YOL_YER[id].forEach(function (q, i) { koy(id, q[0], q[1], i); });
-  if (yolL('cit')) YOL_CIT.forEach(function (y) {                        /* çit, önünde bir şey duran yerde açılır */
-    for (var a in YOL_YER) if (yolL(a)) for (var c = 0; c < YOL_YER[a].length; c++) if (YOL_YER[a][c][0] < 15 && Math.abs(YOL_YER[a][c][1] - y) < 0.92) return;
-    koy('cit', 15.1, y, 0, 0, 0.1); });
   if (yolL('kir')) YOL_KIR.forEach(function (y, i) { koy('kir', i % 3 === 2 ? 10.12 : 14.98, y, i, 0, -0.2); });
   if (!fine) return;
   if (yolL('kemer')) YOL_KEMER.forEach(function (y) { koy('kemer', YOL_BX, y, 0, YOL_W, 0, 1); koy('kemer', YOL_BX, y, 0, YOL_W, YOL_W, 2); });
@@ -2515,10 +2513,9 @@ function drawYolShow(push) {
   for (var k = 0; k < Math.min(S.roadBb | 0, ROAD_BB.length); k++) { if (yolV('tabela')) koy('tabela', ROAD_VX, ROAD_BB[k], k, 0, 0.32); if (yolL('isiklitab')) koy('isiklitab', ROAD_VX, ROAD_BB[k], k, 0, 0.33); }
 }
 function yolKlasik(id, x, y) {                                         /* klasik piksel görünüş: eski süs çizimleri */
-  var es = { bank: 'bank', simit: 'simit', cay: 'caymasa', kilim: 'kilim', cesme: 'cesme', heykel: 'heykel', nazar: 'nazar' }[id], sx = R(pX(x, y)), sy = R(pY(x, y, 0));
+  var es = { simit: 'simit', cay: 'caymasa', kilim: 'kilim', cesme: 'cesme', heykel: 'heykel', nazar: 'nazar' }[id], sx = R(pX(x, y)), sy = R(pY(x, y, 0));
   if (es) { drawDecor({ id: es, x: x, y: y, sv: 1 }); return; }
-  if (id === 'cit') { px(sx - 6, sy - 5, 12, 1, PAL.wood); px(sx - 5, sy - 8, 2, 8, PAL.wood); px(sx + 3, sy - 8, 2, 8, PAL.wood); }
-  else if (id === 'kir') { px(sx - 3, sy - 3, 1, 3, PAL.leaf); px(sx - 4, sy - 4, 3, 2, '#f4f0e4'); px(sx + 2, sy - 4, 1, 4, PAL.leaf); px(sx + 1, sy - 5, 3, 2, '#ffc94a'); }
+  if (id === 'kir') { px(sx - 3, sy - 3, 1, 3, PAL.leaf); px(sx - 4, sy - 4, 3, 2, '#f4f0e4'); px(sx + 2, sy - 4, 1, 4, PAL.leaf); px(sx + 1, sy - 5, 3, 2, '#ffc94a'); }
   else if (id === 'havuz') { shadow(x, y, 0.6); isoBox(x - 0.45, y - 0.45, 0.9, 0.9, 0, 6, '#6fb8d4', PAL.stoneDark, PAL.stoneLite); px(sx, sy - 16, 1, 9, '#d8f2fa'); }
 }
 function decorById(id) { for (var i = 0; i < DECOR.length; i++) if (DECOR[i].id === id) return DECOR[i]; return null; }
@@ -4926,7 +4923,7 @@ function updatePlayer(dt) {
     if (nearSt('c' + i, c.tray.x, c.tray.y, 1.5)) acted = iCollectTray(player, c, dt) || acted;
   }
   if (dist2(player.x, player.y, safe.x, safe.y) < 1.8) acted = iDeposit(player, dt) || acted;
-  if (DEPOT.lvl && atDoor(player, DEPOT.door, 1.1) && !lokPulling() && !dpOpen() && dpAcik()) acted = iDepotIn(player, dt) || acted;
+  if (DEPOT.lvl && atDoor(player, DEPOT.door, 1.1) && !lokPulling() && !dpOpen()) acted = iDepotIn(player, dt) || acted;
   /* v2.2: Hal paletini yalnız Hal Hamalı taşır; oyuncu kapıdan geçerken mal sırtına yüklenmez */
   /* çöp kovası: yanlışlıkla atmamak için önce kısa bir bekleme */
   var nearBin = null;
@@ -8074,6 +8071,45 @@ function drawShoal() {
     px(sx, sy, f.s + 2, f.s, 'rgba(10,45,70,.55)');
   }
 }
+/* v2.43 — "Hamsi geldi!" akını: sürü olayı artık yalnız yazı değil. Ağın önünde su köpürür, halkalar açılır,
+   gümüş hamsiler sıçrar, martılar daire çizip dalar. İnce görünümde yarım piksel adımla çizer.
+   Kare başına ~60 küçük dikdörtgen; ek önbellek, tuval ya da zamanlayıcı yok. Kapatma: window.HK_AKIN_OFF = 1. */
+var AKIN = { f: [], g: [] };
+(function () { for (var i = 0; i < 26; i++) AKIN.f.push({ a: Math.random() * TAU, r: 0.1 + Math.random() * 0.9, p: Math.random() * TAU }); for (i = 0; i < 5; i++) AKIN.g.push({ p: Math.random() * 9, d: 0.9 + Math.random() * 0.5 }); })();
+function akinGuc() { if (!event || event.id !== 'suru' || window.HK_AKIN_OFF) return 0; return clamp(Math.min((event.dur - eventT) / 2, eventT / 3), 0, 1); }
+function akP(x, y, w, h, c) { var k = curK || 1; if (ctx === ctxMain && (x > GO.x1 + 1 || y > GO.y1 + 1 || x + w < GO.x0 - 1 || y + h < GO.y0 - 1)) return; ctx.fillStyle = c; ctx.fillRect(Math.round(x * k) / k, Math.round(y * k) / k, Math.max(1, Math.round(w * k)) / k, Math.max(1, Math.round(h * k)) / k); }
+function drawAkin() {
+  var k = akinGuc(); if (!k || !spots[0]) return;
+  var n = spots[0], cx = n.x + 1.1, cy = n.y - 3.6, t = gameT, i, f, x, y, sx, sy, u, z, h, a, w, r;
+  ctx.save(); ctx.globalAlpha = k;
+  sx = pX(cx, cy); sy = pY(cx, cy, 0);
+  for (i = 0; i < 3; i++) {                                          /* halkalar açılır */
+    u = (t * 0.55 + i / 3) % 1; r = 2 + u * 11; a = 0.85 * (1 - u); var q = AKIN.f[i * 5];
+    x = sx + Math.cos(q.a) * 5; y = sy + Math.sin(q.a) * 2; ctx.globalAlpha = k * a;
+    akP(x - r, y, r * 0.5, 0.5, '#e8f6ff'); akP(x + r * 0.5, y, r * 0.5, 0.5, '#e8f6ff'); akP(x - r * 0.5, y - r * 0.28, r, 0.5, '#e8f6ff'); akP(x - r * 0.5, y + r * 0.28, r, 0.5, '#e8f6ff');
+  }
+  ctx.globalAlpha = k;
+  for (i = 0; i < AKIN.f.length; i++) {                              /* köpük: kaynayan su */
+    f = AKIN.f[i]; x = sx + Math.cos(f.a) * f.r * 12; y = sy + Math.sin(f.a) * f.r * 3.5; u = (Math.sin(t * 7 + f.p) + 1) / 2;
+    if (u < 0.25) continue; akP(x, y, 1 + u * 1.5, 0.5, u > 0.6 ? '#ffffff' : '#c8e6f2'); if (u > 0.85) akP(x + 0.5, y - 0.5, 0.5, 0.5, '#ffffff');
+  }
+  for (i = 0; i < 9; i++) {                                          /* sıçrayan gümüş hamsiler */
+    u = (t * 0.85 + i * 0.29) % 1.5; if (u > 1) continue; f = AKIN.f[i * 2 + 1];
+    x = sx + Math.cos(f.a) * f.r * 10 + (u - 0.5) * 5; y = sy + Math.sin(f.a) * f.r * 3; z = Math.sin(u * Math.PI) * (5 + (i % 3) * 2); h = u < 0.5 ? -0.5 : 0.5;
+    akP(x - 1, y - z + h, 0.5, 0.5, '#7f9cb2'); akP(x - 0.5, y - z, 1.5, 0.5, '#d9e7ef'); akP(x + 1, y - z - h, 0.5, 0.5, '#5d7f99'); akP(x, y - z - 0.5, 0.5, 0.5, '#ffffff');
+    if (u < 0.1 || u > 0.9) { akP(x - 1.5, y - 0.5, 0.5, 0.5, '#ffffff'); akP(x + 1, y - 0.5, 0.5, 0.5, '#ffffff'); akP(x - 1, y, 2.5, 0.5, '#e8f6ff'); }
+  }
+  for (i = 0; i < AKIN.g.length; i++) {                              /* martılar: daire, ara sıra dalış */
+    f = AKIN.g[i]; u = (t / f.d + f.p) % 5; a = t * 1.2 / f.d + i * 1.26;
+    x = sx + Math.cos(a) * 14; y = sy + Math.sin(a) * 5; z = 16 + Math.sin(a * 2 + i) * 3;
+    if (u < 1) z *= Math.abs(1 - u * 2);                              /* dalış ve kalkış */
+    if (u < 1 && z < 2) { akP(x - 2, y, 4, 0.5, '#ffffff'); akP(x - 1, y - 1, 0.5, 1, '#ffffff'); akP(x + 0.5, y - 1.5, 0.5, 1.5, '#ffffff'); continue; }
+    w = Math.sin(t * 10 + i * 2); akP(x - 0.5, y - z, 1.5, 1, '#ffffff'); akP(x + 1, y - z, 0.5, 0.5, '#f0a030');
+    akP(x - 2.5, y - z - (w > 0 ? 1 : 0), 2, 0.5, '#f4f4ee'); akP(x + 1, y - z - (w > 0 ? 1 : 0), 2, 0.5, '#f4f4ee'); akP(x - 3, y - z - (w > 0 ? 1.5 : -0.5), 0.5, 0.5, '#8a8f96'); akP(x + 3, y - z - (w > 0 ? 1.5 : -0.5), 0.5, 0.5, '#8a8f96');
+    akP(x - 1, y, 2, 0.5, 'rgba(10,45,70,.22)');
+  }
+  ctx.restore();
+}
 function drawLand() {
   quad([[pX(-0.7, -0.7), pY(-0.7, -0.7, 0)], [pX(LANDX, -0.7), pY(LANDX, -0.7, 0)],
         [pX(LANDX, LANDY), pY(LANDX, LANDY, 0)], [pX(-0.7, LANDY), pY(-0.7, LANDY, 0)]], '#cbb98d');
@@ -9746,7 +9782,7 @@ function render() {
   drawVillage();
   camT(camOX, camOY);
 
-  drawShoal(); drawWaves(); if (EFK()) HKA.efekt.deniz();        /* v2.34: balık sürüsü (art/efekt.js) */
+  drawShoal(); drawWaves(); if (EFK()) HKA.efekt.deniz(); drawAkin();        /* v2.34: balık sürüsü (art/efekt.js) */
   for (var b = 0; b < boats.length; b++) if (b || !boatOwned()) drawBoat(boats[b]);
   ekSayDraw(); drawMyBoat(); boatLabel();                        /* v2.27: oyuncunun teknesi ilk süs teknesinin yerinde */
   drawLand();
@@ -13047,7 +13083,7 @@ Object.assign(STR.tr, {
   grT: 'GİRİŞİMLER', grBek: 'Yeni bir fikir yolda. Kasabada herkesin bir planı var.', grBek0: 'Kasabalılar fikirlerini buraya getirir. Küçükken ortak olduğun iş tutarsa borsaya girer, çoğu ise batar.', grUsta: 'Ustalık', grIlgi: 'İlgi', grSon: '{n} gün bekler', grKasa: 'Kasası', grMas: 'Günlük masraf', grGel: 'Günlük gelir', grKar: 'kendini çeviriyor', grKal: '{n} gün yeter',
   grGir: 'ORTAK OL: {v}, pay {p}', grPaz: 'DAHA ÇOK PAY İSTE', grGec: 'GEÇ', grCok: 'En çok {n} girişime ortak olabilirsin.', grOk: '{k} çok sevindi, işe koyuldu.', grPay: 'Payın', grDeg: 'Payının değeri', grKoy: 'koyduğun {v}', grGuv: 'Güven', grAs: '{n}. aşama',
   grTur: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı da var, {n} gün içinde kapanır.', grTurY: 'Para bitiyor, {v} arıyorlar. Başka yatırımcı yok, {n} gün içinde karar ver.', grKoyB: '{v} KOY, payın {p}', grSul: 'Koymazsan payın {a} yerine {b} olur.', grBatar: 'Koymazsan kasası boşalınca batar.', grKoydu: 'Paranı koydun.', go_urun: 'Ürünü düzelt', go_reklam: 'Reklam yap', go_tasarruf: 'Tasarruf et',
-  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', ofBrT1: 'MARKASI', yolAl: '✨ {n} yola işlendi • {b}', yolGec: '🛣️ Süslerin artık yolun parçası: YAPI › Yol', yolGecP: '🛣️ Süslerin yola taşındı, karşılığı olmayanlar için {v} iade edildi', yolOnce: 'Önce {n} eklenti al', yolKart: 'YOLUM', yolKartD: 'Çeşitleri seç, yolunu kişiselleştir • {n}/{t} eklenti', yolBak: 'AÇ', yolT: 'YOLUM', yolAsama: '{n}. aşama', yolKilit: 'Bu aşama henüz açılmadı', yolYap: 'AŞAMAYI YAP', yolSimdi: 'yolun bugünkü hâli', yolBitti: 'Bu aşama yapıldı', yolAlB: 'AL', yolYuk: 'YÜKSELT', yolSon: 'EN ÜST', yolBonus: 'Müşteri akışı +{v}', susUp: '{n} Sv.{l} oldu: {b}', susBox: 'sandıkta, etkisi yok', sus_rep: 'Satış itibarı +{v}', sus_netrate: 'Ağ hızı +{v}', sus_pat: 'Müşteri sabrı +{v}', sus_custval: 'Müşteri ödemesi +{v}', sus_aksam: 'Akşam müşterisi +{v}', sus_flow: 'Müşteri akışı +{v}', sus_wspeed: 'Personel hızı +{v}', sus_vip: 'VIP müşteri +{v}', sus_kotu: 'Kötü hava kaybı −{v}', sus_procspeed: 'Kesim ve mutfak hızı +{v}', sus_premium: 'Seçkin müşteri +{v}', sus_sefer: 'Tekne avı +{v}', sus_ctrtime: 'Kontrat süresi +{v}', coYeni: 'Yeni tezgâh sesini duyurdu: borsaya {n} yeni şirket geldi.', coYn: 'YENİ', coDaha: '{n} ŞİRKET DAHA', coHedef: 'Borsada {a} şirket var. Yeni tezgâh açtıkça {b} olur.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
+  gp_oldu: '{k} razı oldu, payın arttı.', gp_olmadi: '{k} kabul etmedi, teklif aynen duruyor.', gp_gitti: '{k} alındı, fikrini toplayıp gitti.', ofBrT1: 'MARKASI', yolAl: '✨ {n} yola işlendi • {b}', yolKalk: '🛣️ Çit ve banklar yoldan kalktı, {v} iade edildi', yolGec: '🛣️ Süslerin artık yolun parçası: YAPI › Yol', yolGecP: '🛣️ Süslerin yola taşındı, karşılığı olmayanlar için {v} iade edildi', yolOnce: 'Önce {n} eklenti al', yolKart: 'YOLUM', yolKartD: 'Çeşitleri seç, yolunu kişiselleştir • {n}/{t} eklenti', yolBak: 'AÇ', yolT: 'YOLUM', yolAsama: '{n}. aşama', yolKilit: 'Bu aşama henüz açılmadı', yolYap: 'AŞAMAYI YAP', yolSimdi: 'yolun bugünkü hâli', yolBitti: 'Bu aşama yapıldı', yolAlB: 'AL', yolYuk: 'YÜKSELT', yolSon: 'EN ÜST', yolBonus: 'Müşteri akışı +{v}', susUp: '{n} Sv.{l} oldu: {b}', susBox: 'sandıkta, etkisi yok', sus_rep: 'Satış itibarı +{v}', sus_netrate: 'Ağ hızı +{v}', sus_pat: 'Müşteri sabrı +{v}', sus_custval: 'Müşteri ödemesi +{v}', sus_aksam: 'Akşam müşterisi +{v}', sus_flow: 'Müşteri akışı +{v}', sus_wspeed: 'Personel hızı +{v}', sus_vip: 'VIP müşteri +{v}', sus_kotu: 'Kötü hava kaybı −{v}', sus_procspeed: 'Kesim ve mutfak hızı +{v}', sus_premium: 'Seçkin müşteri +{v}', sus_sefer: 'Tekne avı +{v}', sus_ctrtime: 'Kontrat süresi +{v}', coYeni: 'Yeni tezgâh sesini duyurdu: borsaya {n} yeni şirket geldi.', coYn: 'YENİ', coDaha: '{n} ŞİRKET DAHA', coHedef: 'Borsada {a} şirket var. Yeni tezgâh açtıkça {b} olur.', gs_batti: 'battı, {a} gitti', gs_satildi: 'satıldı, {a} koydun {b} aldın', gs_arz: 'borsaya girdi, payın hisseye döndü',
   gxSunum: '{k} yeni bir fikirle geldi: {n}. HOLDİNG sekmesine bak.', gxTur: '{n} yeni para arıyor. Payını korumak için {v} gerekiyor.', gxTurY: '{n} parasız kalmak üzere, senden {v} istiyor.', gxSul: '{n}: yeni ortaklar geldi, payın {a} yerine {b} oldu', gxBat: '{n} battı. Koyduğun {v} geri gelmedi.', gxSat: '{a}, {n} girişimini satın aldı. {k} koymuştun, {v} aldın!', gxArz: '{n} borsaya girdi! Payın {k} hisse oldu, değeri {v}.',
   gh_siparis: 'Büyük sipariş geldi.', gh_unlu: 'Bir ünlü paylaştı, herkes soruyor.', gh_iade: 'İadeler arttı.', gh_ariza: 'Makine bozuldu, tamiri pahalı.', gh_odul: 'Belediyeden destek aldı.', gh_rakip: 'Karşı kıyıda rakip çıktı.', gh_ekip: 'Yeni eleman aldı.', gh_kavga: 'Ortaklar tartıştı.', gh_kira: 'Dükkanın kirası arttı.', gh_usta: 'İşi ucuza getirmenin yolunu buldu.',
   em_kural: 'Otomatik', krAl: 'olunca al ({p})', krSat: 'olunca sat ({p})', krTek: 'Baştan başla', krTekD: 'satınca aynı fiyattan yeniden alır', krZd: 'Zararı durdur', krZdD: '{f} olursa satar ve kural biter', krNo: 'Satış fiyatı alış fiyatından yüksek olmalı.', krOk: 'Kural çalışmaya başladı.', krKoy: 'KURALI BAŞLAT: {n} HİSSE', krN: 'Fiyatlara gelince kendi alır, kendi satar. Kasanda para olmalı.', krT: 'OTOMATİK AL SAT', krSatir: '{a} olunca {n} al, {b} olunca sat', krEl: 'elinde {n}, satışı bekliyor', krBek: 'alışı bekliyor', krTur: '{n} tur', krDur: 'Duraklat', krAc: 'Sürdür', krBilA: '{n}: kural {k} hisse aldı', krBilS: '{n}: kural sattı, {v}', krBilZ: '{n}: kural zararı durdurdu',
@@ -13057,7 +13093,7 @@ Object.assign(STR.en, {
   grT: 'START-UPS', grBek: 'A new idea is on its way. Everyone in town has a plan.', grBek0: 'Townsfolk bring their ideas here. If one you backed early takes off it joins the market, but most go under.', grUsta: 'Skill', grIlgi: 'Interest', grSon: 'waits {n} days', grKasa: 'Its cash', grMas: 'Daily costs', grGel: 'Daily income', grKar: 'pays its way', grKal: 'lasts {n} days',
   grGir: 'INVEST {v} FOR {p}', grPaz: 'ASK FOR MORE', grGec: 'PASS', grCok: 'You can back {n} start-ups at most.', grOk: '{k} is delighted and gets to work.', grPay: 'Your stake', grDeg: 'Stake value', grKoy: 'you put in {v}', grGuv: 'Trust', grAs: 'stage {n}',
   grTur: 'Cash is running out and they seek {v}. Other investors are in; it closes in {n} days.', grTurY: 'Cash is running out and they seek {v}. No other investors; decide within {n} days.', grKoyB: 'PUT IN {v}, STAKE {p}', grSul: 'If you do not, your stake goes from {a} to {b}.', grBatar: 'If you do not, it goes under when the cash is gone.', grKoydu: 'Your money is in.', go_urun: 'Fix product', go_reklam: 'Advertise', go_tasarruf: 'Save money',
-  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', ofBrT1: 'ITS BRAND', yolAl: '✨ {n} added to the road • {b}', yolGec: '🛣️ Your decorations are now part of the road: BUILD › Road', yolGecP: '🛣️ Your decorations moved to the road; {v} refunded for the rest', yolOnce: 'Buy {n} add-ons first', yolKart: 'MY ROAD', yolKartD: 'Pick the looks, make the road yours • {n}/{t} add-ons', yolBak: 'OPEN', yolT: 'MY ROAD', yolAsama: 'Stage {n}', yolKilit: 'This stage is not open yet', yolYap: 'BUILD STAGE', yolSimdi: 'how your road looks now', yolBitti: 'This stage is built', yolAlB: 'BUY', yolYuk: 'UPGRADE', yolSon: 'MAX', yolBonus: 'Customer flow +{v}', susUp: '{n} is now Lv {l}: {b}', susBox: 'in the chest, no effect', sus_rep: 'Sale reputation +{v}', sus_netrate: 'Net speed +{v}', sus_pat: 'Customer patience +{v}', sus_custval: 'Customer spend +{v}', sus_aksam: 'Evening customers +{v}', sus_flow: 'Customer flow +{v}', sus_wspeed: 'Staff speed +{v}', sus_vip: 'VIP customers +{v}', sus_kotu: 'Bad weather loss −{v}', sus_procspeed: 'Cutting and kitchen speed +{v}', sus_premium: 'Premium customers +{v}', sus_sefer: 'Boat catch +{v}', sus_ctrtime: 'Contract time +{v}', coYeni: 'Word of your new stall spread: {n} new companies joined the exchange.', coYn: 'NEW', coDaha: '{n} MORE COMPANIES', coHedef: 'The exchange has {a} companies. Open more stalls and it grows to {b}.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
+  gp_oldu: '{k} agreed, your stake grew.', gp_olmadi: '{k} said no. The offer still stands.', gp_gitti: '{k} took offence and left with the idea.', ofBrT1: 'ITS BRAND', yolAl: '✨ {n} added to the road • {b}', yolKalk: '🛣️ The fence and benches are gone from the road, {v} refunded', yolGec: '🛣️ Your decorations are now part of the road: BUILD › Road', yolGecP: '🛣️ Your decorations moved to the road; {v} refunded for the rest', yolOnce: 'Buy {n} add-ons first', yolKart: 'MY ROAD', yolKartD: 'Pick the looks, make the road yours • {n}/{t} add-ons', yolBak: 'OPEN', yolT: 'MY ROAD', yolAsama: 'Stage {n}', yolKilit: 'This stage is not open yet', yolYap: 'BUILD STAGE', yolSimdi: 'how your road looks now', yolBitti: 'This stage is built', yolAlB: 'BUY', yolYuk: 'UPGRADE', yolSon: 'MAX', yolBonus: 'Customer flow +{v}', susUp: '{n} is now Lv {l}: {b}', susBox: 'in the chest, no effect', sus_rep: 'Sale reputation +{v}', sus_netrate: 'Net speed +{v}', sus_pat: 'Customer patience +{v}', sus_custval: 'Customer spend +{v}', sus_aksam: 'Evening customers +{v}', sus_flow: 'Customer flow +{v}', sus_wspeed: 'Staff speed +{v}', sus_vip: 'VIP customers +{v}', sus_kotu: 'Bad weather loss −{v}', sus_procspeed: 'Cutting and kitchen speed +{v}', sus_premium: 'Premium customers +{v}', sus_sefer: 'Boat catch +{v}', sus_ctrtime: 'Contract time +{v}', coYeni: 'Word of your new stall spread: {n} new companies joined the exchange.', coYn: 'NEW', coDaha: '{n} MORE COMPANIES', coHedef: 'The exchange has {a} companies. Open more stalls and it grows to {b}.', gs_batti: 'went under, {a} lost', gs_satildi: 'was bought: {a} in, {b} out', gs_arz: 'joined the market, your stake became shares',
   gxSunum: '{k} came with a new idea: {n}. See the HOLDING tab.', gxTur: '{n} is raising money. Keeping your stake takes {v}.', gxTurY: '{n} is almost out of cash and asks you for {v}.', gxSul: '{n}: new partners joined, your stake went from {a} to {b}', gxBat: '{n} went under. The {v} you put in is gone.', gxSat: '{a} bought {n}. You put in {k} and got {v}!', gxArz: '{n} joined the market! Your stake became {k} shares worth {v}.',
   gh_siparis: 'A big order came in.', gh_unlu: 'A star posted about it and everyone is asking.', gh_iade: 'Returns went up.', gh_ariza: 'A machine broke and the repair is dear.', gh_odul: 'It won a town grant.', gh_rakip: 'A rival opened across the bay.', gh_ekip: 'It hired someone new.', gh_kavga: 'The partners argued.', gh_kira: 'The shop rent went up.', gh_usta: 'It found a cheaper way to work.',
   em_kural: 'Automatic', krAl: 'buy at ({p})', krSat: 'sell at ({p})', krTek: 'Start over', krTekD: 'after selling it buys again at the same price', krZd: 'Stop the loss', krZdD: 'sells at {f} and the rule ends', krNo: 'The sell price must be above the buy price.', krOk: 'The rule is running.', krKoy: 'START RULE: {n} SHARES', krN: 'Buys and sells by itself at these prices. Keep cash at hand.', krT: 'AUTOMATIC TRADES', krSatir: 'buy {n} at {a}, sell at {b}', krEl: 'holds {n}, waiting to sell', krBek: 'waiting to buy', krTur: '{n} rounds', krDur: 'Pause', krAc: 'Resume', krBilA: '{n}: the rule bought {k} shares', krBilS: '{n}: the rule sold, {v}', krBilZ: '{n}: the rule stopped the loss',
@@ -15698,7 +15734,7 @@ function meydanCards(out) {
     DEPOT_ROLES.forEach(function (r) {
       var full = depotRoleStaff(r) >= depotRoleCap(r);
       out.push({ id: 'mr' + r, ic: ROLES[r].icon, t: NM(ROLES[r].n) + ' (' + depotRoleStaff(r) + '/' + depotRoleCap(r) + ')',
-        s: NM(ROLES[r].d) + ' • ' + money(ROLES[r].wage) + perMin(), cost: hireCost(r, -1), blocked: full || !dpAcik(), why: !dpAcik() ? T('dmElle', { a: Math.min(DP_EL, dpoQ().n), b: DP_EL }) : T(r === 'sevkiyat' ? 'depotStaffFullSv' : 'depotStaffFullDp'),
+        s: NM(ROLES[r].d) + ' • ' + money(ROLES[r].wage) + perMin(), cost: hireCost(r, -1), blocked: full, why: T(r === 'sevkiyat' ? 'depotStaffFullSv' : 'depotStaffFullDp'),
         go: function () { hire(r, false, -1); save(); } });
     });
   }
@@ -21936,10 +21972,10 @@ function tzPanel() {
    İyi duran malın toptan ve lojistik fiyatı artar (dpKat: 0,9–1,1). DEPOT.raw / DEPOT.cold gerçek stoktur; raflardaki dağılım (e.s) ona uydurulur (dpEsit).
    Hamallar oyuncunun düzenini izler: mal önce aynı malın durduğu eşyaya, sonra kapıya en yakın boş yere gider.
    Her aşama eski kapasite kadar hazır eşyayla gelir (30/30/30/80/80 ham, 0/30/30/60/60 soğuk); fazlasını oyuncu alır.
-   Depo Hamalı ve Sevkiyatçı, oyuncu elle DP_EL mal taşıyınca tutulur (eski kayıtta açık gelir). Kayıt: dpo = { t, n, e: [[id, renk, x, y, {mal: adet}]] }.
+   Kapıdan geçen mal kendiliğinden raflanır; içeri girip dizmek isteğe bağlıdır. Kayıt: dpo = { t, n, e: [[id, renk, x, y, {mal: adet}]] }.
    window.HK_DPM_OFF kapatır. Çizim: art/nesne.js depoIci, dpEsya.
    ========================================================= */
-var DP_ODA = [[3, 3], [4, 3], [5, 4], [6, 4], [7, 5]], DP_VER = [[['raf', 1, 0], ['kasa', 0, 0]], [['dolap', 3, 0], ['dolap', 3, 2]], [['masa', 1, 2]], [['raf', 4, 0], ['raf', 4, 3], ['fici', 5, 1], ['aski', 2, 3], ['dolap', 5, 2]], [['araba', 0, 3]]], DP_EL = 30;
+var DP_ODA = [[3, 3], [4, 3], [5, 4], [6, 4], [7, 5]], DP_VER = [[['raf', 1, 0], ['kasa', 0, 0]], [['dolap', 3, 0], ['dolap', 3, 2]], [['masa', 1, 2]], [['raf', 4, 0], ['raf', 4, 3], ['fici', 5, 1], ['aski', 2, 3], ['dolap', 5, 2]], [['araba', 0, 3]]];
 var DP_HAVA = [{ tr: 'Ahşap ambar', en: 'Wooden store' }, { tr: 'Taş mahzen', en: 'Stone cellar' }, { tr: 'Buzhane', en: 'Ice house' }, { tr: 'Gemi ambarı', en: 'Ship hold' }];
 var DP = [
   { id: 'raf', w: 2, cap: 20, k: 'r', hz: 0.9, c: 900, n: { tr: 'Raf', en: 'Shelf rack' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Koyu', en: 'Dark' }, { tr: 'Yeşil', en: 'Green' }] },
@@ -22011,34 +22047,33 @@ function dpEsit() {                                                   /* raflard
   for (k in st) for (n = st[k] - (T2[k] || 0); n > 0; n--) { i = dpHedef(k); if (i < 0) break; q.e[i].s[k] = (q.e[i].s[k] || 0) + 1; }
 }
 /* hamalın kapıdaki iş hızı: k verilirse o malı en çabuk eşyadan alır, verilmezse dizilişin ortalaması */
-function dpKapiHiz(k) { if (dpOff()) return 1; var c = dpOnbellek(), i, a = 0, n = 0; if (k) { i = dpKaynak(k); return i < 0 ? 1 : c.h[i]; } c.q.e.forEach(function (e, j) { if (dpDef(e.i).cap) { a += c.h[j]; n++; } }); return n ? a / n : 1; }
+function dpKapiHiz(k) { if (dpOff()) return 1; var c = dpOnbellek(), i, a = 0, n = 0; if (k) { i = dpKaynak(k); return i < 0 ? 1 : Math.max(1, c.h[i]); } c.q.e.forEach(function (e, j) { if (dpDef(e.i).cap) { a += c.h[j]; n++; } }); return n ? Math.max(1, a / n) : 1; }
 /* malın fiyat çarpanı: stoktaki ortalama iyi durma */
-function dpKat(k) { if (dpOff()) return 1; var q = dpKur(), a = 0, n = 0; q.e.forEach(function (e, i) { if (e.s[k]) { a += dpIyi(i, k) * e.s[k]; n += e.s[k]; } }); return n ? 0.9 + 0.2 * a / n : 1; }
+function dpKat(k) { if (dpOff()) return 1; var q = dpKur(), a = 0, n = 0; q.e.forEach(function (e, i) { if (e.s[k]) { a += dpIyi(i, k) * e.s[k]; n += e.s[k]; } }); return n ? 1 + 0.2 * Math.max(0, a / n - 0.5) : 1; }     /* v2.44: kötü diziliş ceza getirmez, iyisi en çok +%10 */
 function dpAraba() { if (dpOff()) return 0; var n = 0; dpKur().e.forEach(function (e) { if (e.i === 'araba') n++; }); return Math.min(3, n); }
-function dpAcik() { return dpOff() || dpoQ().n >= DP_EL; }
-function dpSay(n) { var q = dpoQ(), a = dpAcik(); q.n += n; if (!a && dpAcik()) { sfx.star(); toast(T('dmAcildi')); if (barTab) renderBar(); } }
+function dpSay(n) { dpoQ().n += n; }                                    /* v2.44: elle taşıma şartı kalktı; hamal en baştan tutulur, DEPOM isteğe bağlı */
 function dpFiyat(id) { var d = dpDef(id), n = 0, v; dpoQ().e.forEach(function (e) { if (e.i === id) n++; }); v = upCost(emekCost(d.c * (1 + 0.35 * Math.max(0, n - 1)) * (1 + 0.25 * (DEPOT.lvl - 1)))); return Math.max(10, Math.round(v / 50) * 50); }
 function dpSave() { var q = S.dpo; return q ? { t: q.t, n: Math.min(q.n, 9999), lv: q.lv, b: q.b && q.b.length ? q.b : undefined, e: q.e.map(function (e) { return [e.i, e.v, e.x, e.y, e.s]; }) } : null; }
 function dpYukle(d) {
   var x = d && d.dpo; S.dpo = null; _dpS++; var q = dpoQ(); if (!DEPOT.lvl) { if (x && typeof x === 'object') q.t = clamp(x.t | 0, 0, 3); return; }
-  if (!x || typeof x !== 'object' || !Array.isArray(x.e)) { q.n = DP_EL; dpKur(); _dpAkil = 1; dpEsit(); _dpAkil = 0; return; }                                                /* eski kayıt: hazır düzen, ekip açık */
+  if (!x || typeof x !== 'object' || !Array.isArray(x.e)) { dpKur(); _dpAkil = 1; dpEsit(); _dpAkil = 0; return; }                                                /* eski kayıt: hazır düzen, ekip açık */
   q.t = clamp(x.t | 0, 0, DP_HAVA.length - 1); q.n = Math.max(0, x.n | 0); q.lv = clamp(x.lv | 0, 0, DEPOT.lvl);
   x.e.forEach(function (r) { var D = Array.isArray(r) && dpDef(r[0]), e; if (!D) return; e = { i: r[0], v: clamp(r[1] | 0, 0, 3), x: r[2] | 0, y: r[3] | 0, s: {} }; if (r[4] && typeof r[4] === 'object') for (var k in r[4]) { var n = r[4][k] | 0; if (n > 0 && /^(fileto|fume|fish)\|[a-z]+$/.test(k)) e.s[k] = Math.min(n, D.cap); } if (dpUygun(q.e.concat([e]))) q.e.push(e); });
   if (Array.isArray(x.b)) q.b = x.b.filter(function (id) { return !!dpDef(id); }).slice(0, 12);
   dpKur(); dpEsit();
 }
-Object.assign(STR.tr, { dmT: 'DEPOM', dmD: 'Deponun içine gir, malı elinle rafa koy, eşyaları istediğin gibi diz', dmGir: 'GİR', dmKul: 'DEPO', dmDiz: 'DİZ', dmAl: 'EŞYA AL', dmHav: 'HAVA', dmBos: 'Bir eşyaya dokun: yanına git, sırtındakini bırak ya da oradan al.', dmSirt: 'Sırtında', dmSirtY: 'Sırtın boş', dmBirak: 'BIRAK', dmAlB: 'AL', dmBosR: 'Boş', dmDolu: 'Yer kalmadı', dmOlmaz: 'Buraya konmaz', dmCap: 'Sırtın dolu', dmDizD: 'Eşyaya dokun, sonra koyacağın yere dokun.', dmDizS: 'Şimdi yerini seç', dmKapali: 'Buraya sığmaz ya da yolu kapatır', dmYerYok: 'Odada yer yok. Eşyaları yeniden diz ya da depoyu büyüt.', dmAldi: '{n} depoya geldi', dmHavD: 'Deponun havasını seç. Bedava.', dmYer: '{n} yer', dmYok: 'Mal konmaz', dmAcildi: '📦 Depo işini öğrendin. Artık hamal tutabilirsin.', dmElle: 'Önce depoyu kendin kullan: {a}/{b} mal taşı', dmTop: 'TOPTAN', dmRenk: 'Renk', dmTas: 'Bu eşya mal taşımaya yardım eder', dmBek: 'Kapıda bekliyor: {n}. Yer açınca içeri alınır.' });
-Object.assign(STR.en, { dmT: 'MY DEPOT', dmD: 'Step inside, shelve goods by hand and arrange everything your way', dmGir: 'ENTER', dmKul: 'DEPOT', dmDiz: 'ARRANGE', dmAl: 'BUY', dmHav: 'STYLE', dmBos: 'Tap a piece: walk over, put down what you carry or take from it.', dmSirt: 'On your back', dmSirtY: 'Nothing on your back', dmBirak: 'PUT DOWN', dmAlB: 'TAKE', dmBosR: 'Empty', dmDolu: 'No space left', dmOlmaz: 'That does not go here', dmCap: 'Your back is full', dmDizD: 'Tap a piece, then tap where it should go.', dmDizS: 'Now pick its spot', dmKapali: 'It does not fit or it blocks the way', dmYerYok: 'No room left. Rearrange the pieces or expand the depot.', dmAldi: '{n} arrived at the depot', dmHavD: 'Pick the style of your depot. Free.', dmYer: 'Holds {n}', dmYok: 'Holds no goods', dmAcildi: '📦 You know the depot now. You can hire porters.', dmElle: 'Use the depot yourself first: carry {a}/{b} goods', dmTop: 'WHOLESALE', dmRenk: 'Color', dmTas: 'This piece helps with carrying', dmBek: 'Waiting at the door: {n}. It comes in once there is room.' });
-HELP.depom = { ic: '📦', tr: ['DEPOM', 'Deponun içi senin. Eşyalara dokunup malı elinle koyar, elinle alırsın.', 'DİZ sekmesinde her şeyin yerini değiştirebilirsin. Nereye ne koyduğun fark eder, dene ve gör.'], en: ['MY DEPOT', 'The inside is yours. Tap the pieces to shelve and take goods by hand.', 'In ARRANGE you can move everything. Where you put things matters, so try and see.'] };
+Object.assign(STR.tr, { dmT: 'DEPOM', dmD: 'İstersen içeri gir, eşyaları dilediğin gibi diz', dmGir: 'GİR', dmKul: 'DEPO', dmDiz: 'DİZ', dmAl: 'EŞYA AL', dmHav: 'HAVA', dmBos: 'Bir eşyaya dokun: yanına git, sırtındakini bırak ya da oradan al.', dmSirt: 'Sırtında', dmSirtY: 'Sırtın boş', dmBirak: 'BIRAK', dmAlB: 'AL', dmBosR: 'Boş', dmDolu: 'Yer kalmadı', dmOlmaz: 'Buraya konmaz', dmCap: 'Sırtın dolu', dmDizD: 'Eşyaya dokun, sonra koyacağın yere dokun.', dmDizS: 'Şimdi yerini seç', dmKapali: 'Buraya sığmaz ya da yolu kapatır', dmYerYok: 'Odada yer yok. Eşyaları yeniden diz ya da depoyu büyüt.', dmAldi: '{n} depoya geldi', dmHavD: 'Deponun havasını seç. Bedava.', dmYer: '{n} yer', dmYok: 'Mal konmaz', dmTop: 'TOPTAN', dmRenk: 'Renk', dmTas: 'Bu eşya mal taşımaya yardım eder', dmBek: 'Kapıda bekliyor: {n}. Yer açınca içeri alınır.' });
+Object.assign(STR.en, { dmT: 'MY DEPOT', dmD: 'Step inside if you like and arrange it your way', dmGir: 'ENTER', dmKul: 'DEPOT', dmDiz: 'ARRANGE', dmAl: 'BUY', dmHav: 'STYLE', dmBos: 'Tap a piece: walk over, put down what you carry or take from it.', dmSirt: 'On your back', dmSirtY: 'Nothing on your back', dmBirak: 'PUT DOWN', dmAlB: 'TAKE', dmBosR: 'Empty', dmDolu: 'No space left', dmOlmaz: 'That does not go here', dmCap: 'Your back is full', dmDizD: 'Tap a piece, then tap where it should go.', dmDizS: 'Now pick its spot', dmKapali: 'It does not fit or it blocks the way', dmYerYok: 'No room left. Rearrange the pieces or expand the depot.', dmAldi: '{n} arrived at the depot', dmHavD: 'Pick the style of your depot. Free.', dmYer: 'Holds {n}', dmYok: 'Holds no goods', dmTop: 'WHOLESALE', dmRenk: 'Color', dmTas: 'This piece helps with carrying', dmBek: 'Waiting at the door: {n}. It comes in once there is room.' });
+HELP.depom = { ic: '📦', tr: ['DEPOM', 'Depo kendi kendine çalışır, içeri girmek şart değil. İstersen eşyalara dokunup malı elinle koyar, elinle alırsın.', 'DİZ sekmesinde her şeyin yerini değiştirebilirsin. İyi dizilen depo biraz daha kazandırır.'], en: ['MY DEPOT', 'The depot runs by itself, so coming in is optional. If you like, tap the pieces to shelve and take goods by hand.', 'In ARRANGE you can move everything. A well arranged depot earns a little more.'] };
 /* ---------- DEPOM ekranı ---------- */
 var DPUI = { s: 'kul', i: -1, x: 0, y: 0, yol: null, is: null, a: 0, bob: 0, yuz: 1, son: 0, ciz: 0, sek: 0, p: null };
 function dpEl() { return document.getElementById('dpmScr'); }
 function dpOpen() { var e = dpEl(); return !!e && !e.classList.contains('hidden'); }
 function dpAc() {
   if (dpOff()) return; dpEsit(); var o = dpOda(), u = DPUI; u.s = 'kul'; u.i = -1; u.x = 0; u.y = o[1] - 1; u.yol = null; u.is = null; u.p = [player.x, player.y]; u.son = 0;
-  closeBar(); dpEl().classList.remove('hidden'); dpPanel(); syncPause(); sfx.tap(); helpOnce('depom'); u.raf = requestAnimationFrame(dpDongu);
+  closeBar(); dpEl().classList.remove('hidden'); dpPanel(); syncPause(); sfx.tap(); helpOnce('depom'); if (u.raf) cancelAnimationFrame(u.raf); u.raf = requestAnimationFrame(dpDongu);   /* v2.43: ikinci açılış eski döngüyü durdurur (çift döngü yoktu) */
 }
-function dpKapat() { dpEl().classList.add('hidden'); DPUI.is = null; DPUI.yol = null; syncPause(); syncHUD(); save(); sfx.tap(); }
+function dpKapat() { if (DPUI.raf) { cancelAnimationFrame(DPUI.raf); DPUI.raf = 0; } dpEl().classList.add('hidden'); DPUI.is = null; DPUI.yol = null; syncPause(); syncHUD(); save(); sfx.tap(); }
 function dpSirtN(k) { return carryKeyCount(player, k); }
 function dpFit(it) { return carryW(player) + itemW(it) <= capOf(player) + 4 * dpAraba(); }
 function dpGit(i) {                                                    /* eşyanın önüne yürü */
@@ -26078,11 +26113,11 @@ window.BT = {
     y0: pY(0, 0, 0) - 46, y1: pY(10, maxOpenY(), 0) + 42 }; },
   snapshot: function () { return JSON.stringify(M); },
   restore: function (j) { M = migrateMarket(JSON.parse(j)); }, openOffice: openOffice, closeDay: function () { closeDay(); },
-  dpm: { L: DP, q: dpoQ, kur: dpKur, ac: dpAc, kapat: dpKapat, git: dpGit, is: dpIs, dokun: dpDokun, uygun: dpUygun, dene: dpDene, yer: dpYerBul, iyi: dpIyi, kat: dpKat, hiz: dpKapiHiz, esit: dpEsit, oda: dpOda, onb: dpOnbellek, acik: dpAcik, say: dpSay, fiyat: dpFiyat, ui: DPUI, panel: dpPanel, ciz: dpCiz, taze: function () { _dpS++; } },
+  dpm: { L: DP, q: dpoQ, kur: dpKur, ac: dpAc, kapat: dpKapat, git: dpGit, is: dpIs, dokun: dpDokun, uygun: dpUygun, dene: dpDene, yer: dpYerBul, iyi: dpIyi, kat: dpKat, hiz: dpKapiHiz, esit: dpEsit, oda: dpOda, onb: dpOnbellek, say: dpSay, fiyat: dpFiyat, ui: DPUI, panel: dpPanel, ciz: dpCiz, taze: function () { _dpS++; } },
   tz: { L: TZ, YER: TZ_YER, q: tzQ, l: tzL, v: tzV, st: tzSt, eff: tzEff, akis: tzAkis, al: tzArt, tak: tzTak, hava: tzHava, karistir: tzKaristir, HAVA: TZ_HAVA, cesit: tzCesit, fiyat: tzFiyat, eksik: tzEksik, ciz: tzCiz, ac: tzAc, kapat: tzKapat, txt: tzTxt, ui: TZUI, taze: function () { _tzS++; } },
   hat: { ac: hatAc, kapat: hatKapat, ciz: hatCiz, ui: HATUI, v: HATV, stok: hatStok, acik: hatAcik, olay: hatOlay, tick: hatTick, isle: hatIsle, art: function () { return hatArt; } },
   buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, completeContract: completeContract, completeContract: completeContract, ctrPal: { truck: CTRK, out: CTR_OUT, slot: ctrPalSlot, pts: borsaPts, up: borsaUp }, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
-  eventT: function () { return eventT; }, eventId: function () { return event ? event.id : ''; }, syncHUD: syncHUD,
+  eventT: function () { return eventT; }, eventId: function () { return event ? event.id : ''; }, akin: function () { return akinGuc(); }, syncHUD: syncHUD,
   setEvent: function (id) { event = EVENTS.filter(function (e) { return e.id === id; })[0]; eventT = event.dur; },
   /* v0.4 hizmet binaları */
   SERV: SERV, PLOTS: PLOTS,

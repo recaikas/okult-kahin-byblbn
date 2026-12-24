@@ -1089,7 +1089,7 @@ function tzBalik(b, x, y, c, dik) {                                             
 }
 var TZ_TERAZI = [['#c9952f', '#ffe08a', '#8a6420'], ['#b8683a', '#f0a878', '#7a3f1e'], ['#aab4ba', '#f2f7f9', '#6c767c'], ['#4a4a54', '#8a8a98', '#26262e']], TZ_VIT = ['#7a4a28', '#f1ebdc', '#d9a441', '#2c4a7a'], TZ_KASA = ['#b8392e', '#2f7d5a', '#3a3a44', '#2f5f96'];
 function tzUst(b, e) {
-  var id = e[0], v = e[1], alt = e[2] >= 3, X = R(fx(-0.2, 0.72)), Y = R(fy(-0.2, 0.72, 12)), C, i;
+  var id = e[0], v = e[1], alt = e[2] >= 3, X = R(fx(0.12, 0.8)), Y = R(fy(0.12, 0.8, 12)), C, i;
   if (id === 'limon') {
     var M = [['#ffd83a', '#fff3a0', '#d9a41e'], ['#4a9a44', '#8fd070', '#2f6a30'], ['#a8386a', '#e07aa4', '#702048'], ['#e0482e', '#ff9a78', '#a02c1a']][v] || [];
     b.rect(X - 9, Y - 5, 18, 5, '#a8733c'); b.rect(X - 8, Y, 16, 1, '#7a4e26'); for (i = 0; i < 9; i++) { b.rect(X - 9 + i * 2, Y - 5 + (i % 2) * 2, 1, 2, '#d6a263'); b.set(X - 8 + i * 2, Y - 2, '#80522a'); } b.rect(X - 10, Y - 6, 20, 1, alt ? '#ffd24a' : '#d6a263');
@@ -1346,6 +1346,7 @@ function counterSpr(hasFish, closed, m, fish, q) {
       b.outline(0.55);
       return;
     }
+    tzDirek(b, X0 + 0.05, Y1 - 0.05, ZT, 34, poleC);                                       /* sol direk tentenin altında kalır (v2.44: önünden geçiyordu) */
     /* tente: arka yüksek, müşteri tarafı alçak; enine çizgiler */
     var ax0 = X0 - 0.14, ax1 = X1 + 0.3, ay0 = Y0 - 0.16, ay1 = Y1 + 0.16;
     if (TN) tzTente(b, TN, { ax0: ax0, ax1: ax1, ay0: ay0, ay1: ay1 }); else tzTenteT(b, st, D[1], { ax0: ax0, ax1: ax1, ay0: ay0, ay1: ay1 });
@@ -1353,9 +1354,8 @@ function counterSpr(hasFish, closed, m, fish, q) {
     tzDirek(b, X1 + 0.22, Y0 - 0.1, 0, 31, poleC); tzDirek(b, X1 + 0.22, Y1 + 0.1, 0, 31, poleC);   /* ön direkler */
     if (st >= 3) for (var dz = st === 3 ? 2 : 3; dz < 28; dz += st === 3 ? 24 : st === 4 ? 11 : 6) { b.rect(R(fx(X1 + 0.22, Y0 - 0.1)) - 2, R(fy(X1 + 0.22, Y0 - 0.1, dz)), 5, 2, B.mt); b.rect(R(fx(X1 + 0.22, Y0 - 0.1)) - 2, R(fy(X1 + 0.22, Y0 - 0.1, dz)), 5, 1, lite(B.mt, 0.35)); b.rect(R(fx(X1 + 0.22, Y1 + 0.1)) - 2, R(fy(X1 + 0.22, Y1 + 0.1, dz)), 5, 2, B.mt); b.rect(R(fx(X1 + 0.22, Y1 + 0.1)) - 2, R(fy(X1 + 0.22, Y1 + 0.1, dz)), 5, 1, lite(B.mt, 0.35)); }
     if (AS) tzAski(b, AS, { X1: X1, Y0: Y0, Y1: Y1 });
-    tzDirek(b, X0 + 0.05, Y1 - 0.05, ZT, 34, poleC);
     if (hasFish) {                                                                       /* tebeşir fiyat tahtası */
-      var bx = R(fx(X1 + 0.22, Y1 + 0.1)) - 8, by = R(fy(X1 + 0.22, Y1 + 0.1, 22));
+      var bx = R(fx(X1 + 0.22, Y1 + 0.1)) - 8, by = R(fy(X1 + 0.22, Y1 + 0.1, 12.5));
       b.rect(bx - 1, by - 1, 18, 14, '#6f4526'); b.rect(bx, by, 16, 12, '#2e2a26'); b.rect(bx + 1, by + 1, 14, 10, '#3a3631');
       b.rect(bx + 3, by + 3, 9, 1, '#e8ddc8'); b.rect(bx + 3, by + 6, 5, 1, '#e8ddc8'); b.rect(bx + 10, by + 6, 3, 1, '#ffc94a');
     }
@@ -1375,6 +1375,12 @@ function scaleSpr(f, e) {
     b.outline(0.55);
   });
 }
+/* v2.44: mal tentenin önüne taşan tek yığın yerine buzun üstüne yan yana dizilir; tepesi tente kenarının altında kalır */
+var TZ_MAL = [-0.22, 0.24, 0.7];
+function tzMal(c, items, ek) {
+  var n = items.length, m = ek ? 2 : 3, g = Math.min(n, n >= 20 ? m * 3 : m * 2), k, z, i; if (!n) return;
+  for (k = 0; k < m; k++) for (z = 0; (i = z * m + k) < g; z++) drawIt(items[n - g + i], pX(c.x + 0.12, c.y + TZ_MAL[k]), pY(c.x + 0.12, c.y + TZ_MAL[k], 12.4 + z * 2.4));     /* sayı üstteki etikette */
+}
 HKA.drawCounter = function (c) {
   if (!c.open) { gf('drawCounterClosed')(c); return; }
   if (c.key === 'hal') { gf('drawHalCounter')(c); return; }
@@ -1384,14 +1390,15 @@ HKA.drawCounter = function (c) {
   var tz = gf('tzCiz')(c), tp = tz ? tz.p : [];
   L.blit(counterSpr(c.fish ? 1 : 0, 0, gf('stallFame')(c), c.fish || '', tz), sx, R(pY(c.x, c.y, 0)));
   var sw2 = Math.sin(T() * G().ANIM.waveFps) * 0.8;
-  L.blit(scaleSpr(sw2 > 0.35 ? 2 : sw2 < -0.35 ? 0 : 1, tp[2] && tp[2][0] === 'terazi' ? tp[2] : null), sx, sy);
+  L.blit(scaleSpr(sw2 > 0.35 ? 2 : sw2 < -0.35 ? 0 : 1, tp[2] && tp[2][0] === 'terazi' ? tp[2] : null), R(pX(c.x + 0.22, c.y)), R(pY(c.x + 0.22, c.y, 12)));
   if (/^b\d$/.test(c.key)) gf('drawStallSign')(c);
   if (LITK > 0.03) lit(c.x + 0.2, c.y, 16, gf('stallFame')(c) >= 3 ? 22 : 18, gf('stallFame')(c) >= 3 ? 0.95 : 0.75);
   if (LITK > 0.03) { if (tp[3] && tp[3][0] === 'fener') { lit(c.x + 0.84, c.y - 0.6, 20, 18, 0.8); lit(c.x + 0.84, c.y + 0.6, 20, 18, 0.8); } if (tp[4] && tp[4][0] === 'isikli') lit(c.x, c.y, 55, 26, 0.9); }
-  gf('drawStack')(c.x, c.y, gf('shelfItems')(c), 12, 3.2);
+  tzMal(c, gf('shelfItems')(c), !!(tp[2] && tp[2][0] !== 'terazi'));
   var NM = gf('NM'), FISH = G().FISH, Tt = gf('T');
-  gf('labelAt')(c.x, c.y - 1.5, 46, (c.fish ? NM(FISH[c.fish].n) : Tt('stStall')) + ' ' + gf('shelfN')(c) + '/' + gf('counterMax')(c), '#ffd9a8', '' + gf('shelfN')(c));
-  if (c.fish && gf('zoneAuto')(gf('zoneOfFish')(c.fish))) gf('labelAt')(c.x, c.y - 1.5, 58, Tt('autoBadge'), '#ffc94a', 'auto');
+  var lz = tz && tz.st === 5 ? 66 : 47;                                                      /* 5. aşamada kulenin üstüne */
+  gf('labelAt')(c.x - 0.1, c.y - 0.1, lz, (c.fish ? NM(FISH[c.fish].n) : Tt('stStall')) + ' ' + gf('shelfN')(c) + '/' + gf('counterMax')(c), '#ffd9a8', '' + gf('shelfN')(c));
+  if (c.fish && gf('zoneAuto')(gf('zoneOfFish')(c.fish))) gf('labelAt')(c.x - 0.1, c.y - 0.1, lz + 12, Tt('autoBadge'), '#ffc94a', 'auto');
   if (gf('hasCrate')(c)) gf('drawFumeCrate')(gf('crateObj')(c));      /* v2.18-deneme: füme kasası */
   gf('drawTray')(c);
 };

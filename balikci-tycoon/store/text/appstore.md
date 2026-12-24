@@ -68,7 +68,7 @@ Konuşan hamsi yol gösterir, tekneyle denize sen çıkarsın, borsa tezgâhınl
 balık,balıkçı,tycoon,işletme,simülasyon,idle,piksel,liman,pazar,karadeniz,hamsi,restoran,tezgah
 ```
 
-### Açıklama / Description  (2647 / 4000)
+### Açıklama / Description  (2904 / 4000)
 
 ```
 Hamsi Koyu, Karadeniz kıyısında küçücük bir iskeleyle başlayan sıcak, piksel sanatlı bir balıkçı tycoon oyunu. Ağını at, balığını kes, tezgâhını aç ve koyunu adım adım büyük bir limana çevir.
@@ -86,11 +86,13 @@ KOYDA SENİ NELER BEKLİYOR
 • 350'den fazla müşteri tipi ve 90 tuhaf özel müşteri. Dünyanın dört bir yanından gelen yolcular tezgâha varınca kendi dilinde selam verir.
 • Sefer Teknesi: Deniz Haritası'nda 6 av yeri, kaptan ve tayfa. İstersen dümene kendin geç: tekneyi sür, ağı at, ağı çek.
 • Ekip: her çalışanın huyu, enerjisi, keyfi ve tecrübesi var. Çay molası ver, zam yap, doğru kişiyi doğru işe koy.
-• Depo ve depo ekibi: hamal, sevkiyatçı ve hal hamalı el arabalarıyla malı taşır. Lojistik ağıyla 6 kasabaya kamyonet gönder.
+• Depom: hamal, sevkiyatçı ve hal hamalı malı el arabalarıyla taşır. İstersen içeri girip eşyaları dilediğin gibi dizersin. Lojistik ağıyla 6 kasabaya kamyonet gönder.
 • Ticaret Ofisi: 30 şirketle açılan borsa, sen tezgâh açtıkça 100 şirkete büyür. Emir defteri, halka arz, endeks fonu, girişim yatırımı ve şirket antlaşmaları.
 • Ticaret Hattı: balığı işlet, soğut, taşıt, her gün aynı alıcıya sat. 5 aşamada büyür, 17 ekten kendi hattını kurarsın.
-• Kendi yolun: çakıldan sahil bulvarına 5 aşamada büyür. Çiçek, lamba, kemer, çeşme derken 17 eklentinin çeşidini sen seçersin; her birinin ayrı faydası var.
+• Tezgâhım: tezgâhını sen tasarla. Gövdeyi, tenteyi ve çatıyı 4 tarzdan karıştır, 25 eklentiyi dört renkten seç.
+• Kendi yolun: çakıldan sahil bulvarına 5 aşamada büyür. Çiçek, lamba, kemer, çeşme derken 15 eklentinin çeşidini sen seçersin; her birinin ayrı faydası var.
 • İlan Bürosu: reklam ver, panoların yola renk katsın.
+• Hamsi akını: sürü gelince su köpürür, hamsiler sıçrar, martılar dalar ve ağlar iki kat hızlı dolar.
 • Mevsimler, Günün İşleri, pazar günleri, fırtınalar, gün batımı, akşam ışıkları ve pazar akşamı havai fişek.
 • Müşteri Defteri, Yolcu Defteri ve Nadir Balık Defteri: koya gelen herkesi ve her şeyi topla.
 • Dipteki Söz: oyunun içinde yaşanan 12 günlük bir Anadolu efsanesi.
@@ -107,10 +109,10 @@ ADİL OYUN
 Hamsi Koyu bağımsız bir geliştirici tarafından sevgiyle yapıldı. Görüşlerini oyunun içindeki görüş formundan gönderebilirsin; her biri okunuyor.
 ```
 
-### Bu sürümdeki yenilikler / What's New  (317 / 4000)
+### Bu sürümdeki yenilikler / What's New  (386 / 4000)
 
 ```
-Koya çok şey geldi: Sahil Lokantası, Sefer Teknesi ve Deniz Haritası, huylu ekip, depo ekibi ve lojistik ağı, 100 şirketlik borsa, 5 aşamalı yol ve eklentileri, mevsimler, gün batımı ve akşam ışıkları, konuşan hamsi rehber, Ahşap görünüş ve 15 müzik parçası. Görüşlerini oyun içindeki görüş formundan gönderebilirsin.
+Koya çok şey geldi: kendi tasarladığın tezgâh, içine girip dizdiğin depo, Ticaret Hattı, hamsi akını, ara sahnelerde kendi karakterin, Sahil Lokantası, Sefer Teknesi, huylu ekip, 100 şirketlik borsa, 5 aşamalı yol ve eklentileri, mevsimler, gün batımı ve akşam ışıkları, konuşan hamsi rehber, Ahşap görünüş ve 15 müzik parçası. Görüşlerini oyun içindeki görüş formundan gönderebilirsin.
 ```
 
 ## English (en-US / en-GB)
@@ -139,7 +141,7 @@ A talking anchovy shows you around, you take the boat out yourself, and the stoc
 fishing,fish,tycoon,idle,simulator,business,pixel,harbor,market,cozy,manager,shop,restaurant
 ```
 
-### Açıklama / Description  (2854 / 4000)
+### Açıklama / Description  (3117 / 4000)
 
 ```
 Hamsi Koyu is a cozy pixel-art fishing tycoon that begins with a tiny pier on the Black Sea coast. Cast your net, fillet your catch, open your stall and grow your cove, step by step, into a grand harbor.
@@ -157,11 +159,13 @@ WHAT AWAITS YOU IN THE COVE
 • More than 350 customer types and 90 quirky special customers. Travellers from around the world greet you in their own language when they reach your stall.
 • The fishing boat: 6 fishing grounds on the Sea Map, a captain and a crew. Take the helm yourself if you like: steer, cast the net, haul it in.
 • Your crew: every worker has a temperament, energy, mood and experience. Give tea breaks, raise wages, put the right person on the right job.
-• Depot and depot crew: porters, dispatchers and hall porters move goods with their handcarts. Send trucks to 6 towns on the supply network.
+• My Depot: porters, dispatchers and hall porters move goods with their handcarts. Step inside if you like and arrange it your way. Send trucks to 6 towns on the supply network.
 • Trade Office: a stock market that opens with 30 companies and grows to 100 as you open stalls. Order book, IPOs, an index fund, startup investments and company deals.
 • Trade Line: have fish processed, cooled and shipped to the same buyer every day. It grows in 5 stages, and you build your own from 17 add-ons.
-• Your own road: it grows in 5 stages, from gravel to a seaside boulevard. Flowers, lamps, arches, fountains: you pick the look of 17 add-ons, and each has its own benefit.
+• My Stall: design your own stall. Mix body, awning and roof from 4 styles, and pick 25 add-ons in four colors.
+• Your own road: it grows in 5 stages, from gravel to a seaside boulevard. Flowers, lamps, arches, fountains: you pick the look of 15 add-ons, and each has its own benefit.
 • Ad Bureau: run ads and let your billboards brighten the road.
+• Anchovy run: when a shoal arrives the water foams, anchovies leap, gulls dive and your nets fill twice as fast.
 • Seasons, Today's Jobs, market days, storms, sunsets, evening lights and Sunday fireworks.
 • Customer Book, Traveler Log and Rare Fish Log: collect everyone and everything that comes to the cove.
 • The Promise Below: a 12-day Anatolian legend told inside the game.
@@ -178,9 +182,9 @@ PLAYS FAIR
 Hamsi Koyu is made with love by an independent developer. Send your thoughts with the in-game feedback form; every message is read.
 ```
 
-### Bu sürümdeki yenilikler / What's New  (352 / 4000)
+### Bu sürümdeki yenilikler / What's New  (439 / 4000)
 
 ```
-A lot has come to the cove: the Seaside Restaurant, the fishing boat and Sea Map, a crew with temperaments, the depot crew and supply network, a 100-company stock market, a 5-stage road with add-ons, seasons, sunsets and evening lights, a talking anchovy guide, the Wooden look and 15 music tracks. Send us your thoughts with the in-game feedback form.
+A lot has come to the cove: a stall you design yourself, a depot you walk into and arrange, the Trade Line, the anchovy run, your own character in the cutscenes, the Seaside Restaurant, the fishing boat, a crew with temperaments, a 100-company stock market, a 5-stage road with add-ons, seasons, sunsets and evening lights, a talking anchovy guide, the Wooden look and 15 music tracks. Send us your thoughts with the in-game feedback form.
 ```
 
