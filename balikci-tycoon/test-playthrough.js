@@ -273,6 +273,7 @@ const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.st
     await buyAll('build', 'meydan', /Kulübe|Depo$|Depo  |Hali/, 8);          /* sayaca girenler önce; hamal ve reklam sonra */
     await buildSlots();
     await tezgahUp();                                                        /* v2.40: tezgâh aşamaları sayaca girmez; en sona */
+    await buildSlots();                                                      /* Fümehane Sv.3'ün yapı noktası (s7) ancak üstteki adımda açılıyor */
     await buyAll('build', 'meydan', null, 8);
     await investProject();
   } catch (e) { if (e.message !== 'INTRO') throw e; log('  (sayaç doldu, gazete açıldı)'); } });
