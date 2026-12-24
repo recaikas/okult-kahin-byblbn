@@ -99,6 +99,8 @@ const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e;
   const lvl = await p.evaluate(() => { document.getElementById('dpClose').click(); document.querySelector('.dtab[data-t="level"]').click(); return [...document.querySelectorAll('#dpCards .dcard b')].map(b => b.textContent).filter(t => /\d\/5$/.test(t.trim())).length; });
   ok(lvl === 0, 'YÜKSELT sekmesinde istasyon kartı kaldı ' + lvl);
   await open(1); c = await cards();
+  const kl = c.find(x => /^Tezgâh/.test(x.t.trim())); ok(kl && /TENTE/.test(kl.s) && c.some(x => /^TEZGÂHIM/.test(x.t.trim())), 'v2.40 aşama kuralı kartı ' + JSON.stringify(kl));   /* önce tenteye eklenti */
+  await p.evaluate(() => BT.tz.al(1, 'golge')); await open(1); c = await cards();
   const ctr1 = c.find(x => /^Tezgâh/.test(x.t.trim()));
   ok(ctr1 && /1\/5/.test(ctr1.t) && /Raf \+1 · kâr \+%3/.test(ctr1.s) && /Sv\.2/.test(ctr1.s), 'tezgâh kartı ' + JSON.stringify(ctr1));
   ok(sc.some(x => /^Fümehane\s+1\/5/.test(x.t.trim())) && sc.some(x => /Füme Makinesi/.test(x.t)) && sc.some(x => /Aşçı Ocağı/.test(x.t)), 'Fümehane/Makine/Ocak kartları');

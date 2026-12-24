@@ -162,7 +162,7 @@ var STR = {
     zoneFull: 'Bu bölgenin kadrosu dolu', zoneOf: '{n} bölgesi',
     stallSwitch: 'AÇIK TEZGÂHLAR', stallSwitchD: '{a}/{b} tezgâh açık — aç/kapat',
     stallManage: 'AÇ / KAPAT', stallTitle: 'TEZGÂHLAR',
-    fame: 'Tezgâhın ünü', fame0: 'Yeni tezgâh', fame1: 'Tanınan', fame2: 'Sevilen', fame3: 'Ünlü', fame4: 'Efsane', fameG1: 'flamalar', fameG2: 'kendi renginde tente', fameG3: 'pirinç levha ve fenerler', fameG4: 'altın direkler', fameN: '{n} satış sonra: {d}', fameMax: 'Koyda bu tezgâhı bilmeyen yok.', fameUp: '★ {n} tezgâhı artık {d}!', stLast: 'Son gelenler', idxShort: 'BORSA', stSay: 'Bugün ne dediler', stFb0: '{n} memnun', stFb1: '{n} pahalı buldu', stFb2: '{n} çok bekledi',
+    fame: 'Tezgâhın ünü', fame0: 'Yeni tezgâh', fame1: 'Tanınan', fame2: 'Sevilen', fame3: 'Ünlü', fame4: 'Efsane', fameG1: 'flamalar', fameG2: 'tente püskülleri', fameG3: 'pirinç levha ve fenerler', fameG4: 'altın direkler', fameN: '{n} satış sonra: {d}', fameMax: 'Koyda bu tezgâhı bilmeyen yok.', fameUp: '★ {n} tezgâhı artık {d}!', stLast: 'Son gelenler', idxShort: 'BORSA', stSay: 'Bugün ne dediler', stFb0: '{n} memnun', stFb1: '{n} pahalı buldu', stFb2: '{n} çok bekledi',
     stToday: 'Bugün', stNetPM: 'Net', stAllToday: 'Tüm tezgâhlar bugün', stTag: 'Fiyat etiketi', stTag0: 'HESAPLI', stTag1: 'NORMAL', stTag2: 'PAHALI', stTagD0: 'Fiyat −{p}, müşteri +{c}, sabır +{s}', stTagD1: 'Olağan fiyat, olağan kalabalık', stTagD2: 'Fiyat +{p}, müşteri −{c}, sabır −{s}',
     stTipUp: 'Mal az, kuyruk uzun: PAHALI etiketi aynı balıktan daha çok kazandırır.', stTipDn: 'Mal bol, kuyruk kısa: HESAPLI etiketi rafı eritir.', stTipOk: 'Etiket tezgâhın hâline uygun.', stTapHint: 'Ayrıntı için tezgâha dokun. Oklar: bugün düne göre, hız bir önceki yarım dakikaya göre.', stQueue: 'kuyruk {n}', stRate: 'Gelir hızı', stExp: 'Gider', stExpD: 'bölge maaşından pay', stSales: 'Satış', stFume: '{n} füme', stLost: 'Kaçan müşteri', stAvg: 'Ortalama sepet', stItems: '{n} ürün', stTop: 'En çok gelen', stSpecials: 'Özel müşteriler', stTotal: 'Toplam gelir', stTotN: '{n} satış', stNow: 'Şu an', stVsY: 'dün {v}',
     newStallLbl: 'YENİ', newStallHint: 'Yeni tezgâh hazır — sağ üstteki 🐟 düğmesinden aç',
@@ -375,7 +375,7 @@ var STR = {
     zoneFull: "This zone's crew is full", zoneOf: '{n} zone',
     stallSwitch: 'OPEN STALLS', stallSwitchD: '{a}/{b} stalls open — switch on/off',
     stallManage: 'ON / OFF', stallTitle: 'STALLS',
-    fame: 'Stall fame', fame0: 'New stall', fame1: 'Known', fame2: 'Loved', fame3: 'Famous', fame4: 'Legendary', fameG1: 'pennants', fameG2: 'an awning in its own color', fameG3: 'a brass plate and lanterns', fameG4: 'golden poles', fameN: '{n} sales to go: {d}', fameMax: 'Everyone in the cove knows this stall.', fameUp: '★ The {n} stall is now {d}!', stLast: 'Latest customers', idxShort: 'INDEX', stSay: 'What they said today', stFb0: '{n} happy', stFb1: '{n} found it pricey', stFb2: '{n} waited too long',
+    fame: 'Stall fame', fame0: 'New stall', fame1: 'Known', fame2: 'Loved', fame3: 'Famous', fame4: 'Legendary', fameG1: 'pennants', fameG2: 'awning tassels', fameG3: 'a brass plate and lanterns', fameG4: 'golden poles', fameN: '{n} sales to go: {d}', fameMax: 'Everyone in the cove knows this stall.', fameUp: '★ The {n} stall is now {d}!', stLast: 'Latest customers', idxShort: 'INDEX', stSay: 'What they said today', stFb0: '{n} happy', stFb1: '{n} found it pricey', stFb2: '{n} waited too long',
     stToday: 'Today', stNetPM: 'Net', stAllToday: 'All stalls today', stTag: 'Price tag', stTag0: 'CHEAP', stTag1: 'NORMAL', stTag2: 'PRICEY', stTagD0: 'Price −{p}, customers +{c}, patience +{s}', stTagD1: 'Usual price, usual crowd', stTagD2: 'Price +{p}, customers −{c}, patience −{s}',
     stTipUp: 'Low stock, long queue: a PRICEY tag earns more from the same fish.', stTipDn: 'Plenty of stock, short queue: a CHEAP tag clears the shelf.', stTipOk: 'The tag suits the stall right now.', stTapHint: 'Tap a stall for details. Arrows: today vs yesterday, rate vs the previous half minute.', stQueue: 'queue {n}', stRate: 'Income rate', stExp: 'Expense', stExpD: 'share of zone wages', stSales: 'Sales', stFume: '{n} smoked', stLost: 'Lost customers', stAvg: 'Average basket', stItems: '{n} items', stTop: 'Most frequent', stSpecials: 'Special customers', stTotal: 'Total income', stTotN: '{n} sales', stNow: 'Right now', stVsY: 'yesterday {v}',
     newStallLbl: 'NEW', newStallHint: 'New stall ready — open it from the 🐟 button, top right',
@@ -2101,7 +2101,7 @@ function stLv(z, k) { var o = S.stLv && S.stLv[z], v = o ? o[k] | 0 : 0; return 
 function stSteps(z, k) { return stApplies(z, k) ? ST_STEPS[stLv(z, k)] : 0; }
 function stSpd(z, k) { return 1 + (ST_DEF[k] && ST_DEF[k].spd || 0) * stSteps(z, k); }
 function stCnt(z, k) { return (ST_DEF[k] && ST_DEF[k].cnt || 0) * stSteps(z, k); }
-function stProfit(c) { return c ? ST_DEF.ctr.prof * stSteps(c.z, 'ctr') : 0; }
+function stProfit(c) { return c ? ST_DEF.ctr.prof * stSteps(c.z, 'ctr') + tzEff(c, 'custval') : 0; }
 function smokerMax() { return smoker.max + stCnt(smoker.z, 'smk'); }
 function crateCap(c) { return counterMax(c) + stCnt(c.z, 'fm'); }
 function stBase(z) { return 500 + 0.08 * AREAS[z].cost; }
@@ -2138,11 +2138,13 @@ function stEffText(k, steps) {
 function stCards(out, onlyZ) {                                         /* v2.23: onlyZ verilirse yalnız o bölge (başlıkta bölge adı yok) */
   [0, 1, 2, 3].forEach(function (z) {
     if (AREAS[z].locked || AREAS[z].lok || (onlyZ !== undefined && onlyZ !== z)) return;
+    if (!window.HK_TZ_OFF) out.push({ id: 'tz' + z, ic: '🧺', t: T('tzKart'), s: T('tzKartD', { a: NM(TZ_AD[tzSt(z) - 1]), n: tzQ(z).p.filter(Boolean).length }), pick: T('yolBak'), go: function () { tzAc(z); } });
     ST_KINDS.forEach(function (k) {
       if (!stApplies(z, k)) return;
       var l = stLv(z, k), nm = T('stn_' + k), d = ST_DEF[k];
       var tt = (k === 'smk' || onlyZ !== undefined ? '' : NM(AREAS[z].n) + ' • ') + nm + '  ' + l + '/' + ST_MAX;
       if (l >= ST_MAX) { out.push({ id: 'st' + z + k, ic: d.ic, t: tt, s: stEffText(k, ST_STEPS[l]), blocked: true, why: T('maxLv') }); return; }
+      if (k === 'ctr' && tzEksik(z)) { out.push({ id: 'st' + z + k + l, ic: d.ic, t: tt, s: T('tzOnce', { y: T('tzY_' + TZ_YER[l - 1]) }), pick: T('yolBak'), go: function () { tzAc(z, l - 1); } }); return; }
       out.push({ id: 'st' + z + k + l, ic: d.ic, t: tt, s: '→ ' + T('level') + (l + 1) + ': ' + stEffText(k, ST_STEPS[l + 1] - ST_STEPS[l]), cost: stCost(z, k),
         go: function () { if (stBuy(z, k)) { sfx.build(); toast(T('stUp', { n: nm, l: stLv(z, k) })); } } });
     });
@@ -2159,6 +2161,105 @@ Object.assign(STR.en, {
   stE_net: 'Net speed +{p}% · stock +{a}', stE_tbl: 'Cutting +{p}% · mat +{a}', stE_ctr: 'Shelf +{a} · profit +{c}%', stE_tray: 'Till +{t}% · pickup +{q}%',
   stE_smk: 'Smoking +{p}% · intake belt +{a}', stE_fm: 'Smoking +{p}% · smoke crate +{a}', stE_kit: 'Cooking +{p}% · stove shelf +{a}',
   stUp: '⭐ {n} Lv.{l}'
+});
+/* =========================================================
+   v2.40 — TEZGÂHIM: tezgâh istasyonunun 5 seviyesi artık 5 aşama. Her aşama tezgâha yeni bir yer açar (tente, ön yüz, tezgâh üstü, askı, tepe);
+   bir yere aynı anda tek eklenti takılır, alınanlar bedava değiştirilir. Etki yalnız o tezgâhındır. Sonraki aşama, o anki aşamanın yeri dolunca açılır.
+   Eklenti 3 seviyeli, 3 çeşitli. Kayıt: tzg = [{p: [id × 5], o: {id: [seviye, çeşit]}} × 4 tezgâh]. window.HK_TZ_OFF eklentileri kapatır.
+   ========================================================= */
+var TZ_YER = ['tente', 'on', 'ust', 'aski', 'tepe'], TZ_MAX = 3, TZ_CK = [0, 1.6, 3.2], TZ_YK = [0.6, 1.1, 2, 4, 8];
+var TZ_AD = [{ tr: 'Tahta Tezgâh', en: 'Plank Stall' }, { tr: 'Boyalı Tezgâh', en: 'Painted Stall' }, { tr: 'Taş Tezgâh', en: 'Stone Stall' }, { tr: 'Mermer Tezgâh', en: 'Marble Stall' }, { tr: 'Köşk Tezgâh', en: 'Pavilion Stall' }];
+var TZ = [
+  { id: 'golge', y: 0, b: ['pat', 0.05], n: { tr: 'Geniş Gölgelik', en: 'Wide Shade' }, v: [{ tr: 'Mavi', en: 'Blue' }, { tr: 'Yeşil', en: 'Green' }, { tr: 'Bordo', en: 'Maroon' }, { tr: 'Turuncu', en: 'Orange' }] },
+  { id: 'musamba', y: 0, b: ['kotu', 0.2], n: { tr: 'Yağmur Tentesi', en: 'Rain Awning' }, v: [{ tr: 'Lacivert', en: 'Navy' }, { tr: 'Sarı', en: 'Yellow' }, { tr: 'Gri', en: 'Gray' }, { tr: 'Kırmızı', en: 'Red' }] },
+  { id: 'senlik', y: 0, b: ['flow', 0.02], n: { tr: 'Şenlik Tentesi', en: 'Festive Awning' }, v: [{ tr: 'Renkli', en: 'Colorful' }, { tr: 'Kırmızı beyaz', en: 'Red & white' }, { tr: 'Turkuaz', en: 'Turquoise' }, { tr: 'Mor beyaz', en: 'Purple & white' }] },
+  { id: 'yelken', y: 0, b: ['custval', 0.012], n: { tr: 'Yelken Bezi', en: 'Sailcloth' }, v: [{ tr: 'Bej', en: 'Beige' }, { tr: 'Kiremit', en: 'Brick' }, { tr: 'Mavi', en: 'Blue' }, { tr: 'Hardal', en: 'Mustard' }] },
+  { id: 'sarmasik', y: 0, b: ['rep', 0.08], n: { tr: 'Asma Çardak', en: 'Vine Arbor' }, v: [{ tr: 'Üzüm', en: 'Grapes' }, { tr: 'Begonvil', en: 'Bougainvillea' }, { tr: 'Sarı gül', en: 'Yellow rose' }, { tr: 'Yasemin', en: 'Jasmine' }] },
+  { id: 'kilim', y: 1, b: ['custval', 0.012], n: { tr: 'Kilim Örtü', en: 'Kilim Skirt' }, v: [{ tr: 'Lacivert', en: 'Navy' }, { tr: 'Zümrüt', en: 'Emerald' }, { tr: 'Mor', en: 'Purple' }, { tr: 'Al', en: 'Crimson' }] },
+  { id: 'cini', y: 1, b: ['rep', 0.08], n: { tr: 'Çini Kaplama', en: 'Tile Front' }, v: [{ tr: 'Mavi çini', en: 'Blue tile' }, { tr: 'Yeşil çini', en: 'Green tile' }, { tr: 'Bordo çini', en: 'Maroon tile' }, { tr: 'Lacivert altın', en: 'Navy & gold' }] },
+  { id: 'dolap', y: 1, b: ['raf', 2], n: { tr: 'Balık Dolabı', en: 'Fish Cupboard' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Yeşil', en: 'Green' }, { tr: 'Lacivert', en: 'Navy' }] },
+  { id: 'halat', y: 1, b: ['flow', 0.018], n: { tr: 'Halat Süsü', en: 'Rope Trim' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Mavi', en: 'Blue' }, { tr: 'Kırmızı', en: 'Red' }, { tr: 'Yeşil', en: 'Green' }] },
+  { id: 'tebes', y: 1, b: ['hiz', 0.05], n: { tr: 'Kara Tahta Menü', en: 'Chalkboard Menu' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Kırmızı', en: 'Red' }, { tr: 'Mavi', en: 'Blue' }] },
+  { id: 'terazi', y: 2, b: ['hiz', 0.06], n: { tr: 'Usta Terazisi', en: 'Master Scale' }, v: [{ tr: 'Pirinç', en: 'Brass' }, { tr: 'Bakır', en: 'Copper' }, { tr: 'Gümüş', en: 'Silver' }, { tr: 'Siyah', en: 'Black' }] },
+  { id: 'limon', y: 2, b: ['custval', 0.015], n: { tr: 'Garnitür Sepeti', en: 'Garnish Basket' }, v: [{ tr: 'Limon', en: 'Lemon' }, { tr: 'Roka', en: 'Rocket' }, { tr: 'Kırmızı soğan', en: 'Red onion' }, { tr: 'Domates', en: 'Tomato' }] },
+  { id: 'vitrin', y: 2, b: ['raf', 3], n: { tr: 'Cam Vitrin', en: 'Glass Display' }, v: [{ tr: 'Ahşap', en: 'Wood' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Pirinç', en: 'Brass' }, { tr: 'Lacivert', en: 'Navy' }] },
+  { id: 'kasa', y: 2, b: ['kasa', 0.15], n: { tr: 'Eski Yazarkasa', en: 'Old Cash Register' }, v: [{ tr: 'Kırmızı', en: 'Red' }, { tr: 'Yeşil', en: 'Green' }, { tr: 'Siyah', en: 'Black' }, { tr: 'Mavi', en: 'Blue' }] },
+  { id: 'semaver', y: 2, b: ['pat', 0.06], n: { tr: 'Semaver', en: 'Samovar' }, v: [{ tr: 'Pirinç', en: 'Brass' }, { tr: 'Bakır', en: 'Copper' }, { tr: 'Gümüş', en: 'Silver' }, { tr: 'Siyah', en: 'Black' }] },
+  { id: 'fener', y: 3, b: ['aksam', 0.07], n: { tr: 'Gemici Feneri', en: 'Ship Lanterns' }, v: [{ tr: 'Sarı', en: 'Yellow' }, { tr: 'Kırmızı', en: 'Red' }, { tr: 'Yeşil', en: 'Green' }, { tr: 'Mavi', en: 'Blue' }] },
+  { id: 'ciroz', y: 3, b: ['custval', 0.018], n: { tr: 'Kuruyan Balıklar', en: 'Drying Fish' }, v: [{ tr: 'Hamsi', en: 'Anchovy' }, { tr: 'Uskumru', en: 'Mackerel' }, { tr: 'Palamut', en: 'Bonito' }, { tr: 'Barbun', en: 'Red mullet' }] },
+  { id: 'ag', y: 3, b: ['flow', 0.025], n: { tr: 'Ağ ve Şamandıra', en: 'Net and Floats' }, v: [{ tr: 'Turuncu', en: 'Orange' }, { tr: 'Mavi', en: 'Blue' }, { tr: 'Su yeşili', en: 'Sea green' }, { tr: 'Kırmızı', en: 'Red' }] },
+  { id: 'cicek', y: 3, b: ['pat', 0.055], n: { tr: 'Asma Saksılar', en: 'Hanging Pots' }, v: [{ tr: 'Sardunya', en: 'Geranium' }, { tr: 'Papatya', en: 'Daisy' }, { tr: 'Menekşe', en: 'Violet' }, { tr: 'Petunya', en: 'Petunia' }] },
+  { id: 'can', y: 3, b: ['hiz', 0.06], n: { tr: 'Gemi Çanı', en: 'Ship Bell' }, v: [{ tr: 'Pirinç', en: 'Brass' }, { tr: 'Bakır', en: 'Copper' }, { tr: 'Gümüş', en: 'Silver' }, { tr: 'Siyah', en: 'Black' }] },
+  { id: 'bayrak', y: 4, b: ['rep', 0.1], n: { tr: 'Tepe Bayrağı', en: 'Roof Flag' }, v: [{ tr: 'Hamsi', en: 'Anchovy' }, { tr: 'Kırmızı beyaz', en: 'Red & white' }, { tr: 'Renkli', en: 'Colorful' }, { tr: 'Kılçık', en: 'Fishbone' }] },
+  { id: 'isikli', y: 4, b: ['aksam', 0.09], n: { tr: 'Işıklı Tabela', en: 'Lit Sign' }, v: [{ tr: 'Sıcak sarı', en: 'Warm' }, { tr: 'Buz mavisi', en: 'Icy' }, { tr: 'Yeşil', en: 'Green' }, { tr: 'Pembe', en: 'Pink' }] },
+  { id: 'maket', y: 4, b: ['pat', 0.06], n: { tr: 'Tekne Maketi', en: 'Model Boat' }, v: [{ tr: 'Kırmızı', en: 'Red' }, { tr: 'Mavi', en: 'Blue' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Siyah', en: 'Black' }] },
+  { id: 'altin', y: 4, b: ['custval', 0.022], n: { tr: 'Tepe Balığı', en: 'Roof Fish' }, v: [{ tr: 'Altın', en: 'Gold' }, { tr: 'Gümüş', en: 'Silver' }, { tr: 'Bakır', en: 'Copper' }, { tr: 'Mercan', en: 'Coral' }] },
+  { id: 'ruzgar', y: 4, b: ['kotu', 0.25], n: { tr: 'Rüzgâr Gülü', en: 'Pinwheel' }, v: [{ tr: 'Renkli', en: 'Colorful' }, { tr: 'Kırmızı beyaz', en: 'Red & white' }, { tr: 'Mavi beyaz', en: 'Blue & white' }, { tr: 'Altın', en: 'Gold' }] }
+];
+var TZ_HAVA = [{ tr: 'Denizci', en: 'Sailor' }, { tr: 'Çarşı', en: 'Bazaar' }, { tr: 'Tütsü', en: 'Smoke' }, { tr: 'Köy mutfağı', en: 'Village kitchen' }];
+var _tzS = 0;                                                          /* değişince önbellekler tazelenir */
+function tzById(id) { for (var i = 0; i < TZ.length; i++) if (TZ[i].id === id) return TZ[i]; return null; }
+function tzQ(z) { var a = S.tzg || (S.tzg = []); return a[z] || (a[z] = { p: [null, null, null, null, null], o: {}, d: [z, z, z] }); }
+function tzL(z, id) { var o = tzQ(z).o[id]; return o ? o[0] : 0; }
+function tzV(z, id) { var o = tzQ(z).o[id]; return o ? o[1] : 0; }
+function tzTakili(z, y) { return tzQ(z).p[y]; }
+function tzSt(z) { return stLv(z, 'ctr'); }
+function tzEksik(z) { var l = tzSt(z); return window.HK_TZ_OFF || l >= ST_MAX ? 0 : tzTakili(z, l - 1) ? 0 : 1; }     /* sonraki aşama için bu aşamanın yeri dolu olmalı */
+function tzFiyat(z, id) {
+  var o = tzById(id), l = tzL(z, id), v = stBase(z) * TZ_YK[o.y] * (l ? TZ_CK[l] : 1), q; if (l >= TZ_MAX) return 0;
+  v = upCost(emekCost(v)); q = v < 1000 ? 10 : v < 10000 ? 50 : 100; return Math.max(q, Math.round(v / q) * q);
+}
+function tzEff(c, k) {
+  if (!c || !/^b\d$/.test(c.key || '') || window.HK_TZ_OFF) return 0;
+  if (c._tzS !== _tzS) { c._tzS = _tzS; c._tzE = {}; var q = tzQ(c.z); q.p.forEach(function (id) { var o = id && tzById(id); if (o) c._tzE[o.b[0]] = (c._tzE[o.b[0]] || 0) + o.b[1] * q.o[id][0]; }); }
+  return c._tzE[k] || 0;
+}
+function tzKotuDuz(c, m) { var e = tzEff(c, 'kotu'); return e && m < 1 ? (1 - (1 - m) * (1 - Math.min(0.8, e))) / m : 1; }
+function tzAkis(c) {                                                   /* müşteri akışına bu tezgâhın katkısı */
+  return (1 + tzEff(c, 'flow') + (day.t > DAY_LEN * 0.7 ? tzEff(c, 'aksam') : 0)) * tzKotuDuz(c, (event ? kotuAz(stormMul(event)) : 1) * kotuAz(wxMul()));
+}
+function tzDeg(o, l) { var v = o.b[1] * (l || 1); return o.b[0] === 'raf' ? '' + v : pct(Math.round(v * 1000) / 10).replace('.', lang === 'tr' ? ',' : '.'); }
+function tzTxt(o, l) { return T((o.b[0] === 'rep' ? 'tzE_' : o.b[0] === 'raf' || o.b[0] === 'hiz' || o.b[0] === 'kasa' ? 'tzE_' : 'sus_') + o.b[0], { v: tzDeg(o, l) }); }
+function tzArt(z, id) {                                                /* al ya da yükselt (para çağıranda); alınan hemen takılır */
+  var o = tzById(id), q = tzQ(z), l = tzL(z, id); if (!o || l >= TZ_MAX || tzSt(z) <= o.y) return false;
+  q.o[id] = [l + 1, tzV(z, id)]; q.p[o.y] = id; _tzS++; sfx.build();
+  toast(T(l ? 'susUp' : 'tzAl', { n: NM(o.n), l: l + 1, b: tzTxt(o, l + 1) })); return true;
+}
+function tzTak(z, id) { var o = tzById(id); if (!o || !tzL(z, id)) return false; tzQ(z).p[o.y] = id; _tzS++; sfx.pick(); return true; }
+function tzCesit(z, id, v) { var o = tzById(id), l = tzL(z, id); if (!l || !o.v[v]) return; tzQ(z).o[id] = [l, v]; _tzS++; sfx.tap(); }
+function tzHava(z, i, h) { if (!TZ_HAVA[h]) return; tzQ(z).d = tzQ(z).d.map(function (v, k) { return k === i || i < 0 ? h : v; }); _tzS++; sfx.pick(); }     /* i: 0 gövde, 1 tente, 2 tepe, -1 hepsi */
+function tzKaristir(z) {                                               /* rastgele tasarım: havalar ve alınmış eklentilerin çeşitleri */
+  var q = tzQ(z), rn = function (n) { return Math.floor(Math.random() * n); };
+  q.d = [0, 1, 2].map(function () { return rn(TZ_HAVA.length); }); for (var id in q.o) q.o[id][1] = rn(tzById(id).v.length);
+  TZ_YER.forEach(function (k, y) { var L = TZ.filter(function (o) { return o.y === y && q.o[o.id]; }); if (L.length) q.p[y] = L[rn(L.length)].id; }); _tzS++; sfx.star();
+}
+function tzCiz(c) {                                                    /* çizime verilen önbellekli tarif */
+  if (!c || !/^b\d$/.test(c.key || '')) return null;
+  var st = stLv(c.z, 'ctr'); if (c._tzC && c._tzCs === _tzS && c._tzC.st === st) return c._tzC;
+  var q = tzQ(c.z); c._tzCs = _tzS;
+  return (c._tzC = { st: st, d: q.d, p: q.p.map(function (id, i) { return id && !window.HK_TZ_OFF && i < st ? [id, q.o[id][1], q.o[id][0]] : null; }) });
+}
+function tzSave() { return [0, 1, 2, 3].map(function (z) { var q = tzQ(z); return { p: q.p.slice(), o: q.o, d: q.d }; }); }
+function tzYukle(d) {
+  var a = Array.isArray(d.tzg) ? d.tzg : null, z; S.tzg = []; _tzS++; S.tzNot = 0;
+  for (z = 0; z < 4; z++) {
+    var q = tzQ(z), e = a && a[z]; if (stLv(z, 'ctr') > 1 && !a) S.tzNot = 1;
+    if (!e || typeof e !== 'object' || !e.o) continue;
+    if (Array.isArray(e.d)) q.d = [0, 1, 2].map(function (i) { return clamp(e.d[i] | 0, 0, TZ_HAVA.length - 1); });
+    TZ.forEach(function (o) { var w = e.o[o.id]; if (Array.isArray(w) && (w[0] | 0) > 0) q.o[o.id] = [clamp(w[0] | 0, 1, TZ_MAX), clamp(w[1] | 0, 0, o.v.length - 1)]; });
+    if (Array.isArray(e.p)) for (var y = 0; y < 5; y++) { var t = tzById(e.p[y]); if (t && t.y === y && q.o[t.id]) q.p[y] = t.id; }
+  }
+}
+function tzNotTick() { if (!S.tzNot || paused) return; S.tzNot = 0; toast(T('tzGec')); }
+var _tzR = {};
+function tzIkonH(id, v, l) { var k = id + v + (l >= 3 ? 'a' : ''), u; if (_tzR[k] === undefined) { u = null; try { u = window.HKA && HKA.tzIkon && FINE ? HKA.tzIkon(id, v, l) : null; } catch (e) { u = null; } _tzR[k] = u ? '<img class="susI" alt="" src="' + u + '">' : '🧺'; } return _tzR[k]; }
+Object.assign(STR.tr, {
+  tzT: 'TEZGÂHIM', tzKart: 'TEZGÂHIM', tzKartD: '{a} • {n}/5 eklenti takılı', tzAl: '✨ {n} takıldı • {b}', tzGec: '🧺 Tezgâhların artık eklenti takıyor: tezgâha dokun › TEZGÂHIM', tzTakB: 'TAK', tzTakili: '✔ Takılı', tzOnce: 'Önce şu yere bir eklenti tak: {y}', tzSonraki: '{n}. AŞAMA: {a}', tzYeniYer: 'Yeni yer açar: {y}', tzKilit: 'Bu yer {n}. aşamada açılır: {a}', tzYok: 'Henüz eklenti yok', tzTek: 'Bu yere bir eklenti takılır. Aldıklarını bedava değiştirirsin.', tzSonA: 'Tezgâh son aşamada', tzTas: 'TASARIM', tzTasD: 'Tezgâhı kendin tasarla. Hepsi bedava, istediğin kadar değiştir.', tzD0: 'Gövde', tzD1: 'Tente', tzD2: 'Tepe', tzKar: '🎲 KARIŞTIR', tzD1N: 'Takılı tente eklentisi üstünü örter.', tzD2N: 'Tepe 5. aşamada görünür.',
+  tzY_tente: 'TENTE', tzY_on: 'ÖN YÜZ', tzY_ust: 'ÜSTÜ', tzY_aski: 'ASKI', tzY_tepe: 'TEPE', tzE_raf: 'Raf +{v}', tzE_hiz: 'Satış hızı +{v}', tzE_kasa: 'Kasa yeri +{v}', tzE_rep: 'Fazladan itibar şansı +{v}'
+});
+Object.assign(STR.en, {
+  tzT: 'MY STALL', tzKart: 'MY STALL', tzKartD: '{a} • {n}/5 add-ons fitted', tzAl: '✨ {n} fitted • {b}', tzGec: '🧺 Your stalls can now wear add-ons: tap a stall › MY STALL', tzTakB: 'FIT', tzTakili: '✔ Fitted', tzOnce: 'First fit an add-on here: {y}', tzSonraki: 'STAGE {n}: {a}', tzYeniYer: 'Opens a new spot: {y}', tzKilit: 'This spot opens at stage {n}: {a}', tzYok: 'No add-ons yet', tzTek: 'This spot takes one add-on. Swap the ones you own for free.', tzSonA: 'The stall is at its last stage', tzTas: 'DESIGN', tzTasD: 'Design the stall yourself. It is all free, change it as often as you like.', tzD0: 'Body', tzD1: 'Awning', tzD2: 'Roof', tzKar: '🎲 SHUFFLE', tzD1N: 'A fitted awning add-on covers it.', tzD2N: 'The roof shows at stage 5.',
+  tzY_tente: 'AWNING', tzY_on: 'FRONT', tzY_ust: 'TOP', tzY_aski: 'HANGING', tzY_tepe: 'ROOF', tzE_raf: 'Shelf +{v}', tzE_hiz: 'Selling speed +{v}', tzE_kasa: 'Till space +{v}', tzE_rep: 'Bonus reputation chance +{v}'
 });
 function queueMax(z) { return Math.min(7, (AREAS[z].lvl >= 3 ? 5 : 4) + servEff('queue')); }
 
@@ -3747,7 +3848,7 @@ function validateWorld() {
   }
   return ch;
 }
-function counterMax(c) { return 20 + (AREAS[c.z].lvl - 1) * 4 + slotEff(c.z, 'stock') + (slotEff(c.z, 'ctrcap') || 0) + servEff('ctrcap') + stCnt(c.z, 'ctr'); }   /* v2.22-ist: tezgâh istasyon seviyesi */
+function counterMax(c) { return 20 + (AREAS[c.z].lvl - 1) * 4 + slotEff(c.z, 'stock') + (slotEff(c.z, 'ctrcap') || 0) + servEff('ctrcap') + stCnt(c.z, 'ctr') + tzEff(c, 'raf'); }   /* v2.22-ist: tezgâh istasyon seviyesi */
 /* v2.18-deneme — FÜME KASASI: füme satan tezgâhta (Fümehane tezgâhı ya da Füme Makinesi kurulu tezgâh) füme, fileto rafından
    ayrı bir kasada durur. Raf kapasitesi türe göre AYRI sayılır: fileto en çok counterMax, füme de ayrıca en çok counterMax.
    Böylece bir tür rafı doldursa bile öbür tür konabilir (eskiden tek ortak raf dolunca / %30'un üstüne çıkınca diğer tür
@@ -4015,6 +4116,7 @@ function buildSave() {
     meydan: [HUT.lvl, DEPOT.lvl, DEPOT.cold, WHALL.built ? 1 : 0, WHALL.pal, depotSaveExtra()], autoMin: S.autoMin || 0, met: S.met || [], names: S.names || [], story: S.story || null, custSeen: S.custSeen || {}, specN: S.specN || {}, custNewF: S.custNewF ? 1 : 0, stallSt: S.stallSt || {}, help: S.help || {}, jobs: S.jobs || [], mx: S.mx || null, tax: S.tax || null, gz: S.gz || null, specForce: S.specForce || null, ch: [S.chSeen ? 1 : 0, S.chSeenPct | 0, S.ch1 ? 1 : 0], specLast: S.specLast || {}, mgr: (S.mgr || []).map(function (m) { return m ? { n: m.n, a: m.a, b: m.b, wage: m.wage, look: m.look | 0 } : null; }), env: S.env | 0, fumeM: (S.fumeM || [0, 0, 0]).map(function (v) { return v ? 1 : 0; }), smkLv: S.smkLv | 0,
     areas: AREAS.map(function (a) { return [a.locked ? 1 : 0, a.lvl]; }),
     pads: PADS.map(function (p) { return [Math.round(p.paid), p.lvl || 0, p.price || 0]; }),
+    tzg: tzSave(),                                   /* v2.40: tezgâh eklentileri */
     stlv: stSave(),                                  /* v2.22-ist: istasyon seviyeleri [[ağ, masa, tezgâh, kasa] × 4 bölge]; hepsi Sv1 ise yazılmaz */
     slots: SLOTS.map(function (s) { return s.b; }),
     decor: DECOR.map(function (d) { return d.got ? clamp(d.sv | 0, 1, DEC_MAX) : 0; }),
@@ -4193,7 +4295,7 @@ function loadFrom(d) {
     S.env = typeof d.env === 'number' ? clamp(d.env | 0, 0, ENV_UPS.length) : -1;   /* -1: eski kayıt → mevcut görünüm korunur */
     if (d.areas) d.areas.forEach(function (v, i) { if (AREAS[i]) { AREAS[i].locked = !!v[0]; AREAS[i].lvl = v[1] || 1; } });
     if (d.pads) d.pads.forEach(function (v, i) { if (PADS[i]) { PADS[i].paid = v[0]; PADS[i].lvl = v[1]; if (v[2]) PADS[i].price = v[2]; } });
-    stLoad(d.stlv);                                   /* v2.22-ist: eski kayıtta tüm istasyonlar Sv1 */
+    stLoad(d.stlv); tzYukle(d);                                   /* v2.22-ist: eski kayıtta tüm istasyonlar Sv1 */
     var rd = Array.isArray(d.road) ? d.road : [0, 0];
     S.roadFl = clamp(parseInt(rd[0], 10) || 0, 0, ROAD_FL.length); S.roadBb = clamp(parseInt(rd[1], 10) || 0, 0, ROAD_BB.length);
     var oldStall = 0;
@@ -4377,7 +4479,7 @@ function anyOverlay() {
   if (fbOpen()) return true;                    /* görüş formu */
   if (retCardOpen()) return true;               /* "Sen yokken…" kartı */
   if (emekCardOpen()) return true;              /* v2.18-deneme: Usta ekip hediyesi */
-  if (yolOpen()) return true;                   /* v2.37: Yol paneli */
+  if (yolOpen() || tzOpen()) return true;       /* v2.37: Yol paneli; v2.40: Tezgâhım */
   if (petCardOpen()) return true;               /* v2.18-deneme: yeni dost kartı */
   if (tarifOpen()) return true;                 /* v2.18-deneme: Tarif Defteri */
   if (storyOpenNow()) return true;              /* v2.4: hikâye ara sahnesi */
@@ -4755,7 +4857,7 @@ function iCollectTray(a, c, dt) {
 }
 /* tezgâh kasası kapasitesi: dolunca o tezgâha yeni müşteri gelmez */
 function trayValue(c) { var v = 0; for (var i = 0; i < c.tray.items.length; i++) v += c.tray.items[i].v; return v; }
-function trayCap(c) { return Math.round((350 + (AREAS[c.z].lvl - 1) * 250 + c.z * 150) * (1 + ST_DEF.tray.cap * stSteps(c.z, 'tray'))); }   /* v2.22-ist: kasa istasyon seviyesi */
+function trayCap(c) { return Math.round((350 + (AREAS[c.z].lvl - 1) * 250 + c.z * 150) * (1 + ST_DEF.tray.cap * stSteps(c.z, 'tray')) * (1 + tzEff(c, 'kasa'))); }   /* v2.22-ist: kasa istasyon seviyesi */
 function trayFull(c) { return trayValue(c) >= trayCap(c); }
 function iDeposit(a, dt) {
   if (!hasCarry(a, isMoney)) return false;
@@ -5383,7 +5485,7 @@ function patienceMul(z) { return (1 + decorCount() * 0.02 + susEff('pat')) * (1 
 function updateCounter(c, dt) {
   if (!c.open) return;                       /* v2.1: kapalı tezgâha müşteri gelmez */
   var custMul = (event ? kotuAz(stormMul(event)) : 1) * (day.t > DAY_LEN * 0.7 ? 1 + susEff('aksam') : 1) * (1 + 0.06 * storyBuff('sert')) * areaFlow(c.z) * dayCustMul() * (1 + envFlow() + roadFlow()) * rushMul() * adCust() * kotuAz(wxMul());   /* v2.26: yağmurda ×0,4, yağmur sonrası ×1,5; v1.2: çevre yatırımı; v1.9.3: yol çiçeklikleri + panolar */
-  c.spawnT -= dt * custMul * petFlow(c) * areaCustMul(c.z) * seasonCustMul() * tagMul(c, 'cust');   /* v2.29: Yaz turist mevsimi */   /* v2.24: bölge Sv başına +%12 müşteri */         /* v2.18-deneme: hayvanlı tezgâh (+%5 kedi, +%3 köpek; toplam en çok +%10) */
+  c.spawnT -= dt * custMul * tzAkis(c) * petFlow(c) * areaCustMul(c.z) * seasonCustMul() * tagMul(c, 'cust');   /* v2.29: Yaz turist mevsimi */   /* v2.24: bölge Sv başına +%12 müşteri */         /* v2.18-deneme: hayvanlı tezgâh (+%5 kedi, +%3 köpek; toplam en çok +%10) */
   var qmax = queueMax(c.z), freeIdx = -1, i;
   for (i = 0; i < qmax; i++) if (!c.slots[i]) { freeIdx = i; break; }
   if (c.spawnT <= 0 && freeIdx >= 0) {
@@ -5412,7 +5514,7 @@ function updateCounter(c, dt) {
       var q = queueSlotPos(c, freeIdx);
       var cu = {
         x: Math.max(11.0, Math.min(13.9, q.x + 2.0)), y: -7 - rnd(0, 1.5), z: 0, bob: rnd(0, 6), face: -1, type: type, ord: ord,
-        state: 'walk', slot: freeIdx, c: c, pat: type.pat * patienceMul(c.z) * tagMul(c, 'pat'), patMax: type.pat * patienceMul(c.z) * tagMul(c, 'pat'),
+        state: 'walk', slot: freeIdx, c: c, pat: type.pat * patienceMul(c.z) * (1 + tzEff(c, 'pat')) * tagMul(c, 'pat'), patMax: type.pat * patienceMul(c.z) * (1 + tzEff(c, 'pat')) * tagMul(c, 'pat'),
         mood: 1, hair: irnd(0, 2), tone: irnd(0, 2)
       };
       if (adQ) cu.ad = adQ;                          /* v2.31: elinde ilanın kâğıdıyla gelir; ödediği karneye yazılır */
@@ -5425,7 +5527,7 @@ function updateCounter(c, dt) {
     }
   }
   var sellM = emek() ? emekSellMul(c) : 1;
-  c.eatT -= dt * sellM;                               /* v2.22-deneme: satıcısız tezgâh satmaz (EMEK_IDLE_SELL = 0) */
+  c.eatT -= dt * sellM * (1 + tzEff(c, 'hiz'));                               /* v2.22-deneme: satıcısız tezgâh satmaz (EMEK_IDLE_SELL = 0) */
   if (c.eatT <= 0 && sellM > 0) {
     for (var q2 = 0; q2 < c.slots.length; q2++) {
       var cu2 = c.slots[q2];
@@ -5513,7 +5615,7 @@ function finishOrder(c, cu) {
   }
   cu.state = 'leave'; cu.happyLeave = true; cu.leaveT = 0; c.slots[cu.slot] = null; shiftQueue(c);
   if (!cu.spec && !cu.per && cu.type && cu.type.id) { S.custSeen = S.custSeen || {}; S.custSeen[cu.type.id] = (S.custSeen[cu.type.id] || 0) + 1; }
-  S.served++; S.rep += Math.max(1, Math.round(cu.type.rep * (1 + servEff('rep') + susEff('rep') + 0.05 * storyBuff('bekci')))) + mgrEff(c.z, 'rep');
+  S.served++; S.rep += Math.max(1, Math.round(cu.type.rep * (1 + servEff('rep') + susEff('rep') + 0.05 * storyBuff('bekci')))) + mgrEff(c.z, 'rep') + (tzEff(c, 'rep') > 0 && Math.random() < tzEff(c, 'rep') ? 1 : 0);
   var fp = queueSlotPos(c, cu.slot);
   addFloat(fp.x, fp.y - 0.5, pay > 0 ? '+' + money(pay) : T('mxCreditF'), '#ffe27a');
   addFloat(fp.x + 0.6, fp.y - 1.1, '+' + cu.type.rep + '★', '#ffd76a');
@@ -10806,6 +10908,7 @@ function renderStallScreen() {
   Array.prototype.forEach.call(el.stallRows.querySelectorAll('.srow'), function (r) {
     r.onclick = function (ev) { if (ev.target.closest('.sw')) return; sfx.tap(); stallOpenK = stallOpenK === r.dataset.d ? null : r.dataset.d; renderStallScreen(); };
   });
+  Array.prototype.forEach.call(el.stallRows.querySelectorAll('[data-tz]'), function (b) { b.onclick = function (ev) { ev.stopPropagation(); tzAc(+b.dataset.tz); }; });
   Array.prototype.forEach.call(el.stallRows.querySelectorAll('[data-tg]'), function (b) {
     b.onclick = function (ev) { ev.stopPropagation(); sfx.tap(); setTag(counterByKey(stallOpenK), +b.dataset.tg); renderStallScreen(); };
   });
@@ -10993,7 +11096,7 @@ function trendH(a, b) {
 function stallDetailH(c) {
   var st = stSt(c), ex = stallExpPM(c), y = st.y, avg = st.n ? st.inc / st.n : 0;
   var cell = function (l, v, sub) { return '<div><small>' + l + '</small><b>' + v + '</b>' + (sub ? '<em>' + sub + '</em>' : '') + '</div>'; };
-  return '<div class="sdet">' + fameH(c, st) +
+  return '<div class="sdet">' + (window.HK_TZ_OFF || !/^b\d$/.test(c.key) ? '' : '<button class="tzGo" data-tz="' + c.z + '">' + T('tzKart') + '<small>' + T('tzKartD', { a: NM(TZ_AD[tzSt(c.z) - 1]), n: tzQ(c.z).p.filter(Boolean).length }) + '</small></button>') + fameH(c, st) +
     cell(T('stToday'), money(st.inc), trendH(st.inc, y ? y.inc : null) + (y ? ' ' + T('stVsY', { v: money(y.inc) }) : '')) +
     cell(T('stRate'), money(c.open ? st.rate : 0) + perMin(), trendH(st.rate, st.prev)) +
     cell(T('stExp'), money(ex) + perMin(), T('stExpD')) +
@@ -11556,6 +11659,7 @@ function backAction() {
     if (!el.slotScr.classList.contains('hidden')) { el.slotBack.click(); return true; }
     return false;
   }
+  if (tzOpen()) { tzKapat(); return true; }
   if (yolOpen()) { yolKapat(); return true; }
   if (ARR.on) { if (ARR.chest) arrChest(false); else arrClose(); return true; }   /* v2.17: düzenleme modu: sandık listesi, sonra BİTTİ */
   if (!el.endScr.classList.contains('hidden')) { el.endGo.click(); return true; }
@@ -17771,7 +17875,7 @@ function mkCustomer(c, type, slot, ord, spec) {
   var q = queueSlotPos(c, slot);
   var cu = {
     x: Math.max(11.0, Math.min(13.9, q.x + 2.0)), y: -7 - rnd(0, 1.5), z: 0, bob: rnd(0, 6), face: -1, type: type, ord: ord,
-    state: 'walk', slot: slot, c: c, pat: type.pat * patienceMul(c.z), patMax: type.pat * patienceMul(c.z),
+    state: 'walk', slot: slot, c: c, pat: type.pat * patienceMul(c.z) * (1 + tzEff(c, 'pat')), patMax: type.pat * patienceMul(c.z) * (1 + tzEff(c, 'pat')),
     mood: 1, hair: irnd(0, 2), tone: irnd(0, 2)
   };
   if (spec) {
@@ -18404,6 +18508,8 @@ HELP.sea = { ic: '🗺️', tr: ['DENİZ HARİTASI', 'Haritadan bir av yeri seç
   en: ['SEA MAP', 'Pick a fishing ground on the map. The bar shows how many fish are left there: visit the same spot too often and it runs low, rest it and they return.', 'Every fish has its favourite hours. Cast at the right time for a bigger catch.', 'The gear changes what you catch. A deckhand means more fish: someone from your crew comes free but their harbor work stops, a hired sailor is paid per trip and harbor work goes on.', 'Choose I\'M GOING TOO to steer, cast and haul yourself; the harbor waits for you. If you send the boat, a NET IS FULL button appears halfway. Haul well for more fish; haul badly or skip it and you lose some.', 'At captain level 3 the boat sails by itself and the captain hauls the net, with the gear and deckhand you picked. You can turn it off on the map.'] };
 HELP.hat = { ic: '🚚', tr: ['TİCARET HATTI', 'Hat beş halkadan oluşur: balık, işleme, soğutma, taşıma, alıcı. En dar halka kaç kasa geçiriyorsa hat o kadar taşır. Kırmızı olan en darıdır.', 'Halkaya dokun, tekliflerden birini tut. Kira her gün ödenir, kapasite boş kalsa da. Gereğinden genişini tutma.', 'Balığın fiyatı her gün oynar. Sabit fiyatlı balık anlaşması seni pahalı günlerden korur.', 'Alıcı üst üste iki gün aç kalırsa hat bir aşama düşer. Dolu günler biriktikçe hat büyür, her aşamada bir ek seçersin.'],
   en: ['TRADE LINE', 'The line has five links: fish, processing, cooling, transport, buyer. It carries as much as its narrowest link, shown in red.', 'Tap a link and hire one of the offers. Rent is paid every day even if the space is empty, so do not hire far more than you need.', 'The fish price moves every day. A fixed-price fish deal protects you on dear days.', 'If the buyer runs short two days in a row, the line drops a stage. Full days add up and let it grow, with one add-on to pick per stage.'] };
+HELP.tezgahim = { ic: '🧺', tr: ['TEZGÂHIM', 'Tezgâh beş aşamada büyür. Her aşama yeni bir yer açar: tente, ön yüz, tezgâh üstü, askı ve tepe.', 'TASARIM sekmesinde gövdeyi, tenteyi ve tepeyi kendin seç, istediğin gibi karıştır. Bedava.', 'Her yere bir eklenti takılır. Aldıklarını istediğin an bedava değiştirirsin.', 'Etkisi yalnız o tezgâhındır. Kuyruğu uzun olana gölgelik, rafı çabuk boşalana vitrin tak.'],
+  en: ['MY STALL', 'A stall grows in five stages. Each one opens a new spot: awning, front, top, hanging and roof.', 'In the DESIGN tab, pick the body, awning and roof yourself and mix them as you like. It is free.', 'Each spot takes one add-on. Swap the ones you own at any time, for free.', 'It only helps that stall. Give shade to the one with long lines and a display to the one that runs out.'] };
 HELP.ekip = { ic: '👷', tr: ['EKİP', 'Her çalışanın bir huyu var; işe alırken karttaki ⟳ ile üç adaydan birini seçersin.', 'Enerjisi biten yavaşlar. Çay molası düzenini yukarıdan ayarla.', 'Keyfi kaçan zam ister: zam ver, prim ver ya da şimdilik hayır de.', 'Çalıştıkça tecrübe kazanır, ustalaştırması ucuzlar. Limanda birine dokunursan halini söyler.'],
   en: ['YOUR CREW', 'Everyone has a character. When you hire, use ⟳ on the card to choose between three applicants.', 'Tired workers slow down. Set the tea break policy at the top.', 'Unhappy ones ask for a raise: give it, pay a bonus, or say not now.', 'They gain skill as they work, which makes promotions cheaper. Tap someone in the harbor and they tell you how they feel.'] };
 HELP.ilan = { ic: '📣', tr: ['İLAN BÜROSU', 'Önce kime sesleneceğini seç: aileler bol alır, esnaf toptan alır, şık konuklar iyi öder, gençler kalabalık gelir.', 'Her ilan herkese aynı gitmez. "Tam yeri" yazan ilan o kitleyi daha çok çeker.', 'Aynı ilanı aynı kitleye üst üste verirsen kanıksanır. Bir gün ara ver ya da kitleyi değiştir.', 'Biten ilanın kaç müşteri ve ne kadar para getirdiği karnede yazar.'],
@@ -18601,7 +18707,7 @@ function chapterProgress() {
 }
 var chT = 0;
 function updateChapter(dt) {
-  chT -= dt; if (chT > 0) return; chT = 1; yolNotTick();
+  chT -= dt; if (chT > 0) return; chT = 1; yolNotTick(); tzNotTick();
   if (!S.started || S.ch1) { el.chBtn.classList.toggle('hidden', !S.started || !!S.ch1); return; }
   var pr = chapterProgress(), pc = Math.floor(pr.p * 100);
   el.chBtn.classList.remove('hidden');
@@ -21725,6 +21831,97 @@ function yolCiz() {
     else if (d.v) { var q = d.v.split('|'); yolCesit(q[0], +q[1]); yolCiz(); }
     else if (d.b) { if (ode(yolFiyat(yolById(d.b)))) { yolArt(d.b); yolCiz(); } }
     else if (d.env) { var k = envStage(); if (k < ENV_UPS.length && !yolEksik() && ode(ENV_UPS[k].cost)) { buyEnv(); yolCiz(); } }
+  });
+})();
+/* ---------- TEZGÂHIM ekranı (YOLUM panelinin kardeşi) ---------- */
+var TZUI = { z: 0, y: 0 };
+function tzEl() { return document.getElementById('tzScr'); }
+function tzOpen() { var e = tzEl(); return !!e && !e.classList.contains('hidden'); }
+function tzVar(z) { var c = counterByKey('b' + z); return !!c && !!c.fish && !AREAS[z].locked; }
+function tzAc(z, y) {
+  TZUI.z = tzVar(z) ? z : 0; TZUI.y = y !== undefined ? y : tzEksik(TZUI.z) ? tzSt(TZUI.z) - 1 : Math.min(4, tzSt(TZUI.z) - 1);
+  closeBar(); tzEl().classList.remove('hidden'); tzPanel(); document.getElementById('tzList').scrollTop = 0; syncPause(); sfx.tap(); helpOnce('tezgahim');
+}
+function tzKapat() { tzEl().classList.add('hidden'); if (!el.stallScr.classList.contains('hidden')) renderStallScreen(); syncPause(); save(); sfx.tap(); }
+var _tzTr = {}, _tzTt = 0;
+function tzResimTick() {                                               /* tasarım resimleri kare kare üretilir: zayıf telefonda ekran takılmaz */
+  _tzTt = 0; var i = document.querySelector('#tzScr img[data-r]'), k, a; if (!i || !window.HKA || !HKA.tzResim) return;
+  k = i.getAttribute('data-r'); a = k.split('|');
+  if (!_tzTr[k]) { if (Object.keys(_tzTr).length > 90) _tzTr = {}; try { _tzTr[k] = HKA.tzResim({ st: +a[0], d: a[1].split('').map(Number), p: [null, null, null, null, null] }, a[2], 0); } catch (e) { return; } }
+  i.removeAttribute('data-r'); i.src = _tzTr[k]; i.style.visibility = ''; _tzTt = setTimeout(tzResimTick, 16);
+}
+function tzTasarimH(z, c, l) {
+  var q = tzQ(z), h = '<p class="tzN">' + T('tzTasD') + '</p><button class="yBuy big" data-kar="1">' + T('tzKar') + '</button>';
+  [0, 1, 2].forEach(function (i) {
+    h += '<div class="yRow tzDz"><div class="yUst"><div class="yAd"><b>' + T('tzD' + i) + '</b>' + (i === 1 && q.p[0] ? '<small>' + T('tzD1N') + '</small>' : i === 2 && l < 5 ? '<small>' + T('tzD2N') + '</small>' : '') + '</div></div><div class="yCs">';
+    TZ_HAVA.forEach(function (n, k) {
+      var d = q.d.slice(), rk; d[i] = k; rk = (i === 2 ? 5 : l) + '|' + d.join('') + '|' + c.fish;
+      h += '<button class="yC' + (q.d[i] === k ? ' on' : '') + '" data-hv="' + i + '|' + k + '">' + (!FINE ? '🧺' : _tzTr[rk] ? '<img class="susI" alt="" src="' + _tzTr[rk] + '">' : '<img class="susI" alt="" data-r="' + rk + '" style="visibility:hidden">') + '<small>' + NM(n) + '</small></button>';
+    });
+    h += '</div></div>';
+  });
+  return h;
+}
+function tzPanel() {
+  var z = TZUI.z, y = TZUI.y, c = counterByKey('b' + z), l = tzSt(z), q = tzQ(z), h = '', i, u = null, e, son = l >= ST_MAX;
+  for (i = 0; i < 4; i++) if (tzVar(i)) { var ci = counterByKey('b' + i); h += '<button class="tzT' + (i === z ? ' on' : '') + '" data-z="' + i + '">' + FICO(ci.fish) + '<small>' + NM(FISH[ci.fish].n) + '</small></button>'; }
+  document.getElementById('tzSec').innerHTML = PX(h);
+  try { u = FINE && window.HKA && HKA.tzResim ? HKA.tzResim(tzCiz(c), c.fish, stallFame(c)) : null; } catch (x) { u = null; }
+  h = '<div class="tzR">' + (u ? '<img alt="" src="' + u + '">' : '🧺') + '</div><div class="tzB"><b>' + l + '. ' + NM(TZ_AD[l - 1]) + '</b><ul>';
+  e = q.p.map(function (id) { return id ? tzTxt(tzById(id), q.o[id][0]) : ''; }).filter(Boolean); if (l > 1) e.unshift(stEffText('ctr', ST_STEPS[l]));
+  h += (e.length ? e : [T('tzYok')]).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+  document.getElementById('tzUstu').innerHTML = PX(h);
+  h = '<button class="yTab' + (y < 0 ? ' on' : '') + '" data-y="-1">🎨<small>' + T('tzTas') + '</small></button>'; TZ_YER.forEach(function (k, j) { h += '<button class="yTab' + (j === y ? ' on' : '') + (q.p[j] ? ' ok' : '') + '" data-y="' + j + '">' + (j >= l ? '🔒' : q.p[j] ? tzIkonH(q.p[j], tzV(z, q.p[j]), 1) : '+') + '<small>' + T('tzY_' + k) + '</small></button>'; });
+  document.getElementById('tzTabs').innerHTML = PX(h);
+  h = '';
+  if (y < 0) h = tzTasarimH(z, c, l); else {
+  if (son) h += '<div class="tzA"><small>' + T('tzSonA') + '</small></div>';
+  else {
+    var fy = stCost(z, 'ctr'), ek = tzEksik(z);
+    h += '<div class="tzA">' + (ek ? '<small>🔒 ' + T('tzSonraki', { n: l + 1, a: NM(TZ_AD[l]) }) + '<br>' + T('tzOnce', { y: T('tzY_' + TZ_YER[l - 1]) }) + '</small>' :
+      '<button class="yBuy big' + (S.cash < fy ? ' no' : '') + '" data-as="1">' + T('tzSonraki', { n: l + 1, a: NM(TZ_AD[l]) }) + ' • ' + money(fy) + '<small>' + T('tzYeniYer', { y: T('tzY_' + TZ_YER[l]) }) + ' • ' + stEffText('ctr', ST_STEPS[l + 1] - ST_STEPS[l]) + '</small></button>') + '</div>';
+  }
+  h += '<p class="tzN">' + (y >= l ? '🔒 ' + T('tzKilit', { n: y + 1, a: NM(TZ_AD[y]) }) : T('tzTek')) + '</p>';
+  TZ.forEach(function (o) {
+    if (o.y !== y) return;
+    var L = tzL(z, o.id), v = tzV(z, o.id), tk = q.p[y] === o.id, ac = y < l, p = L < TZ_MAX ? tzFiyat(z, o.id) : 0, d;
+    if (!ac) d = '<span class="ySon">🔒</span>';
+    else if (L && !tk) d = '<button class="yBuy" data-t="' + o.id + '">' + T('tzTakB') + '</button>';
+    else if (L >= TZ_MAX) d = '<span class="ySon">✔ ' + T('yolSon') + '</span>';
+    else d = '<button class="yBuy' + (S.cash < p ? ' no' : '') + '" data-b="' + o.id + '">' + T(L ? 'yolYuk' : 'yolAlB') + '<small>' + money(p) + '</small></button>';
+    h += '<div class="yRow' + (tk ? ' tk' : '') + (ac ? '' : ' kap') + '"><div class="yUst"><div class="yAd"><b>' + NM(o.n) + '</b><small>' + (tk && L < TZ_MAX ? tzTxt(o, L) + ' → ' + tzDeg(o, L + 1) : tzTxt(o, Math.max(1, L))) + '</small></div><div class="ySv">' + (L ? T('level') + L + (tk ? '<br>' + T('tzTakili') : '') : '') + '</div>' + d + '</div><div class="yCs">';
+    o.v.forEach(function (n, k) { h += '<button class="yC' + (L && k === v ? ' on' : '') + '" data-v="' + o.id + '|' + k + '"' + (L ? '' : ' disabled') + '>' + tzIkonH(o.id, k, Math.max(1, L)) + '<small>' + NM(n) + '</small></button>'; });
+    h += '</div></div>';
+  }); }
+  document.getElementById('tzBas').textContent = T('tzT'); document.getElementById('tzPara').textContent = money(S.cash);
+  if (y < 0 && !_tzTt) _tzTt = setTimeout(tzResimTick, 16);
+  document.getElementById('tzList').innerHTML = PX(h);
+}
+(function () {
+  var css = document.createElement('style'); css.id = 'tzCss';
+  css.textContent = '#tzScr{z-index:13}#tzScr .card{display:flex;flex-direction:column;max-height:min(90vh,800px);padding:12px 10px}#tzHd{display:flex;align-items:center;gap:8px;margin-bottom:7px}#tzHd h2{margin:0;flex:1;text-align:left}#tzPara{color:#8fe08a;font-size:15px}#tzX{width:44px;height:44px;flex:none;background:#b93a2c;color:#fff;border:2px solid var(--edge);font:inherit;font-size:17px;cursor:pointer}' +
+    '#tzSec{display:flex;gap:4px;margin-bottom:6px}.tzT{flex:1;min-width:0;min-height:44px;background:rgba(0,0,0,.28);color:var(--ink);border:2px solid var(--edge);font:inherit;font-size:14px;cursor:pointer;line-height:1.05;padding:2px 1px}.tzT small{display:block;font-size:11px}.tzT.on{background:#ffc94a;color:#2a1a08}' +
+    '#tzUstu{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.26);border:2px solid var(--edge);padding:5px 8px;margin-bottom:6px}.tzR{flex:none;width:112px;height:112px;display:flex;align-items:center;justify-content:center;font-size:40px}.tzR img{max-width:112px;max-height:112px;object-fit:contain;image-rendering:pixelated}.tzB{flex:1;min-width:0}.tzB b{color:var(--gold);font-size:15px}.tzB ul{margin:4px 0 0;padding:0;list-style:none;font-size:12px;line-height:1.35}' +
+    '#tzTabs{display:flex;gap:3px;margin-bottom:6px}#tzTabs .yTab{min-width:0;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}#tzTabs .yTab .susI{height:22px;max-width:44px;object-fit:contain;image-rendering:pixelated}#tzTabs .yTab small{font-size:10px;min-height:0}' +
+    '#tzList{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;padding-right:2px}.tzA{text-align:center;margin-bottom:5px}.tzA small{font-size:12px;line-height:1.35;color:#ffd0a0}.tzA .yBuy.big{margin-top:0}.tzA .yBuy small{color:#10301a;font-size:12px}.tzN{margin:0 0 6px;font-size:12px;line-height:1.3;text-align:center;opacity:.9}.yRow.tk{border-color:#2f8f50;box-shadow:0 0 0 1px #2f8f50}' +
+    '.tzDz .yC{min-height:104px}.tzDz .yC .susI{height:76px;max-width:76px}.tzGo{grid-column:1/-1;width:100%;min-height:46px;background:#4fc873;color:#10301a;border:2px solid #1c3a24;box-shadow:inset 0 -4px 0 #2f8f50;font:inherit;font-size:14px;cursor:pointer;padding:4px 8px 7px}.tzGo small{display:block;font-size:12px;color:#10301a}';
+  document.head.appendChild(css);
+  var ov = document.createElement('div'); ov.className = 'overlay hidden'; ov.id = 'tzScr';
+  ov.innerHTML = '<div class="card"><div id="tzHd"><h2 id="tzBas"></h2><span id="tzPara"></span><button id="tzX" aria-label="Kapat">✕</button></div><div id="tzSec"></div><div id="tzUstu"></div><div id="tzTabs"></div><div id="tzList"></div></div>';
+  document.body.appendChild(ov);
+  document.getElementById('tzX').onclick = tzKapat;
+  ov.addEventListener('click', function (e) {
+    if (e.target === ov) { tzKapat(); return; }
+    var b = e.target.closest('button'); if (!b) return; var d = b.dataset, z = TZUI.z, L = document.getElementById('tzList');
+    function ode(c) { if (S.cash < c) { toast(T('noMoney')); sfx.bad(); return false; } S.cash -= c; return true; }
+    if (d.z) { TZUI.z = +d.z; TZUI.y = Math.min(4, tzSt(TZUI.z) - 1); sfx.tap(); tzPanel(); L.scrollTop = 0; }
+    else if (d.y) { TZUI.y = +d.y; sfx.tap(); tzPanel(); L.scrollTop = 0; }
+    else if (d.v) { var q = d.v.split('|'); tzCesit(z, q[0], +q[1]); tzPanel(); }
+    else if (d.t) { tzTak(z, d.t); tzPanel(); }
+    else if (d.kar) { tzKaristir(z); tzPanel(); }
+    else if (d.hv) { var g = d.hv.split('|'); tzHava(z, +g[0], +g[1]); tzPanel(); }
+    else if (d.b) { var o = tzById(d.b); if (tzL(z, d.b) < TZ_MAX && tzSt(z) > o.y && ode(tzFiyat(z, d.b))) { tzArt(z, d.b); tzPanel(); } }
+    else if (d.as) { if (!tzEksik(z) && tzSt(z) < ST_MAX && ode(stCost(z, 'ctr')) && stBuy(z, 'ctr')) { sfx.star(); toast('⭐ ' + NM(TZ_AD[tzSt(z) - 1])); TZUI.y = tzSt(z) - 1; tzPanel(); L.scrollTop = 0; } }
   });
 })();
 /* ---------- TİCARET HATTI ekranı (YOLUM panelinin kardeşi) ---------- */
@@ -25642,6 +25839,7 @@ window.BT = {
     y0: pY(0, 0, 0) - 46, y1: pY(10, maxOpenY(), 0) + 42 }; },
   snapshot: function () { return JSON.stringify(M); },
   restore: function (j) { M = migrateMarket(JSON.parse(j)); }, openOffice: openOffice, closeDay: function () { closeDay(); },
+  tz: { L: TZ, YER: TZ_YER, q: tzQ, l: tzL, v: tzV, st: tzSt, eff: tzEff, akis: tzAkis, al: tzArt, tak: tzTak, hava: tzHava, karistir: tzKaristir, HAVA: TZ_HAVA, cesit: tzCesit, fiyat: tzFiyat, eksik: tzEksik, ciz: tzCiz, ac: tzAc, kapat: tzKapat, txt: tzTxt, ui: TZUI, taze: function () { _tzS++; } },
   hat: { ac: hatAc, kapat: hatKapat, ciz: hatCiz, ui: HATUI, v: HATV, stok: hatStok, acik: hatAcik, olay: hatOlay, tick: hatTick, isle: hatIsle, art: function () { return hatArt; } },
   buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, completeContract: completeContract, completeContract: completeContract, ctrPal: { truck: CTRK, out: CTR_OUT, slot: ctrPalSlot, pts: borsaPts, up: borsaUp }, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
   eventT: function () { return eventT; }, eventId: function () { return event ? event.id : ''; }, syncHUD: syncHUD,
