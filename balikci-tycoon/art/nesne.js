@@ -1376,10 +1376,10 @@ function scaleSpr(f, e) {
   });
 }
 /* v2.44: mal tentenin önüne taşan tek yığın yerine buzun üstüne yan yana dizilir; tepesi tente kenarının altında kalır */
-var TZ_MAL = [-0.22, 0.24, 0.7];
+var TZ_MAL = [-0.3, 0.14, 0.58];
 function tzMal(c, items, ek) {
   var n = items.length, m = ek ? 2 : 3, g = Math.min(n, n >= 20 ? m * 3 : m * 2), k, z, i; if (!n) return;
-  for (k = 0; k < m; k++) for (z = 0; (i = z * m + k) < g; z++) drawIt(items[n - g + i], pX(c.x + 0.12, c.y + TZ_MAL[k]), pY(c.x + 0.12, c.y + TZ_MAL[k], 12.4 + z * 2.4));     /* sayı üstteki etikette */
+  for (k = 0; k < m; k++) for (z = 0; (i = z * m + k) < g; z++) drawIt(items[n - g + i], pX(c.x - 0.04, c.y + TZ_MAL[k]), pY(c.x - 0.04, c.y + TZ_MAL[k], 12.4 + z * 2.1));     /* sayı üstteki etikette */
 }
 HKA.drawCounter = function (c) {
   if (!c.open) { gf('drawCounterClosed')(c); return; }
