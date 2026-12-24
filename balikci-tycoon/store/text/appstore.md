@@ -68,7 +68,7 @@ Konuşan hamsi yol gösterir, tekneyle denize sen çıkarsın, borsa tezgâhınl
 balık,balıkçı,tycoon,işletme,simülasyon,idle,piksel,liman,pazar,karadeniz,hamsi,restoran,tezgah
 ```
 
-### Açıklama / Description  (2526 / 4000)
+### Açıklama / Description  (2647 / 4000)
 
 ```
 Hamsi Koyu, Karadeniz kıyısında küçücük bir iskeleyle başlayan sıcak, piksel sanatlı bir balıkçı tycoon oyunu. Ağını at, balığını kes, tezgâhını aç ve koyunu adım adım büyük bir limana çevir.
@@ -88,6 +88,7 @@ KOYDA SENİ NELER BEKLİYOR
 • Ekip: her çalışanın huyu, enerjisi, keyfi ve tecrübesi var. Çay molası ver, zam yap, doğru kişiyi doğru işe koy.
 • Depo ve depo ekibi: hamal, sevkiyatçı ve hal hamalı el arabalarıyla malı taşır. Lojistik ağıyla 6 kasabaya kamyonet gönder.
 • Ticaret Ofisi: 30 şirketle açılan borsa, sen tezgâh açtıkça 100 şirkete büyür. Emir defteri, halka arz, endeks fonu, girişim yatırımı ve şirket antlaşmaları.
+• Ticaret Hattı: balığı işlet, soğut, taşıt, her gün aynı alıcıya sat. 5 aşamada büyür, 17 ekten kendi hattını kurarsın.
 • Kendi yolun: çakıldan sahil bulvarına 5 aşamada büyür. Çiçek, lamba, kemer, çeşme derken 17 eklentinin çeşidini sen seçersin; her birinin ayrı faydası var.
 • İlan Bürosu: reklam ver, panoların yola renk katsın.
 • Mevsimler, Günün İşleri, pazar günleri, fırtınalar, gün batımı, akşam ışıkları ve pazar akşamı havai fişek.
@@ -138,7 +139,7 @@ A talking anchovy shows you around, you take the boat out yourself, and the stoc
 fishing,fish,tycoon,idle,simulator,business,pixel,harbor,market,cozy,manager,shop,restaurant
 ```
 
-### Açıklama / Description  (2709 / 4000)
+### Açıklama / Description  (2854 / 4000)
 
 ```
 Hamsi Koyu is a cozy pixel-art fishing tycoon that begins with a tiny pier on the Black Sea coast. Cast your net, fillet your catch, open your stall and grow your cove, step by step, into a grand harbor.
@@ -158,6 +159,7 @@ WHAT AWAITS YOU IN THE COVE
 • Your crew: every worker has a temperament, energy, mood and experience. Give tea breaks, raise wages, put the right person on the right job.
 • Depot and depot crew: porters, dispatchers and hall porters move goods with their handcarts. Send trucks to 6 towns on the supply network.
 • Trade Office: a stock market that opens with 30 companies and grows to 100 as you open stalls. Order book, IPOs, an index fund, startup investments and company deals.
+• Trade Line: have fish processed, cooled and shipped to the same buyer every day. It grows in 5 stages, and you build your own from 17 add-ons.
 • Your own road: it grows in 5 stages, from gravel to a seaside boulevard. Flowers, lamps, arches, fountains: you pick the look of 17 add-ons, and each has its own benefit.
 • Ad Bureau: run ads and let your billboards brighten the road.
 • Seasons, Today's Jobs, market days, storms, sunsets, evening lights and Sunday fireworks.

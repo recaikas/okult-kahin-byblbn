@@ -4508,6 +4508,7 @@ function playerBlocks() {
   AREA_LAMPS.forEach(function (ls, z) { if (!AREAS[z].locked) ls.forEach(function (l) { add(l.x, l.y, 0.2, 0.2); }); });
   DECOR.forEach(function (d) { if (d.got && !d.rm && !d.box && !d.fixed) add(d.x, d.y, 0.42, 0.42); });
   for (var yi in YOL_YER) if (yolL(yi)) YOL_YER[yi].forEach(function (q) { add(q[0], q[1], q[2], q[2]); });
+  if (M && M.h && M.h.d.on && !window.HK_HAT_OFF) { var hw = Math.max(2, M.h.ekler().length + 1) * 0.34; add(HAT_X - 0.2 + hw, HAT_Y + 0.05, hw, 0.3); }
   if (lokOpen()) {
     var tn = lokTblN();
     LOK_T.forEach(function (t) { if (t.i < tn) add(t.x, t.y, t.hw, t.hh); });
@@ -9251,7 +9252,7 @@ function pushCtrPals(push) {
 var CTRK = { on: 0, y: 0, t: 0 }, CTRK_X = 13.95, CTRK_V = 6.2;
 function ctrTruck(push) {
   var q = CTR_OUT[0], k = CTRK, dur = office.y - 0.2; if (!q) { k.on = 0; return; }
-  if (!k.on) { k.on = 1; k.y = ROAD_Y1 - 0.4; k.t = 0; }
+  if (!k.on) { if (HATV.on) return; k.on = 1; k.y = ROAD_Y1 - 0.4; k.t = 0; }
   if (k.on === 1) { k.y = Math.max(dur, k.y - FDT * Math.min(CTRK_V, 0.8 + (k.y - dur) * 2.2)); if (k.y <= dur + 0.03) { k.on = 2; k.t = 0; } }
   else if (k.on === 2) { k.t += FDT; if (k.t > 0.35 && !q.s) { q.s = 1; } if (k.t > 1.05 && q.s === 1) { q.s = 2; sfxFrom({ x: CTRK_X, y: k.y }, function () { sfx.drop(); }); addPuff(CTRK_X, k.y + 0.4, '#d8c8a0'); } if (k.t > 1.5) { k.on = 3; k.t = 0; } }
   else { k.t += FDT; k.y -= FDT * Math.min(CTRK_V, 0.8 + k.t * 5); if (k.y < 0) { CTR_OUT.shift(); k.on = 0; return; } }
@@ -9696,7 +9697,7 @@ function render() {
     else push(p.x + p.y - 0.05, function () { drawPlot(p); });
   })(PLOTS[i]);
   if (!AREAS[project.z].locked && project.done) push(project.x + project.y, drawProject);   /* v1.9.4: Kapalı Pazar rafta — yalnız tamamlamış kayıtlarda */
-  if (!AREAS[office.z].locked) { push(office.x + office.y, drawOffice); pushCtrPals(push); }
+  if (!AREAS[office.z].locked) { push(office.x + office.y, drawOffice); pushCtrPals(push); pushHat(push); }
   for (i = 0; i < spots.length; i++) (function (s) {
     if (AREAS[s.z].locked) return; push(s.x + s.y, function () { quietDraw(s.z, s.x, s.y, function () { drawSpot(s); drawStationLvDeco('net', s.x, s.y, stLv(s.z, 'net')); }); });
   })(spots[i]);
@@ -11739,7 +11740,7 @@ function coBind(c, B) {
   return c;
 }
 var CYC = { genis: 'expand', normal: 'normal', dar: 'slow', topar: 'recover' };
-function newMarket(bxK, tohum, gxK) {
+function newMarket(bxK, tohum, gxK, hxK) {
   var B, m = {
     v: 2, day: 1, t: 0, seed: (tohum === undefined ? Math.random() * 4294967296 : tohum) >>> 0, news: [],
     co: COMPANIES.map(function (c) {
@@ -11747,7 +11748,7 @@ function newMarket(bxK, tohum, gxK) {
     }),
     offers: [], active: [], done: 0, failed: 0,
     office: false, license: false, priv: [], privOffer: null, privDay: 5,
-    boardQ: [], tut: 0, credit: 10, notif: [], ph: [], tz: []
+    boardQ: [], tut: 0, credit: 10, notif: [], ph: [], tz: [], hIs: {}, hAcil: 0
   };
   B = BorsaMotoru.kur(bxVeri(), { tohum: m.seed, kayit: bxK || null });
   B.hesapAc('o', { kasa: { kac: function () { return S.cash; }, al: function (v) { S.cash = Math.max(0, Math.round(S.cash - v)); }, ver: function (v) { S.cash = Math.round(S.cash + v); } } });
@@ -11760,6 +11761,7 @@ function newMarket(bxK, tohum, gxK) {
   ['iv', 'yarin'].forEach(function (a, i) { gs(m, i ? 'nmom' : 'mom', function () { var o = {}, k; for (k in B.d.sek) if (B.d.sek[k][a]) o[k] = B.d.sek[k][a]; return o; }, function (v) { for (var k in B.d.sek) B.d.sek[k][a] = v && +v[k] || 0; }, true); });
   m.co.forEach(function (c) { coBind(c, B); });
   Object.defineProperty(m, 'g', { value: GirisimMotoru.kur({ fikirler: HKB.gir, kurucular: HKB.kurucu }, { tohum: m.seed ^ 0x5bd1, kayit: gxK || null }) }); girKasa(m); gs(m, 'gx', function () { return m.g.kaydet(); });   /* v2.33 girişimler */
+  hatKur(m, hxK);                                    /* v2.38 ticaret hattı */
   return m;
 }
 /* §21: tohum save'de tutulur; kapat-aç ile farklı sonuç üretilmez */
@@ -11776,7 +11778,7 @@ function sPick(arr) { return arr[Math.floor(srand() * arr.length)]; }
 /* ---------- perkler (§9) ---------- */
 var PERK_GROUP = { netrate: 'rate', rate: 'rate', procspeed: 'speed', wspeed: 'speed', upcost: 'upcost', value: 'value', custval: 'value' };
 var _pkCache = {}, _pkT = -1, _pkOwn = [];
-function perkSum(key) { return perkCo(key) + susEff(key); }          /* v2.36: şirket avantajı (üst sınırlı) + süsler */
+function perkSum(key) { return perkCo(key) + susEff(key) + hatEff(key); }          /* v2.36: şirket avantajı (üst sınırlı) + süsler */
 function perkCo(key) {
   if (!M) return 0;
   var v = 0, i;
@@ -11841,6 +11843,7 @@ function updateMarket(dt) {
   M.t = day.t;                    /* v1.2: borsa günü = oyun günü, closeDay gün geçişinde */
   mktTick(Math.min(MKT_N, Math.floor(marketProgress() * MKT_N)));
   updateContracts(dt);
+  hatTick();                      /* v2.38: ticaret hattının kamyonları */
   netTick(dt);                    /* v2.31: lojistik ağı */
 }
 var CYCLE_SEC = { expand: ['tour', 'yard', 'resto'], slow: ['tour', 'yard', 'resto'], recover: ['yard', 'mach', 'tele'] };   /* talebe ve faize en duyarlı sektörler */
@@ -11906,12 +11909,12 @@ function settleDay() {
 }
 function closeDay() {
   var i, c;
-  mktAc(); M.b.gunKapat(); bxOlay();               /* biten günün kapanışı */
+  hatGun(true); mktAc(); M.b.gunKapat(); bxOlay();               /* biten günün kapanışı */
   var dIdx = M.idx, g = M.b.d.end.gecmis, dPrev = g[g.length - 2] || dIdx;
   M.day++; settleDay();
   M.b.gunAc(); bxOlay();                           /* yeni gün: haberler, bilançolar, açılış fiyatı */
   if (!Array.isArray(M.ph)) M.ph = []; if (M.ph.length || portfolioValue() > 0) { M.ph.push(Math.round(portfolioValue())); if (M.ph.length > 30) M.ph.shift(); }   /* v2.31: portföy grafiği */
-  girGun();                                        /* v2.33: girişimler bir gün ilerler */
+  hatGun(false); girGun();                         /* v2.33: girişimler bir gün ilerler */
   /* pasif işletme geliri (§16) */
   var pinc = privIncome();
   if (pinc > 0) { S.cash += pinc; earn(pinc); notify(T('privIncome', { v: money(pinc) }), 'low'); }
@@ -12080,6 +12083,144 @@ function completeContract(ct) {
 }
 
 /* =========================================================
+   v2.38 — TİCARET HATTI: hesap borsa/hat.js'te, çizim art/nesne.js'te (HKA.drawHat, drawHatKam). Ticaret Ofisi › KONTRAT › TİCARET HATTI.
+   Tek seferlik kontratlar (M.active) aynen sürer; hat onların yanında, alıcısı belli, her gün kamyon kaldıran bir iştir.
+   Kiralanan halkanın şirketi bu işi kazancına yazar (M.b.isVer). Kayıt: M.hx. window.HK_HAT_OFF = 1 kapatır.
+   ========================================================= */
+var HAT_SEK = { bal: ['fleet', 'deep'], isl: ['proc', 'pack'], sog: ['cold', 'mach'], tas: ['log', 'marine'], ali: ['resto', 'whole', 'tour'] };
+var HAT_SAAT = [0.16, 0.4, 0.64, 0.86], HAT_KOSUL = 3, HAT_X = 19.45, HAT_Y = 10.05, HAT_KEEP = 4, HAT_YOL = 12.5;
+var HATUI = { s: 'hat', h: 'bal', st: 1, ren: 0, amb: 0, ali: '', ad: null }, HATV = { on: 0, y: 0, t: 0, q: 0 }, hatArt = 0;
+var HAT_AD = {
+  hizli: [{ tr: 'Hızlı Teslim', en: 'Express Crates' }, { tr: 'Taşıma %25 geniş, fiyat +%1', en: 'Transport 25% wider, price +1%' }, ['Şimşek', 'Ok', 'Dalga'], ['Bolt', 'Arrow', 'Wave']],
+  parti: [{ tr: 'Büyük Parti', en: 'Big Batch' }, { tr: 'Alıcı %25 fazla kasa ister', en: 'Buyer wants 25% more crates' }, ['Meşe', 'Mavi', 'Kırmızı'], ['Oak', 'Blue', 'Red']],
+  ozel: [{ tr: 'Özel Kasa', en: 'Special Crate' }, { tr: 'Satış fiyatı +%3', en: 'Sale price +3%' }, ['Çini', 'Kilim', 'Yıldız'], ['Tile', 'Kilim', 'Star']],
+  sabit: [{ tr: 'Sabit Fiyat', en: 'Fixed Price' }, { tr: 'Fiyat +%5, ama balık pahalanınca artmaz', en: 'Price +5%, but it won\'t rise with fish' }, ['Kara tahta', 'Ahşap', 'Pirinç'], ['Chalk', 'Wood', 'Brass']],
+  endeks: [{ tr: 'Endeksli Fiyat', en: 'Indexed Price' }, { tr: 'Balık pahalanınca satış fiyatın da artar', en: 'Your price follows the fish price' }, ['Ok', 'Horoz', 'Balık'], ['Arrow', 'Rooster', 'Fish']],
+  vade: [{ tr: 'Vadeli Satış', en: 'Sale on Credit' }, { tr: 'Fiyat +%3,5, para 3 günde bir gelir', en: 'Price +3.5%, paid every 3 days' }, ['Demir', 'Ceviz', 'Yeşil'], ['Iron', 'Walnut', 'Green']],
+  marka: [{ tr: 'Marka Levhası', en: 'Brand Plaque' }, { tr: 'Satış fiyatı +%3,5', en: 'Sale price +3.5%' }, ['Halat', 'Dümen', 'Defne'], ['Rope', 'Helm', 'Laurel']],
+  mense: [{ tr: 'Menşe Etiketi', en: 'Origin Tag' }, { tr: 'Kendi balığın %20 pahalı satılır, fiyat +%1', en: 'Your own fish sells 20% higher, price +1%' }, ['Karton', 'Kurdele', 'Mühür'], ['Card', 'Ribbon', 'Seal']],
+  ilan: [{ tr: 'Ortak Tabela', en: 'Shared Sign' }, { tr: 'Koya gelen müşteri +%3, fiyat +%1', en: 'Cove customers +3%, price +1%' }, ['Ahşap', 'Beyaz', 'Siyah'], ['Wood', 'White', 'Black']],
+  buzluk: [{ tr: 'Yedek Buzluk', en: 'Spare Icebox' }, { tr: 'Balık yetmezse yedek kasa çıkar, soğutma %20 geniş', en: 'Spare crates cover short days, cooling 20% wider' }, ['Mavi', 'Beyaz', 'Kırmızı'], ['Blue', 'White', 'Red']],
+  gece: [{ tr: 'Gece Vardiyası', en: 'Night Shift' }, { tr: 'İşleme, soğutma ve taşıma %15 geniş', en: 'Processing, cooling, transport 15% wider' }, ['Gemici', 'Kâğıt', 'Projektör'], ['Ship lamp', 'Paper', 'Spotlight']],
+  oncelik: [{ tr: 'Öncelikli Müşteri', en: 'Priority Client' }, { tr: 'Bütün kiralar %14 ucuz', en: 'All rents 14% cheaper' }, ['Kırmızı', 'Lacivert', 'Yeşil'], ['Red', 'Navy', 'Green']],
+  guvence: [{ tr: 'Güvence', en: 'Guarantee' }, { tr: 'Aksayan halka kira almaz ve az daralır, fiyat +%1,5', en: 'A failing link charges no rent and narrows less, price +1.5%' }, ['Kırmızı', 'Turuncu', 'Mavi'], ['Red', 'Orange', 'Blue']],
+  prim: [{ tr: 'Hacim Primi', en: 'Volume Bonus' }, { tr: 'Alıcının istediği dolunca ciroya +%5', en: 'Revenue +5% when the order is full' }, ['Altın', 'Gümüş', 'Bakır'], ['Gold', 'Silver', 'Copper']],
+  uzun: [{ tr: 'Uzun Sözleşme', en: 'Long Contract' }, { tr: 'Süreler iki kat, kiralar %10 ucuz', en: 'Terms last twice as long, rents 10% cheaper' }, ['Mavi', 'Kırmızı', 'Yeşil'], ['Blue', 'Red', 'Green']],
+  ihrac: [{ tr: 'İhracat Kasası', en: 'Export Crate' }, { tr: 'Fiyat +%6, ama soğutma %25 fazla yorulur', en: 'Price +6%, but cooling works 25% harder' }, ['Mavi', 'Antika', 'Yeşil'], ['Blue', 'Antique', 'Green']],
+  kar: [{ tr: 'Kâr Ortaklığı', en: 'Profit Partner' }, { tr: 'Zararın yarısını alıcı öder, fiyat +%2,5', en: 'Buyer covers half of any loss, price +2.5%' }, ['Pirinç', 'Gümüş', 'Bakır'], ['Brass', 'Silver', 'Copper']]
+};
+Object.assign(STR.tr, {
+  htT: 'TİCARET HATTI', htS1: 'Deneme', htS2: 'Düzenli', htS3: 'Markalı', htS4: 'Öncelikli', htS5: 'Ana tedarikçi', ht_bal: 'Balık', ht_isl: 'İşleme', ht_sog: 'Soğutma', ht_tas: 'Taşıma', ht_ali: 'Alıcı',
+  htTabH: 'HAT', htTabE: 'EKLER', htTabD: 'DEFTER', htKilT: 'Ticaret hattı kapalı', htKilD: '{n} kontrat teslim edince kendi hattını kurabilirsin. Teslim: {a}/{n}',
+  htKurD: 'Balığı işlet, soğut, taşıt ve her gün aynı alıcıya sat. Hattın en dar halkası kadar kasa taşır.', htKurB: 'HATTI KUR', htAlSec: 'Kime satacaksın?', htRenk: 'Hattının rengi', htAmb: 'Amblemi',
+  htKart: '{a} hattı', htKartD: 'Günde {n}/{m} kasa, tahmini {v}', htAc: 'HATTI AÇ', htKurK: 'Kendi hattını kur: her gün düzenli satış', htDar: 'EN DAR',
+  htS_dar: '{h} günde {a} kasa geçiriyor, alıcı {b} istiyor. Önce {h2} genişlet.', htS_ok: 'Bütün halkalar yetiyor, alıcı doyuyor.', htS_son: 'Hat dolu ve en üst aşamada.', htS_ak: '{n} bugün aksadı, {h2} daraldı.', htS_buyu: 'Alıcı memnun, hat büyümeye hazır.',
+  h2_bal: 'balığı', h2_isl: 'işlemeyi', h2_sog: 'soğutmayı', h2_tas: 'taşımayı', h2_ali: 'alıcıyı',
+  htKasa: 'Kasa başı', htSat: 'Satış', htBal: 'Balık', htKira: 'Kiralar', htGunK: 'Günlük kâr', htTah: 'tahmini', htBug: 'Bugün {s}/4 kamyon, {n} kasa', htBugK: 'şu ana kadar {v}',
+  htKap: 'günde {n} kasa', htKiraG: '{v}/gün', htGun: '{n} gün kaldı', htGl: 'süresi bitti, günlük kira %18 pahalı', htSab: 'kasası {v}, sabit', htPiy: 'kasası piyasa fiyatından', htAksa: 'bugün aksadı', htTek: 'TEKLİFLER', htTekN: 'Yarın yeni teklifler gelir.',
+  htTut: 'TUT', htBoz: 'Eldekini bozma bedeli {v}', htEt: 'Hat {a} → {b} kasa, günde {v}', htEt0: 'Hat aynı kalır, günde {v}', htSure: '{n} gün', htR1: 'arada aksar', htR2: 'sık aksar',
+  htFiy: 'Balık fiyatı', htFiyN: 'olağanın {p}', htYar1: 'Söylenti: yarın pahalanabilir', htYar2: 'Söylenti: yarın ucuzlayabilir', htYar0: 'Yarın için söylenti yok', htKen: 'Soğuk Oda\'daki balığımı da yükle', htKenD: 'Yüklenen her balık, dışarıdan alacağın balığın parasını kurtarır. Tezgâha {n} yedek kalır.', htKenN: 'Şimdi {n} kasalık balığın var.',
+  htIst: 'günde {n} kasa istiyor', htOde: 'kasasına {v} ödüyor', htBuyT: 'Sonraki aşama: {n}', htBuyE: 'bu aşamadan bir ek seç', htBuyG: '{n} dolu gün daha', htBuyB: 'BÜYÜT', htBuyD: 'Alıcı günde {a} yerine {b} kasa ister. Halkaları genişletmek için 2 gün süren olur.', htBuyS: 'En üst aşamadasın.', htDusU: 'Dün alıcı aç kaldı. Bir gün daha olursa hat bir aşama düşer.',
+  htEkA: 'Bu aşamadan bir ek seç. Sonra değiştirebilirsin, aldığın ek sende kalır.', htEkK: 'Hat bu aşamaya gelince açılır.', htEkAl: 'AL', htEkTak: 'TAK', htEkVar: 'TAKILI', htEkUy: 'Hat düştü, bu ek uyuyor.',
+  htDef: 'Son günler', htTop: 'Toplam', htTopK: '{n} kasa', htG1: 'gün', htG2: 'kasa', htG3: 'balık', htG4: 'kâr', htDefN: 'İlk gün kapanınca burada görünür.',
+  htKurOk: '{n} ile hat kuruldu. İlk kamyon yolda!', htBuyOk: 'Hat büyüdü: {n}. Alıcı artık günde {m} kasa istiyor.', htTutOk: '{n} ile anlaştın.', htDus: 'Alıcı iki gün aç kaldı. Hat {n} aşamasına düştü.', htHazir: 'Ticaret hattın büyümeye hazır!', htBit: '{n} sözleşmesi bitti, günlük kirayla sürüyor.', htAks: '{n} bugün aksıyor, hattın daraldı.', htFiyU: 'Balık {p} pahalandı. Hattının kârı düşer.', htFiyD: 'Balık {p} ucuzladı. Hattın için iyi gün.', htGunO: 'Hat: {n}/{m} kasa, {v}', htTahs: 'Vadeli satışın parası geldi: {v}', htAcil: 'Artık kendi ticaret hattını kurabilirsin. Ticaret Ofisi, KONTRAT sekmesi.', htIsV: 'Hattından günde {v} iş alıyor', htOz: 'TEK SEFERLİK KONTRATLAR'
+});
+Object.assign(STR.en, {
+  htT: 'TRADE LINE', htS1: 'Trial', htS2: 'Regular', htS3: 'Branded', htS4: 'Priority', htS5: 'Main supplier', ht_bal: 'Fish', ht_isl: 'Processing', ht_sog: 'Cooling', ht_tas: 'Transport', ht_ali: 'Buyer',
+  htTabH: 'LINE', htTabE: 'ADD-ONS', htTabD: 'BOOKS', htKilT: 'Trade line is locked', htKilD: 'Deliver {n} contracts and you can open your own line. Delivered: {a}/{n}',
+  htKurD: 'Have fish processed, cooled and shipped, and sell to the same buyer every day. The line carries as much as its narrowest link.', htKurB: 'OPEN THE LINE', htAlSec: 'Who will you sell to?', htRenk: 'Line color', htAmb: 'Emblem',
+  htKart: '{a} line', htKartD: '{n}/{m} crates a day, about {v}', htAc: 'OPEN LINE', htKurK: 'Open your own line: steady sales every day', htDar: 'NARROW',
+  htS_dar: '{h} passes {a} crates a day, the buyer wants {b}. Widen {h2} first.', htS_ok: 'Every link keeps up and the buyer is satisfied.', htS_son: 'The line is full and at its top stage.', htS_ak: '{n} is having trouble today, so {h2} got narrower.', htS_buyu: 'The buyer is happy and the line is ready to grow.',
+  h2_bal: 'fish', h2_isl: 'processing', h2_sog: 'cooling', h2_tas: 'transport', h2_ali: 'the buyer',
+  htKasa: 'Per crate', htSat: 'Sale', htBal: 'Fish', htKira: 'Rents', htGunK: 'Daily profit', htTah: 'estimate', htBug: 'Today {s}/4 trucks, {n} crates', htBugK: '{v} so far',
+  htKap: '{n} crates a day', htKiraG: '{v}/day', htGun: '{n} days left', htGl: 'term ended, daily rent costs 18% more', htSab: '{v} a crate, fixed', htPiy: 'market price per crate', htAksa: 'trouble today', htTek: 'OFFERS', htTekN: 'New offers come tomorrow.',
+  htTut: 'HIRE', htBoz: 'Ending the current deal costs {v}', htEt: 'Line {a} → {b} crates, {v} a day', htEt0: 'Line stays the same, {v} a day', htSure: '{n} days', htR1: 'sometimes fails', htR2: 'often fails',
+  htFiy: 'Fish price', htFiyN: '{p} vs usual', htYar1: 'Rumor: may get dearer tomorrow', htYar2: 'Rumor: may get cheaper tomorrow', htYar0: 'No rumor for tomorrow', htKen: 'Load fish from my Cold Room too', htKenD: 'Every fish you load saves buying one. {n} of each stay for the stalls.', htKenN: 'You have {n} crates of fish now.',
+  htIst: 'wants {n} crates a day', htOde: 'pays {v} a crate', htBuyT: 'Next stage: {n}', htBuyE: 'pick an add-on from this stage', htBuyG: '{n} more full days', htBuyB: 'GROW', htBuyD: 'The buyer will want {b} crates a day instead of {a}. You get 2 days to widen the links.', htBuyS: 'You are at the top stage.', htDusU: 'The buyer ran short yesterday. One more day and the line drops a stage.',
+  htEkA: 'Pick one add-on for this stage. You can switch later and keep what you bought.', htEkK: 'Opens when the line reaches this stage.', htEkAl: 'BUY', htEkTak: 'USE', htEkVar: 'IN USE', htEkUy: 'The line dropped, so this add-on is asleep.',
+  htDef: 'Recent days', htTop: 'Total', htTopK: '{n} crates', htG1: 'day', htG2: 'crates', htG3: 'fish', htG4: 'profit', htDefN: 'Shows up here after the first day closes.',
+  htKurOk: 'Line opened with {n}. The first truck is on its way!', htBuyOk: 'The line grew: {n}. The buyer now wants {m} crates a day.', htTutOk: 'You made a deal with {n}.', htDus: 'The buyer ran short two days in a row. The line dropped to {n}.', htHazir: 'Your trade line is ready to grow!', htBit: 'The {n} contract ended and continues at the daily rate.', htAks: '{n} is having trouble today, your line got narrower.', htFiyU: 'Fish got {p} dearer. Your line earns less.', htFiyD: 'Fish got {p} cheaper. A good day for your line.', htGunO: 'Line: {n}/{m} crates, {v}', htTahs: 'Credit sales paid out: {v}', htAcil: 'You can now open your own trade line. Trade Office, CONTRACT tab.', htIsV: 'Gets {v} of work a day from your line', htOz: 'ONE-TIME CONTRACTS'
+});
+function hatKur(m, k) {
+  var h = TedarikHatti.kur({ sirketler: function (r) {
+    return m.co.filter(function (c) { var d = cdef(c.id); return d && !d.gir && c.listed && HAT_SEK[r].indexOf(d.sec) >= 0; }).map(function (c) { return { id: c.id, saglik: c.health, iliski: c.rel, pay: ownPct(c) }; });
+  } }, { tohum: m.seed ^ 0x3a7f, kayit: k || null });
+  h.kasa = { kac: function () { return S.cash; }, al: function (v) { S.cash = Math.max(0, Math.round(S.cash - v)); }, ver: function (v) { S.cash = Math.round(S.cash + v); } };
+  h.stok = { deger: hatStok, al: hatStokAl };
+  Object.defineProperty(m, 'h', { value: h, configurable: true }); gs(m, 'hx', function () { return h.kaydet(); });
+}
+/* kendi malı: Soğuk Oda'da kontrat payı ve tezgâh yedeği dışında kalan fileto ve fümeler, değeriyle sayılır */
+function hatStokN(k) { return Math.max(0, (DEPOT.cold[k] | 0) - ctrReserve(k) - HAT_KEEP); }
+function hatStok() { var v = hatArt, k, it; if (!DEPOT.lvl) return 0; for (k in DEPOT.cold) { it = keyItem(k); if (FISH[it.f] && !FISH[it.f].dish) v += hatStokN(k) * prodValue(it.k, it.f); } return v; }
+function hatStokAl(ist) {
+  var L = Object.keys(DEPOT.cold).filter(function (k) { var f = FISH[keyItem(k).f]; return f && !f.dish; }), v = hatArt, k, n, i, u;
+  L.sort(function (a, b) { return hatStokN(b) - hatStokN(a); });
+  for (i = 0; i < L.length && v < ist; i++) { k = L[i]; u = keyItem(k); u = prodValue(u.k, u.f); for (n = hatStokN(k); n > 0 && v < ist; n--) { depotTake(k); v += u; } }
+  u = Math.min(ist, v); hatArt = Math.max(0, v - ist); return u;
+}
+/* depo hamalı hat için de yedek biriktirir (reserveWant buraya bakar) */
+function hatWant() { return M && M.h.d.on && M.h.d.kendi ? HAT_KEEP + 4 : 0; }
+function hatEff(k) { return k === 'flow' && M && M.h && M.h.d.on ? M.h._k('akin') : 0; }
+function hatAcik() { return !!(M && M.office && !window.HK_HAT_OFF && (M.h.d.on || M.done >= HAT_KOSUL)); }
+function hatCoAd(id) { var d = cdef(id); return d ? NM(d.n) : '?'; }
+function hatAd(st) { return T('htS' + (st || M.h.d.st)); }
+function hatIsle() {                                                      /* verilen iş şirketin kazancına yazılır, biten iş düşülür */
+  var w = {}, h = M.h, k; for (k in h.d.h) w[h.d.h[k].co] = 1; for (k in M.hIs || (M.hIs = {})) w[k] = 1;
+  for (k in w) { var v = h.isVeren(k); if (M.b.sirket(k)) M.b.isVer(k, v); if (v) M.hIs[k] = v; else delete M.hIs[k]; }
+}
+function hatOlay() {
+  var L = M.h.al(), i, o, is = 0;
+  for (i = 0; i < L.length; i++) {
+    o = L[i];
+    if (o.t === 'sefer') {
+      if (o.n) { HATV.q = Math.min(2, HATV.q + 1); noteFishIncome(o.cir * 0.3); }
+      var net = o.vade ? -(o.bal + o.kira) : o.cir - o.bal - o.kira; if (net > 0) earn(net); noteDayIncome(net);
+    } else if (o.t === 'tahsil') { earn(o.v); noteDayIncome(o.v); notify(T('htTahs', { v: money(o.v) }), 'low'); }
+    else if (o.t === 'gun') { notify(T('htGunO', { n: o.n, m: o.ist, v: hatPara(o.kar) }), o.o < 0.7 ? 'mid' : 'low'); }
+    else if (o.t === 'dustu') { notify(T('htDus', { n: hatAd(o.st) }), 'mid'); sfx.bad(); }
+    else if (o.t === 'hazir') { notify(T('htHazir'), 'mid'); }
+    else if (o.t === 'bitti') notify(T('htBit', { n: hatCoAd(o.id) }), 'low');
+    else if (o.t === 'aksama') notify(T('htAks', { n: hatCoAd(o.id) }), 'mid');
+    else if (o.t === 'fiyat') notify(T(o.p > 0 ? 'htFiyU' : 'htFiyD', { p: pct(Math.round(Math.abs(o.p) * 100)) }), 'low');
+    else if (o.t === 'is') is = 1;
+  }
+  if (is) hatIsle();
+}
+function hatVar() { return !!(M && M.h && M.h.d.on) && !window.HK_HAT_OFF; }
+function hatYerde(x, y) { var h = DFP + 0.1; return x + h > HAT_X - 0.25 && x - h < HAT_X + 3.95 && y + h > HAT_Y - 0.27 && y - h < HAT_Y + 0.37; }
+/* istasyonun yerine konmuş kulübe ya da hayvan evi varsayılan yerine döner */
+function hatYerAc() { var n = 0; DECOR.forEach(function (d) { if (d.got && !d.rm && !d.fixed && !d.box && hatYerde(d.x, d.y)) { d.x = d.hx; d.y = d.hy; n++; } }); if (n) decorSync(); return n; }
+function hatPara(v) { return (v < 0 ? '−' : '+') + money(Math.abs(Math.round(v))); }
+function hatTick() {
+  if (window.HK_HAT_OFF || !M.h) return; var d = M.h.d, p, i;
+  if (!d.on) { if (!M.hAcil && M.done >= HAT_KOSUL) { M.hAcil = 1; notify(T('htAcil'), 'mid'); } return; }
+  p = marketProgress(); for (i = d.g.s + 1; i <= 4; i++) if (p >= HAT_SAAT[i - 1]) { M.h.sefer(i); hatOlay(); } else break;
+}
+function hatGun(once) {                                                   /* closeDay: önce günü kapatır, sonra yenisini açar */
+  if (window.HK_HAT_OFF || !M.h || !M.h.d.on) return;
+  if (once) { M.h.gunBitir(); hatOlay(); return; }
+  for (var k in M.h.d.h) { var c = cst(M.h.d.h[k].co); if (c) c.rel = clamp(c.rel + 0.4, 0, 100); } var a = cst(M.h.d.ali), f = M.b.d.sek.fleet; if (a) a.rel = clamp(a.rel + 0.6, 0, 100);
+  M.h.gunBasla({ firtina: WX.vis > 0.3 ? 1 : 0, sok: f ? clamp(-(f.iv || 0) * 0.5, -0.06, 0.06) : 0 }); hatOlay();
+}
+/* ---------- limandaki görüntü: meydanın önünde hat istasyonu, yolda hattın kamyonu ---------- */
+function hatEkL() { var h = M.h; return h.ekler().map(function (id) { return [id, h.gorunus(id)]; }); }
+function hatBekle() { var g = M.h.d.g, p = marketProgress(), a = 0, i; if (!g || g.s >= 4) return 0; for (i = 0; i < g.s; i++) a = HAT_SAAT[i]; return clamp(Math.floor((p - a) / (HAT_SAAT[g.s] - a) * 7), 0, 6); }
+function pushHat(push) {
+  if (!M || !M.h || !M.h.d.on || !officeBuilt() || window.HK_HAT_OFF) return;
+  var d = M.h.d, E = hatEkL(), v = HATV, ince = FINE && window.HKA && HKA.drawHat, dur = HAT_Y - 0.5, w = (Math.max(2, E.length + 1)) * 0.68, dolu = v.on === 1 || (v.on === 2 && v.t < 0.7) ? 6 : hatBekle();
+  push(HAT_X + HAT_Y + 0.3, function () {
+    if (ince) HKA.drawHat({ x: HAT_X, y: HAT_Y, renk: d.renk, amb: d.amb, ek: E, dolu: dolu });
+    else { isoBox(HAT_X - 0.35, HAT_Y - 0.4, w, 0.8, 0, 2, '#c79a66', '#7a5230', '#8a5f38'); for (var k = 0; k < dolu; k++) crate(HAT_X + (k % 3) * 0.3, HAT_Y, 2 + Math.floor(k / 3) * 6, '#c9a15e'); }
+    if (dist2(player.x, player.y, HAT_X + 0.8, HAT_Y) < 5) uiLabel(HAT_X + 0.6, HAT_Y, 40, T('htT'), PAL.gold, 1);
+  });
+  if (!v.on) { if (!v.q || CTRK.on) return; v.on = 1; v.q--; v.y = ROAD_Y1 - 0.4; v.t = 0; }
+  if (v.on === 1) { v.y = Math.max(dur, v.y - FDT * Math.min(CTRK_V, 0.8 + (v.y - dur) * 2.2)); if (v.y <= dur + 0.03) { v.on = 2; v.t = 0; } }
+  else if (v.on === 2) { v.t += FDT; if (v.t > 0.7 && !v.s) { v.s = 1; sfxFrom({ x: HAT_YOL, y: v.y }, function () { sfx.drop(); }); addPuff(HAT_YOL, v.y + 0.5, '#d8c8a0'); } if (v.t > 1.3) { v.on = 3; v.t = 0; } }
+  else { v.t += FDT; v.y -= FDT * Math.min(CTRK_V, 0.8 + v.t * 5); if (v.y < 0) { v.on = 0; v.s = 0; return; } }
+  var y = v.y, al = clamp(Math.min((ROAD_Y1 - 0.4 - y) / 1.2 + 0.15, y / 1.2), 0, 1), e = E[0] || ['', 0];
+  push(HAT_YOL + y + 0.2, function () { if (ince && HKA.drawHatKam) { shadow(HAT_YOL, y, 0.9); HKA.drawHatKam({ st: d.st, renk: d.renk, amb: d.amb, full: !!v.s, e: e[0], v: e[1], x: HAT_YOL, y: y, al: al }); } else drawCtrTruck(HAT_YOL, y, d.ali + '|0', v.s ? 1 : 0, al); });
+}
+/* =========================================================
    HİSSE İŞLEMLERİ (v2.32): emirler motorun emir defterine gider. Büyük emir sıradaki daha pahalı satıcılara uzanır.
    ========================================================= */
 function buyCost(c, qty) { var m = M.b.maliyet(c.id, 'al', Math.min(qty, c.free)); return m.n >= Math.min(qty, c.free) && m.n > 0 ? Math.ceil(m.tut + m.kom) : -1; }
@@ -12158,10 +12299,10 @@ function notify(msg, lvl) {
    ========================================================= */
 var CO_ESKI = ['yeni', 'kur', 'health', 'growth', 'risk', 'sent', 'rel', 'div', 'status', 'board', 'listed', 'resc', 'divBonus', 'ser', 'tes', 'kac'];
 function migrateMarket(d) {
-  var yeni = d && d.bx && Array.isArray(d.bx.co), base = newMarket(yeni ? d.bx : null, d && d.seed, d && d.gx && Array.isArray(d.gx.gir) ? d.gx : null), B = base.b, k;
+  var yeni = d && d.bx && Array.isArray(d.bx.co), base = newMarket(yeni ? d.bx : null, d && d.seed, d && d.gx && Array.isArray(d.gx.gir) ? d.gx : null, d && d.hx), B = base.b, k;
   if (!d) return base;
   if (yeni) B.d.ek.forEach(function (t) { var o = (Array.isArray(d.co) ? d.co : []).filter(function (q) { return q && q.id === t.id; })[0]; if (_cd[t.id] && _cd[t.id].gir) girCo(base, t.id, o && o.kur); else if (_cd[t.id] && _cd[t.id].dalga) coEkle(base, t.id); });
-  for (k in base) if (d[k] !== undefined && k !== 'co' && k !== 'bx' && k !== 'gx' && k !== 'v' && !(k === 'cycle' && yeni)) base[k] = d[k];
+  for (k in base) if (d[k] !== undefined && k !== 'co' && k !== 'bx' && k !== 'gx' && k !== 'hx' && k !== 'v' && !(k === 'cycle' && yeni)) base[k] = d[k];
   (Array.isArray(d.co) ? d.co : []).forEach(function (o) {
     var c = null, i; if (!o) return; for (i = 0; i < base.co.length; i++) if (base.co[i].id === o.id) c = base.co[i]; if (!c) return;
     CO_ESKI.forEach(function (q) { if (o[q] !== undefined) c[q] = o[q]; });
@@ -12171,6 +12312,7 @@ function migrateMarket(d) {
     B.degistir(c.id, { fiyat: pr, adet: tot, halka: clamp(+o.free || 0, 0, tot - own), onceki: o.prev > 0 ? o.prev : pr, gecmis: Array.isArray(o.hist) ? o.hist.slice(0, -1) : [] });
     c.own = own; c.inv = own ? (o.inv > 0 ? o.inv : own * pr) : 0;
   });
+  if (!base.hIs || typeof base.hIs !== 'object' || Array.isArray(base.hIs)) base.hIs = {}; if (base.h.d.on && !cdef(base.h.d.ali)) hatKur(base, null);
   if (!yeni) { if (d.idx > 0) { B.d.end.deger = d.idx; B.d.end.onceki = d.prevIdx > 0 ? d.prevIdx : d.idx; } if (Array.isArray(d.ih) && d.ih.length > 1) B.d.end.gecmis = d.ih.slice(0, -1); if (d.nmom) base.nmom = d.nmom; }
   return base;
 }
@@ -12441,7 +12583,7 @@ function ofLadder(v, L) {
     '<ul class="ldl">' + L.map(function (q) { return '<li' + (v >= q[0] ? ' class="on"' : '') + '><b>' + q[1] + '</b>' + q[2] + '</li>'; }).join('') + '</ul>';
 }
 function ofBadges() {
-  var n = { co: M.boardQ.length, ctr: M.active.length, hold: (M.privOffer ? 1 : 0) + (M.g.d.sunum ? 1 : 0) + M.g.d.gir.filter(function (q) { return q.tur && !q.tur.koydu; }).length, toptan: NET.on ? NET.tr.filter(function (q) { return q.st !== 'home'; }).length : 0 };
+  var n = { co: M.boardQ.length, ctr: M.active.length + (hatAcik() && (!M.h.d.on || !M.h.d.ek[M.h.d.st]) ? 1 : 0), hold: (M.privOffer ? 1 : 0) + (M.g.d.sunum ? 1 : 0) + M.g.d.gir.filter(function (q) { return q.tur && !q.tur.koydu; }).length, toptan: NET.on ? NET.tr.filter(function (q) { return q.st !== 'home'; }).length : 0 };
   Array.prototype.forEach.call(document.querySelectorAll('#ofTabs .tab'), function (b) { var v = n[b.dataset.t] || 0; v = v ? '' + v : ''; if ((b.dataset.n || '') !== v) { if (v) b.dataset.n = v; else b.removeAttribute('data-n'); } });
 }
 /* v2.32: gerçek borsa ekranının metinleri */
@@ -12630,7 +12772,7 @@ function ofCo() {
   var h = '', i, c = cst(ofSel), d = cdef(ofSel), R = REP[ofSel], ch = chgPct(c), H = c.hist, mx = Math.max.apply(null, H), mn = Math.min.apply(null, H), avg0 = c.own && c.inv ? c.inv / c.own : 0, ix = M.co.indexOf(c), nC = M.co.length, wh = secWhisper(c), gI, arz = M.b.d.arz;
   h += '<div class="coh"><button data-sel="' + (ix ? M.co[ix - 1].id : FON_ID) + '" aria-label="◀">◀</button>' + coLogo(d.id) + '<div class="nm"><b>' + NM(d.n) + '</b><small>' + NM(SEC[d.sec]) + ' • ' + (c.pub ? statusName(c.status) : T('arzYok')) + '</small></div>' +
     (c.pub ? '<div class="pr">' + money2(c.price) + '<small class="' + chgCls(ch) + '">' + fmtPct(ch) + '</small></div>' : '') + '<button data-sel="' + (ix < nC - 1 ? M.co[ix + 1].id : FON_ID) + '" aria-label="▶">▶</button></div>';
-  h += '<div class="rep">' + repPic(ofSel) + '<div><small>' + R.n + ', ' + NM(R.r) + '</small><p' + (wh ? ' class="' + (wh > 0 ? 'whU' : 'whD') + '"' : '') + '>' + escH(repSay(c)) + '</p></div></div>';
+  h += '<div class="rep">' + repPic(ofSel) + '<div><small>' + R.n + ', ' + NM(R.r) + '</small><p' + (wh ? ' class="' + (wh > 0 ? 'whU' : 'whD') + '"' : '') + '>' + escH(repSay(c)) + '</p></div></div>'; if (M.h.isVeren(c.id)) h += '<div class="note">🚚 ' + T('htIsV', { v: money(M.h.isVeren(c.id)) }) + '</div>';
   if (!c.pub) h += arz && arz.id === c.id ? arzHtml() : '<div class="note">' + T('arzYokD') + '</div>';
   else {
     gI = OFF.co === 'gun' && c.tk && c.tk.length > 1;
@@ -12797,7 +12939,7 @@ function money2(v) { return '$' + (Math.round(v * 100) / 100).toLocaleString(lan
 function ofSt(a) { return DEPOT.shelf[a.k + '|' + a.f] | 0; }
 function ofCtr() {
   var h = '', i, a, o, c, L = M.offers.slice(), nR = 0;
-  h += '<div class="ctrs"><span>' + T('activeCtr') + ' <b>' + M.active.length + '/' + maxActive() + '</b></span><span>' + T('ofSum', { a: fmtN(M.done | 0), b: fmtN(M.failed | 0) }) + '</span></div>';
+  h += hatKartHtml() + (hatAcik() ? '<div class="nday">' + T('htOz') + '</div>' : '') + '<div class="ctrs"><span>' + T('activeCtr') + ' <b>' + M.active.length + '/' + maxActive() + '</b></span><span>' + T('ofSum', { a: fmtN(M.done | 0), b: fmtN(M.failed | 0) }) + '</span></div>';
   h += '<div class="note">' + T('deliverAt') + (DEPOT.lvl && !depotRoleStaff('sevkiyat') ? '<br>' + T('ctrNoStaff') : '') + '</div>';
   if (M.active.length) h += '<div class="nday">' + T('ofActT') + '</div>';
   for (i = 0; i < M.active.length; i++) {
@@ -12928,6 +13070,7 @@ function renderOffice() {
   Array.prototype.forEach.call(body.querySelectorAll('.crow[data-c]'), function (r) {
     r.onclick = function () { ofSel = r.dataset.c; setOfTab('co'); };
   });
+  Array.prototype.forEach.call(body.querySelectorAll('[data-hat]'), function (b) { b.onclick = hatAc; });
   Array.prototype.forEach.call(body.querySelectorAll('[data-nc]'), function (b) { b.onclick = function () { sfx.tap(); ofSel = b.dataset.nc; setOfTab('co'); }; });
   [['e', emTus], ['emir', emYolla], ['arz', function (v) { arzYaz(+v); }], ['hak', hakAl], ['gr', girTus], ['gt', girTur], ['go2', function (v) { v = v.split(':'); sfx.tap(); M.g.odak(v[0], v[1]); save(); }], ['kd', krDur], ['ks', function (v) { sfx.tap(); M.b.kuralSil('o', +v); save(); }], ['rap', rapAl], ['ip', function (v) { sfx.tap(); M.b.iptal('o', +v); save(); }]].forEach(function (q) {   /* v2.32: emir formu */
     Array.prototype.forEach.call(body.querySelectorAll('[data-' + q[0] + ']'), function (b) { b.onclick = function () { q[1](b.dataset[q[0]]); renderOffice(); }; });
@@ -14331,7 +14474,7 @@ function reserveWant(it, m, w) {
   var k = itemKey(it), have = (DEPOT.shelf[k] || 0) + (w ? carryKeyCount(w, k) : 0);
   for (var i = 0; i < workers.length; i++) if (workers[i] !== w && workers[i].role === 'depocu') have += carryKeyCount(workers[i], k);
   var res = ctrReserve(k);
-  res += netWant(k);                                             /* v2.31: lojistik ağı için yedek */
+  res += netWant(k) + hatWant();                                             /* v2.31: lojistik ağı için yedek */
   return have < DEPOT_RESERVE + res && matKeyCount(m, k) >= (have < res ? 2 : 3);
 }
 function depotPickable(m, w) { return function (it) { return isSurplus(it) || reserveWant(it, m, w); }; }
@@ -18238,6 +18381,8 @@ var HELP = {
 };
 HELP.sea = { ic: '🗺️', tr: ['DENİZ HARİTASI', 'Haritadan bir av yeri seç. Alttaki çubuk orada ne kadar balık kaldığını gösterir: hep aynı yere gidersen azalır, dinlenince geri gelir.', 'Her balığın sevdiği saat ayrı. Ağı doğru saatte atarsan av artar.', 'Takım avın türünü değiştirir. Yanına tayfa alırsan av artar: ekipten biri ücretsiz gelir ama limandaki işi durur, paralı denizci yevmiye alır ve limanda iş durmaz.', 'BEN DE GİDİYORUM dersen tekneyi kendin sürer, ağı atar ve çekersin; liman sen dönene kadar bekler. Tekneyi yollarsan sefer ortasında AĞ DOLDU düğmesi çıkar. İyi çekersen av artar, kötü çekersen ya da çekmezsen azalır.', 'Kaptanlık 3 olunca tekne kendiliğinden sefere çıkar, ağı da kaptan çeker. Seçtiğin takımı ve tayfayı kullanır; istersen haritadan kapatırsın.'],
   en: ['SEA MAP', 'Pick a fishing ground on the map. The bar shows how many fish are left there: visit the same spot too often and it runs low, rest it and they return.', 'Every fish has its favourite hours. Cast at the right time for a bigger catch.', 'The gear changes what you catch. A deckhand means more fish: someone from your crew comes free but their harbor work stops, a hired sailor is paid per trip and harbor work goes on.', 'Choose I\'M GOING TOO to steer, cast and haul yourself; the harbor waits for you. If you send the boat, a NET IS FULL button appears halfway. Haul well for more fish; haul badly or skip it and you lose some.', 'At captain level 3 the boat sails by itself and the captain hauls the net, with the gear and deckhand you picked. You can turn it off on the map.'] };
+HELP.hat = { ic: '🚚', tr: ['TİCARET HATTI', 'Hat beş halkadan oluşur: balık, işleme, soğutma, taşıma, alıcı. En dar halka kaç kasa geçiriyorsa hat o kadar taşır. Kırmızı olan en darıdır.', 'Halkaya dokun, tekliflerden birini tut. Kira her gün ödenir, kapasite boş kalsa da. Gereğinden genişini tutma.', 'Balığın fiyatı her gün oynar. Sabit fiyatlı balık anlaşması seni pahalı günlerden korur.', 'Alıcı üst üste iki gün aç kalırsa hat bir aşama düşer. Dolu günler biriktikçe hat büyür, her aşamada bir ek seçersin.'],
+  en: ['TRADE LINE', 'The line has five links: fish, processing, cooling, transport, buyer. It carries as much as its narrowest link, shown in red.', 'Tap a link and hire one of the offers. Rent is paid every day even if the space is empty, so do not hire far more than you need.', 'The fish price moves every day. A fixed-price fish deal protects you on dear days.', 'If the buyer runs short two days in a row, the line drops a stage. Full days add up and let it grow, with one add-on to pick per stage.'] };
 HELP.ekip = { ic: '👷', tr: ['EKİP', 'Her çalışanın bir huyu var; işe alırken karttaki ⟳ ile üç adaydan birini seçersin.', 'Enerjisi biten yavaşlar. Çay molası düzenini yukarıdan ayarla.', 'Keyfi kaçan zam ister: zam ver, prim ver ya da şimdilik hayır de.', 'Çalıştıkça tecrübe kazanır, ustalaştırması ucuzlar. Limanda birine dokunursan halini söyler.'],
   en: ['YOUR CREW', 'Everyone has a character. When you hire, use ⟳ on the card to choose between three applicants.', 'Tired workers slow down. Set the tea break policy at the top.', 'Unhappy ones ask for a raise: give it, pay a bonus, or say not now.', 'They gain skill as they work, which makes promotions cheaper. Tap someone in the harbor and they tell you how they feel.'] };
 HELP.ilan = { ic: '📣', tr: ['İLAN BÜROSU', 'Önce kime sesleneceğini seç: aileler bol alır, esnaf toptan alır, şık konuklar iyi öder, gençler kalabalık gelir.', 'Her ilan herkese aynı gitmez. "Tam yeri" yazan ilan o kitleyi daha çok çeker.', 'Aynı ilanı aynı kitleye üst üste verirsen kanıksanır. Bir gün ara ver ya da kitleyi değiştir.', 'Biten ilanın kaç müşteri ve ne kadar para getirdiği karnede yazar.'],
@@ -19072,6 +19217,7 @@ function layoutRects() {
   add('vapur yanaşma yeri', 'fpier', 0, FERRY_X, FERRY_Y, FERRY_HB, FERRY_HL);
   DECOR.forEach(function (d) { if (!d.rm) add('süs ' + d.id, 'dc' + d.id, d.z, d.x, d.y, 0.42, 0.42); });
   for (var yi in YOL_YER) YOL_YER[yi].forEach(function (q, k) { add('yol ' + yi + k, 'yl' + yi + k, 0, q[0], q[1], q[2], q[2]); });
+  if (hatVar()) add('hat istasyonu', 'hat', 0, HAT_X + 1.85, HAT_Y + 0.05, 2.1, 0.32);
   add('başlangıç noktası', 'start', 0, 4.5, 3.2, 0.25, 0.25);
   /* v2.16: meydan binaları + Şeref Panosu (pano bunlarla çakışmasın) */
   add('Personel Kulübesi', 'hut', 0, HUT.x, HUT.y, HUT.w / 2, HUT.h / 2); add('Depo', 'depot', 0, DEPOT.x, DEPOT.y, DEPOT.w / 2, DEPOT.h / 2);
@@ -19199,7 +19345,7 @@ var _arrSt = null;
 function arrStatic() {
   if (_arrSt) return _arrSt;
   var rects = [], lanes = [], rings = [], i;
-  layoutRects().forEach(function (r) { if (String(r.own).indexOf('dc') !== 0) rects.push(r); });
+  layoutRects().forEach(function (r) { if (r.own !== 'hat' && String(r.own).indexOf('dc') !== 0) rects.push(r); });
   function rc(x, y, hx, hy) { rects.push({ x0: x - hx, y0: y - hy, x1: x + hx, y1: y + hy }); }
   for (i = 3.5; i < ROAD_LAMP_END; i += 4.5) rc(ROAD_VX, i, 0.2, 0.2);                       /* yol fenerleri */
   ROAD_FL.forEach(function (y) { rc(ROAD_VX, y, 0.2, 0.3); });                     /* çiçeklikler */
@@ -19239,6 +19385,7 @@ function arrBaseWhy(x, y) {
     var q = st.rects[i];
     if (Math.min(x + h, q.x1) - Math.max(x - h, q.x0) + 0.1 > 0.001 && Math.min(y + h, q.y1) - Math.max(y - h, q.y0) + 0.1 > 0.001) return 'nesne';
   }
+  if (hatVar() && hatYerde(x, y)) return 'nesne';                                    /* v2.38: hat istasyonu yalnız kurulunca yer tutar */
   return '';
 }
 function decorClash(d, x, y) {
@@ -21559,6 +21706,146 @@ function yolCiz() {
     else if (d.env) { var k = envStage(); if (k < ENV_UPS.length && !yolEksik() && ode(ENV_UPS[k].cost)) { buyEnv(); yolCiz(); } }
   });
 })();
+/* ---------- TİCARET HATTI ekranı (YOLUM panelinin kardeşi) ---------- */
+function hatEl() { return document.getElementById('hatScr'); }
+function hatOpen() { var e = hatEl(); return !!e && !e.classList.contains('hidden'); }
+function hatAc() { if (!hatAcik()) return; var h = M.h; if (h.d.on) { var a = h.akis(); HATUI.s = 'hat'; HATUI.h = a.dar; HATUI.st = h.d.st; } else if (!HATUI.ad || !HATUI.ad.length) { HATUI.ad = h.aliciAday(3); HATUI.ali = HATUI.ad[0] || ''; } hatEl().classList.remove('hidden'); hatCiz(); syncPause(); sfx.tap(); helpOnce('hat'); }
+function hatKapat() { hatEl().classList.add('hidden'); if (!document.getElementById('officeScr').classList.contains('hidden')) renderOffice(); syncPause(); save(); sfx.tap(); }
+function hatAmbI(r, a, c) { var u = null; try { u = HKA.hatAmbIkon(r, a); } catch (e) { u = null; } return u ? '<img class="htA' + (c ? ' ' + c : '') + '" alt="" src="' + u + '">' : '⚑'; }
+var _hatR = {};
+function hatEkI(id, v) { var d = M.h.d, k = [id, v, d.renk, d.amb].join('|'), u; if (_hatR[k] === undefined) { u = null; try { u = window.HKA && HKA.hatIkon && FINE ? HKA.hatIkon(id, v, d.renk, d.amb) : null; } catch (e) { u = null; } _hatR[k] = u ? '<img class="susI" alt="" src="' + u + '">' : '📦'; } return _hatR[k]; }
+function hatKamI(st, r, a) { var u = null; try { u = FINE ? HKA.hatKamIkon(st, r, a, 'hizli', 0) : null; } catch (e) { u = null; } return u ? '<img class="htK" alt="" src="' + u + '">' : '🚚'; }
+/* teklif tutulursa ne olur: halkayı geçici değiştirip aynı hesabı okur */
+function hatDene(r, q) { var d = M.h.d, e = d.h[r], t; d.h[r] = { co: q.co, kap: q.kap, kira: q.kira || 0, sab: q.sab || 0, gun: q.gun, ris: q.ris, gl: 0, ak: 0 }; t = M.h.tahmin(); if (e) d.h[r] = e; else delete d.h[r]; return t; }
+function hatSoz() {
+  var h = M.h, d = h.d, a = h.akis(), k, e = h.buyuEksik();
+  if (d.kot > 0) return '<p class="htW kt">' + T('htDusU') + '</p>';
+  for (k in d.h) if (d.h[k].ak && a.dar === k) return '<p class="htW kt">' + T('htS_ak', { n: hatCoAd(d.h[k].co), h2: T('h2_' + k) }) + '</p>';
+  if (a.dar !== 'ali') return '<p class="htW">' + T('htS_dar', { h: T('ht_' + a.dar), a: a.n, b: h.talep(), h2: T('h2_' + a.dar) }) + '</p>';
+  return '<p class="htW iy">' + T(e.son ? 'htS_son' : !e.ek && !e.gun ? 'htS_buyu' : 'htS_ok') + '</p>';
+}
+function hatKurHtml() {
+  var h = '', i, u = HATUI;
+  h += '<div class="htKr">' + hatKamI(1, u.ren, u.amb) + '<p>' + T('htKurD') + '</p></div><div class="nday">' + T('htAlSec') + '</div>';
+  u.ad.forEach(function (id) { var c = cst(id); if (!c) return; h += '<button class="htAl' + (u.ali === id ? ' on' : '') + '" data-ali="' + id + '">' + coLogo(id) + '<span><b>' + hatCoAd(id) + '</b><small>' + NM(SEC[cdef(id).sec]) + ' • ' + statusName(c.status) + '</small></span></button>'; });
+  h += '<div class="nday">' + T('htRenk') + '</div><div class="htSec">'; for (i = 0; i < 6; i++) h += '<button data-ren="' + i + '" class="' + (u.ren === i ? 'on' : '') + '">' + hatAmbI(i, u.amb) + '</button>';
+  h += '</div><div class="nday">' + T('htAmb') + '</div><div class="htSec">'; for (i = 0; i < 6; i++) h += '<button data-amb="' + i + '" class="' + (u.amb === i ? 'on' : '') + '">' + hatAmbI(u.ren, i) + '</button>';
+  return h + '</div><button class="yBuy big' + (S.cash < M.h.ayar.kur ? ' no' : '') + '" data-kur="1">' + T('htKurB') + ' • ' + money(M.h.ayar.kur) + '</button>';
+}
+function hatHalkaHtml(r) {
+  var h = M.h, d = h.d, q = d.h[r], s = '', o = h.halkalar(), t0 = h.tahmin();
+  if (r === 'ali') {
+    var e = h.buyuEksik(), a = cst(d.ali);
+    s += '<div class="yRow"><div class="yUst">' + coLogo(d.ali) + '<div class="yAd"><b>' + hatCoAd(d.ali) + '</b><small>' + T('htIst', { n: h.talep() }) + ', ' + T('htOde', { v: money(h.satF()) }) + (a ? ' • ' + T('ofRelP') + ' ' + Math.round(a.rel) : '') + '</small></div></div></div>';
+    if (e.son) return s + '<div class="yRow"><div class="yAd"><b>' + T('htBuyS') + '</b></div></div>';
+    var need = []; if (e.ek) need.push(T('htBuyE')); if (e.gun) need.push(T('htBuyG', { n: e.gun })); var iy = h.ayar.iyi[d.st - 1], dn = ''; for (var i = 0; i < iy; i++) dn += '<i class="' + (i < d.iyi ? 'd' : '') + '"></i>';
+    return s + '<div class="yRow"><div class="yUst">' + hatKamI(d.st + 1, d.renk, d.amb) + '<div class="yAd"><b>' + T('htBuyT', { n: hatAd(d.st + 1) }) + '</b><small>' + T('htBuyD', { a: h.talep(), b: Math.round(h.ayar.talep[d.st] * (1 + h._k('talep'))) }) + '</small></div></div><div class="htNk">' + dn + '<span>' + need.join(', ') + '</span></div>' +
+      '<button class="yBuy big' + (need.length || S.cash < e.bedel ? ' no' : '') + '" data-buy="1"' + (need.length ? ' disabled' : '') + '>' + T('htBuyB') + ' • ' + money(e.bedel) + '</button></div>';
+  }
+  if (q) s += '<div class="yRow"><div class="yUst">' + coLogo(q.co) + '<div class="yAd"><b>' + hatCoAd(q.co) + '</b><small>' + T('htKap', { n: h.kap(r) }) + ' • ' + (r === 'bal' ? (q.sab ? T('htSab', { v: money(h.balF()) }) : T('htPiy')) : T('htKiraG', { v: money(h.kira(r)) })) + '</small><small class="' + (q.ak || q.gl ? 'kt' : '') + '">' + (q.ak ? T('htAksa') : q.gl ? T('htGl') : T('htGun', { n: q.gun })) + '</small></div></div></div>';
+  if (r === 'bal') {
+    var mx = 1.75, b = d.balG.map(function (v, i) { return '<i style="height:' + Math.round((v - 0.5) / (mx - 0.5) * 100) + '%" class="' + (i === d.balG.length - 1 ? 'son' : v > 1.12 ? 'p' : v < 0.9 ? 'u' : '') + '"></i>'; }).join('');
+    s += '<div class="yRow"><div class="yUst"><div class="yAd"><b>' + T('htFiy') + ' ' + money(h.taban() * d.bal) + '</b><small>' + T('htFiyN', { p: fmtPct((d.bal - 1) * 100) }) + '</small><small>' + T(d.yon > 0 ? 'htYar1' : d.yon < 0 ? 'htYar2' : 'htYar0') + '</small></div><div class="htBr">' + b + '</div></div>' +
+      '<button class="htKn' + (d.kendi ? ' on' : '') + '" data-ken="1"><i>' + (d.kendi ? '✓' : '') + '</i><span>' + T('htKen') + '<small>' + T('htKenD', { n: HAT_KEEP }) + (d.kendi && DEPOT.lvl ? ' ' + T('htKenN', { n: Math.floor(hatStok() / h.taban()) }) : '') + '</small></span></button></div>';
+  }
+  s += '<div class="nday">' + T('htTek') + '</div>'; var bz = h.boz(r); if (bz && d.tek[r].length) s += '<small class="htBz">' + T('htBoz', { v: money(bz) }) + '</small>';
+  d.tek[r].forEach(function (t, i) {
+    var x = hatDene(r, t), fk = x.kar - t0.kar;
+    s += '<div class="yRow"><div class="yUst">' + coLogo(t.co) + '<div class="yAd"><b>' + T('htKap', { n: t.kap }) + '</b><small>' + hatCoAd(t.co) + ' • ' + T('htSure', { n: t.gun }) + (t.ris ? ' • <span class="kt">' + T('htR' + t.ris) + '</span>' : '') + '</small><small>' + (r === 'bal' ? (t.sab ? T('htSab', { v: money(h.taban() * t.sab) }) : T('htPiy')) : T('htKiraG', { v: money(t.kira * (1 + h._k('kira'))) })) + '</small></div>' +
+      '<button class="yBuy" data-tut="' + r + ':' + i + '">' + T('htTut') + '</button></div><div class="htEt ' + (fk >= 0 ? 'iy' : 'kt') + '">' + (x.n !== t0.n ? T('htEt', { a: t0.n, b: x.n, v: hatPara(fk) }) : T('htEt0', { v: hatPara(fk) })) + '</div></div>';
+  });
+  return s + (d.tek[r].length < 3 ? '<div class="note">' + T('htTekN') + '</div>' : '');
+}
+function hatHatHtml() {
+  var h = M.h, d = h.d, o = h.halkalar(), a = h.akis(), t = h.tahmin(), s = '', kb = t.n ? t.kira / t.n : 0, g = d.g;
+  s += '<div class="htBr0"><canvas id="htCv" width="165" height="56"></canvas><div class="htHl">' + ['bal', 'isl', 'sog', 'tas', 'ali'].map(function (r) { var q = d.h[r]; return '<button data-hl="' + r + '" class="' + (HATUI.h === r ? 'on' : '') + (a.dar === r && r !== 'ali' ? ' dar' : '') + '"><b>' + o[r] + '</b><small>' + T('ht_' + r) + '</small>' + (q && q.ak ? '<em>!</em>' : '') + '</button>'; }).join('') + '</div></div>' + hatSoz();
+  s += '<div class="htOz"><div><small>' + T('htSat') + '</small><b>' + money(t.sat) + '</b></div><u>−</u><div><small>' + T('htBal') + '</small><b>' + money(t.bal) + '</b></div><u>−</u><div><small>' + T('htKira') + '</small><b>' + money(kb) + '</b></div><u>=</u><div class="' + (t.kar >= 0 ? 'iy' : 'kt') + '"><small>' + T('htKasa') + '</small><b>' + (t.n ? hatPara(t.kar / t.n) : '-') + '</b></div></div>';
+  s += '<div class="htGn"><span>' + T('htGunK') + ' <b class="' + (t.kar >= 0 ? 'iy' : 'kt') + '">' + hatPara(t.kar) + '</b></span><span>' + T('htBug', { s: g.s, n: g.t }) + '</span></div>';
+  return s + hatHalkaHtml(HATUI.h);
+}
+function hatEkHtml() {
+  var h = M.h, d = h.d, st = HATUI.st, s = '<div class="htTb">', i;
+  for (i = 1; i <= 5; i++) s += '<button class="yTab' + (i === st ? ' on' : '') + (i <= d.st ? ' ok' : '') + '" data-st="' + i + '">' + (i <= d.st ? i : '🔒') + '<small>' + (d.ek[i] ? '✔' : '') + '</small></button>';
+  s += '</div><div class="yBas"><b>' + hatAd(st) + '</b>' + hatKamI(st, d.renk, d.amb) + '<small>' + T(st > d.st ? (d.ek[st] ? 'htEkUy' : 'htEkK') : 'htEkA') + '</small></div>';
+  TedarikHatti.EK.forEach(function (e) {
+    if (e.st !== st) return; var A = HAT_AD[e.id], var0 = h.ekVar(e.id), tk = d.ek[st] === e.id, ac = st <= d.st, v = h.gorunus(e.id), c = h.ekFiyat(e.id);
+    s += '<div class="yRow' + (tk ? ' var' : ac ? '' : ' kap') + '"><div class="yUst"><div class="yAd"><b>' + NM(A[0]) + '</b><small>' + NM(A[1]) + '</small></div>' + (tk ? '<span class="ySon">✔ ' + T('htEkVar') + '</span>' : ac ? '<button class="yBuy' + (S.cash < c ? ' no' : '') + '" data-ek="' + e.id + '">' + T(var0 ? 'htEkTak' : 'htEkAl') + (c ? '<small>' + money(c) + '</small>' : '') + '</button>' : '<span class="ySon">🔒</span>') + '</div><div class="yCs">';
+    for (var k = 0; k < 3; k++) s += '<button class="yC' + (var0 && v === k ? ' on' : '') + '" data-gv="' + e.id + '|' + k + '"' + (var0 ? '' : ' disabled') + '>' + hatEkI(e.id, k) + '<small>' + (lang === 'tr' ? A[2] : A[3])[k] + '</small></button>';
+    s += '</div></div>';
+  });
+  return s;
+}
+function hatDefHtml() {
+  var h = M.h, d = h.d, s = '', G = d.gec.slice().reverse(), mx = Math.max.apply(null, d.gec.map(function (q) { return Math.abs(q[3]); }).concat(1)), i;
+  s += '<div class="htOz iki"><div><small>' + T('htTop') + '</small><b>' + T('htTopK', { n: fmtN(d.top) }) + '</b></div><div class="' + (d.kar >= 0 ? 'iy' : 'kt') + '"><small>' + T('htG4') + '</small><b>' + hatPara(d.kar) + '</b></div></div>';
+  if (G.length) { s += '<div class="htGr">' + d.gec.map(function (q) { return '<i class="' + (q[3] < 0 ? 'k' : '') + '" style="height:' + Math.max(4, Math.round(Math.abs(q[3]) / mx * 100)) + '%"></i>'; }).join('') + '</div><div class="yRow htLs"><p><b>' + T('htG1') + '</b><b>' + T('htG2') + '</b><b>' + T('htG3') + '</b><b>' + T('htG4') + '</b></p>' + G.slice(0, 8).map(function (q) { return '<p><span>' + q[0] + '</span><span class="' + (q[1] < q[2] * 0.7 ? 'kt' : '') + '">' + q[1] + '/' + q[2] + '</span><span>' + fmtPct(q[5] - 100) + '</span><span class="' + (q[3] >= 0 ? 'iy' : 'kt') + '">' + hatPara(q[3]) + '</span></p>'; }).join('') + '</div>'; } else s += '<div class="empty">' + T('htDefN') + '</div>';
+  s += '<div class="nday">' + T('htRenk') + '</div><div class="htSec">'; for (i = 0; i < 6; i++) s += '<button data-ren="' + i + '" class="' + (d.renk === i ? 'on' : '') + '">' + hatAmbI(i, d.amb) + '</button>';
+  s += '</div><div class="nday">' + T('htAmb') + '</div><div class="htSec">'; for (i = 0; i < 6; i++) s += '<button data-amb="' + i + '" class="' + (d.amb === i ? 'on' : '') + '">' + hatAmbI(d.renk, i) + '</button>';
+  return s + '</div>';
+}
+function hatCiz() {
+  var d = M.h.d, on = d.on, tb = document.getElementById('hatTabs'); document.getElementById('hatT').innerHTML = (on ? hatAmbI(d.renk, d.amb) : '') + '<span>' + T('htT') + (on ? '<small>' + d.st + '. ' + hatAd() + '</small>' : '') + '</span>'; document.getElementById('hatPara').textContent = money(S.cash);
+  tb.style.display = on ? '' : 'none'; if (on) tb.innerHTML = [['hat', 'htTabH'], ['ek', 'htTabE'], ['def', 'htTabD']].map(function (q) { return '<button class="yTab' + (HATUI.s === q[0] ? ' on' : '') + '" data-s="' + q[0] + '">' + T(q[1]) + (q[0] === 'ek' && !d.ek[d.st] ? ' <em>!</em>' : '') + '</button>'; }).join('');
+  document.getElementById('hatList').innerHTML = PX(!on ? hatKurHtml() : HATUI.s === 'ek' ? hatEkHtml() : HATUI.s === 'def' ? hatDefHtml() : hatHatHtml()); hatBoru(0);
+}
+/* boru: her halkanın kalınlığı geçirdiği kasa; en dar yer kırmızı, içinden hattın kasaları geçer */
+var HAT_IK = {
+  bal: ['............', '....###.....', '..#######..#', '.#########.#', '#o##########', '############', '.#########.#', '..#######..#', '....###.....', '............'],
+  isl: ['.........##.', '........####', '.......####.', '......####..', '.....####...', '....####....', '...###......', '..oo........', '.ooo........', '.oo.........'],
+  sog: ['.....##.....', '..#..##..#..', '...#.##.#...', '....####....', '############', '############', '....####....', '...#.##.#...', '..#..##..#..', '.....##.....'],
+  tas: ['............', '#######.....', '#######.....', '#######.###.', '#######.#.##', '#######.#..#', '############', '############', '.ooo...ooo..', '..o.....o...'],
+  ali: ['############', '##oo##oo##oo', '##oo##oo##oo', '.#.oo..#.oo.', '.##########.', '.#...##...#.', '.#...##...#.', '.######...#.', '.######...#.', '.######...#.']
+};
+function hatBoru(f) {
+  var cv = document.getElementById('htCv'); if (!cv || !M.h.d.on) return; var g = cv.getContext('2d'), o = M.h.halkalar(), a = M.h.akis(), R0 = ['bal', 'isl', 'sog', 'tas', 'ali'], mx = 1, i, x, y, hh = [], c, C = (window.HKA && HKA.hatRenk || ['#2a5a94'])[M.h.d.renk] || '#2a5a94';
+  function P(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+  mx = Math.max(o.ali * 1.3, a.n + 1); function kal(v) { return Math.round(3 + Math.pow(clamp(v / mx, 0, 1), 2.4) * 27); } g.clearRect(0, 0, 165, 56);
+  R0.forEach(function (r) { hh.push(kal(o[r])); });
+  for (x = 0; x < 165; x++) {                                             /* geçişler yumuşak: dirsek 5 piksel */
+    i = Math.min(4, Math.floor(x / 33)); var u = x - i * 33, h = hh[i]; if (u > 28 && i < 4) h = Math.round(lerp(hh[i], hh[i + 1], (u - 28) / 9)); if (u < 4 && i > 0) h = Math.round(lerp(hh[i - 1], hh[i], (u + 5) / 9));
+    var dr = R0[i] === a.dar && a.dar !== 'ali', t = Math.round(38 - h / 2), b0 = dr ? '#c0432f' : '#8a6a44', b1 = dr ? '#f08a6a' : '#d0a870';
+    P(x, t - 2, 1, h + 4, '#2a1a08'); P(x, t - 1, 1, 1, b1); P(x, t + h, 1, 1, b0); P(x, t, 1, h, dr ? '#5a2a22' : '#3b2a1a'); var ak = Math.max(2, kal(a.n) - 2); if (ak > h) ak = h; P(x, Math.round(38 - ak / 2), 1, ak, (x + 1000 - f) % 11 < 1 ? '#7fb4c8' : '#4f8ea8');
+  }
+  for (x = -8 + (f % 11); x < 165; x += 11) { P(x, 36, 6, 5, '#2a1a08'); P(x + 1, 37, 4, 3, C); P(x + 1, 37, 4, 1, '#f4ecd8'); }
+  for (i = 1; i < 5; i++) { P(i * 33 - 1, 20, 2, 36, 'rgba(42,26,8,.35)'); }
+  R0.forEach(function (r, i) { HAT_IK[r].forEach(function (L, y) { for (var x = 0; x < 12; x++) if (L[x] !== '.') P(i * 33 + 10 + x, 5 + y, 1, 1, L[x] === 'o' ? '#ffc94a' : r === a.dar && r !== 'ali' ? '#ff9a7a' : '#fff1cf'); }); });
+}
+(function () {
+  var css = document.createElement('style'); css.id = 'hatCss';
+  css.textContent = '#hatScr{z-index:12}#hatScr .card{display:flex;flex-direction:column;max-height:min(88vh,780px);padding:12px 10px}#hatUst{display:flex;align-items:center;gap:8px;margin-bottom:8px}#hatT{margin:0;flex:1;min-width:0;padding-left:10px;padding-right:8px;text-align:left;display:flex;align-items:center;gap:6px;font-size:15px;line-height:1.15}#hatT small{display:block;font-size:12px;opacity:.9}#hatPara{color:#8fe08a;font-size:13px;white-space:nowrap}#hatX{width:44px;height:44px;flex:none;background:#b93a2c;color:#fff;border:2px solid var(--edge);font:inherit;font-size:17px;cursor:pointer}' +
+    '.htA{width:28px;height:28px;image-rendering:pixelated;flex:none}.htK{image-rendering:pixelated;height:46px;flex:none}#hatTabs{display:flex;gap:4px;margin-bottom:8px}#hatTabs .yTab{font-size:14px}#hatTabs em,.htHl em{font-style:normal;background:#e5533d;color:#fff;padding:0 5px;font-size:12px}#hatList{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;padding-right:2px}' +
+    '#hatList .iy{color:#8fe08a}#hatList .kt{color:#ffa58a}#hatList .yRow .iy{color:#23713a}#hatList .yRow .kt{color:#a8301e}.htBr0{background:rgba(0,0,0,.28);border:2px solid var(--edge);padding:4px 0 0}#htCv{display:block;width:100%;image-rendering:pixelated}.htHl{display:flex}.htHl button{flex:1;min-width:0;min-height:50px;position:relative;background:rgba(0,0,0,.25);color:var(--ink);border:0;border-top:2px solid var(--edge);border-right:1px solid var(--edge);font:inherit;padding:3px 0;cursor:pointer}.htHl b{display:block;font-size:17px;line-height:1.1}.htHl small{font-size:11px}.htHl .dar{background:#8e2f22}.htHl .on{background:#ffc94a;color:#2a1a08}.htHl .dar.on{background:#f08a4a}.htHl em{position:absolute;right:2px;top:2px}' +
+    '.htW{margin:8px 2px;font-size:14px;line-height:1.35;text-align:left}.htOz{display:flex;align-items:stretch;gap:3px;background:rgba(0,0,0,.28);border:2px solid var(--edge);padding:5px 4px;text-align:center}.htOz div{flex:1;min-width:0}.htOz small{display:block;font-size:11px;opacity:.9}.htOz b{font-size:15px}.htOz u{text-decoration:none;align-self:center;opacity:.8}.htGn{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:7px 2px 9px}' +
+    '#hatScr .yRow .clg{width:28px;height:28px}.htEt{font-size:12.5px;margin-top:4px;border-top:1px solid #c9a56a;padding-top:4px}.htBz{display:block;font-size:12px;margin:0 2px 6px;opacity:.9}.htBr{display:flex;align-items:flex-end;gap:2px;height:44px;width:96px;border-bottom:2px solid #7a5230}.htBr i{flex:1;background:#b89868}.htBr i.p{background:#c8553d}.htBr i.u{background:#4f9a5a}.htBr i.son{background:#2a5a94}' +
+    '.htKn{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:#f8edcb;border:2px solid #c9a56a;color:#3a2412;font:inherit;font-size:13px;padding:6px;margin-top:7px;cursor:pointer;min-height:44px}.htKn i{width:22px;height:22px;flex:none;border:2px solid #7a5230;font-style:normal;display:flex;align-items:center;justify-content:center;background:#fff}.htKn.on i{background:#4fc873}.htKn small{display:block;font-size:11.5px;color:#6a4a2a;line-height:1.3}' +
+    '.htNk{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12.5px}.htNk i{width:12px;height:12px;border:2px solid #7a5230;background:#f8edcb}.htNk i.d{background:#4fc873}.htNk span{margin-left:4px;color:#a8301e}.htTb{display:flex;gap:4px;margin-bottom:8px}#hatScr .yBas .htK{display:block;margin:4px auto}' +
+    '.htKr{display:flex;gap:10px;align-items:center}.htKr p{margin:0;font-size:14px;line-height:1.4;text-align:left}.htAl{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:#efdcae;color:#3a2412;border:2px solid #7a5230;font:inherit;padding:7px 8px;margin-bottom:5px;cursor:pointer;min-height:46px}.htAl .clg{width:28px;height:28px}.htAl b{font-size:14px}.htAl small{display:block;font-size:12px;color:#6a4a2a}.htAl.on{background:#d6efc4;border-color:#2f8f50;box-shadow:0 0 0 1px #2f8f50}' +
+    '.htSec{display:flex;gap:5px}.htSec button{flex:1;min-height:46px;background:#efdcae;border:2px solid #7a5230;padding:4px 0;cursor:pointer}.htSec .on{background:#d6efc4;border-color:#2f8f50;box-shadow:0 0 0 1px #2f8f50}.htGr{display:flex;align-items:flex-end;gap:3px;height:64px;margin:8px 2px}.htGr i{flex:1;max-width:26px;background:#5fbf74}.htGr i.k{background:#e5533d}.htLs p{display:flex;margin:0;font-size:13px;line-height:1.7}.htLs p>*{flex:1}#hatScr .htLs p{color:#3a2412}#hatT span{white-space:nowrap}' +
+    '.htKc{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#efdcae;color:#3a2412;border:3px solid #ffc94a;font:inherit;padding:8px;margin:0 0 10px;cursor:pointer}.htKc span{flex:1}.htKc b{font-size:15px}.htKc small{display:block;font-size:12px;color:#6a4a2a;line-height:1.35}.htKc em{font-style:normal;background:#4fc873;color:#10301a;border:2px solid #1c3a24;padding:6px 8px;font-size:13px}.htKc.kl{border-color:#7a5230;opacity:.85;cursor:default}';
+  document.head.appendChild(css);
+  var ov = document.createElement('div'); ov.className = 'overlay hidden'; ov.id = 'hatScr';
+  ov.innerHTML = '<div class="card"><div id="hatUst"><h2 id="hatT"></h2><span id="hatPara"></span><button id="hatX" aria-label="Kapat">✕</button></div><div id="hatTabs"></div><div id="hatList"></div></div>';
+  document.body.appendChild(ov); document.getElementById('hatX').onclick = hatKapat; var f = 0; setInterval(function () { if (!document.hidden && hatOpen() && HATUI.s === 'hat') hatBoru(++f); }, 130);
+  ov.addEventListener('click', function (e) {
+    if (e.target === ov) { hatKapat(); return; } var b = e.target.closest('button'); if (!b || b.disabled) return; var D = b.dataset, h = M.h, L = document.getElementById('hatList'), r, q, tp = L.scrollTop;
+    function yok(r) { toast(T(r.neden === 'para' ? 'noMoney' : 'ofNo')); sfx.bad(); }
+    if (D.s) { HATUI.s = D.s; if (D.s === 'ek') HATUI.st = h.d.st; sfx.tap(); tp = 0; } else if (D.hl) { HATUI.h = D.hl; sfx.tap(); } else if (D.st) { HATUI.st = +D.st; sfx.tap(); tp = 0; }
+    else if (D.ali) { HATUI.ali = D.ali; sfx.tap(); }
+    else if (D.ren || D.amb) { q = h.d.on ? h.d : HATUI; if (D.ren) { if (h.d.on) q.renk = +D.ren; else q.ren = +D.ren; } else q.amb = +D.amb; sfx.tap(); }
+    else if (D.kur) { if (S.cash < h.ayar.kur) { yok({ neden: 'para' }); return; } if (!h.baslat(HATUI.ali, HATUI.ren, HATUI.amb)) return; S.cash -= h.ayar.kur; h.d.kendi = 0; HATV.q = 1; hatYerAc(); hatOlay(); sfx.star(); toast(T('htKurOk', { n: hatCoAd(h.d.ali) })); HATUI.h = h.akis().dar; tp = 0; save(); }
+    else if (D.tut) { q = D.tut.split(':'); var co = h.d.tek[q[0]][+q[1]]; r = h.tut(q[0], +q[1]); if (!r.ok) { yok(r); return; } hatOlay(); sfx.buy(); toast(T('htTutOk', { n: hatCoAd(co.co) })); var a = h.akis(); if (a.dar !== 'ali') { HATUI.h = a.dar; } save(); }
+    else if (D.ek) { r = h.ekSec(D.ek); if (!r.ok) { yok(r); return; } sfx.build(); save(); } else if (D.gv) { q = D.gv.split('|'); h.gorunus(q[0], +q[1]); sfx.tap(); save(); }
+    else if (D.ken) { h.d.kendi = h.d.kendi ? 0 : 1; sfx.tap(); save(); }
+    else if (D.buy) { r = h.buyut(); if (!r.ok) { yok(r); return; } hatOlay(); sfx.levelUp(); toast(T('htBuyOk', { n: hatAd(), m: h.talep() })); HATUI.h = h.akis().dar; save(); }
+    else return; hatCiz(); L.scrollTop = tp;
+  });
+})();
+/* KONTRAT sekmesinin başındaki kart */
+function hatKartHtml() {
+  if (window.HK_HAT_OFF) return ''; if (!hatAcik()) return '<div class="htKc kl">🔒<span><b>' + T('htKilT') + '</b><small>' + T('htKilD', { n: HAT_KOSUL, a: Math.min(HAT_KOSUL, M.done) }) + '</small></span></div>';
+  var d = M.h.d, t; if (!d.on) return '<button class="htKc" data-hat="1">' + hatKamI(1, 0, 0) + '<span><b>' + T('htT') + '</b><small>' + T('htKurK') + '</small></span><em>' + T('htKurB') + '</em></button>';
+  t = M.h.tahmin(); return '<button class="htKc" data-hat="1">' + hatKamI(d.st, d.renk, d.amb) + '<span><b>' + T('htKart', { a: hatCoAd(d.ali) }) + '</b><small>' + d.st + '. ' + hatAd() + '<br>' + T('htKartD', { n: t.n, m: M.h.talep(), v: hatPara(t.kar) }) + '</small></span><em>' + T('htAc') + '</em></button>';
+}
 
 /* =========================================================
    v2.18-deneme — TARİF: Tarif Defteri + Güveç Ocağı (yalnız deneme-emekci dalı; TARIF_TASARIM.md)
@@ -25334,6 +25621,7 @@ window.BT = {
     y0: pY(0, 0, 0) - 46, y1: pY(10, maxOpenY(), 0) + 42 }; },
   snapshot: function () { return JSON.stringify(M); },
   restore: function (j) { M = migrateMarket(JSON.parse(j)); }, openOffice: openOffice, closeDay: function () { closeDay(); },
+  hat: { ac: hatAc, kapat: hatKapat, ciz: hatCiz, ui: HATUI, v: HATV, stok: hatStok, acik: hatAcik, olay: hatOlay, tick: hatTick, isle: hatIsle, art: function () { return hatArt; } },
   buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, completeContract: completeContract, completeContract: completeContract, ctrPal: { truck: CTRK, out: CTR_OUT, slot: ctrPalSlot, pts: borsaPts, up: borsaUp }, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
   setEvent: function (id) { event = EVENTS.filter(function (e) { return e.id === id; })[0]; eventT = event.dur; },
   /* v0.4 hizmet binaları */

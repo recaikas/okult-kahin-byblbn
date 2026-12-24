@@ -80,3 +80,7 @@ Her şirketin gerçek kârı her gün biraz değişir ama ancak bilançoda açı
 Emir defterinde piyasa yapıcının kademeleri, hesapların bekleyen emirleri ve üç yatırımcı kümesinin akışı fiyat ve zaman önceliğiyle eşleşir. Büyük emir defteri yürütür, fiyatı kendi aleyhine iter.
 Açılış tek fiyatladır; günlük marj, fiyat adımı tablosu ve devre kesici vardır. Kurallar Borsa İstanbul Pay Piyasası'nın herkese açık işleyiş anlatımından sadeleştirildi, kod özgündür.
 Emir eşleştirme `test.js` içinde fasenderos/nodejs-order-book (MIT) testlerindeki senaryoyla karşılaştırılır; oradan kod alınmadı.
+
+## hat.js: tedarik hattı
+
+Beş halkalı bir ticaret hattı: balık, işleme, soğutma, taşıma, alıcı. En dar halka kadar kasa taşır. Oyundan bağımsızdır, tek başına çalışır (kullanım dosyanın başında). `motor.isVer(id, gunluk)` verilen işi şirketin kazancına yazar, iş bitince düşer. Test: `node test-hat.js`.
