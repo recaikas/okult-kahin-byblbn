@@ -1026,6 +1026,7 @@
   .dtab{min-height:44px}
   .seg button{min-height:44px}
   #dayRows .row .vl{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:64%}
+  #dayGo{position:sticky;bottom:-9px;z-index:3}   /* v2.39: kart uzayınca Yeni Gün hep görünür */
   body.actOn:not(.panel) #toast{bottom:calc(190px + env(safe-area-inset-bottom,0px))}
   body.coachOn:not(.panel) #toast{bottom:calc(218px + env(safe-area-inset-bottom,0px))}   /* v2.26.3: koç kutusunun (alt 122 px) üstünde */
   #devpanel.more::after{content:'';position:absolute;right:0;bottom:8px;width:28px;height:calc(100% - 46px);pointer-events:none;background:linear-gradient(90deg,rgba(18,37,54,0),rgba(18,37,54,.85))}   /* v2.22.1: maske yerine (Safari'de kaydırırken pahalıydı) */

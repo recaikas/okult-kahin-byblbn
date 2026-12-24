@@ -99,7 +99,7 @@ var STR = {
     projStage: '🏛️ {n}: %{p} — yeni aşama!',
     projDone: '🎉 {n} tamamlandı!',
     decorBought: '✨ {n} yerleştirildi', yardName: 'HİZMET SAHASI', onlineLbl: 'ÇEVRİMİÇİ SKOR TABLOSU', onlOn: 'AÇIK', onlOff: 'KAPALI', onlineOnT: 'Skorun herkese açık tabloya gönderilecek', onlineOffT: 'Çevrimiçi paylaşım kapalı — tablo yalnız bu cihazda', forgetBtn: 'SKOR KAYDIMI SİL', privBtn: 'GİZLİLİK POLİTİKASI', privClose: '▶ KAPAT', forgetAsk: 'Bu cihazın skor tablosundaki tüm kayıtları (sunucu ve cihaz) silinsin mi? Oyun kayıtların etkilenmez.', forgetYes: 'SİL', forgetDone: 'Skor kayıtların silindi, yeni anonim kimlik oluşturuldu', forgetFail: 'Sunucuya ulaşılamadı — internet bağlantını kontrol edip tekrar dene', servRefund: 'Hizmet Sahası kaldırıldı: binaların parası iade edildi (+{n})', restoIdle: 'fazla mal yok', chTitle: '🪜 BÖLÜM 1 — İskeleden İşletmeye',
-    chGoal: 'Amacın: üç tezgâhı da sonuna kadar büyütmek. Bölgeleri aç ve yükselt, alınabilecek her şeyi al, her bölgeye bir müdür koy. Sayaç dolunca Bölüm 1 biter.',
+    chGoal: 'Amacın: İskele, Balık Pazarı, Fümehane ve Balıkçı Mutfağı\'nı büyütmek, her birine müdür koymak ve işi ekibine devretmek. Kalan işler aşağıda; sayaç dolunca Bölüm 1 biter.',
     chAuto: 'Tam otomasyon (her bölge + Sahil Lokantası personelde)', chSceneBand: 'Liman artık kendi kendine işliyor… Ağlar doluyor, tezgâhlar satıyor, lokanta misafir ağırlıyor.', chSceneSkip: 'dokun: devam ▸',
     chAreas: 'Bölgeleri aç (Balık Pazarı, Fümehane, Balıkçı Mutfağı)', chLevels: 'Bölge seviyeleri', chPads: 'Yükseltmeler (sepet, ayakkabı, fiyat)', chSlots: 'Yapı noktaları',
     chDecor: 'Yol eklentileri', chEnv: 'Yol aşamaları', chFume: 'Füme makineleri', chProj: 'Kapalı Pazar', chMeydan: 'Meydan binaları (kulübe, depo, hal)', chMgr: 'Bölge müdürleri',
@@ -218,7 +218,7 @@ var STR = {
     corpRaise: '{n}: sermaye artırımı', corpBuy: '{n}: geri alım', corpSplit: '{n}: hisse bölünmesi',
     divPaid: 'Temettü: +{v}', privOffer: 'Yeni işletme satışta!', boardReady: '{n}: yönetim kurulu kararı',
     ctrFull: 'Aktif kontrat limiti ({n})', ctrAccepted: '{n} kontratı kabul edildi',
-    ctrFailed: '{n}: kontrat süresi doldu', ctrPart: '{n}: süre doldu, eksik teslim için {v} ödendi', ctrEarly: 'Erken teslim +%10', ctrSer: 'Seri ×{n} (+%{p})', ctrStock: 'Depoda {n}', ctrRoad: 'yolda {n}', ctrNoStaff: 'Sevkiyatçı alırsan depo ekibi kontrat malını kendi ayırıp teslim eder', ctrHag: 'PAZARLIK', ctrHagD: 'şans {p}', ctrHagOk: '{n} kabul etti: ödül %15 arttı', ctrHagNo: '{n} pazarlığa gelmedi, teklifini geri çekti', ctrDur: 'Süre {t}', whisUp: 'Dostundan fısıltı: {s} yarın canlanacak', whisDn: 'Dostundan fısıltı: {s} yarın zayıflayacak', whisLock: 'Fısıltı: ilişki 40 olunca dostların yarının sektörünü haber verir', avgLine: 'Ortalama alışın {v}', hiLo: 'En düşük {a} • en yüksek {b}', ctrDone: '{n} teslim edildi: {v}',
+    ctrFailed: '{n}: kontrat süresi doldu', ctrPart: '{n}: süre doldu, eksik teslim için {v} ödendi', ctrEarly: 'Erken teslim +%10', ctrSer: 'Seri ×{n} (+%{p})', ctrStock: 'Depoda {n}', ctrPayi: 'Depodan payı {n}', ctrOrt: '{a} gerekli, depoda {b}, {c} daha lazım', ctrOrtT: '{a} gerekli, depoda {b}, hepsine yeter', kapSon: 'Son müşteri', kapMisafir: 'Özel misafir', ctrRoad: 'yolda {n}', ctrNoStaff: 'Sevkiyatçı alırsan depo ekibi kontrat malını kendi ayırıp teslim eder', ctrHag: 'PAZARLIK', ctrHagD: 'şans {p}', ctrHagOk: '{n} kabul etti: ödül %15 arttı', ctrHagNo: '{n} pazarlığa gelmedi, teklifini geri çekti', ctrDur: 'Süre {t}', whisUp: 'Dostundan fısıltı: {s} yarın canlanacak', whisDn: 'Dostundan fısıltı: {s} yarın zayıflayacak', whisLock: 'Fısıltı: ilişki 40 olunca dostların yarının sektörünü haber verir', avgLine: 'Ortalama alışın {v}', hiLo: 'En düşük {a} • en yüksek {b}', ctrDone: '{n} teslim edildi: {v}',
     noShares: 'Serbest hisse yok', need51: 'Holding lisansı gerekli', orderTooBig: 'Emir çok büyük (böl)',
     sellLock: 'Aynı pazar gününde satılamaz', sold: 'Satış: +{v}',
     threshold: '{n}: %{p} ortaklık!', subsidiary: '{n} bağlı ortaklık oldu', privBought: '{n} satın alındı',
@@ -318,7 +318,7 @@ var STR = {
     projStage: '🏛️ {n}: {p}% — new stage!',
     projDone: '🎉 {n} completed!',
     decorBought: '✨ {n} placed', yardName: 'SERVICE YARD', onlineLbl: 'ONLINE LEADERBOARD', onlOn: 'ON', onlOff: 'OFF', onlineOnT: 'Your score will be sent to the public leaderboard', onlineOffT: 'Online sharing off — leaderboard on this device only', forgetBtn: 'DELETE MY LEADERBOARD DATA', privBtn: 'PRIVACY POLICY', privClose: '▶ CLOSE', forgetAsk: 'Delete all of this device\'s leaderboard entries (server and device)? Your game saves are not affected.', forgetYes: 'DELETE', forgetDone: 'Leaderboard data deleted, new anonymous ID created', forgetFail: 'Could not reach the server — check your connection and try again', servRefund: 'The Service Yard is gone: your buildings were refunded (+{n})', restoIdle: 'no surplus', chTitle: '🪜 CHAPTER 1 — From Pier to Business',
-    chGoal: 'Your goal: grow all three stalls to the max. Open and upgrade the zones, buy everything on offer and put a manager in every zone. When the counter is full, Chapter 1 ends.',
+    chGoal: 'Your goal: grow the Pier, Fish Market, Smokehouse and Fishermen\'s Kitchen, give each a manager and hand the work over to your crew. What is left is listed below; when the counter is full, Chapter 1 ends.',
     chAuto: 'Full automation (every zone + Seaside Restaurant run by staff)', chSceneBand: 'The harbor now runs itself… Nets fill, stalls sell, the restaurant welcomes its guests.', chSceneSkip: 'tap: continue ▸',
     chAreas: 'Open the zones (Fish Market, Smokehouse, Fishermen\'s Kitchen)', chLevels: 'Zone levels', chPads: 'Upgrades (basket, boots, price)', chSlots: 'Build spots',
     chDecor: 'Road add-ons', chEnv: 'Road stages', chFume: 'Smoker boxes', chProj: 'Covered Market', chMeydan: 'Square buildings (hut, depot, hall)', chMgr: 'Zone managers',
@@ -428,7 +428,7 @@ var STR = {
     corpRaise: '{n}: capital raise', corpBuy: '{n}: buyback', corpSplit: '{n}: share split',
     divPaid: 'Dividend: +{v}', privOffer: 'A business is up for sale!', boardReady: '{n}: board decision',
     ctrFull: 'Active contract limit ({n})', ctrAccepted: '{n} contract accepted',
-    ctrFailed: '{n}: contract expired', ctrPart: '{n}: time ran out, {v} paid for the part you delivered', ctrEarly: 'Early delivery +10%', ctrSer: 'Streak ×{n} (+{p}%)', ctrStock: '{n} in depot', ctrRoad: '{n} on the way', ctrNoStaff: 'Hire a Dispatcher and the depot crew sets contract goods aside and delivers them', ctrHag: 'HAGGLE', ctrHagD: 'chance {p}', ctrHagOk: '{n} agreed: reward up 15%', ctrHagNo: '{n} would not haggle and withdrew the offer', ctrDur: 'Time {t}', whisUp: 'A friend whispers: {s} will pick up tomorrow', whisDn: 'A friend whispers: {s} will weaken tomorrow', whisLock: 'Whispers: at 40 relations, friends tell you about tomorrow\'s sector', avgLine: 'Your average buy {v}', hiLo: 'Low {a} • high {b}', ctrDone: '{n} delivered: {v}',
+    ctrFailed: '{n}: contract expired', ctrPart: '{n}: time ran out, {v} paid for the part you delivered', ctrEarly: 'Early delivery +10%', ctrSer: 'Streak ×{n} (+{p}%)', ctrStock: '{n} in depot', ctrPayi: 'Its share: {n}', ctrOrt: '{a} needed, {b} in depot, {c} more to go', ctrOrtT: '{a} needed, {b} in depot, enough for all', kapSon: 'Last orders', kapMisafir: 'Special guest', ctrRoad: '{n} on the way', ctrNoStaff: 'Hire a Dispatcher and the depot crew sets contract goods aside and delivers them', ctrHag: 'HAGGLE', ctrHagD: 'chance {p}', ctrHagOk: '{n} agreed: reward up 15%', ctrHagNo: '{n} would not haggle and withdrew the offer', ctrDur: 'Time {t}', whisUp: 'A friend whispers: {s} will pick up tomorrow', whisDn: 'A friend whispers: {s} will weaken tomorrow', whisLock: 'Whispers: at 40 relations, friends tell you about tomorrow\'s sector', avgLine: 'Your average buy {v}', hiLo: 'Low {a} • high {b}', ctrDone: '{n} delivered: {v}',
     noShares: 'No free shares', need51: 'Holding license required', orderTooBig: 'Order too big (split it)',
     sellLock: 'Cannot sell on the same market day', sold: 'Sold: +{v}',
     threshold: '{n}: {p}% stake!', subsidiary: '{n} is now a subsidiary', privBought: '{n} acquired',
@@ -456,7 +456,7 @@ var STR = {
 function T(k, p) {
   var s = (STR[lang] && STR[lang][k] !== undefined) ? STR[lang][k] : STR.tr[k];
   if (s === undefined) return k;
-  if (p && typeof s === 'string') for (var i in p) s = s.replace('{' + i + '}', p[i]);
+  if (p && typeof s === 'string') for (var i in p) s = s.split('{' + i + '}').join(p[i]);   /* v2.39: aynı yer tutucu iki kez geçerse ikisi de dolar */
   return s;
 }
 function NM(o) { return (o && o[lang]) || (o && o.tr) || ''; }
@@ -5693,6 +5693,8 @@ function investProject(amount) {
    OLAYLAR / EĞİTİM / EFEKT
    ========================================================= */
 function updateEvents(dt) {
+  /* v2.39: gün kapanırken yeni müşteri gelmez; gemi akını boşa gitmesin diye süresi durur, yeni olay sabaha kalır */
+  if (day.phase === 'closing' && (!event || event.id === 'gemi')) return;
   if (event) { eventT -= dt; if (eventT <= 0) { event = null; nextEvent = rnd(70, 110); } return; }
   nextEvent -= dt;
   if (nextEvent <= 0 && S.tut >= (emek() ? 7 : 5)) { event = mxForecastEvent() || pick(EVENTS); eventT = event.dur; toast(T(event.msg)); }
@@ -9983,11 +9985,17 @@ function syncHUD(dt) {
     var nextA = null; for (var ai = 1; ai < AREAS.length; ai++) if (AREAS[ai].locked && !(AREAS[ai].lok && window.HK_LOK_OFF)) { nextA = AREAS[ai]; break; }
     notify(nextA ? T('lvCapHint', { l: lvl, n: NM(nextA.n) }) : T('lvCapHintAny', { l: lvl }), 'mid');
   }
-  if (event) {
+  if (event && !(day.phase === 'closing' && event.id === 'gemi')) {
     hcl(el.eventChip, 'hidden', 0);
     setChipIcon(el.eventIcon, EMO_MAP[event.icon] || 'hamsi');
     hst(el.eventName, T(event.name));
     hst(el.eventT, Math.ceil(eventT) + 's');
+  } else if (day.phase === 'closing') {                              /* v2.39: gün bitti ama neden kapanmıyor: kimi beklediğimiz ve en çok kaç saniye */
+    var kapS = specHoldsClose();
+    hcl(el.eventChip, 'hidden', 0);
+    setChipIcon(el.eventIcon, 'gun');
+    hst(el.eventName, T(kapS ? 'kapMisafir' : 'kapSon'));
+    hst(el.eventT, Math.max(0, Math.ceil(CLOSE_MAX + (kapS ? 30 : 0) - day.ph)) + 's');
   } else hcl(el.eventChip, 'hidden', 1);
   var adT = adChipText();                                            /* v2.18-deneme: HUD "📣 N gün" rozeti */
   if (el.adChip.textContent !== adT) hst(el.adChip, adT);
@@ -12334,7 +12342,20 @@ var PERK_N = { netrate: { tr: 'Ağ hızı', en: 'Net speed' }, rate: { tr: 'Üre
   ctrmul: { tr: 'Kontrat ödülü', en: 'Contract reward' }, premium: { tr: 'Seçkin müşteri', en: 'Premium customers' }, vip: { tr: 'VIP müşteri', en: 'VIP customers' }, rare: { tr: 'Nadir balık', en: 'Rare catch' } };
 function fmtPct(v) { var n = (Math.round(Math.abs(v) * 10) / 10).toString(), sg = n === '0' ? '' : v >= 0 ? '+' : '-'; return lang === 'tr' ? sg + '%' + n.replace('.', ',') : sg + n + '%'; }
 
-function ctrStock(a) { return T('ctrStock', { n: DEPOT.shelf[a.k + '|' + a.f] | 0 }); }
+/* v2.39: aynı ürünü isteyen kontratlarda depodaki mal bir kez sayılır; sıra ekibinkiyle aynı (contractWants: süresi önce dolan) */
+function ctrAyni(a) { return M.active.filter(function (b) { return b.k === a.k && b.f === a.f && b.got < b.need; }); }
+function ctrPayi(a) {
+  var st = DEPOT.shelf[a.k + '|' + a.f] | 0, ix = M.active.indexOf(a);
+  ctrAyni(a).forEach(function (b) { if (b !== a && (b.left < a.left || (b.left === a.left && M.active.indexOf(b) < ix))) st -= b.need - b.got; });
+  return Math.max(0, st);
+}
+function ctrStock(a) { return ctrAyni(a).length > 1 ? T('ctrPayi', { n: Math.min(a.need - a.got, ctrPayi(a)) }) : T('ctrStock', { n: DEPOT.shelf[a.k + '|' + a.f] | 0 }); }
+function ctrOrtak() {                                   /* birden çok kontratın istediği ürünlerin toplam satırı */
+  var g = {}, h = '';
+  M.active.forEach(function (a) { var k = a.k + '|' + a.f, L = ctrAyni(a), n = 0, st = DEPOT.shelf[k] | 0; if (g[k] || L.length < 2) return; g[k] = 1; L.forEach(function (b) { n += b.need - b.got; }); workers.forEach(function (w) { if (w.role === 'sevkiyat') n -= carryKeyCount(w, k); });
+    if (n > 0) h += '<div class="note ctrOrt">' + FICO(a.f) + ' <b>' + prodName(a.k, a.f) + '</b>: ' + T(st >= n ? 'ctrOrtT' : 'ctrOrt', { a: n, b: st, c: n - st }) + '</div>'; });
+  return h;
+}
 function ctrRoad(a) { var n = 0; workers.forEach(function (w) { if (w.role === 'sevkiyat') n += carryKeyCount(w, a.k + '|' + a.f); }); return n ? ' • ' + T('ctrRoad', { n: n }) : ''; }
 function ctrSerTxt(c) { var n = Math.min(CTR_SER_MAX, c.ser | 0); return n ? ' • ' + T('ctrSer', { n: c.ser | 0, p: n * 3 }) : ''; }
 function mmss(t) { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
@@ -12516,7 +12537,7 @@ function newsRow(n, tap) {
 }
 /* antlaşma bu hızla yetişir mi: kabulden beri verilen mal ÷ geçen süre */
 function ctrPace(a) {
-  var t = a.dur - a.left, rem = a.need - a.got, st = DEPOT.shelf[a.k + '|' + a.f] | 0;
+  var t = a.dur - a.left, rem = a.need - a.got, st = ctrPayi(a);
   if (rem > 0 && st >= rem) return '<span class="up">' + T('ctrPaceS') + '</span>';
   if (t < 25 || !a.got) return t < 25 ? '' : '<span class="dn">' + T('ctrPace0') + '</span>';
   var need = rem * t / a.got; if (need <= a.left) return '<span class="up">' + T('ctrPaceOk', { t: mmss(need) }) + '</span>';
@@ -12941,7 +12962,7 @@ function ofCtr() {
   var h = '', i, a, o, c, L = M.offers.slice(), nR = 0;
   h += hatKartHtml() + (hatAcik() ? '<div class="nday">' + T('htOz') + '</div>' : '') + '<div class="ctrs"><span>' + T('activeCtr') + ' <b>' + M.active.length + '/' + maxActive() + '</b></span><span>' + T('ofSum', { a: fmtN(M.done | 0), b: fmtN(M.failed | 0) }) + '</span></div>';
   h += '<div class="note">' + T('deliverAt') + (DEPOT.lvl && !depotRoleStaff('sevkiyat') ? '<br>' + T('ctrNoStaff') : '') + '</div>';
-  if (M.active.length) h += '<div class="nday">' + T('ofActT') + '</div>';
+  if (M.active.length) h += '<div class="nday">' + T('ofActT') + '</div>' + ctrOrtak();
   for (i = 0; i < M.active.length; i++) {
     a = M.active[i]; c = cst(a.co);
     var tc = a.left >= a.dur * 0.5 ? 'e' : a.left < a.dur * 0.2 ? 'l' : '';
@@ -25623,6 +25644,7 @@ window.BT = {
   restore: function (j) { M = migrateMarket(JSON.parse(j)); }, openOffice: openOffice, closeDay: function () { closeDay(); },
   hat: { ac: hatAc, kapat: hatKapat, ciz: hatCiz, ui: HATUI, v: HATV, stok: hatStok, acik: hatAcik, olay: hatOlay, tick: hatTick, isle: hatIsle, art: function () { return hatArt; } },
   buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, completeContract: completeContract, completeContract: completeContract, ctrPal: { truck: CTRK, out: CTR_OUT, slot: ctrPalSlot, pts: borsaPts, up: borsaUp }, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */
+  eventT: function () { return eventT; }, eventId: function () { return event ? event.id : ''; }, syncHUD: syncHUD,
   setEvent: function (id) { event = EVENTS.filter(function (e) { return e.id === id; })[0]; eventT = event.dur; },
   /* v0.4 hizmet binaları */
   SERV: SERV, PLOTS: PLOTS,
