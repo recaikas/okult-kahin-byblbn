@@ -40,6 +40,7 @@ const URL = process.env.URL || 'http://localhost:8099/index.html';
   R.built = await p.evaluate(() => ({ hut: BT.HUT.lvl, dep: BT.DEPOT.lvl, hal: BT.WHALL.built, cap: BT.zoneStaffCap(0) }));
   ok(R.built.hut === 1 && R.built.dep === 1 && R.built.hal && R.built.cap === cap0 + 1, 'meydan binaları kurulmadı ' + JSON.stringify(R.built));
   await p.click('.dtab[data-t="build"]'); await sleep(200);
+  await p.evaluate(() => { BT.dpm.q().n = 30; });   /* v2.41: kapıdan hızlı bırakma ve hamal, elle 30 mal taşıyınca açılır */
   /* 3) oyuncu depo kapısında malı rafa koyar */
   R.dep = await p.evaluate(async () => {
     const P = BT.player; P.carry.length = 0;

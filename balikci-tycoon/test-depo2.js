@@ -20,7 +20,8 @@ const SHOT = __dirname + '/screenshots/depo/';
   const q = (fn, a) => p.evaluate(fn, a);
   await p.goto(URL); await sleep(900);
   await p.click('#introSkip'); await p.click('#playBtn'); await p.click('#slotRows .sb[data-n="1"]'); await p.click('#heroGo'); await p.click('#nameGo'); await p.click('#autoOpts button[data-m="10"]');
-  await q(() => { BT.S.ctrl = 2; BT.S.cash = 5e6; BT.S.rep = 5000; BT.areas.forEach(a => a.locked = false); BT.rebuildCounters(); });
+  await q(() => { BT.S.ctrl = 2; BT.S.cash = 5e6; BT.S.rep = 5000; BT.dpm.q().n = 30;   /* v2.41: hamal, elle 30 mal taşıyınca açılır */
+    BT.areas.forEach(a => a.locked = false); BT.rebuildCounters(); });
   await q(() => { window.__ns = setInterval(() => { const s = document.getElementById('stallScr'); if (!s.classList.contains('hidden')) document.getElementById('stallGo').click(); }, 150); });
   await sleep(400);
   /* müşteri akışı kapalı: ölçümler müşteriden bağımsız */

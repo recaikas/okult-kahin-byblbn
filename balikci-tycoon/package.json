@@ -9,7 +9,9 @@
   },
   "devDependencies": {
     "acorn": "8.8.2",
+    "fast-check": "5.0.1",
     "javascript-obfuscator": "4.1.1",
+    "pixelmatch": "8.0.0",
     "terser": "5.51.2"
   }
 }

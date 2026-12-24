@@ -4116,6 +4116,7 @@ function buildSave() {
     meydan: [HUT.lvl, DEPOT.lvl, DEPOT.cold, WHALL.built ? 1 : 0, WHALL.pal, depotSaveExtra()], autoMin: S.autoMin || 0, met: S.met || [], names: S.names || [], story: S.story || null, custSeen: S.custSeen || {}, specN: S.specN || {}, custNewF: S.custNewF ? 1 : 0, stallSt: S.stallSt || {}, help: S.help || {}, jobs: S.jobs || [], mx: S.mx || null, tax: S.tax || null, gz: S.gz || null, specForce: S.specForce || null, ch: [S.chSeen ? 1 : 0, S.chSeenPct | 0, S.ch1 ? 1 : 0], specLast: S.specLast || {}, mgr: (S.mgr || []).map(function (m) { return m ? { n: m.n, a: m.a, b: m.b, wage: m.wage, look: m.look | 0 } : null; }), env: S.env | 0, fumeM: (S.fumeM || [0, 0, 0]).map(function (v) { return v ? 1 : 0; }), smkLv: S.smkLv | 0,
     areas: AREAS.map(function (a) { return [a.locked ? 1 : 0, a.lvl]; }),
     pads: PADS.map(function (p) { return [Math.round(p.paid), p.lvl || 0, p.price || 0]; }),
+    dpo: dpSave(),                                   /* v2.41: deponun içi */
     tzg: tzSave(),                                   /* v2.40: tezgâh eklentileri */
     stlv: stSave(),                                  /* v2.22-ist: istasyon seviyeleri [[ağ, masa, tezgâh, kasa] × 4 bölge]; hepsi Sv1 ise yazılmaz */
     slots: SLOTS.map(function (s) { return s.b; }),
@@ -4311,7 +4312,7 @@ function loadFrom(d) {
     HUT.lvl = clamp(parseInt(md[0], 10) || 0, 0, HUT_LV.length);
     DEPOT.lvl = clamp(parseInt(md[1], 10) || 0, 0, DEPOT_LV.length);
     DEPOT.shelf = (md[2] && typeof md[2] === 'object' && !Array.isArray(md[2])) ? md[2] : {};     /* v2.18-deneme: eski raf içeriği türüne göre ham/soğuk diye dağıtılır (setter) */
-    depotLoadExtra(md[5]);
+    depotLoadExtra(md[5]); dpYukle(d);
     WHALL.built = !!md[3];
     WHALL.pal = {};
     if (md[4] && typeof md[4] === 'object') for (var pk in md[4]) { var pn = parseInt(md[4][pk], 10); if (pn > 0 && /^(fileto|fume)\|[a-z]+$/.test(pk) && FISH[pk.split('|')[1]]) WHALL.pal[pk] = Math.min(pn, 999); }
@@ -4479,6 +4480,7 @@ function anyOverlay() {
   if (fbOpen()) return true;                    /* görüş formu */
   if (retCardOpen()) return true;               /* "Sen yokken…" kartı */
   if (emekCardOpen()) return true;              /* v2.18-deneme: Usta ekip hediyesi */
+  if (dpOpen() && DPUI.s !== 'kul') return true;   /* v2.41: DEPOM; odada mal taşırken oyun sürer */
   if (yolOpen() || tzOpen()) return true;       /* v2.37: Yol paneli; v2.40: Tezgâhım */
   if (petCardOpen()) return true;               /* v2.18-deneme: yeni dost kartı */
   if (tarifOpen()) return true;                 /* v2.18-deneme: Tarif Defteri */
@@ -4523,7 +4525,7 @@ function saveAndQuit() {
 /* =========================================================
    TAŞIMA / ETKİLEŞİM
    ========================================================= */
-function capOf(a) { return a.isPlayer ? capacity() : a.capX || Math.round(ROLES[a.role].cap * wLvMul(a) * ekCap(a)); }   /* v2.18-deneme: usta yükü */
+function capOf(a) { return a.isPlayer ? capacity() : a.capX || Math.round(ROLES[a.role].cap * wLvMul(a) * ekCap(a)) + (a.role === 'depocu' ? 2 * dpAraba() : 0); }   /* v2.18-deneme: usta yükü */
 function fits(a, it) { return carryW(a) + itemW(it) <= capOf(a); }
 function popCarry(a, test) { for (var i = a.carry.length - 1; i >= 0; i--) if (test(a.carry[i])) return a.carry.splice(i, 1)[0]; return null; }
 function hasCarry(a, test) { for (var i = 0; i < a.carry.length; i++) if (test(a.carry[i])) return true; return false; }
@@ -4924,7 +4926,7 @@ function updatePlayer(dt) {
     if (nearSt('c' + i, c.tray.x, c.tray.y, 1.5)) acted = iCollectTray(player, c, dt) || acted;
   }
   if (dist2(player.x, player.y, safe.x, safe.y) < 1.8) acted = iDeposit(player, dt) || acted;
-  if (DEPOT.lvl && atDoor(player, DEPOT.door, 1.1) && !lokPulling()) acted = iDepotIn(player, dt) || acted;
+  if (DEPOT.lvl && atDoor(player, DEPOT.door, 1.1) && !lokPulling() && !dpOpen() && dpAcik()) acted = iDepotIn(player, dt) || acted;
   /* v2.2: Hal paletini yalnız Hal Hamalı taşır; oyuncu kapıdan geçerken mal sırtına yüklenmez */
   /* çöp kovası: yanlışlıkla atmamak için önce kısa bir bekleme */
   var nearBin = null;
@@ -11659,6 +11661,7 @@ function backAction() {
     if (!el.slotScr.classList.contains('hidden')) { el.slotBack.click(); return true; }
     return false;
   }
+  if (dpOpen()) { dpKapat(); return true; }
   if (tzOpen()) { tzKapat(); return true; }
   if (yolOpen()) { yolKapat(); return true; }
   if (ARR.on) { if (ARR.chest) arrChest(false); else arrClose(); return true; }   /* v2.17: düzenleme modu: sandık listesi, sonra BİTTİ */
@@ -13239,12 +13242,12 @@ Array.prototype.forEach.call(document.querySelectorAll('#ofTabs .tab'), function
   b.onclick = function () { setOfTab(b.dataset.t); };
 });
 document.getElementById('ofClose').onclick = closeOffice;
-document.getElementById('tradeBtn').onclick = function () { if (tradeDep) { ofTab = 'toptan'; } openOffice(); if (tradeDep) setOfTab('toptan'); };
-var tradeDep = false;                               /* v2.29.3: depo kapısında aynı düğme DEPO sekmesini açar */
+document.getElementById('tradeBtn').onclick = function () { if (tradeDep && !dpOff()) { dpAc(); return; } if (tradeDep) { ofTab = 'toptan'; } openOffice(); if (tradeDep) setOfTab('toptan'); };
+var tradeDep = false;                                /* v2.29.3: depo kapısında aynı düğme DEPO sekmesini açar */
 function syncTradeBtn() {
   var btn = document.getElementById('tradeBtn');
   var near = officeBuilt() && dist2(player.x, player.y, office.x, office.y) < 7 && !barTab;
-  var dep = !near && officeBuilt() && DEPOT.lvl > 0 && dist2(player.x, player.y, DEPOT.door.x, DEPOT.door.y) < 3 && !barTab;
+  var dep = !near && (officeBuilt() || !dpOff()) && DEPOT.lvl > 0 && dist2(player.x, player.y, DEPOT.door.x, DEPOT.door.y) < 3 && !barTab;
   if (dep !== tradeDep) { tradeDep = dep; document.getElementById('tradeLbl').textContent = T(dep ? 'depotName' : 'trade'); document.getElementById('tradeIc').textContent = dep ? '📦' : '🏛️'; }
   near = near || dep;
   btn.classList.toggle('hidden', !near);
@@ -14506,9 +14509,9 @@ function depotRow() { return DEPOT.lvl ? DEPOT_LV[DEPOT.lvl - 1] : null; }
 function sumKeys(o) { var n = 0; for (var k in o) n += o[k]; return n; }
 function rawCount() { return sumKeys(DEPOT.raw); }
 function coldCount() { return sumKeys(DEPOT.cold); }
-function rawCap() { var r = depotRow(); return r ? r.raw : 0; }
-function coldCap() { var r = depotRow(); return r ? (DEPOT.lvl === 1 ? r.raw : r.cold) : 0; }
-function depotCap() { var r = depotRow(); return r ? r.cap : 0; }
+function rawCap() { var r = depotRow(); return !r ? 0 : dpOff() ? r.raw : dpCapOf(DEPOT.lvl === 1 ? '' : 'r'); }   /* v2.41: kapasite odadaki eşyadan */
+function coldCap() { var r = depotRow(); return !r ? 0 : dpOff() ? (DEPOT.lvl === 1 ? r.raw : r.cold) : dpCapOf(DEPOT.lvl === 1 ? '' : 'c'); }
+function depotCap() { var r = depotRow(); return !r ? 0 : dpOff() ? r.cap : dpCapOf(''); }
 function depotCount() { return rawCount() + coldCount(); }
 function rawFree() { return Math.max(0, DEPOT.lvl === 1 ? depotCap() - depotCount() : rawCap() - rawCount()); }
 function depotFree() { return Math.max(0, DEPOT.lvl === 1 ? depotCap() - depotCount() : coldCap() - coldCount()); }
@@ -14546,9 +14549,9 @@ function iDepotIn(a, dt) {
   if (!hasCarry(a, ok)) return false;
   return tryTake(a, dt, function () {
     var it = popCarry(a, ok); if (!it) return;
-    depotPut(it); if (!a.isPlayer) wCarried(a, 1);
+    depotPut(it); if (!a.isPlayer) wCarried(a, 1); else if (!dpOff()) { dpEsit(); dpSay(1); }
     fly(a.x, a.y, carryTopZ(a, a.carry.length + 1), DEPOT.x, DEPOT.y, 12, it, 0.24); sfx.drop();
-  });
+  }, a.isPlayer ? 1 : dpKapiHiz());
 }
 /* raftan al: belirli türden, en çok n adet */
 function iDepotOut(a, k, n, dt) {
@@ -14562,7 +14565,7 @@ function iDepotOut(a, k, n, dt) {
     var it = depotTake(k); if (!it) return;
     a.carry.push(it);
     fly(DEPOT.x, DEPOT.y, 12, a.x, a.y, carryTopZ(a, a.carry.length), it, 0.24); sfx.pick();
-  });
+  }, dpKapiHiz(k));
 }
 /* stoğu azalan bir tezgâh için depoda uygun ürün var mı */
 function depotRefillTarget(w) {
@@ -15689,12 +15692,13 @@ function meydanCards(out) {
     s: DEPOT.lvl ? depotCardText(nx) : T('depotD'),
     cost: nx ? upCost(nx.c) : 0, owned: !nx, blocked: nx && lvNow < nx.l, why: nx ? T('needLv', { l: nx.l }) : '',
     buyTxt: DEPOT.lvl ? T('upgrade') : T('build'), go: function () { insMeydanBuy('depot'); } });
+  if (!dpOff()) out.push({ id: 'dpm', ic: '📦', t: T('dmT'), s: T('dmD'), pick: T('dmGir'), go: function () { dpAc(); } });   /* v2.41 */
   boatCards(out);                                   /* v2.27: Sefer Teknesi */
   if (DEPOT.lvl) {
     DEPOT_ROLES.forEach(function (r) {
       var full = depotRoleStaff(r) >= depotRoleCap(r);
       out.push({ id: 'mr' + r, ic: ROLES[r].icon, t: NM(ROLES[r].n) + ' (' + depotRoleStaff(r) + '/' + depotRoleCap(r) + ')',
-        s: NM(ROLES[r].d) + ' • ' + money(ROLES[r].wage) + perMin(), cost: hireCost(r, -1), blocked: full, why: T(r === 'sevkiyat' ? 'depotStaffFullSv' : 'depotStaffFullDp'),
+        s: NM(ROLES[r].d) + ' • ' + money(ROLES[r].wage) + perMin(), cost: hireCost(r, -1), blocked: full || !dpAcik(), why: !dpAcik() ? T('dmElle', { a: Math.min(DP_EL, dpoQ().n), b: DP_EL }) : T(r === 'sevkiyat' ? 'depotStaffFullSv' : 'depotStaffFullDp'),
         go: function () { hire(r, false, -1); save(); } });
     });
   }
@@ -16074,7 +16078,7 @@ Object.assign(STR.tr, {
   wAmbar: 'Ham Balık Ambarı', wSoguk: 'Soğuk Oda', wKiler: 'Kiler', wUzanti: 'Ambar Uzantısı', wRampa: 'Sevkiyat Rampası',
   wsAmbar: 'Ambar', wsSoguk: 'Soğuk Oda', wsKiler: 'Kiler', wsUzanti: 'Uzantı', wsRampa: 'Rampa',
   weAmbar: 'ham balık {n}', weSoguk: 'fileto ve füme için {n} yer', weKiler: 'kiler sınırı {n}', weUzanti: 'ham +50, soğuk +30', weRampa: 'toptan +%10 fiyat, günde +1 parti',
-  depotD: 'Ham Balık Ambarı: fazla balığı saklar, Depo Hamalı taşır. Sonra Soğuk Oda, Kiler, Uzantı ve Rampa eklenir',
+  depotD: 'Ham Balık Ambarı: fazla malı saklar. İçini kendin dizersin, işi öğrenince hamal tutarsın',
   depotD2: 'Ham {r}/{rc} • Soğuk {c}/{cc} → {w}: {e}', depotD2Max: 'Ham {r}/{rc} • Soğuk {c}/{cc} • bütün bölmeler kurulu',
   depotBuilt: '📦 Ham Balık Ambarı kuruldu — fazla balık ve ürün artık rafta', depotUp: '📦 {n} hazır (Depo Sv {l})',
   depotStaffFull: 'Depo kadrosu dolu — yeni bölme ekle', depotStaffFullDp: 'Hamal kadrosu dolu — yeni bölme ekle', depotStaffFullSv: 'Sevkiyat kadrosu dolu',
@@ -16088,7 +16092,7 @@ Object.assign(STR.en, {
   wAmbar: 'Raw Fish Store', wSoguk: 'Cold Room', wKiler: 'Pantry', wUzanti: 'Store Annex', wRampa: 'Shipping Ramp',
   wsAmbar: 'Store', wsSoguk: 'Cold Room', wsKiler: 'Pantry', wsUzanti: 'Annex', wsRampa: 'Ramp',
   weAmbar: 'raw fish {n}', weSoguk: '{n} slots for fillet and smoked', weKiler: 'pantry limit {n}', weUzanti: 'raw +50, cold +30', weRampa: 'wholesale +10% price, +1 batch a day',
-  depotD: 'Raw Fish Store: keeps surplus fish, Depot Porters carry it in. Cold Room, Pantry, Annex and Ramp come next',
+  depotD: 'Raw Fish Store: keeps surplus goods. You arrange the inside yourself, then hire porters once you know the work',
   depotD2: 'Raw {r}/{rc} • Cold {c}/{cc} → {w}: {e}', depotD2Max: 'Raw {r}/{rc} • Cold {c}/{cc} • every wing built',
   depotBuilt: '📦 Raw Fish Store built — surplus fish and goods now sit on shelves', depotUp: '📦 {n} ready (Depot Lv {l})',
   depotStaffFull: 'Depot crew full — add a wing', depotStaffFullDp: 'Porter crew full — add a wing', depotStaffFullSv: 'Dispatch crew full',
@@ -16204,7 +16208,7 @@ function toptanUnit(k) {                            /* tane başına fiyat (onda
   var it = keyItem(k);
   if (!FISH[it.f]) return 0;                        /* bozuk kayıt: tanımadığı mal ekranı düşürmesin */
   var base = it.k === 'fish' ? FISH[it.f].val * TOPTAN_RAW : prodValue(it.k, it.f) * TOPTAN_COLD;
-  return base * toptanKur() * (DEPOT.lvl >= 5 ? TOPTAN_RAMPA : 1);
+  return base * toptanKur() * (DEPOT.lvl >= 5 ? TOPTAN_RAMPA : 1) * dpKat(k);
 }
 function toptanKeys() {
   var out = [], k;
@@ -16338,7 +16342,7 @@ function netUnit(q, id, k) {                                            /* kasab
   v = prodValue(it.k, it.f) * t.m * netMul(id) * (t.like(it) ? 1.15 : 1) * (1 + 0.05 * netLoy(id));
   if (NET.wish && NET.wish.t === id && NET.wish.k === k && NET.wish.got < NET.wish.need) v *= 1.5;
   if (t.d > NET_CFG.long && !(q && netCool(q))) v *= 1 - NET_CFG.spoil;
-  return v;
+  return v * dpKat(k);
 }
 function netFuel(id) { return Math.round(netTown(id).d * NET_CFG.fuel); }
 function netAvail(k) { return Math.max(0, (DEPOT.cold[k] | 0) - ctrReserve(k) - NET_CFG.keep[NET.pol]); }
@@ -18411,7 +18415,7 @@ function storyOpen(cu) {
   var st = stQ(), n = cu.story;
   ensureAudio(); storyMute = true; applyBusVol();
   var ok = window.HK_STORY.open(n, {
-    lang: lang, ber: st.ber, flags: st.flags, known: st.known, kitchen: !AREAS[KITCHEN_Z].locked,
+    lang: lang, hero: playerOutfit(), ber: st.ber, flags: st.flags, known: st.known, kitchen: !AREAS[KITCHEN_Z].locked,
     audio: AC, dst: masterGain || undefined,
     onDone: function (r) { storyApply(r || {}, n); storyRelease(cu); }
   });
@@ -21922,6 +21926,241 @@ function tzPanel() {
     else if (d.hv) { var g = d.hv.split('|'); tzHava(z, +g[0], +g[1]); tzPanel(); }
     else if (d.b) { var o = tzById(d.b); if (tzL(z, d.b) < TZ_MAX && tzSt(z) > o.y && ode(tzFiyat(z, d.b))) { tzArt(z, d.b); tzPanel(); } }
     else if (d.as) { if (!tzEksik(z) && tzSt(z) < ST_MAX && ode(stCost(z, 'ctr')) && stBuy(z, 'ctr')) { sfx.star(); toast('⭐ ' + NM(TZ_AD[tzSt(z) - 1])); TZUI.y = tzSt(z) - 1; tzPanel(); L.scrollTop = 0; } }
+  });
+})();
+/* =========================================================
+   v2.41 — DEPOM: deponun içi. Oyuncu odaya girer, eşyaları kendisi dizer, malı kendi eliyle rafa koyar ve alır.
+   Kurallar oyunda YAZMAZ, oyuncu deneyerek bulur:
+     • kapıya yakın eşyaya çabuk varılır (hem oyuncu odada yürür, hem hamalın kapı işi hızlanır)      • ayırma tezgâhının bitişiği hızlanır
+     • ham balık buzda, fileto soğutucuda, füme askıda iyi durur; buzun ya da soğutucunun bitişiği serinler   • füme kokusu bitişikteki balığa siner
+   İyi duran malın toptan ve lojistik fiyatı artar (dpKat: 0,9–1,1). DEPOT.raw / DEPOT.cold gerçek stoktur; raflardaki dağılım (e.s) ona uydurulur (dpEsit).
+   Hamallar oyuncunun düzenini izler: mal önce aynı malın durduğu eşyaya, sonra kapıya en yakın boş yere gider.
+   Her aşama eski kapasite kadar hazır eşyayla gelir (30/30/30/80/80 ham, 0/30/30/60/60 soğuk); fazlasını oyuncu alır.
+   Depo Hamalı ve Sevkiyatçı, oyuncu elle DP_EL mal taşıyınca tutulur (eski kayıtta açık gelir). Kayıt: dpo = { t, n, e: [[id, renk, x, y, {mal: adet}]] }.
+   window.HK_DPM_OFF kapatır. Çizim: art/nesne.js depoIci, dpEsya.
+   ========================================================= */
+var DP_ODA = [[3, 3], [4, 3], [5, 4], [6, 4], [7, 5]], DP_VER = [[['raf', 1, 0], ['kasa', 0, 0]], [['dolap', 3, 0], ['dolap', 3, 2]], [['masa', 1, 2]], [['raf', 4, 0], ['raf', 4, 3], ['fici', 5, 1], ['aski', 2, 3], ['dolap', 5, 2]], [['araba', 0, 3]]], DP_EL = 30;
+var DP_HAVA = [{ tr: 'Ahşap ambar', en: 'Wooden store' }, { tr: 'Taş mahzen', en: 'Stone cellar' }, { tr: 'Buzhane', en: 'Ice house' }, { tr: 'Gemi ambarı', en: 'Ship hold' }];
+var DP = [
+  { id: 'raf', w: 2, cap: 20, k: 'r', hz: 0.9, c: 900, n: { tr: 'Raf', en: 'Shelf rack' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Koyu', en: 'Dark' }, { tr: 'Yeşil', en: 'Green' }] },
+  { id: 'kasa', w: 1, cap: 10, k: 'r', hz: 1.3, c: 400, n: { tr: 'Kasa istifi', en: 'Crate stack' }, v: [{ tr: 'Çam', en: 'Pine' }, { tr: 'Meşe', en: 'Oak' }, { tr: 'Mavi', en: 'Blue' }, { tr: 'Turuncu', en: 'Orange' }] },
+  { id: 'buz', w: 2, cap: 20, k: 'r', hz: 1, c: 1400, n: { tr: 'Buz sandığı', en: 'Ice chest' }, v: [{ tr: 'Mavi', en: 'Blue' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Turkuaz', en: 'Turquoise' }, { tr: 'Kırmızı', en: 'Red' }] },
+  { id: 'fici', w: 1, cap: 10, k: 'r', hz: 1, c: 700, n: { tr: 'Tuz fıçısı', en: 'Salt barrels' }, v: [{ tr: 'Meşe', en: 'Oak' }, { tr: 'Kızıl', en: 'Russet' }, { tr: 'Gri', en: 'Gray' }, { tr: 'Yeşil', en: 'Green' }] },
+  { id: 'dolap', w: 1, cap: 15, k: 'c', hz: 1.1, c: 1600, n: { tr: 'Camlı soğutucu', en: 'Glass cooler' }, v: [{ tr: 'Beyaz', en: 'White' }, { tr: 'Lacivert', en: 'Navy' }, { tr: 'Ahşap', en: 'Wood' }, { tr: 'Yeşil', en: 'Green' }] },
+  { id: 'aski', w: 2, cap: 15, k: 'c', hz: 1, c: 1300, n: { tr: 'Füme askısı', en: 'Smoke rack' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Demir', en: 'Iron' }, { tr: 'Bakır', en: 'Copper' }, { tr: 'Beyaz', en: 'White' }] },
+  { id: 'masa', w: 2, cap: 0, k: '', hz: 1, c: 1800, n: { tr: 'Ayırma tezgâhı', en: 'Sorting table' }, v: [{ tr: 'Ceviz', en: 'Walnut' }, { tr: 'Beyaz', en: 'White' }, { tr: 'Koyu', en: 'Dark' }, { tr: 'Mavi', en: 'Blue' }] },
+  { id: 'araba', w: 1, cap: 0, k: '', hz: 1, c: 1500, n: { tr: 'El arabası', en: 'Handcart' }, v: [{ tr: 'Kırmızı', en: 'Red' }, { tr: 'Mavi', en: 'Blue' }, { tr: 'Sarı', en: 'Yellow' }, { tr: 'Yeşil', en: 'Green' }] }
+];
+var DP_IYI = { raf: { fish: 0.45, fileto: 0.35, fume: 0.5 }, kasa: { fish: 0.45, fileto: 0.35, fume: 0.5 }, buz: { fish: 1, fileto: 0.8, fume: 0.3 }, fici: { fish: 0.8, fileto: 0.4, fume: 0.4 }, dolap: { fish: 0.7, fileto: 0.9, fume: 0.6 }, aski: { fish: 0.2, fileto: 0.2, fume: 1 } };
+function dpDef(id) { for (var i = 0; i < DP.length; i++) if (DP[i].id === id) return DP[i]; return null; }
+function dpOff() { return !!window.HK_DPM_OFF || !DEPOT.lvl; }
+function dpoQ() { return S.dpo || (S.dpo = { t: 0, n: 0, lv: 0, e: [] }); }
+function dpOda() { return DP_ODA[clamp(DEPOT.lvl, 1, 5) - 1]; }
+/* kapıdan yürüme uzaklıkları (karo); L dizilişine göre */
+function dpYol(L) {
+  var o = dpOda(), w = o[0], h = o[1], D = [], q, i, x, y, c; for (i = 0; i < w * h; i++) D[i] = -1;
+  L.forEach(function (e) { for (i = 0; i < dpDef(e.i).w; i++) D[e.y * w + e.x + i] = -2; });
+  if (D[(h - 1) * w] === -2) return null; D[(h - 1) * w] = 0; q = [(h - 1) * w];
+  while (q.length) { c = q.shift(); x = c % w; y = (c / w) | 0; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var a = x + d[0], b = y + d[1], n = b * w + a; if (a >= 0 && b >= 0 && a < w && b < h && D[n] === -1) { D[n] = D[c] + 1; q.push(n); } }); }
+  return D;
+}
+/* eşyanın önündeki en yakın boş karo: [x, y, uzaklık] ya da null */
+function dpOnu(e, D) {
+  var o = dpOda(), w = o[0], h = o[1], b = null, g = dpDef(e.i).w, x, y;
+  function bak(a, c) { if (a < 0 || c < 0 || a >= w || c >= h) return; var d = D[c * w + a]; if (d >= 0 && (!b || d < b[2])) b = [a, c, d]; }
+  for (x = 0; x < g; x++) { bak(e.x + x, e.y + 1); bak(e.x + x, e.y - 1); } bak(e.x - 1, e.y); bak(e.x + g, e.y); return b;
+}
+function dpUygun(L) {                                                 /* diziliş geçerli mi: taşma, çakışma, kapı ve her eşyaya yol */
+  var o = dpOda(), M2 = {}, i, j, e, g, D; for (i = 0; i < L.length; i++) { e = L[i]; g = dpDef(e.i).w; if (e.x < 0 || e.y < 0 || e.x + g > o[0] || e.y >= o[1]) return false; for (j = 0; j < g; j++) { if (M2[(e.x + j) + ',' + e.y]) return false; M2[(e.x + j) + ',' + e.y] = 1; } }
+  D = dpYol(L); if (!D) return false; for (i = 0; i < L.length; i++) if (!dpOnu(L[i], D)) return false; return true;
+}
+function dpYerBul(id, L) { var o = dpOda(), x, y, e; for (y = 0; y < o[1]; y++) for (x = o[0] - 1; x >= 0; x--) { e = { i: id, v: 0, x: x, y: y, s: {} }; if (dpUygun(L.concat([e]))) return e; } return null; }
+var _dpS = 0, _dpC = { k: '' }, _dpAkil = 0;                        /* _dpAkil: eski kayıt ilk açılışta düzgün dizilsin */
+function dpKur() {                                                     /* aşamayla gelen eşyalar yerleşir; sığmazsa oda sıkıştırılır, o da olmazsa kapıda bekler (q.b) */
+  var q = dpoQ(), d = 0, B; if (q.lv > DEPOT.lvl) { q.e = []; q.b = null; q.lv = 0; d = 1; }
+  while (q.lv < DEPOT.lvl) { q.lv++; DP_VER[q.lv - 1].forEach(function (r) { var e = { i: r[0], v: 0, x: r[1], y: r[2], s: {} }; if (!dpUygun(q.e.concat([e]))) e = dpYerBul(r[0], q.e); if (e) q.e.push(e); else (q.b || (q.b = [])).push(r[0]); d = 1; }); }
+  if (q.b && q.b.length && (d || q.bS !== _dpS)) { B = q.b; q.b = []; B.forEach(function (id) { var e = dpYerBul(id, q.e) || dpSikistir(id, q); if (e) { q.e.push(e); d = 1; } else q.b.push(id); }); }
+  if (d) _dpS++; q.bS = _dpS; return q;
+}
+function dpSikistir(id, q) {                                           /* eşyaları arka duvardan başlayarak yeniden diz; id'ye yer açılırsa uygula */
+  var L = [], ok = 1; q.e.slice().sort(function (a, b) { return dpDef(b.i).w - dpDef(a.i).w; }).forEach(function (e) { var n = ok && dpYerBul(e.i, L); if (!n) { ok = 0; return; } n.e = e; L.push(n); });
+  var y = ok && dpYerBul(id, L); if (!y) return null; L.forEach(function (n) { n.e.x = n.x; n.e.y = n.y; }); return y;
+}
+function dpCapOf(k) { var n = 0; dpKur().e.forEach(function (e) { var d = dpDef(e.i); if (!k || d.k === k) n += d.cap; }); return n; }
+function dpN(e) { return sumKeys(e.s); }
+function dpKabul(e, k) { var d = dpDef(e.i); return d.cap > 0 && (DEPOT.lvl === 1 || (k.indexOf('fish|') === 0 ? d.k === 'r' : d.k === 'c' || !dpoQ().e.some(function (f) { return dpDef(f.i).k === 'c'; }))); }     /* soğutucu yoksa mal rafta kalır */
+function dpOnbellek() {                                               /* uzaklık, hız, iyi durma: diziliş değişince yeniden */
+  var q = dpKur(); if (_dpC.k === _dpS + '|' + DEPOT.lvl && _dpC.q === q) return _dpC;
+  var D = dpYol(q.e) || []; _dpC = { k: _dpS + '|' + DEPOT.lvl, q: q, D: D, u: q.e.map(function (e) { var p = dpOnu(e, D); return p ? p[2] : 9; }) };
+  _dpC.y = q.e.map(function (e) { var o = {}, g = dpDef(e.i).w; q.e.forEach(function (f) { if (f === e) return; var fg = dpDef(f.i).w, dx = Math.max(f.x - (e.x + g - 1), e.x - (f.x + fg - 1), 0), dy = Math.abs(f.y - e.y); if (dx + dy === 1) o[f.i] = 1; }); return o; });
+  _dpC.h = q.e.map(function (e, i) { return clamp(1.28 - 0.07 * _dpC.u[i], 0.7, 1.28) * dpDef(e.i).hz * (_dpC.y[i].masa ? 1.25 : 1); }); return _dpC;
+}
+function dpIyi(i, k) {                                                 /* 0–1: bu eşyada bu mal ne kadar iyi durur */
+  var c = dpOnbellek(), e = c.q.e[i], y = c.y[i], t = k.split('|')[0], b = (DP_IYI[e.i] || {})[t]; if (b === undefined) return 0.45;
+  if (t !== 'fume') { if ((y.buz || y.dolap) && e.i !== 'buz' && e.i !== 'dolap') b += 0.25; if (y.aski) b -= 0.3; } return clamp(b, 0, 1);
+}
+/* mal için sıradaki eşya: önce aynı malın durduğu, sonra kapıya en yakın boş yer */
+function dpHedef(k) {
+  var c = dpOnbellek(), b = -1, bs = -1e9; c.q.e.forEach(function (e, i) { var d = dpDef(e.i); if (!dpKabul(e, k) || dpN(e) >= d.cap) return; var s = (e.s[k] ? 100 : dpN(e) ? 0 : 20) - c.u[i] + (_dpAkil ? 400 * dpIyi(i, k) : 0); if (s > bs) { bs = s; b = i; } }); return b;
+}
+function dpKaynak(k) { var c = dpOnbellek(), b = -1; c.q.e.forEach(function (e, i) { if (e.s[k] && (b < 0 || c.h[i] > c.h[b])) b = i; }); return b; }
+function dpEsit() {                                                   /* raflardaki dağılımı gerçek stoğa uydur */
+  var q = dpKur(), T2 = {}, k, i, n, st = Object.assign({}, DEPOT.raw, DEPOT.cold);
+  q.e.forEach(function (e) { for (k in e.s) { if (!(e.s[k] > 0) || !st[k] || !dpKabul(e, k)) delete e.s[k]; else T2[k] = (T2[k] || 0) + e.s[k]; } });
+  for (k in T2) for (n = T2[k] - st[k]; n > 0; n--) { i = dpKaynak(k); if (i < 0) break; if (--q.e[i].s[k] <= 0) delete q.e[i].s[k]; }
+  for (k in st) for (n = st[k] - (T2[k] || 0); n > 0; n--) { i = dpHedef(k); if (i < 0) break; q.e[i].s[k] = (q.e[i].s[k] || 0) + 1; }
+}
+/* hamalın kapıdaki iş hızı: k verilirse o malı en çabuk eşyadan alır, verilmezse dizilişin ortalaması */
+function dpKapiHiz(k) { if (dpOff()) return 1; var c = dpOnbellek(), i, a = 0, n = 0; if (k) { i = dpKaynak(k); return i < 0 ? 1 : c.h[i]; } c.q.e.forEach(function (e, j) { if (dpDef(e.i).cap) { a += c.h[j]; n++; } }); return n ? a / n : 1; }
+/* malın fiyat çarpanı: stoktaki ortalama iyi durma */
+function dpKat(k) { if (dpOff()) return 1; var q = dpKur(), a = 0, n = 0; q.e.forEach(function (e, i) { if (e.s[k]) { a += dpIyi(i, k) * e.s[k]; n += e.s[k]; } }); return n ? 0.9 + 0.2 * a / n : 1; }
+function dpAraba() { if (dpOff()) return 0; var n = 0; dpKur().e.forEach(function (e) { if (e.i === 'araba') n++; }); return Math.min(3, n); }
+function dpAcik() { return dpOff() || dpoQ().n >= DP_EL; }
+function dpSay(n) { var q = dpoQ(), a = dpAcik(); q.n += n; if (!a && dpAcik()) { sfx.star(); toast(T('dmAcildi')); if (barTab) renderBar(); } }
+function dpFiyat(id) { var d = dpDef(id), n = 0, v; dpoQ().e.forEach(function (e) { if (e.i === id) n++; }); v = upCost(emekCost(d.c * (1 + 0.35 * Math.max(0, n - 1)) * (1 + 0.25 * (DEPOT.lvl - 1)))); return Math.max(10, Math.round(v / 50) * 50); }
+function dpSave() { var q = S.dpo; return q ? { t: q.t, n: Math.min(q.n, 9999), lv: q.lv, b: q.b && q.b.length ? q.b : undefined, e: q.e.map(function (e) { return [e.i, e.v, e.x, e.y, e.s]; }) } : null; }
+function dpYukle(d) {
+  var x = d && d.dpo; S.dpo = null; _dpS++; var q = dpoQ(); if (!DEPOT.lvl) { if (x && typeof x === 'object') q.t = clamp(x.t | 0, 0, 3); return; }
+  if (!x || typeof x !== 'object' || !Array.isArray(x.e)) { q.n = DP_EL; dpKur(); _dpAkil = 1; dpEsit(); _dpAkil = 0; return; }                                                /* eski kayıt: hazır düzen, ekip açık */
+  q.t = clamp(x.t | 0, 0, DP_HAVA.length - 1); q.n = Math.max(0, x.n | 0); q.lv = clamp(x.lv | 0, 0, DEPOT.lvl);
+  x.e.forEach(function (r) { var D = Array.isArray(r) && dpDef(r[0]), e; if (!D) return; e = { i: r[0], v: clamp(r[1] | 0, 0, 3), x: r[2] | 0, y: r[3] | 0, s: {} }; if (r[4] && typeof r[4] === 'object') for (var k in r[4]) { var n = r[4][k] | 0; if (n > 0 && /^(fileto|fume|fish)\|[a-z]+$/.test(k)) e.s[k] = Math.min(n, D.cap); } if (dpUygun(q.e.concat([e]))) q.e.push(e); });
+  if (Array.isArray(x.b)) q.b = x.b.filter(function (id) { return !!dpDef(id); }).slice(0, 12);
+  dpKur(); dpEsit();
+}
+Object.assign(STR.tr, { dmT: 'DEPOM', dmD: 'Deponun içine gir, malı elinle rafa koy, eşyaları istediğin gibi diz', dmGir: 'GİR', dmKul: 'DEPO', dmDiz: 'DİZ', dmAl: 'EŞYA AL', dmHav: 'HAVA', dmBos: 'Bir eşyaya dokun: yanına git, sırtındakini bırak ya da oradan al.', dmSirt: 'Sırtında', dmSirtY: 'Sırtın boş', dmBirak: 'BIRAK', dmAlB: 'AL', dmBosR: 'Boş', dmDolu: 'Yer kalmadı', dmOlmaz: 'Buraya konmaz', dmCap: 'Sırtın dolu', dmDizD: 'Eşyaya dokun, sonra koyacağın yere dokun.', dmDizS: 'Şimdi yerini seç', dmKapali: 'Buraya sığmaz ya da yolu kapatır', dmYerYok: 'Odada yer yok. Eşyaları yeniden diz ya da depoyu büyüt.', dmAldi: '{n} depoya geldi', dmHavD: 'Deponun havasını seç. Bedava.', dmYer: '{n} yer', dmYok: 'Mal konmaz', dmAcildi: '📦 Depo işini öğrendin. Artık hamal tutabilirsin.', dmElle: 'Önce depoyu kendin kullan: {a}/{b} mal taşı', dmTop: 'TOPTAN', dmRenk: 'Renk', dmTas: 'Bu eşya mal taşımaya yardım eder', dmBek: 'Kapıda bekliyor: {n}. Yer açınca içeri alınır.' });
+Object.assign(STR.en, { dmT: 'MY DEPOT', dmD: 'Step inside, shelve goods by hand and arrange everything your way', dmGir: 'ENTER', dmKul: 'DEPOT', dmDiz: 'ARRANGE', dmAl: 'BUY', dmHav: 'STYLE', dmBos: 'Tap a piece: walk over, put down what you carry or take from it.', dmSirt: 'On your back', dmSirtY: 'Nothing on your back', dmBirak: 'PUT DOWN', dmAlB: 'TAKE', dmBosR: 'Empty', dmDolu: 'No space left', dmOlmaz: 'That does not go here', dmCap: 'Your back is full', dmDizD: 'Tap a piece, then tap where it should go.', dmDizS: 'Now pick its spot', dmKapali: 'It does not fit or it blocks the way', dmYerYok: 'No room left. Rearrange the pieces or expand the depot.', dmAldi: '{n} arrived at the depot', dmHavD: 'Pick the style of your depot. Free.', dmYer: 'Holds {n}', dmYok: 'Holds no goods', dmAcildi: '📦 You know the depot now. You can hire porters.', dmElle: 'Use the depot yourself first: carry {a}/{b} goods', dmTop: 'WHOLESALE', dmRenk: 'Color', dmTas: 'This piece helps with carrying', dmBek: 'Waiting at the door: {n}. It comes in once there is room.' });
+HELP.depom = { ic: '📦', tr: ['DEPOM', 'Deponun içi senin. Eşyalara dokunup malı elinle koyar, elinle alırsın.', 'DİZ sekmesinde her şeyin yerini değiştirebilirsin. Nereye ne koyduğun fark eder, dene ve gör.'], en: ['MY DEPOT', 'The inside is yours. Tap the pieces to shelve and take goods by hand.', 'In ARRANGE you can move everything. Where you put things matters, so try and see.'] };
+/* ---------- DEPOM ekranı ---------- */
+var DPUI = { s: 'kul', i: -1, x: 0, y: 0, yol: null, is: null, a: 0, bob: 0, yuz: 1, son: 0, ciz: 0, sek: 0, p: null };
+function dpEl() { return document.getElementById('dpmScr'); }
+function dpOpen() { var e = dpEl(); return !!e && !e.classList.contains('hidden'); }
+function dpAc() {
+  if (dpOff()) return; dpEsit(); var o = dpOda(), u = DPUI; u.s = 'kul'; u.i = -1; u.x = 0; u.y = o[1] - 1; u.yol = null; u.is = null; u.p = [player.x, player.y]; u.son = 0;
+  closeBar(); dpEl().classList.remove('hidden'); dpPanel(); syncPause(); sfx.tap(); helpOnce('depom'); u.raf = requestAnimationFrame(dpDongu);
+}
+function dpKapat() { dpEl().classList.add('hidden'); DPUI.is = null; DPUI.yol = null; syncPause(); syncHUD(); save(); sfx.tap(); }
+function dpSirtN(k) { return carryKeyCount(player, k); }
+function dpFit(it) { return carryW(player) + itemW(it) <= capOf(player) + 4 * dpAraba(); }
+function dpGit(i) {                                                    /* eşyanın önüne yürü */
+  var c = dpOnbellek(), o = dpOda(), w = o[0], h = o[1], e = c.q.e[i], hd = {}, q, x, y, s, t, u = DPUI, onu = null, P = {}, n; if (!e) return;
+  x = clamp(Math.round(u.x), 0, w - 1); y = clamp(Math.round(u.y), 0, h - 1); s = y * w + x; if (!(c.D[s] >= 0)) { s = (h - 1) * w; }
+  var g = dpDef(e.i).w; for (n = 0; n < g; n++) { hd[(e.y + 1) * w + e.x + n] = 1; if (e.y > 0) hd[(e.y - 1) * w + e.x + n] = 1; } if (e.x > 0) hd[e.y * w + e.x - 1] = 1; if (e.x + g < w) hd[e.y * w + e.x + g] = 1;
+  q = [s]; P[s] = -1; while (q.length) { t = q.shift(); if (hd[t] && c.D[t] >= 0) { onu = t; break; } x = t % w; y = (t / w) | 0; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var a = x + d[0], b = y + d[1], m = b * w + a; if (a >= 0 && b >= 0 && a < w && b < h && P[m] === undefined && c.D[m] >= 0) { P[m] = t; q.push(m); } }); }
+  if (onu === null) return; u.yol = []; for (t = onu; t >= 0; t = P[t]) u.yol.unshift([t % w, (t / w) | 0]); u.i = i; u.is = null; dpBilgi();
+}
+function dpKoyK(e) { for (var i = player.carry.length - 1; i >= 0; i--) { var it = player.carry[i]; if (dpMal(it) && dpKabul(e, itemKey(it))) return itemKey(it); } return null; }
+function dpMal(it) { return (it.k === 'fish' || isGoods(it)) && !it.lk && !isIng(it) && FISH[it.f] && it.f !== 'guvec'; }
+function dpIs(t, k) {                                                  /* t: 'koy' | 'al' — eşyanın yanına varınca tek tek */
+  var u = DPUI, e = dpoQ().e[u.i]; if (!e) return; u.is = { t: t, k: k, a: 0.12, n: 0 }; dpBilgi();
+}
+function dpAdim() {                                                    /* bir parça taşı; iş bittiyse false */
+  var u = DPUI, j = u.is, q = dpoQ(), e = q.e[u.i], d = e && dpDef(e.i), k, it, i, st; if (!e) return false;
+  if (j.t === 'koy') {
+    k = dpKoyK(e); if (!k) { if (!j.n) toast(T(hasCarry(player, dpMal) ? 'dmOlmaz' : 'dmSirtY')); return false; }
+    if (dpN(e) >= d.cap) { toast(T('dmDolu')); return false; }
+    it = popCarry(player, function (x) { return dpMal(x) && itemKey(x) === k; }); depotPut(it); e.s[k] = (e.s[k] || 0) + 1; sfx.drop();
+  } else {
+    k = j.k; st = depotStoreOf(k); if (!e.s[k] || !st[k]) return false; it = keyItem(k); if (!dpFit(it)) { toast(T('dmCap')); return false; }
+    depotTake(k); if (--e.s[k] <= 0) delete e.s[k]; player.carry.push(it); sfx.pick();
+  }
+  j.n++; dpSay(1); return true;
+}
+function dpDongu(t) {
+  if (!dpOpen()) return; var u = DPUI, dt = u.son ? Math.min(0.1, (t - u.son) / 1000) : 0, h, dx, dy, m, c; u.son = t; u.raf = requestAnimationFrame(dpDongu); if (document.hidden) return;
+  if (day.phase !== 'play' && day.phase !== 'closing') { dpKapat(); return; }                                 /* gün bitti: kart görünsün */
+  if (u.s === 'kul' && !paused) {
+    if (u.p) { player.x = u.p[0]; player.y = u.p[1]; player.vx = player.vy = 0; }
+    if (u.yol && u.yol.length) { h = u.yol[0]; dx = h[0] - u.x; dy = h[1] - u.y; m = Math.hypot(dx, dy); u.bob += dt * 9; if (m < 0.06 + dt * 3) { u.x = h[0]; u.y = h[1]; u.yol.shift(); if (!u.yol.length) { u.yol = null; dpBilgi(); } } else { u.x += dx / m * dt * 3; u.y += dy / m * dt * 3; if (dx - dy) u.yuz = dx - dy > 0 ? 1 : -1; } u.ciz = 1; }
+    else if (u.is) { u.is.a -= dt; if (u.is.a <= 0) { c = dpOnbellek(); if (dpAdim()) { u.is.a = 0.26 / (dpDef(c.q.e[u.i].i).hz * (c.y[u.i].masa ? 1.25 : 1)); } else { u.is = null; } dpBilgi(); u.ciz = 1; } }
+  }
+  if (t - (u.sek || 0) > 220) { u.sek = t; u.kr = ((u.kr || 0) + 1) & 7; if (u.s === 'kul') { if ((u.kr & 3) === 0) { dpEsit(); if (!u.is && !u.yol) dpBilgi(); } } u.ciz = 1; }
+  if (u.ciz) { u.ciz = 0; dpCiz(); }
+}
+function dpBoy() { var o = dpOda(); return { w: (o[0] + o[1]) * 12 + 16, h: (o[0] + o[1]) * 6 + 56, x: o[1] * 12 + 7, y: 46 }; }
+function dpBas(e) { var k, b = null; for (k in e.s) if (!b || e.s[k] > e.s[b]) b = k; return b; }
+function dpCiz() {
+  var cv = document.getElementById('dpmCv'); if (!cv) return; var B = dpBoy(), K = FINE ? 2 : 1, g = cv.getContext('2d'), old = ctx, oldK = curK, u = DPUI, q = dpoQ(), o = dpOda(), L, c = dpOnbellek();
+  if (cv.width !== B.w * K || cv.height !== B.h * K) { cv.width = B.w * K; cv.height = B.h * K; }
+  ctx = g; curK = K;
+  try {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, B.x * K, B.y * K);
+    if (window.HKA && HKA.dpOdaCiz) HKA.dpOdaCiz(q.t, o[0], o[1]);
+    if (u.s === 'diz') { for (var y = 0; y < o[1]; y++) for (var x = 0; x < o[0]; x++) dpKaro(g, x, y, 1, c.D[y * o[0] + x] >= 0 && u.i >= 0 && dpDene(u.i, x, y) ? 'rgba(126,226,154,.42)' : 'rgba(255,255,255,.07)'); }
+    if (u.i >= 0 && q.e[u.i]) dpKaro(g, q.e[u.i].x, q.e[u.i].y, dpDef(q.e[u.i].i).w, 'rgba(255,210,74,.55)');
+    L = q.e.map(function (e, i) { return { d: e.x + (dpDef(e.i).w - 1) / 2 + e.y, i: i, e: e }; }); if (u.s === 'kul') L.push({ d: u.x + u.y + 0.3, p: 1 }); L.sort(function (a, b) { return a.d - b.d; });
+    L.forEach(function (r) {
+      if (r.p) { drawPerson({ x: u.x + 0.5, y: u.y + 0.5, z: 0, vx: u.yol ? 1 : 0, vy: 0, bob: u.bob * 8, act: 0, carry: player.carry }, Object.assign({}, playerOutfit(), { face: u.yuz })); return; }
+      var e = r.e, d = dpDef(e.i), k = dpBas(e), n = d.cap ? Math.ceil(dpN(e) / d.cap * 12) / 12 : e.i === 'araba' ? 0 : 1, F = k ? FISH[keyItem(k).f] : null;
+      if (window.HKA && HKA.dpEsyaCiz) HKA.dpEsyaCiz(e.i, e.v, n, F ? [F.col, F.bel] : null, e.x, e.y);
+      if (k && u.s === 'kul') { var iy = dpIyi(r.i, k), px = (e.x + d.w / 2 - e.y - 0.5) * 12, py = (e.x + d.w / 2 + e.y + 0.5) * 6 - (e.i === 'kasa' ? 20 : e.i === 'buz' ? 14 : e.i === 'fici' ? 18 : 34), f = u.kr || 0;
+        if (iy >= 0.85) { g.fillStyle = f & 2 ? '#ffffff' : '#bfe6ff'; g.fillRect(px - 5 + (f & 1), py - 2, 1, 3); g.fillRect(px - 6 + (f & 1), py - 1, 3, 1); g.fillRect(px + 5, py - 5 + (f & 1), 1, 3); g.fillRect(px + 4, py - 4 + (f & 1), 3, 1); }
+        else if (iy < 0.4) { g.fillStyle = '#2a2420'; g.fillRect(px - 4 + (f * 3) % 7, py - 3 + (f & 1) * 2, 1.5, 1.5); g.fillRect(px + 4 - (f * 2) % 6, py - 6 + ((f >> 1) & 1) * 3, 1.5, 1.5); g.fillRect(px + (f * 5) % 8 - 3, py - 8 + (f & 3), 1.5, 1.5); } }
+    });
+  } catch (x2) { if (window.console) console.log('HKA. depom ' + x2.message); }
+  ctx = old; curK = oldK;
+}
+function dpKaro(g, x, y, w, c) { g.fillStyle = c; g.beginPath(); g.moveTo((x - y) * 12, (x + y) * 6); g.lineTo((x + w - y) * 12, (x + w + y) * 6); g.lineTo((x + w - y - 1) * 12, (x + w + y + 1) * 6); g.lineTo((x - y - 1) * 12, (x + y + 1) * 6); g.closePath(); g.fill(); }
+function dpDene(i, x, y) { var q = dpoQ(), L = q.e.map(function (e, j) { return j === i ? { i: e.i, x: x, y: y } : e; }); return dpUygun(L); }
+function dpDokun(cx, cy) {                                             /* tuval dokunuşu (mantıksal piksel, oda merkezli) */
+  var q = dpoQ(), u = DPUI, L = [], hit = -1, x, y, o = dpOda();
+  q.e.forEach(function (e, i) { var d = dpDef(e.i), H = { raf: 34, aski: 32, dolap: 31, kasa: 18, fici: 16, buz: 12, masa: 16, araba: 12 }[e.i], a = (e.x - e.y - 1) * 12, b = (e.x + d.w - e.y) * 12, t = (e.x + e.y) * 6 + (cx - (e.x - e.y) * 12 > 0 ? (cx - (e.x - e.y) * 12) / 2 : -(cx - (e.x - e.y) * 12) / 2) - H, mx = (e.x + d.w - e.y - 1) * 12, m = (e.x + d.w + e.y + 1) * 6 - Math.abs(cx - mx) / 2; if (cx >= a && cx <= b && cy >= t && cy <= m) L.push([e.x + (d.w - 1) / 2 + e.y, i]); });
+  L.sort(function (a, b) { return b[0] - a[0]; }); if (L.length) hit = L[0][1]; x = Math.floor((cy / 6 + cx / 12) / 2); y = Math.floor((cy / 6 - cx / 12) / 2);
+  if (u.s === 'kul') { if (hit < 0) return; if (hit === u.i && !u.yol) { dpHizli(); return; } dpGit(hit); sfx.tap(); return; }
+  if (u.s === 'diz') {
+    if (u.i >= 0 && x >= 0 && y >= 0 && x < o[0] && y < o[1] && (hit < 0 || hit === u.i || dpOnbellek().D[y * o[0] + x] >= 0)) { var e = q.e[u.i]; if (e.x === x && e.y === y) { u.i = -1; dpPanel(); return; } if (dpDene(u.i, x, y)) { e.x = x; e.y = y; _dpS++; u.i = -1; u.x = 0; u.y = o[1] - 1; sfx.build(); dpPanel(); return; } if (hit < 0 || hit === u.i) { toast(T('dmKapali')); sfx.bad(); return; } }
+    if (hit >= 0) { u.i = u.i === hit ? -1 : hit; sfx.pick(); dpPanel(); }
+  }
+}
+function dpHizli() { var e = dpoQ().e[DPUI.i], k; if (!e || !dpDef(e.i).cap) return; if (dpKoyK(e) && dpN(e) < dpDef(e.i).cap) dpIs('koy'); else if ((k = dpBas(e))) dpIs('al', k); }
+function dpAd(k) { var it = keyItem(k); return it.k === 'fish' ? NM(FISH[it.f].n) : prodName(it.k, it.f); }
+function dpBilgi() {
+  var b = document.getElementById('dpmBil'); if (!b || DPUI.s !== 'kul') return; var u = DPUI, q = dpoQ(), e = q.e[u.i], h = '', C = {}, k, d, s;
+  player.carry.forEach(function (it) { if (it.k === 'fish' || isGoods(it)) { k = itemKey(it); C[k] = (C[k] || 0) + 1; } });
+  s = Object.keys(C).filter(function (k) { return FISH[keyItem(k).f]; }).map(function (k) { return '<span>' + FICO(keyItem(k).f) + ' ' + dpAd(k) + ' ' + C[k] + '</span>'; }).join('');
+  h += '<div class="dmS"><b>' + T(s ? 'dmSirt' : 'dmSirtY') + '</b>' + s + '</div>';
+  if (!e) h += '<p class="tzN">' + T('dmBos') + '</p>';
+  else {
+    d = dpDef(e.i); h += '<div class="yRow"><div class="yUst"><div class="yAd"><b>' + NM(d.n) + '</b><small>' + (d.cap ? dpN(e) + '/' + d.cap : T('dmTas')) + '</small></div>' + (d.cap && !u.yol && dpKoyK(e) ? '<button class="yBuy" data-koy="1">' + T('dmBirak') + '</button>' : '') + '</div>';
+    if (d.cap) { h += '<div class="dmM">'; s = 0; for (k in e.s) { s = 1; h += '<button data-al="' + k + '"' + (u.yol ? ' disabled' : '') + '>' + FICO(keyItem(k).f) + '<span>' + dpAd(k) + ' ' + e.s[k] + '</span><b>' + T('dmAlB') + '</b></button>'; } if (!s) h += '<small>' + T('dmBosR') + '</small>'; h += '</div>'; } h += '</div>';
+  }
+  h = PX(h); if (b._h !== h) { b._h = h; b.innerHTML = h; }
+}
+var _dmI = {};
+function dpImg(id, v) { var k = id + v, u; if (_dmI[k] === undefined) { u = null; try { u = FINE && window.HKA && HKA.depoEsya ? HKA.depoEsya([id, v, 1, 'hamsi']) : null; } catch (e) { u = null; } _dmI[k] = u ? '<img class="susI" alt="" src="' + u + '">' : '📦'; } return _dmI[k]; }
+function dpPanel() {
+  var u = DPUI, h = '', q = dpKur(), B = dpBoy(), cv = document.getElementById('dpmCv');
+  document.getElementById('dpmBas').textContent = T('dmT'); document.getElementById('dpmPara').textContent = money(S.cash); document.getElementById('dpmTop').textContent = T('dmTop'); document.getElementById('dpmTop').classList.toggle('hidden', !officeBuilt());
+  [['kul', '🧺', 'dmKul'], ['diz', '✋', 'dmDiz'], ['al', '🪙', 'dmAl'], ['hav', '🎨', 'dmHav']].forEach(function (r) { h += '<button class="yTab' + (u.s === r[0] ? ' on' : '') + '" data-s="' + r[0] + '">' + r[1] + '<small>' + T(r[2]) + '</small></button>'; });
+  document.getElementById('dpmTabs').innerHTML = PX(h); var al = Math.min(cv.parentNode.clientWidth - 8 || 330, 520), mh = innerHeight * (innerHeight < 700 ? 0.36 : 0.44), z = Math.min(al / B.w, mh / B.h, 2.8); cv.style.width = Math.round(B.w * z) + 'px'; cv.style.height = Math.round(B.h * z) + 'px';
+  h = ''; var b = document.getElementById('dpmBil'); b._h = null;
+  if (u.s === 'diz') {
+    h += '<p class="tzN">' + T(u.i >= 0 ? 'dmDizS' : 'dmDizD') + '</p>'; var e = q.e[u.i]; if (q.b && q.b.length) h += '<p class="tzN"><b>' + T('dmBek', { n: q.b.map(function (id) { return NM(dpDef(id).n); }).join(', ') }) + '</b></p>';
+    if (e) { h += '<div class="yRow"><div class="yUst"><div class="yAd"><b>' + NM(dpDef(e.i).n) + '</b><small>' + T('dmRenk') + '</small></div></div><div class="yCs">'; dpDef(e.i).v.forEach(function (n, k) { h += '<button class="yC' + (e.v === k ? ' on' : '') + '" data-rk="' + k + '">' + dpImg(e.i, k) + '<small>' + NM(n) + '</small></button>'; }); h += '</div></div>'; }
+  } else if (u.s === 'al') {
+    DP.forEach(function (d) { var p = dpFiyat(d.id), n = q.e.filter(function (e) { return e.i === d.id; }).length; h += '<div class="yRow dmA"><div class="yUst"><span class="dmR">' + dpImg(d.id, 0) + '</span><div class="yAd"><b>' + NM(d.n) + '</b><small>' + (d.cap ? T('dmYer', { n: d.cap }) : T('dmYok')) + '</small></div><div class="ySv">' + (n ? '×' + n : '') + '</div><button class="yBuy' + (S.cash < p ? ' no' : '') + '" data-ea="' + d.id + '">' + T('yolAlB') + '<small>' + money(p) + '</small></button></div></div>'; });
+  } else if (u.s === 'hav') {
+    h += '<p class="tzN">' + T('dmHavD') + '</p><div class="yRow tzDz"><div class="yCs">'; DP_HAVA.forEach(function (n, k) { var i = null; try { i = FINE && HKA.depoIci ? HKA.depoIci({ t: k, w: 3, h: 3, e: [] }) : null; } catch (x) { i = null; } h += '<button class="yC' + (q.t === k ? ' on' : '') + '" data-hv="' + k + '">' + (i ? '<img class="susI" alt="" src="' + i + '">' : '🏠') + '<small>' + NM(n) + '</small></button>'; }); h += '</div></div>';
+  }
+  if (u.s === 'kul') dpBilgi(); else b.innerHTML = PX(h);
+  u.ciz = 1;
+}
+(function () {
+  var css = document.createElement('style'); css.id = 'dpmCss';
+  css.textContent = '#dpmScr{z-index:13}#dpmScr .card{display:flex;flex-direction:column;height:min(92vh,740px);max-height:none;padding:12px 10px}#dpmHd{display:flex;align-items:center;gap:8px;margin-bottom:6px}#dpmHd h2{margin:0;flex:1;text-align:left}#dpmPara{color:#8fe08a;font-size:15px}#dpmX{width:44px;height:44px;flex:none;background:#b93a2c;color:#fff;border:2px solid var(--edge);font:inherit;font-size:17px;cursor:pointer}' +
+    '#dpmOda{background:#1a120b;border:2px solid var(--edge);padding:4px;margin-bottom:6px;display:flex;justify-content:center;position:relative;flex:none}#dpmCv{display:block;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}#dpmTop{position:absolute;right:6px;top:6px;min-height:34px;padding:2px 9px;background:#5a3a1c;color:#ffe6b0;border:2px solid var(--edge);font:inherit;font-size:12px;cursor:pointer}' +
+    '#dpmTabs{display:flex;gap:4px;margin-bottom:6px}#dpmTabs .yTab{min-width:0;padding:2px 0}#dpmBil{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:118px}.dmS{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:13px;margin-bottom:5px;align-items:center}.dmS b{color:var(--gold)}.dmM{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.dmM button{display:flex;align-items:center;gap:5px;min-height:44px;padding:3px 8px;background:#f6ecc9;color:#2a1a08;border:2px solid #c9a56a;font:inherit;font-size:13px;cursor:pointer}.dmM button b{background:#4fc873;padding:3px 7px;font-size:12px}.dmM button:disabled{opacity:.55}' +
+    '.dmR{flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center}.dmR .susI{max-width:58px;max-height:58px;height:auto;object-fit:contain;image-rendering:pixelated}';
+  document.head.appendChild(css); var ov = document.createElement('div'); ov.className = 'overlay hidden'; ov.id = 'dpmScr';
+  ov.innerHTML = '<div class="card"><div id="dpmHd"><h2 id="dpmBas"></h2><span id="dpmPara"></span><button id="dpmX" aria-label="Kapat">✕</button></div><div id="dpmOda"><canvas id="dpmCv"></canvas><button id="dpmTop"></button></div><div id="dpmTabs"></div><div id="dpmBil"></div></div>';
+  document.body.appendChild(ov); document.getElementById('dpmX').onclick = dpKapat;
+  document.getElementById('dpmTop').onclick = function () { dpKapat(); ofTab = 'toptan'; openOffice(); setOfTab('toptan'); };
+  document.getElementById('dpmCv').addEventListener('click', function (e) { var r = this.getBoundingClientRect(), B = dpBoy(); dpDokun((e.clientX - r.left) / r.width * B.w - B.x, (e.clientY - r.top) / r.height * B.h - B.y); });
+  ov.addEventListener('click', function (e) {
+    if (e.target === ov) { dpKapat(); return; } var b = e.target.closest('button'), d, u = DPUI, q = dpoQ(); if (!b) return; d = b.dataset;
+    if (d.s) { u.s = d.s; u.i = -1; u.is = null; u.yol = null; sfx.tap(); dpEsit(); dpPanel(); syncPause(); }
+    else if (d.koy) dpIs('koy'); else if (d.al) dpIs('al', d.al);
+    else if (d.rk) { q.e[u.i].v = +d.rk; sfx.tap(); dpPanel(); } else if (d.hv) { q.t = +d.hv; sfx.pick(); dpPanel(); }
+    else if (d.ea) { var p = dpFiyat(d.ea), n; if (S.cash < p) { toast(T('noMoney')); sfx.bad(); return; } n = dpYerBul(d.ea, q.e); if (!n) { toast(T('dmYerYok')); sfx.bad(); return; } S.cash -= p; q.e.push(n); _dpS++; sfx.build(); toast(T('dmAldi', { n: NM(dpDef(d.ea).n) })); u.s = 'diz'; u.i = q.e.length - 1; dpPanel(); syncHUD(); }
   });
 })();
 /* ---------- TİCARET HATTI ekranı (YOLUM panelinin kardeşi) ---------- */
@@ -25839,6 +26078,7 @@ window.BT = {
     y0: pY(0, 0, 0) - 46, y1: pY(10, maxOpenY(), 0) + 42 }; },
   snapshot: function () { return JSON.stringify(M); },
   restore: function (j) { M = migrateMarket(JSON.parse(j)); }, openOffice: openOffice, closeDay: function () { closeDay(); },
+  dpm: { L: DP, q: dpoQ, kur: dpKur, ac: dpAc, kapat: dpKapat, git: dpGit, is: dpIs, dokun: dpDokun, uygun: dpUygun, dene: dpDene, yer: dpYerBul, iyi: dpIyi, kat: dpKat, hiz: dpKapiHiz, esit: dpEsit, oda: dpOda, onb: dpOnbellek, acik: dpAcik, say: dpSay, fiyat: dpFiyat, ui: DPUI, panel: dpPanel, ciz: dpCiz, taze: function () { _dpS++; } },
   tz: { L: TZ, YER: TZ_YER, q: tzQ, l: tzL, v: tzV, st: tzSt, eff: tzEff, akis: tzAkis, al: tzArt, tak: tzTak, hava: tzHava, karistir: tzKaristir, HAVA: TZ_HAVA, cesit: tzCesit, fiyat: tzFiyat, eksik: tzEksik, ciz: tzCiz, ac: tzAc, kapat: tzKapat, txt: tzTxt, ui: TZUI, taze: function () { _tzS++; } },
   hat: { ac: hatAc, kapat: hatKapat, ciz: hatCiz, ui: HATUI, v: HATV, stok: hatStok, acik: hatAcik, olay: hatOlay, tick: hatTick, isle: hatIsle, art: function () { return hatArt; } },
   buyShares: buyShares, sellShares: sellShares, acceptContract: acceptContract, completeContract: completeContract, completeContract: completeContract, ctrPal: { truck: CTRK, out: CTR_OUT, slot: ctrPalSlot, pts: borsaPts, up: borsaUp }, ctr: { complete: completeContract, tick: updateContracts, pay: ctrPay, haggle: haggle, chance: hagChance, whisper: secWhisper, gen: genOffers, reserve: ctrReserve, wants: contractWants, key: contractKeyInDepot },   /* v2.29 (test) */

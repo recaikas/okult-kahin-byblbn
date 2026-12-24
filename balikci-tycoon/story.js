@@ -807,6 +807,16 @@
     var sh = -58 - T + ty, p = POSE[c.pose] || POSE.idle;
     return { near: { x0: 16, y0: sh, x1: 16 + p[0][0] * K, y1: sh + p[0][1] * K }, far: { x0: -16, y0: sh, x1: -16 + p[1][0] * K, y1: sh + p[1][1] * K } };
   }
+  /* v2.42: sahnedeki oyuncu, oyuncunun kurduğu karakterdir (HOST.hero = oyunun kıyafet tanımı) */
+  function lum(h) { var n = parseInt(h.slice(1), 16); return (n >> 16) * 0.3 + (n >> 8 & 255) * 0.59 + (n & 255) * 0.11; }
+  function heroLook(c, h) {
+    var p = c.pal, m = h.cap || h.scarf || h.beanie; c.hero = 1;
+    p.skin = h.skin; p.skinD = dark(h.skin, 0.16); p.hair = h.hair; p.coat = h.coat; p.coatD = dark(h.coat, 0.22); p.coatL = lite(h.coat, 0.18); p.pants = h.pants || p.pants;
+    if (m) { p.cap = h.cap ? lite(m, 0.1) : m; p.capD = h.cap ? m : dark(m, 0.2); }
+    c.hat = h.scarf ? 'scarf' : h.beanie ? 'beanie' : h.cap ? 'cap' : 'none';
+    c.hs = h.hairStyle || 0; c.apron = h.apron; c.knit = h.knit; c.must = !!h.must; c.fur = !!h.beard;
+    c.sig = [h.skin, h.hair, h.coat, h.apron, m, c.hat, c.hs, c.must, c.fur].join();
+  }
   function buildHuman(b, c, bob, mouth, fl) {
     var p = c.pal, d = c.dir < 0 ? -1 : 1, T = (c.tall || 0) * K, ty = bob - (c.sit ? 4 : 0);
     var skin = c.pale ? mix(p.skin, '#d8e8e8', 0.25) : p.skin, skinD = c.pale ? mix(p.skinD, '#c8d8d8', 0.25) : p.skinD;
@@ -869,19 +879,36 @@
       to.circ(d > 0 ? 1 : -2, -40 + ty, 4, '#c9a15e'); to.circ(d > 0 ? 1 : -2, -40 + ty, 2, '#b23a4a'); to.set(d > 0 ? 0 : -3, -42 + ty, '#fff2b0');
       P(to, 4, tT + 6, 2, tB - tT - 10, lite(p.coat, 0.25));
     } else {
+      if (c.hero) {
+        P(to, -7, tT - 2, 14, 4, p.coatL); P(to, -7, tT + 1, 14, 1, p.coatD);                                   /* balıkçı yaka */
+        for (var kx0 = -15; kx0 < 16; kx0++) { var kz = Math.abs(((kx0 + 60) % 6) - 3); P(to, kx0, tT + 5 + kz, 1, 1, c.knit); P(to, kx0, tT + 9 - kz, 1, 1, c.knit, 0.55); }   /* baklava sırası */
+        if (c.apron) {                                                                                          /* muşamba önlük: göğüs, askı, cep */
+          var aT = tT + 13; for (var ay = aT; ay < tB; ay++) { var aw = ay < aT + 9 ? 9 : 15; P(to, -aw + 1, ay, aw * 2, 1, c.apron); }
+          P(to, -8, tT, 3, 13, c.apron); P(to, 7, tT, 3, 13, c.apron); P(to, -8, aT, 18, 1, lite(c.apron, 0.25)); P(to, -14, aT + 9, 6, 1, lite(c.apron, 0.2)); P(to, 10, aT + 9, 6, 1, lite(c.apron, 0.2));
+          P(to, -14, tB - 2, 30, 2, dark(c.apron, 0.2)); P(to, -5, tB - 12, 12, 7, dark(c.apron, 0.12)); P(to, -5, tB - 12, 12, 1, lite(c.apron, 0.12)); P(to, 14, aT + 10, 2, tB - aT - 12, dark(c.apron, 0.18));
+          P(to, -8, aT + 1, 2, 2, '#e4b94a'); P(to, 8, aT + 1, 2, 2, '#e4b94a');
+        }
+      } else {
       P(to, -6, tT - 2, 12, 4, '#f4ead8'); P(to, -2, tT + 1, 4, 2, skin); P(to, -1, tT + 2, 2, 2, dark(skin, 0.1));
       P(to, 3, tT + 4, 1, tB - tT - 8, dark(p.coat, 0.25));
       for (var bt = tT + 8; bt < tB - 6; bt += 8) P(to, 5, bt, 2, 2, c.id === 'y' ? '#2a3c5a' : lite(p.coatL, 0.3));
       if (c.id === 'y') { P(to, -14, tB - 14, 9, 6, p.coatD); P(to, -14, tB - 14, 9, 1, p.coatL); }
+      }
       if (c.id === 'k') { P(to, -14, tT + 12, 8, 1, p.coatD); P(to, -14, tB - 14, 8, 6, p.coatD); }
     }
     to.outline(0.55); b.put(to);
     /* 4) baş */
     var hy = -96 - T + ty + (c.ex === 't' ? 4 : 0), he = b.like(), brow = p.hair;
+    if (c.hero && c.hat !== 'scarf' && (c.hs === 2 || c.hs === 3)) {                                            /* omza inen saç, at kuyruğu */
+      var hb = b.like();
+      if (c.hs === 2) { for (var ly2 = hy + 2; ly2 < hy + 42; ly2++) { var lw = ly2 > hy + 38 ? 2 : 0, lv = Math.round(Math.sin(ly2 * 0.3)); P(hb, -19 + lw, ly2, 9 - lw + lv, 1, p.hair); P(hb, 11, ly2, 7 - lw + lv, 1, p.hair); } for (var ls = 0; ls < 3; ls++) P(hb, -17 + ls * 3, hy + 14, 1, 24, dark(p.hair, 0.2)); }
+      else { for (var py3 = hy + 3; py3 < hy + 32; py3++) { var pk = (py3 - hy - 3) / 29, pw = Math.round(8 * Math.sin(Math.PI * Math.min(1, pk * 0.8 + 0.2))) + 1; P(hb, -19 - Math.round(Math.sin(pk * 2.6) * 5), py3, pw, 1, p.hair); } P(hb, -20, hy + 5, 6, 3, '#b3422f'); }
+      b.part(hb, 0.2, 0.2, 0.55);
+    }
     he.rect(-5, hy + 26, 10, 6, skinD);
     var hr = [[-11, 22], [-13, 26], [-14, 28]];
     for (var yy = 0; yy < 28; yy++) { var q = yy < 3 ? hr[yy] : yy > 24 ? hr[27 - yy] : hr[2]; he.rect(q[0], hy + yy, q[1], 1, skin); }
-    if (c.hat !== 'scarf') P(he, -15, hy + 2, 6, 14, p.hair);
+    if (c.hat !== 'scarf') P(he, -15, hy + (c.hs === 4 ? 8 : 2), 6, c.hs === 4 ? 11 : 14, p.hair);
     P(he, -17, hy + 12, 4, 7, skin);
     he.shade(0.2, 0.22);
     for (var j2 = 0; j2 < 3; j2++) he.rect(-12 + j2, hy + 24 + j2, 24 - j2 * 2, 1, mix(skin, skinD, 0.7));
@@ -900,14 +927,33 @@
     if (c.pale) { F2(e1 - 1, ey + 4, 5, 1, mix(skin, '#7a6a9a', 0.45)); F2(e2 - 1, ey + 4, 5, 1, mix(skin, '#7a6a9a', 0.45)); }
     F2(2, ey + 5, 3, 3, skinD); F2(2, ey + 5, 1, 1, lite(skin, 0.3));
     if (c.beard) { var bd = b.like(); P(bd, -11, hy + 19, 22, 13, c.beard); P(bd, -7, hy + 32, 14, 5, c.beard); P(bd, -3, hy + 37, 6, 2, c.beard); for (var bs = -9; bs < 10; bs += 3) P(bd, bs, hy + 24 + (bs & 1), 1, 8, dark(c.beard, 0.12)); b.part(bd, 0.15, 0.2, 0.5); }
+    if (c.fur) { var kb = b.like(); P(kb, -13, hy + 14, 4, 10, p.hair); P(kb, -12, hy + 20, 24, 8, p.hair); P(kb, 10, hy + 17, 3, 6, p.hair); P(kb, -10, hy + 28, 21, 3, p.hair); P(kb, -6, hy + 31, 14, 2, p.hair); P(kb, -5, hy + 18, 13, 3, p.hair); for (var ks = -9; ks < 11; ks += 4) P(kb, ks, hy + 25 + (ks & 1), 1, 5, dark(p.hair, 0.2)); b.part(kb, 0.15, 0.2, 0.5); if (!mouth) F2(-2, hy + 22, 7, 2, mix(skin, '#8a3a30', 0.35)); }
     if (mouth) { F2(-1, hy + 21, 7, 4, '#5a1020'); F2(0, hy + 21, 5, 1, '#f4ece0'); F2(1, hy + 24, 4, 1, '#c0505a'); }
     else if (ex === 'h') { F2(-2, hy + 22, 1, 1, '#7a3a30'); F2(-1, hy + 23, 7, 1, '#7a3a30'); F2(6, hy + 22, 1, 1, '#7a3a30'); }
     else if (ex === 's') F2(0, hy + 22, 4, 3, '#5a1020');
     else F2(-1, hy + 23, 6, 1, '#7a3a30');
-    if (c.must) { F2(-6, hy + 19, 15, 2, p.hair); F2(-7, hy + 20, 1, 2, p.hair); F2(9, hy + 20, 1, 2, p.hair); F2(-5, hy + 19, 13, 1, lite(p.hair, 0.15)); }
+    if (c.must && c.hero) { var mh = lum(p.hair) > 110 ? dark(p.hair, 0.3) : p.hair; F2(-6, hy + 18, 15, 3, mh); F2(-8, hy + 20, 3, 2, mh); F2(8, hy + 20, 3, 2, mh); F2(-5, hy + 18, 13, 1, lite(mh, 0.2)); }
+    else if (c.must) { F2(-6, hy + 19, 15, 2, p.hair); F2(-7, hy + 20, 1, 2, p.hair); F2(9, hy + 20, 1, 2, p.hair); F2(-5, hy + 19, 13, 1, lite(p.hair, 0.15)); }
     /* 5) şapka / başörtüsü / kalpak */
+    function bukle() { var q = b.like(); [[-15, 9, 3], [-16, 14, 3], [-13, 18, 2], [13, 9, 3], [14, 13, 2]].forEach(function (w) { Pc(q, w[0], hy + w[1], w[2], p.hair); }); b.part(q, 0.2, 0.2, 0.5); }   /* şapkanın altından taşan dalga */
     var ht = b.like();
-    if (c.hat === 'kalpak') {
+    if (c.hat === 'none' || c.hat === 'beanie') {
+      var bald = c.hs === 4, dome = function (q, top, bot, w0, w1, col) { for (var zy = top; zy < bot; zy++) { var zt = (zy - top) / (bot - top), zw = Math.round(w0 + Math.sqrt(zt) * (w1 - w0)); q.rect(-zw, zy, zw * 2, 1, col); } };
+      if (c.hat === 'beanie') {
+        if (!bald) { P(b, -14, hy + 7, 4, 7, p.hair); P(b, 10, hy + 7, 4, 7, p.hair); if (c.hs === 1) bukle(); }
+        dome(ht, hy - 9, hy + 6, 8, 17, p.cap); ht.shade(0.24, 0.25);
+        for (var rx = -14; rx < 15; rx += 4) ht.rect(rx, hy - 5 + (Math.abs(rx) > 9 ? 3 : 0), 1, 7, dark(p.cap, 0.14));
+        ht.rect(-17, hy + 1, 34, 5, p.capD); ht.rect(-17, hy + 1, 34, 1, lite(p.capD, 0.18)); for (var rb = -15; rb < 17; rb += 3) ht.rect(rb, hy + 2, 1, 3, dark(p.capD, 0.16)); Pc(ht, 0, hy - 10, 3, lite(p.cap, 0.18));
+      } else if (bald) { P(b, -5, hy + 2, 7, 1, lite(skin, 0.35)); P(b, -7, hy + 3, 3, 1, lite(skin, 0.3)); }
+      else {
+        dome(ht, hy - 6, hy + 5, 9, 16, p.hair);
+        if (c.hs === 1) { [[-13, 1, 5], [-9, -5, 5], [-2, -7, 5], [6, -6, 5], [12, -1, 5], [-15, 8, 4], [-14, 14, 3], [14, 6, 3]].forEach(function (w) { Pc(ht, w[0], hy + w[1], w[2], p.hair); }); P(ht, -12, hy + 3, 22, 3, p.hair); [[-12, -4], [-5, -7], [3, -5], [9, -3], [-14, 5], [12, 3]].forEach(function (w) { for (var wq = 0; wq < 5; wq++) Pt(ht, w[0] + wq, hy + w[1] + (wq === 0 || wq === 4 ? 1 : 0), dark(p.hair, 0.2)); }); }
+        else if (c.hs === 2) { P(ht, -18, hy + 3, 7, 28, p.hair); P(ht, 13, hy + 3, 5, 28, p.hair); P(ht, 11, hy + 4, 3, 5, p.hair); P(ht, -12, hy + 3, 17, 3, p.hair); P(ht, 9, hy + 3, 6, 4, p.hair); }
+        else if (c.hs === 3) { P(ht, -16, hy + 3, 6, 9, p.hair); P(ht, -10, hy + 4, 24, 2, p.hair); }
+        else { P(ht, -16, hy + 3, 6, 11, p.hair); P(ht, -10, hy + 4, 15, 3, p.hair); P(ht, 5, hy + 4, 10, 2, p.hair); P(ht, 12, hy + 4, 4, 6, p.hair); }
+        ht.shade(0.2, 0.24); for (var hl = 0; hl < 4; hl++) P(ht, -9 + hl * 5, hy - 3 + (hl & 1), 3, 1, lite(p.hair, 0.22)); P(ht, -6, hy, 1, 5, dark(p.hair, 0.2)); P(ht, 3, hy - 1, 1, 5, dark(p.hair, 0.2));
+      }
+    } else if (c.hat === 'kalpak') {
       var mu = b.like(); P(mu, -6, hy + 18, 16, 3, p.hair); P(mu, -7, hy + 20, 3, 6, p.hair); P(mu, 8, hy + 20, 3, 6, p.hair); P(mu, -3, hy + 27, 10, 6, '#4a3222'); P(mu, -1, hy + 33, 6, 2, '#4a3222'); b.part(mu, 0.15, 0.15, 0.5);
       if (mouth) F2(-1, hy + 22, 7, 3, '#5a1020');
       var br = b.like(); P(br, -18, hy + 10, 4, 22, p.hair); P(br, 14, hy + 10, 4, 22, p.hair); P(br, -18, hy + 26, 4, 2, p.gold); P(br, 14, hy + 26, 4, 2, p.gold); P(br, -17, hy + 32, 2, 3, p.hair); P(br, 15, hy + 32, 2, 3, p.hair); b.part(br, 0.15, 0.2, 0.5);
@@ -930,7 +976,7 @@
       for (var uy = hy - 14; uy < hy + 4; uy++) for (var ux = -18; ux < 18; ux++) { if (uy < hy - 11 && hash(ux, 77) * 3 > uy - (hy - 14)) continue; ht.set(ux, uy, ((ux + 40) % 3 === 0) ? '#7a6454' : ((ux + uy) & 1 ? '#5a4636' : '#4e3c2e')); }
       ht.shade(0.18, 0.22); Pc(ht, 6, hy - 6, 2, '#c9a15e'); Pt(ht, 6, hy - 6, '#b23a4a'); Pt(ht, 6, hy - 11, '#c9a15e'); Pt(ht, 6, hy - 12, '#c9a15e');
     } else {
-      P(b, -14, hy + 7, 4, 7, p.hair); P(b, 10, hy + 7, 4, 7, p.hair);
+      if (c.hs !== 4) { P(b, -14, hy + 7, 4, 7, p.hair); P(b, 10, hy + 7, 4, 7, p.hair); if (c.hs === 1) bukle(); }
       for (var cy2 = hy - 7; cy2 < hy + 6; cy2++) { var t5 = (cy2 - (hy - 7)) / 13, hw5 = Math.round(11 + Math.sqrt(t5) * 5.5); ht.rect(-hw5, cy2, hw5 * 2, 1, p.cap); }
       ht.shade(0.24, 0.25);
       ht.rect(-16, hy + 2, 33, 4, p.capD); ht.rect(-16, hy + 2, 33, 1, lite(p.capD, 0.15)); P(ht, 10, hy + 4, 10, 3, p.capD); Pc(ht, 0, hy - 8, 2, p.capD);
@@ -956,7 +1002,7 @@
     var cx = Math.round(c.x * K), by = BY * K, bob = (Math.sin(S.t * 2.6 + c.ph) > 0.4) ? -1 : 0;
     var talk = S.talk === c.id && Math.floor(S.t * 12) % 2 === 0, chew = c.chew && Math.floor(S.t * 6) % 2 === 0, m = talk || chew ? 1 : 0;
     var fl = c.item === 'lantern' ? (Math.sin(S.t * 9) > 0 ? 1 : 0) : 0, d = c.dir < 0 ? -1 : 1;
-    var key = ['hu', c.id, c.pose, d, c.sit ? 1 : 0, c.ex, c.item || '', m, fl, bob].join('|');
+    var key = ['hu', c.id, c.pose, d, c.sit ? 1 : 0, c.ex, c.item || '', m, fl, bob, c.sig || ''].join('|');
     blit(shadowSpr(c.sit ? 30 : 22), cx, by);
     blit(spr(key, -72, -160, 72, 10, function (b) { buildHuman(b, c, bob, m, fl); }), cx, by);
     if (c.item === 'lantern') { var A = armsOf(c, bob - (c.sit ? 4 : 0), (c.tall || 0) * K); glow(cx + d * A.near.x1, by + A.near.y1 + 8, 28, '#ffd98a', 0.16); }
@@ -1772,7 +1818,7 @@
     CTX = { day: n, ber: HOST.ber || 6, flags: HOST.flags || {}, kitchen: !!HOST.kitchen, known: {} };
     (HOST.known || []).forEach(function (k) { CTX.known[k] = 1; });
     AC = HOST.audio || null; DST = HOST.dst || (AC ? AC.destination : null);
-    freshState(); build(); fit(); hud(); running = true; last = performance.now(); raf = requestAnimationFrame(frame);
+    freshState(); if (HOST.hero) heroLook(C.y, HOST.hero); build(); fit(); hud(); running = true; last = performance.now(); raf = requestAnimationFrame(frame);
     el.skip.textContent = tx(UI.skip);
     el.ovk.textContent = tx(UI.story) + ' · ' + tx(UI.day) + ' ' + n + ' · ' + tx(D.when); el.ovh.textContent = tx(D.title);
     showPanel('dlg'); el.who.textContent = ''; el.txt.textContent = ''; mode = 'intro';
